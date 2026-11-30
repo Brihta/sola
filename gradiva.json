@@ -499,28 +499,28 @@
       "ime": "Spoznaj tipkovnico",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-24 6. ura Tipkovnica in domaca vrsta/2 Spoznaj tipkovnico.html",
-      "velikost": 93348,
+      "velikost": 105049,
       "interaktivno": true
      },
      {
       "ime": "Prsti domov",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-24 6. ura Tipkovnica in domaca vrsta/3 Prsti domov.html",
-      "velikost": 93644,
+      "velikost": 105345,
       "interaktivno": true
      },
      {
       "ime": "Prve besede",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-24 6. ura Tipkovnica in domaca vrsta/4 Prve besede.html",
-      "velikost": 92461,
+      "velikost": 104162,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-24 6. ura Tipkovnica in domaca vrsta/5 Zapis v zvezek.html",
-      "velikost": 92040,
+      "velikost": 103741,
       "interaktivno": true
      },
      {
@@ -532,7 +532,7 @@
       "ime": "Izziv G in H",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-24 6. ura Tipkovnica in domaca vrsta/7 Izziv G in H.html",
-      "velikost": 92289,
+      "velikost": 103990,
       "interaktivno": true
      }
     ],
@@ -555,7 +555,7 @@
       "ime": "Bobrckove vaje",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-13 Vaje za Bobrcek doma/2 Bobrckove vaje.html",
-      "velikost": 100396,
+      "velikost": 112097,
       "interaktivno": true
      },
      {
@@ -584,21 +584,21 @@
       "ime": "Robot na mrezi",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-10 4. ura Algoritem po prostoru/2 Robot na mrezi.html",
-      "velikost": 94426,
+      "velikost": 106127,
       "interaktivno": true
      },
      {
       "ime": "Bobrckove naloge",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-10 4. ura Algoritem po prostoru/3 Bobrckove naloge.html",
-      "velikost": 100993,
+      "velikost": 112694,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-10 4. ura Algoritem po prostoru/4 Zapis v zvezek.html",
-      "velikost": 92045,
+      "velikost": 103746,
       "interaktivno": true
      },
      {
@@ -610,7 +610,7 @@
       "ime": "Izziv Kaca",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-4/2026-11-10 4. ura Algoritem po prostoru/6 Izziv Kaca.html",
-      "velikost": 92414,
+      "velikost": 104115,
       "interaktivno": true
      },
      {
@@ -622,6 +622,55 @@
    }
   ],
   "racunalnistvo-5": [
+   {
+    "ime": "7. ura Zgradba sporocila",
+    "vrsta": "ura",
+    "datum": "2026-12-03T08:00:00+02:00",
+    "pot": "gradiva/racunalnistvo-5/2026-12-03 7. ura Zgradba sporocila",
+    "koraki": [
+     {
+      "ime": "Navodila",
+      "vrsta": "besedilo",
+      "pot": "gradiva/racunalnistvo-5/2026-12-03 7. ura Zgradba sporocila/1 Navodila.md",
+      "velikost": 858,
+      "besedilo": "## 🎯 Cilj ure\n\nSpoznaš **5 delov e-poštnega sporočila** in napišeš sporočilo, ki je **jasno** (takoj se ve, kaj želiš) in **vljudno** (bonton).\n\n## ✅ Uspešen sem, če …\n\n- naštejem 5 delov sporočila: za, zadeva, nagovor, namen, pozdrav in ime,\n- napišem kratko in jasno zadevo,\n- odrasli osebi napišem vljuden nagovor in pozdrav,\n- jasno povem, kaj želim in zakaj,\n- ne pišem z VELIKIMI ČRKAMI in s !!!.\n\n## 🗺️ Kako delaš\n\n1. Vsak korak je ena stran. Beri in klikaj **na strani**.\n2. Ko rešiš nalogo, se odklene zeleni gumb **Naslednja naloga**.\n3. Ko piše **🎉 Končano!**, se odklene velik gumb **Naprej** spodaj desno. Z njim greš na naslednji korak.\n4. Če se zatakneš, klikni **💡 Namig**. Po namigih lahko pogledaš rešitev.\n\nDelaš sam, s svojo hitrostjo. **★★ Izziv** na koncu je za tiste, ki želijo več.\n"
+     },
+     {
+      "ime": "Zgradba sporocila",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-5/2026-12-03 7. ura Zgradba sporocila/2 Zgradba sporocila.html",
+      "velikost": 106199,
+      "interaktivno": true
+     },
+     {
+      "ime": "Jasen namen in bonton",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-5/2026-12-03 7. ura Zgradba sporocila/3 Jasen namen in bonton.html",
+      "velikost": 107273,
+      "interaktivno": true
+     },
+     {
+      "ime": "Zapis v zvezek",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-5/2026-12-03 7. ura Zgradba sporocila/4 Zapis v zvezek.html",
+      "velikost": 103794,
+      "interaktivno": true
+     },
+     {
+      "ime": "Kviz",
+      "vrsta": "kviz",
+      "kviz": "Zgradba e-poštnega sporočila"
+     },
+     {
+      "ime": "Izziv Odgovor",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-5/2026-12-03 7. ura Zgradba sporocila/6 Izziv Odgovor.html",
+      "velikost": 104203,
+      "interaktivno": true
+     }
+    ],
+    "vnaprej": true
+   },
    {
     "ime": "5. ura Labirint in Bobrcek",
     "vrsta": "ura",
@@ -639,21 +688,21 @@
       "ime": "Robot na mrezi",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-5/2026-11-05 5. ura Labirint in Bobrcek/2 Robot na mrezi.html",
-      "velikost": 95926,
+      "velikost": 107627,
       "interaktivno": true
      },
      {
       "ime": "Bobrckove naloge",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-5/2026-11-05 5. ura Labirint in Bobrcek/3 Bobrckove naloge.html",
-      "velikost": 100227,
+      "velikost": 111928,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-5/2026-11-05 5. ura Labirint in Bobrcek/4 Zapis v zvezek.html",
-      "velikost": 92143,
+      "velikost": 103844,
       "interaktivno": true
      },
      {
@@ -706,35 +755,35 @@
       "ime": "Ogrevanje prstov",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-27 7. ura Slika in izvoz v PDF/2 Ogrevanje prstov.html",
-      "velikost": 92425,
+      "velikost": 104126,
       "interaktivno": true
      },
      {
       "ime": "Slika v besedilu",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-27 7. ura Slika in izvoz v PDF/3 Slika v besedilu.html",
-      "velikost": 552329,
+      "velikost": 564030,
       "interaktivno": true
      },
      {
       "ime": "Slika v Wordu",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-27 7. ura Slika in izvoz v PDF/4 Slika v Wordu.html",
-      "velikost": 209458,
+      "velikost": 221159,
       "interaktivno": true
      },
      {
       "ime": "Izvoz v PDF",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-27 7. ura Slika in izvoz v PDF/5 Izvoz v PDF.html",
-      "velikost": 93207,
+      "velikost": 104908,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-27 7. ura Slika in izvoz v PDF/6 Zapis v zvezek.html",
-      "velikost": 92099,
+      "velikost": 103800,
       "interaktivno": true
      },
      {
@@ -746,7 +795,7 @@
       "ime": "Izziv besedilo ob sliki",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-27 7. ura Slika in izvoz v PDF/8 Izziv besedilo ob sliki.html",
-      "velikost": 93490,
+      "velikost": 105191,
       "interaktivno": true
      }
     ],
@@ -769,7 +818,7 @@
       "ime": "Pred tekmovanjem",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-20 Tekmovanje Bober/2 Pred tekmovanjem.html",
-      "velikost": 93995,
+      "velikost": 105696,
       "interaktivno": true
      },
      {
@@ -799,14 +848,14 @@
       "ime": "Bobrove vaje",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-13 Vaje za Bober doma/2 Bobrove vaje.html",
-      "velikost": 96395,
+      "velikost": 108096,
       "interaktivno": true
      },
      {
       "ime": "Naloge prejsnjih let",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-13 Vaje za Bober doma/3 Naloge prejsnjih let.html",
-      "velikost": 92894,
+      "velikost": 104595,
       "interaktivno": true
      }
     ]
@@ -828,42 +877,42 @@
       "ime": "Ogrevanje prstov",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-05 6. ura Naslovi odstavki slogi/2 Ogrevanje prstov.html",
-      "velikost": 92804,
+      "velikost": 104505,
       "interaktivno": true
      },
      {
       "ime": "Kaj je slog",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-05 6. ura Naslovi odstavki slogi/3 Kaj je slog.html",
-      "velikost": 96784,
+      "velikost": 108485,
       "interaktivno": true
      },
      {
       "ime": "Slogi na poskus",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-05 6. ura Naslovi odstavki slogi/4 Slogi na poskus.html",
-      "velikost": 92540,
+      "velikost": 104241,
       "interaktivno": true
      },
      {
       "ime": "Moje poglavje",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-05 6. ura Naslovi odstavki slogi/5 Moje poglavje.html",
-      "velikost": 93201,
+      "velikost": 104902,
       "interaktivno": true
      },
      {
       "ime": "Slogi v Wordu",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-05 6. ura Naslovi odstavki slogi/6 Slogi v Wordu.html",
-      "velikost": 95419,
+      "velikost": 107120,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-05 6. ura Naslovi odstavki slogi/7 Zapis v zvezek.html",
-      "velikost": 92768,
+      "velikost": 104469,
       "interaktivno": true
      },
      {
@@ -875,7 +924,7 @@
       "ime": "Izziv kazalo z enim klikom",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-11-05 6. ura Naslovi odstavki slogi/9 Izziv kazalo z enim klikom.html",
-      "velikost": 93913,
+      "velikost": 105614,
       "interaktivno": true
      }
     ]
@@ -897,28 +946,28 @@
       "ime": "Ogrevanje osnovna vrsta",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-10-23 3. ura Tipkanje in postevanka/2 Ogrevanje osnovna vrsta.html",
-      "velikost": 92698,
+      "velikost": 104399,
       "interaktivno": true
      },
      {
       "ime": "Stevilke na tipkovnici",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-10-23 3. ura Tipkanje in postevanka/3 Stevilke na tipkovnici.html",
-      "velikost": 93381,
+      "velikost": 105082,
       "interaktivno": true
      },
      {
       "ime": "Postevanka s tipkanjem",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-10-23 3. ura Tipkanje in postevanka/4 Postevanka s tipkanjem.html",
-      "velikost": 92957,
+      "velikost": 104658,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-10-23 3. ura Tipkanje in postevanka/5 Zapis v zvezek.html",
-      "velikost": 92176,
+      "velikost": 103877,
       "interaktivno": true
      },
      {
@@ -930,7 +979,7 @@
       "ime": "Izziv vsa postevanka",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6/2026-10-23 3. ura Tipkanje in postevanka/7 Izziv vsa postevanka.html",
-      "velikost": 92113,
+      "velikost": 103814,
       "interaktivno": true
      }
     ]
@@ -952,6 +1001,55 @@
   ],
   "racunalnistvo-6-9": [
    {
+    "ime": "12. ura Razdelitev programa na dele",
+    "vrsta": "ura",
+    "datum": "2026-12-04T08:00:00+02:00",
+    "pot": "gradiva/racunalnistvo-6-9/2026-12-04 12. ura Razdelitev programa na dele",
+    "koraki": [
+     {
+      "ime": "Navodila",
+      "vrsta": "besedilo",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-04 12. ura Razdelitev programa na dele/1 Navodila.md",
+      "velikost": 905,
+      "besedilo": "## 🎯 Cilj ure\n\nVelik program razdeliš na **dele**: narediš **lastni blok** (v Scratchu Moji bloki), mu daš ime in ga uporabiš večkrat. Z njim narišeš rozeto, okno in kvadrate različnih velikosti.\n\n## ✅ Uspešen sem, če …\n\n- razložim, kaj je definicija bloka in kaj klic bloka,\n- uporabim dani blok v glavnem programu,\n- sam sestavim definicijo bloka,\n- najdem hrošča v definiciji in ga popravim,\n- blok s spremenljivko uporabim za različno velike like.\n\n## 🗺️ Kako delaš\n\n1. Vsak korak je ena stran. Beri in klikaj **na strani**.\n2. Ko rešiš nalogo, se odklene zeleni gumb **Naslednja naloga**.\n3. Ko piše **🎉 Končano!**, se odklene velik gumb **Naprej** spodaj desno. Z njim greš na naslednji korak.\n4. Če se zatakneš, klikni **💡 Namig**. Po namigih lahko pogledaš rešitev.\n\nKo končaš kviz, reši še ★★ izziv: naredi svoj blok, nato še v pravem Scratchu.\n"
+     },
+     {
+      "ime": "Lastni blok",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-04 12. ura Razdelitev programa na dele/2 Lastni blok.html",
+      "velikost": 110117,
+      "interaktivno": true
+     },
+     {
+      "ime": "Zapis v zvezek",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-04 12. ura Razdelitev programa na dele/3 Zapis v zvezek.html",
+      "velikost": 103900,
+      "interaktivno": true
+     },
+     {
+      "ime": "Kviz",
+      "vrsta": "kviz",
+      "kviz": "Razdelitev programa na dele"
+     },
+     {
+      "ime": "Izziv Moj blok",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-04 12. ura Razdelitev programa na dele/5 Izziv Moj blok.html",
+      "velikost": 104234,
+      "interaktivno": true
+     },
+     {
+      "ime": "Izziv v Scratchu",
+      "vrsta": "povezava",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "opis": "Še v pravem Scratchu: dodaj razširitev Pero, v Moji bloki klikni Naredi blok, poimenuj ga kvadrat in ga uporabi v rozeti. Brez prijave, nič se ne shrani.",
+      "emoji": "🐱"
+     }
+    ],
+    "vnaprej": true
+   },
+   {
     "ime": "11. ura Pogoji in spremenljivke",
     "vrsta": "ura",
     "datum": "2026-11-27T08:00:00+02:00",
@@ -968,21 +1066,21 @@
       "ime": "Spremenljivka",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-27 11. ura Pogoji in spremenljivke/2 Spremenljivka.html",
-      "velikost": 96630,
+      "velikost": 108331,
       "interaktivno": true
      },
      {
       "ime": "Pogoj",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-27 11. ura Pogoji in spremenljivke/3 Pogoj.html",
-      "velikost": 95294,
+      "velikost": 106995,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-27 11. ura Pogoji in spremenljivke/4 Zapis v zvezek.html",
-      "velikost": 92227,
+      "velikost": 103928,
       "interaktivno": true
      },
      {
@@ -994,7 +1092,7 @@
       "ime": "Izziv Moj vzorec",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-27 11. ura Pogoji in spremenljivke/6 Izziv Moj vzorec.html",
-      "velikost": 92452,
+      "velikost": 104153,
       "interaktivno": true
      },
      {
@@ -1024,21 +1122,21 @@
       "ime": "Mocno geslo",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-20 9. ura Gesla in prevare/2 Mocno geslo.html",
-      "velikost": 94712,
+      "velikost": 106413,
       "interaktivno": true
      },
      {
       "ime": "Prepoznaj prevaro",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-20 9. ura Gesla in prevare/3 Prepoznaj prevaro.html",
-      "velikost": 94714,
+      "velikost": 106415,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-20 9. ura Gesla in prevare/4 Zapis v zvezek.html",
-      "velikost": 92194,
+      "velikost": 103895,
       "interaktivno": true
      },
      {
@@ -1050,7 +1148,7 @@
       "ime": "Izziv Prevara ali ne",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-20 9. ura Gesla in prevare/6 Izziv Prevara ali ne.html",
-      "velikost": 93633,
+      "velikost": 105334,
       "interaktivno": true
      }
     ]
@@ -1072,7 +1170,7 @@
       "ime": "Pred tekmovanjem",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-20 9. ura Tekmovanje Bober/2 Pred tekmovanjem.html",
-      "velikost": 93995,
+      "velikost": 105696,
       "interaktivno": true
      },
      {
@@ -1102,28 +1200,28 @@
       "ime": "Pisalo in zanka",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-13 10. ura Zanke/2 Pisalo in zanka.html",
-      "velikost": 95027,
+      "velikost": 106728,
       "interaktivno": true
      },
      {
       "ime": "Skrivnost 360",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-13 10. ura Zanke/3 Skrivnost 360.html",
-      "velikost": 94165,
+      "velikost": 105866,
       "interaktivno": true
      },
      {
       "ime": "Zanka v zanki",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-13 10. ura Zanke/4 Zanka v zanki.html",
-      "velikost": 93674,
+      "velikost": 105375,
       "interaktivno": true
      },
      {
       "ime": "Zapis v zvezek",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-13 10. ura Zanke/5 Zapis v zvezek.html",
-      "velikost": 92237,
+      "velikost": 103938,
       "interaktivno": true
      },
      {
@@ -1135,7 +1233,7 @@
       "ime": "Izziv Moj vzorec",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-13 10. ura Zanke/7 Izziv Moj vzorec.html",
-      "velikost": 92412,
+      "velikost": 104113,
       "interaktivno": true
      },
      {
@@ -1164,14 +1262,14 @@
       "ime": "Bobrove vaje",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-13 Vaje za Bober doma/2 Bobrove vaje.html",
-      "velikost": 96395,
+      "velikost": 108096,
       "interaktivno": true
      },
      {
       "ime": "Naloge prejsnjih let",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-13 Vaje za Bober doma/3 Naloge prejsnjih let.html",
-      "velikost": 93490,
+      "velikost": 105191,
       "interaktivno": true
      }
     ]
@@ -1193,7 +1291,7 @@
       "ime": "Naloge prejsnjih let",
       "vrsta": "html",
       "pot": "gradiva/racunalnistvo-6-9/2026-11-06 8. ura Vaja za Bober/2 Naloge prejsnjih let.html",
-      "velikost": 94138,
+      "velikost": 105839,
       "interaktivno": true
      },
      {
@@ -1320,5 +1418,5 @@
    }
   ]
  },
- "posodobljeno": "2026-11-30T19:57:55+01:00"
+ "posodobljeno": "2026-11-30T19:36:10+00:00"
 }
