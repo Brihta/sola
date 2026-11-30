@@ -2,11 +2,10 @@
  "predmeti": {
   "fleksi-lessons": [
    {
-    "ime": "Planting Trees and soft c",
+    "ime": "Soft c and Week 2 test",
     "vrsta": "html",
     "datum": "2026-11-30T08:00:00+02:00",
-    "pot": "gradiva/fleksi-lessons/2026-11-30 Planting Trees and soft c/index.html",
-    "vnaprej": true
+    "pot": "gradiva/fleksi-lessons/2026-11-30 Soft c and Week 2 test/index.html"
    },
    {
     "ime": "Badgers and soft g",
@@ -1321,5 +1320,5 @@
    }
   ]
  },
- "posodobljeno": "2026-11-28T08:51:42+01:00"
+ "posodobljeno": "2026-11-30T19:57:55+01:00"
 }

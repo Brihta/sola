@@ -202,6 +202,8 @@ Obe različici sta naloženi vnaprej (skriti). Our lessons se objavi PO uri (pov
   ključ = pot koraka). Ninov Mac jih vsaki 2 minuti izvozi v `~/Brihta-max/kljukice.json`.
 
 ### Max: tedenski agent za Fleksi (načrtovano opravilo »Claudio › Max«)
+**Spelling in Reading sta LOČENA (Nino, 30. 11. 2026).** Spelling je stalen tedenski tok, ki se nikoli ne ustavi ali spremeni (vsak ponedeljek test in narek prejšnjega tedna, nov vzorec tega tedna); v Our lessons ga VEDNO omeni kot svoj razdelek »✏️ Spelling: every week«. Spellinga ne vpletaj v načrt Reading dela in ne v ime ure (ura se imenuje po tem, kar je bilo res narejeno). Reading (besedilo in vprašanja) se včasih zamakne: pred pripravo nove ure preveri kljukice in Ninove vpise v Vrtu znanja, načrtuj Reading od tam, kjer se je res ustavil, in prejšnjo Our lessons stran POPRAVI in znova naloži, da kaže samo, kar je bilo narejeno (ime mape lahko preimenuješ; nato jo objavi z `scripts/zahteva.py`).
+Tempo ni fiksen (Nino, 30. 11. 2026): skupina potrebuje več podpore, Nino upočasni, nedokončano gre naprej ali za domačo nalogo. Reading se NE premika po koledarju; naslednja ura začne tam, kjer je zadnja res končala (kljukice, Ninovi vpisi v Vrtu znanja).
 Vsako soboto ob 8.49 pripravi naslednjo ponedeljkovo uro (vse tri dele, SKRITO), nič ne objavi. Iz `~/Brihta-max/kljukice.json`
 razbere, kateri koraki zadnje ure so bili narejeni; neodkljukane prenese v naslednjo uro (npr. kot Look back) ali
 jih omeni Ninu. Mape `~/.config/brihta-sola` (skrivnost) Max ne potrebuje in je ne bere.
