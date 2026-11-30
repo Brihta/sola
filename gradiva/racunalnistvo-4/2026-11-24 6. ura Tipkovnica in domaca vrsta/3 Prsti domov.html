@@ -133,6 +133,21 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .pprev{margin-top:12px}.pprev .page{min-height:0}.pisi .para{cursor:default}.pil{color:var(--bad)}.nv.moj{background:var(--sun);border-radius:4px}
 .pisiout{margin:8px 0;min-height:0}.pisiout .para{cursor:default}
 .luk{display:inline-block;min-width:90px;border-bottom:2px solid var(--blue);color:transparent;text-align:center}.luk.vidi{color:var(--bad)}
+/* lastni bloki (risar, Moji bloki kot v Scratchu) */
+.sb.moj{background:#FF6680;border-color:#FF3355}.tool.sb.moj:hover{background:#ff4d6d}.sb.moj.hat{background:#FF6680;border-color:#FF3355;border-radius:16px 16px 8px 8px}
+.mime{background:#ff8fa3;border-radius:8px;padding:0 6px;margin-left:3px}
+.skripta{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 8px 8px;margin-bottom:6px;border-radius:10px;border:2px solid transparent;width:100%;box-sizing:border-box}
+.skripta.zakl{background:#eef2f7}.skripta.ured{cursor:pointer;border:2px dashed #c9d6e3}.skripta.ured.akt{border:2px solid #FF6680;background:#fff5f7;cursor:default}
+.sk-oz{font-size:12px;color:var(--mut);font-weight:600}
+/* eposta: urejevalnik e-poštnega sporočila */
+.eposta .mwrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.mail{flex:1 1 520px;border:2px solid #b9c6d3;border-radius:12px;background:#fff;overflow:hidden}.mail.prejeto{margin-bottom:12px;background:#f7fafc}
+.mbar{background:#e8eef5;padding:6px 12px;font-weight:700;font-size:15px}.mtxt{padding:8px 14px;font-size:16px;line-height:1.45}
+.mrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e3e9f0;padding:6px 12px}.mrow span{width:70px;color:var(--mut);font-weight:600}
+.mrow input{flex:1;font-size:17px;border:0;outline:0;padding:4px;background:transparent}.mrow input.wrong{background:var(--badbg)}
+.mbody{width:100%;box-sizing:border-box;border:0;outline:0;padding:10px 14px;font-size:17px;line-height:1.5;resize:vertical;font-family:inherit}.mbody.wrong{background:var(--badbg)}
+.mail .row{padding:8px 12px;border-top:1px solid #e3e9f0}
+.mchk{list-style:none;margin:0;padding:10px 14px;min-width:230px;border:2px solid #e3e9f0;border-radius:12px;font-size:16px;line-height:1.8}.mchk .mh{font-weight:700}.mchk .ne{color:var(--bad)}.mchk .da{color:#15803d}
 </style></head><body><div id="app"></div><script>window.PAGE={"title": "Prsti gredo domov", "screens": [{"type": "info", "title": "Domača vrsta", "html": "\n<p class=\"big\">Prsti imajo svoj <b>dom</b>. 🏠</p>\n<div class=\"box\" style=\"font:20px/1.9 monospace;text-align:center\">\n<span style=\"opacity:.55\">Q W E R T Z U I O P Š</span><br>\n<b>A S D <u>F</u> G H <u>J</u> K L Č</b><br>\n<span style=\"opacity:.55\">Y X C V B N M</span><br>\n<span style=\"display:inline-block;border:2px solid #9aa;border-radius:8px;padding:0 70px\">presledek</span></div>\n<div class=\"box big\">👆 Na <b>F</b> in <b>J</b> sta izboklini. Potipaj ju!<br>👉 Tam sta kazalca.</div>"}, {"type": "info", "title": "Vseh osem prstov", "html": "\n<div class=\"box big\">🖐️ Leva roka: <b>A S D F</b><br>🖐️ Desna roka: <b>J K L Č</b><br>👍 Palca: na presledku</div>\n<p class=\"big\">Pravilno sedi:</p>\n<div class=\"box big\">🪑 hrbet naravnost<br>🦶 stopala na tleh<br>👀 gledaš <b>zaslon</b>, ne tipk</div>\n<p>Postavi prste domov. Nato klikni Naslednja naloga.</p>"}, {"type": "keys", "title": "Kazalca", "intro": "Pritisni tipko, ki je označena. Kazalca: <b>F</b> in <b>J</b>.", "keys": "fj", "n": 10, "min": 80, "win": "Kazalca znata! 👏", "hints": ["Levi kazalec pritisne F, desni kazalec J.", "Potipaj izboklini, ne glej dol."]}, {"type": "keys", "title": "Sredinca", "intro": "Zdaj sredinca: <b>D</b> in <b>K</b>.", "keys": "dk", "n": 10, "min": 80, "win": "Sredinca znata! 👏", "hints": ["D je levo od F, K je desno od J."]}, {"type": "keys", "title": "Prstanca in mezinca", "intro": "Zdaj <b>S L</b> (prstanca) in <b>A Č</b> (mezinca).", "keys": "slač", "n": 12, "min": 80, "win": "Vsi prsti so doma! 🏠", "hints": ["Mezinca sta na robu: A levo, Č desno.", "Po vsaki tipki se prst vrne domov."]}, {"type": "keys", "title": "Vsa domača vrsta", "intro": "Vse tipke domače vrste, premešane. Glej <b>zaslon</b>.", "keys": "asdfjklč", "n": 16, "min": 80, "win": "Bravo! Poznaš domačo vrsto. ⭐", "hints": ["Ne hiti. 80 % pomeni, da smeš kakšno zgrešiti.", "Če se izgubiš, potipaj F in J."]}], "endText": "Prsti poznajo svoj dom."};</script><script>/* Brihta samostojna ura: zasloni z nalogami, ki se preverijo sami. */
 (function () {
   const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
@@ -788,6 +803,78 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
     return { podatki: () => ({ besedilo: val() }),
       solve: TEST ? () => { E.forEach((x, i) => { x.value = s.polja[i].zgled || 'Primer.'; }); draw(); } : null };
   };
+  /* ---------- eposta: učenec napiše e-poštno sporočilo, stran preveri zgradbo in bonton ----------
+     {type:'eposta', id, title, intro, za:'knjiznica@os-primer.si', start:{za, zadeva, besedilo}, zakleni_za:True,
+      prejeto:'<html prejetega sporočila>', kljucne:[['knjig', 'Napiši, za katero knjigo gre.'], ...], besed:12, zgled:{za, zadeva, besedilo}, win, hints}
+     Preveri: naslov, zadeva (2 do 8 besed), nagovor v svoji vrstici (ne »hej«), jasen namen (prošnja ali vprašanje),
+     bonton (brez kričanja z VELIKIMI črkami in brez !!), pozdrav in ime na koncu. Rešitve ni (zgled samo za preveri.py). */
+  TYPES.eposta = (s, c) => {
+    const st = s.start || {};
+    const w = $(`<div class="eposta">
+      ${s.prejeto ? `<div class="mail prejeto"><div class="mbar">📥 Prejeto sporočilo</div><div class="mtxt">${s.prejeto}</div></div>` : ''}
+      <div class="mwrap"><div class="mail"><div class="mbar">✉️ ${s.prejeto ? 'Odgovor' : 'Novo sporočilo'}</div>
+        <label class="mrow"><span>Za:</span><input class="mza" type="text" autocomplete="off" spellcheck="false"></label>
+        <label class="mrow"><span>Zadeva:</span><input class="mzad" type="text" maxlength="90" autocomplete="off"></label>
+        <textarea class="mbody" rows="9" placeholder="Tukaj napiši sporočilo. Vsak del v svojo vrstico (Enter)."></textarea>
+        <div class="row"><button class="btn go2">📨 Preveri sporočilo</button></div></div>
+      <ul class="mchk"></ul></div></div>`);
+    c.appendChild(w);
+    const fZa = w.querySelector('.mza'), fZad = w.querySelector('.mzad'), fB = w.querySelector('.mbody'), chk = w.querySelector('.mchk');
+    fZa.value = st.za || ''; fZad.value = st.zadeva || ''; fB.value = st.besedilo || '';
+    if (s.zakleni_za) fZa.readOnly = true;
+    const KRIT = [['za', 'Pravi naslov prejemnika'], ['zadeva', 'Zadeva pove, o čem pišem'], ['nagovor', 'Vljuden nagovor'], ['namen', 'Jasen namen'], ['bonton', 'Brez kričanja'], ['pozdrav', 'Pozdrav in moje ime']];
+    const besede = (t) => t.split(/\s+/).filter(Boolean).length;
+    const VEL = /(^|[^A-Za-zČŠŽĆĐčšžćđ])([A-ZČŠŽĆĐ]{4,})(?=$|[^A-Za-zČŠŽĆĐčšžćđ])/;
+    const POZ = /(lep pozdrav|lepo pozdravljen|lp\b|hvala|s spoštovanjem)/i;
+    function ocena() {
+      const za = fZa.value.trim().toLowerCase(), zad = fZad.value.trim(), vr = fB.value.split('\n').map((x) => x.trim()).filter(Boolean);
+      const r = {};
+      if (!za) r.za = 'Polje <b>Za</b> je prazno. Vanj napiši e-poštni naslov prejemnika.';
+      else if (/\s/.test(za)) r.za = 'V e-poštnem naslovu ni presledkov.';
+      else if (!za.includes('@')) r.za = 'Naslov nima afne <b>@</b>. Vsak e-poštni naslov ima obliko ime@domena.';
+      else if (s.za && za !== s.za.toLowerCase()) r.za = `Naslov ni pravi. Že ena črka narobe in sporočilo ne pride. Natančno prepiši: <b>${esc(s.za)}</b>`;
+      if (!zad) r.zadeva = 'Zadeva je prazna. Prejemnik iz zadeve vidi, o čem pišeš, še preden odpre sporočilo.';
+      else if (besede(zad.replace(/^re:\s*/i, '')) < 2) r.zadeva = 'Zadeva je prekratka. V <b>2 do 8 besedah</b> povej, o čem je sporočilo.';
+      else if (besede(zad) > 8) r.zadeva = 'Zadeva je predolga. Naj ima največ 8 besed. Podrobnosti napiši v sporočilo.';
+      const vse = zad + '\n' + vr.join('\n'), m = vse.match(VEL);
+      if (m) r.bonton = `Beseda <b>${esc(m[2])}</b> je napisana z VELIKIMI črkami. To pomeni kričanje. Napiši jo z malimi.`;
+      else if (/!!|\?\?/.test(vse)) r.bonton = 'Več klicajev ali vprašajev zapored deluje nestrpno. En je dovolj.';
+      const prva = vr[0] || '';
+      if (!vr.length) r.nagovor = 'Sporočilo je prazno. Začni z nagovorom, npr. »Pozdravljeni,«.';
+      else if (/^(hej|hejla|heja|živjo|zivjo|živijo|ej|čau|cau|ojla|halo|hello|hi)\b/i.test(prva)) r.nagovor = `»${esc(prva.split(/[\s,!]/)[0])}« je pozdrav za prijatelje. Odrasli osebi napiši <b>Pozdravljeni</b>, <b>Spoštovani</b> ali <b>Dober dan</b>.`;
+      else if (!/^(spoštovan|spostovan|pozdravljen|dober dan|dobro jutro|draga|dragi)/i.test(prva)) r.nagovor = 'Sporočilo začni z <b>nagovorom</b>, npr. »Pozdravljeni,« ali »Spoštovana gospa knjižničarka,«.';
+      else if (besede(prva) > 6) r.nagovor = 'Nagovor napiši v <b>svojo vrstico</b>: za njim pritisni Enter in šele nato piši, kaj želiš.';
+      let konec = vr.length; // vrstice s pozdravom in imenom
+      const zad1 = vr[vr.length - 1] || '', zad2 = vr[vr.length - 2] || '';
+      if (vr.length >= 2 && POZ.test(zad2) && !POZ.test(zad1) && besede(zad1) <= 4) konec = vr.length - 2;
+      else if (vr.length >= 2 && POZ.test(zad1)) { konec = vr.length - 1; r.pozdrav = 'Pod pozdrav napiši še svoje <b>ime</b> (v novo vrstico). Prejemnik mora vedeti, kdo piše.'; }
+      else r.pozdrav = 'Sporočilo konča s <b>pozdravom</b> (npr. Lep pozdrav) in v naslednji vrstici s tvojim <b>imenom</b>.';
+      if (!r.pozdrav && !/^[A-ZČŠŽĆĐ]/.test(zad1)) r.pozdrav = 'Ime pod pozdravom napiši z <b>veliko začetnico</b>.';
+      const jedro = vr.slice(1, konec).join(' ');
+      const kl = (s.kljucne || []).find((k) => !jedro.toLowerCase().includes(k[0]));
+      if (besede(jedro) < (s.besed || 12)) r.namen = `Osrednji del je prekratek (${besede(jedro)} besed). V vsaj <b>${s.besed || 12} besedah</b> povej, kaj želiš in zakaj.`;
+      else if (!/\?|prosim|ali bi|ali lahko|bi lahko|rad bi|rada bi|rad\/a bi|želim|zelim|sporočam|sporocam|potrebujem|hvala za/i.test(jedro)) r.namen = 'Ne vidim, kaj želiš. Napiši jasno prošnjo ali vprašanje, npr. »Ali lahko …?« ali »Prosim, …«.';
+      else if (kl) r.namen = kl[1];
+      return r;
+    }
+    function pokazi(r, prvic) {
+      chk.innerHTML = '<li class="mh">Moje sporočilo ima:</li>' + KRIT.map(([k, t]) => `<li class="${prvic ? '' : r[k] ? 'ne' : 'da'}">${prvic ? '⬜' : r[k] ? '❌' : '✅'} ${t}</li>`).join('');
+    }
+    pokazi({}, true);
+    [fZa, fZad, fB].forEach((x) => (x.oninput = () => x.classList.remove('wrong')));
+    w.querySelector('.go2').onclick = () => {
+      poskusi++;
+      const r = ocena(); pokazi(r, false);
+      [fZa, fZad, fB].forEach((x) => x.classList.remove('wrong'));
+      const prva = KRIT.map((k) => k[0]).find((k) => r[k]);
+      if (prva) { const el = prva === 'za' ? fZa : prva === 'zadeva' ? fZad : fB; el.classList.add('wrong'); el.focus(); feedback('❌ ' + r[prva], 'bad'); return; }
+      [fZa, fZad, fB].forEach((x) => (x.readOnly = true));
+      done('✅ ' + (s.win || 'Sporočilo je pripravljeno za pošiljanje: naslov, zadeva, nagovor, namen, pozdrav in ime.'));
+    };
+    return { podatki: () => ({ za: fZa.value, zadeva: fZad.value, besedilo: fB.value }),
+      solve: TEST && s.zgled ? () => { fZa.value = s.zgled.za || s.za || ''; fZad.value = s.zgled.zadeva || ''; fB.value = s.zgled.besedilo || ''; w.querySelector('.go2').click(); } : null };
+  };
+
   /* <div data-pisi="ime"></div> v html zaslona pokaže besedilo, ki ga je učenec napisal na zaslonu pisi s shrani:'ime'. */
   function pisiPokazi(c) {
     c.querySelectorAll('[data-pisi]').forEach((el) => {
@@ -820,9 +907,10 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
     if (k === 'I') return `če <span class="opill">${VAR} ${v[0] === '<' ? '&lt;' : '&gt;'} <b>${v.slice(1)}</b></span> potem`;
     if (k === 'E') return 'sicer';
     if (k === 'C') return `nastavi barvo pisala na <span class="cpill" style="background:${RBARVA[v]}"></span> ${RIME[v]}`;
+    if (k === 'B') return esc(v);   // klic lastnega bloka (Scratch: Moji bloki)
     return zapri === 'I' ? 'konec če' : 'konec ponovi';
   }
-  const rKat = (t) => t[0] === 'N' || t[0] === 'I' || t === 'E' || t === ')' ? 'ctl' : t[0] === 'S' || t[0] === 'A' ? 'var' : t[0] === 'C' ? 'pen' : 'mot';
+  const rKat = (t) => t[0] === 'N' || t[0] === 'I' || t === 'E' || t === ')' ? 'ctl' : t[0] === 'S' || t[0] === 'A' ? 'var' : t[0] === 'C' ? 'pen' : t[0] === 'B' ? 'moj' : 'mot';
   function rDrevo(tokens) {   // ponovi/če/sicer v drevo; napake v besedah učenca
     let i = 0;
     function blok(top) {
@@ -843,8 +931,11 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
     }
     return blok(true);
   }
-  function rTeci(tokens) {   // izvede program: dogodki za animacijo in črte [x1,y1,x2,y2,barva]
+  function rTeci(tokens, bloki) {   // izvede program: dogodki za animacijo in črte [x1,y1,x2,y2,barva]; bloki = {ime: [žetoni]} lastni bloki
     const drevo = rDrevo(tokens);
+    const defs = {};
+    Object.keys(bloki || {}).forEach((k) => { try { defs[k] = rDrevo(bloki[k]); } catch (e) { throw new Error('V bloku »' + k + '«: ' + e.message); } });
+    let globina = 0;
     const st = { x: 0, y: 0, h: 90, d: 0, b: 'g', imaD: false }, ev = [], segs = [];
     let koraki = 0;
     const pojdi = (v) => { const r = st.h * Math.PI / 180, nx = st.x + Math.sin(r) * v, ny = st.y - Math.cos(r) * v; const sg = [st.x, st.y, nx, ny, st.b]; segs.push(sg); st.x = nx; st.y = ny; ev.push({ sg, x: nx, y: ny, h: st.h }); };
@@ -853,6 +944,12 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
         if (++koraki > 4000) throw new Error('Program je predolg (pisalo bi risalo predolgo). Zmanjšaj število ponovitev.');
         if (typeof t === 'object' && 'n' in t) { for (let k = 0; k < t.n; k++) teci(t.telo); continue; }
         if (typeof t === 'object') { const res = t.op === '>' ? st.d > t.m : st.d < t.m; ev.push({ pogoj: res }); teci(res ? t.telo : t.sicer); continue; }
+        if (t[0] === 'B') {
+          const ime = t.slice(1);
+          if (!defs[ime]) throw new Error('Blok »' + ime + '« ni definiran.');
+          if (++globina > 20) throw new Error('Blok »' + ime + '« kliče samega sebe. Odstrani ga iz njegove definicije.');
+          ev.push({ klic: ime }); teci(defs[ime]); globina--; continue;
+        }
         const v = +t.slice(1);
         if (t === 'FV') { if (!st.imaD) throw new Error('Spremenljivka dolžina še nima vrednosti. Na začetek daj blok »nastavi dolžina na …«.'); pojdi(st.d); }
         else if (t[0] === 'F') pojdi(v);
@@ -884,10 +981,11 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
     const prog = ui.querySelector('.prog'), cnt = ui.querySelector('.count'), mon = ui.querySelector('.monitor'), mv = ui.querySelector('.mv');
     const NS = 'http://www.w3.org/2000/svg';
     const crta = (g, sg, cls, barva) => { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', sg[0]); l.setAttribute('y1', sg[1]); l.setAttribute('x2', sg[2]); l.setAttribute('y2', sg[3]); l.setAttribute('class', cls); if (barva) { l.style.stroke = barva; if (cls === 'lc') l.style.strokeOpacity = '.3'; } g.appendChild(l); };
-    const resitev = s.prosto ? null : rTeci(s.solution);
+    const RBL = s.resitev_bloki || s.bloki;   // lastni bloki v rešitvi
+    const resitev = s.prosto ? null : rTeci(s.solution, RBL);
     const cilj = resitev ? rSet(resitev.segs) : new Map();
     const barvna = resitev ? resitev.segs.some((g) => g[4] !== 'g') : false;
-    const vse = [...tools, ...(s.start || []), ...(s.solution || [])];
+    const vse = [...tools, ...(s.start || []), ...(s.solution || []), ...Object.values(s.bloki || {}).flat(), ...Object.values(s.resitev_bloki || {}).flat()];
     if (vse.some((t) => t[0] === 'S' || t === 'FV')) mon.hidden = false;
     function okvir(segs) {
       let a = 0, b = 0, cc = 0, d = 0;
@@ -900,11 +998,17 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
     cilj.forEach((g) => crta(gC, g, 'lc', barvna ? RBARVA[g[4]] : null));
     okvir([...cilj.values()]);
     pisalo(0, 0, 90);
-    let program = (s.start || []).slice(), running = false, zadnji = null;
+    /* skripte: 'glavni' (ko kliknem ▶) in lastni bloki (definiraj ime); uredi = katere skripte učenec sestavlja */
+    const kopija = (o) => JSON.parse(JSON.stringify(o || {}));
+    let skripte = Object.assign({ glavni: (s.start || []).slice() }, kopija(s.bloki)), running = false, zadnji = null;
     const fixed = !!s.locked;
-    function draw() {
+    const uredi = fixed ? [] : (s.uredi || ['glavni']);
+    let akt = uredi[0] || 'glavni';
+    const defsOf = () => { const o = {}; Object.keys(skripte).forEach((k) => { if (k !== 'glavni') o[k] = skripte[k]; }); return o; };
+    const stBlokov = () => (fixed ? ['glavni'] : uredi).reduce((a, k) => a + (skripte[k] || []).length, 0);
+    function skript(tokens) {
       let h = '', d = 0; const sklad = [];
-      program.forEach((t) => {
+      tokens.forEach((t) => {
         const zamik = (x) => `style="margin-left:${x * 26}px"`;
         if (t === ')') { d = Math.max(0, d - 1); const o = sklad.pop(); h += `<div class="sb ctl kon" ${zamik(d)}>${rLab(t, o)}</div>`; return; }
         if (t === 'E') { h += `<div class="sb ctl kon" ${zamik(Math.max(0, d - 1))}>${rLab(t)}</div>`; return; }
@@ -912,26 +1016,44 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
         if (t[0] === 'N' || t[0] === 'I') { d++; sklad.push(t[0]); }
       });
       if (d > 0) h += `<div class="sb miss" style="margin-left:${(d - 1) * 26}px">⚠ manjka »${sklad[sklad.length - 1] === 'I' ? 'konec če' : 'konec ponovi'}«</div>`;
-      prog.innerHTML = program.length ? '<div class="sb hat">ko kliknem ▶</div>' + h : '<span class="ph">Tvoj program je prazen. Klikaj bloke spodaj.</span>';
-      cnt.innerHTML = `Blokov: <b>${program.length}</b>${s.max ? ` &nbsp;(največ ${s.max})` : ''} &nbsp;<span class="small">Šteje vsak blok, tudi »konec«.</span>`;
+      return h;
+    }
+    function draw() {
+      const imena = Object.keys(skripte);
+      if (imena.length === 1) {
+        const p = skripte.glavni;
+        prog.innerHTML = p.length ? '<div class="sb hat">ko kliknem ▶</div>' + skript(p) : '<span class="ph">Tvoj program je prazen. Klikaj bloke spodaj.</span>';
+      } else {
+        prog.innerHTML = '';
+        [...imena.filter((k) => k !== 'glavni'), 'glavni'].forEach((k) => {
+          const ured = uredi.includes(k), p = skripte[k];
+          const oz = !ured ? (fixed ? '' : '🔒 že narejeno') : uredi.length === 1 ? '✏️ tu sestavljaš' : k === akt ? '✏️ bloki gredo sem' : '👆 klikni, da dodajaš sem';
+          const glava = k === 'glavni' ? '<div class="sb hat">ko kliknem ▶</div>' : `<div class="sb moj hat">definiraj <span class="mime">${esc(k)}</span></div>`;
+          const el = $(`<div class="skripta${ured ? ' ured' : ' zakl'}${ured && k === akt ? ' akt' : ''}">${oz ? `<div class="sk-oz">${oz}</div>` : ''}${glava}${p.length ? skript(p) : '<span class="ph">prazno</span>'}</div>`);
+          if (ured && uredi.length > 1) el.onclick = () => { if (!running && akt !== k) { akt = k; draw(); } };
+          prog.appendChild(el);
+        });
+      }
+      cnt.innerHTML = `Blokov: <b>${stBlokov()}</b>${s.max ? ` &nbsp;(največ ${s.max})` : ''} &nbsp;<span class="small">Šteje vsak blok, tudi »konec«${imena.length > 1 ? ', glava »definiraj« ne' : ''}.</span>`;
     }
     const tb = ui.querySelector('.tools');
-    const gumb = (t, html, kat) => { const b = $(`<button class="btn tool sb ${kat}">${html}</button>`); b.onclick = () => { if (!running) { program.push(t); draw(); } }; tb.appendChild(b); };
+    const gumb = (t, html, kat) => { const b = $(`<button class="btn tool sb ${kat}">${html}</button>`); b.onclick = () => { if (!running) { skripte[akt].push(t); draw(); } }; tb.appendChild(b); };
     if (!fixed) {
       tools.forEach((t) => gumb(t, t === ')' ? 'konec' : rLab(t), rKat(t) + (t === ')' || t === 'E' ? ' kon' : '')));
       loops.forEach((m) => gumb('N' + m, rLab('N' + m), 'ctl'));
       if (loops.length && !tools.includes(')')) gumb(')', 'konec ponovi', 'ctl kon');
-      tb.appendChild($(`<div class="tiphelp">Bloki se dodajajo na konec programa. Vse med »${tools.some((t) => t[0] === 'I') ? 'ponovi« ali »če' : 'ponovi'}« in »konec« je znotraj.</div>`));
+      tb.appendChild($(`<div class="tiphelp">Bloki se dodajajo na konec programa. Vse med »${tools.some((t) => t[0] === 'I') ? 'ponovi« ali »če' : 'ponovi'}« in »konec« je znotraj.${uredi.length > 1 ? ' Klikni skripto, da izbereš, kam gredo bloki.' : ''}</div>`));
     } else { ui.querySelector('.del').hidden = true; ui.querySelector('.clr').hidden = true; }
-    ui.querySelector('.del').onclick = () => { if (!running) { program.pop(); draw(); } };
-    ui.querySelector('.clr').onclick = () => { if (!running) { program = []; draw(); gL.innerHTML = ''; gO.innerHTML = ''; pisalo(0, 0, 90); mv.textContent = '0'; } };
+    ui.querySelector('.del').onclick = () => { if (!running) { skripte[akt].pop(); draw(); } };
+    ui.querySelector('.clr').onclick = () => { if (!running) { skripte[akt] = []; draw(); gL.innerHTML = ''; gO.innerHTML = ''; pisalo(0, 0, 90); mv.textContent = '0'; } };
     ui.querySelector('.run').onclick = () => {
       if (running) return;
-      if (!program.length) { feedback('Program je prazen. Klikni nekaj blokov.', 'hint'); return; }
-      if (zadnji !== null && zadnji === program.join(' ') && !s.prosto && !s.locked) { feedback('✋ Ta program si že preizkusil/a. Spremeni nekaj, preden ga zaženeš znova.', 'hint'); return; }
-      zadnji = program.join(' ');
+      if (!skripte.glavni.length) { feedback(Object.keys(skripte).length > 1 ? 'Glavni program (ko kliknem ▶) je prazen. Pisalo izvede samo, kar je pod »ko kliknem ▶«.' : 'Program je prazen. Klikni nekaj blokov.', 'hint'); return; }
+      const kljuc = JSON.stringify(skripte);
+      if (zadnji !== null && zadnji === kljuc && !s.prosto && !s.locked) { feedback('✋ Ta program si že preizkusil/a. Spremeni nekaj, preden ga zaženeš znova.', 'hint'); return; }
+      zadnji = kljuc;
       let r;
-      try { r = rTeci(program); } catch (e) { feedback('❌ ' + e.message, 'bad'); return; }
+      try { r = rTeci(skripte.glavni, defsOf()); } catch (e) { feedback('❌ ' + e.message, 'bad'); return; }
       poskusi++;
       gL.innerHTML = ''; gO.innerHTML = ''; running = true; mv.textContent = '0';
       okvir([...cilj.values(), ...r.segs]);
@@ -943,7 +1065,7 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
         if (e.sg) crta(gL, e.sg, 'lr', RBARVA[e.sg[4]]);
         if ('h' in e) pisalo(e.x, e.y, e.h);
         if ('d' in e) { mv.textContent = e.d; mon.classList.remove('blisk'); void mon.offsetWidth; mon.classList.add('blisk'); }
-        setTimeout(step, 'd' in e || 'b' in e || 'pogoj' in e ? 30 : zam);
+        setTimeout(step, 'd' in e || 'b' in e || 'pogoj' in e || 'klic' in e ? 30 : zam);
       };
       const finish = () => {
         running = false;
@@ -953,7 +1075,7 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
         cilj.forEach((g, k) => { if (!moje.has(k)) { miss++; crta(gO, g, 'lm'); } else if (moje.get(k)[4] !== g[4]) { barva++; crta(gO, g, 'lb'); } });
         moje.forEach((g, k) => { if (!cilj.has(k)) { wrong++; crta(gO, g, 'lw'); } });
         if (!miss && !wrong && !barva) {
-          if (s.max && program.length > s.max) { napake++; feedback(`Slika je prava! 👍 A program ima ${program.length} blokov, dovoljenih je ${s.max}. Skrajšaj ga.`, 'hint'); return; }
+          if (s.max && stBlokov() > s.max) { napake++; feedback(`Slika je prava! 👍 A program ima ${stBlokov()} blokov, dovoljenih je ${s.max}. Skrajšaj ga.`, 'hint'); return; }
           done(s.win || '✅ Bravo! Pisalo je narisalo točno pravo sliko.');
         } else {
           const f = (n, a, b, cc, d) => n === 1 ? a : n === 2 ? b : n < 5 ? cc : d;
@@ -973,8 +1095,8 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
     };
     draw();
     return {
-      solve: s.prosto ? null : () => { program = s.solution.slice(); draw(); },
-      podatki: () => ({ program: program.join(' ') }),
+      solve: s.prosto ? null : () => { skripte = Object.assign({ glavni: s.solution.slice() }, kopija(RBL)); draw(); },
+      podatki: () => Object.assign({ program: skripte.glavni.join(' ') }, Object.keys(skripte).length > 1 ? { bloki: defsOf() } : {}),
     };
   };
 

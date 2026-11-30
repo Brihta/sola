@@ -133,3 +133,18 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .pprev{margin-top:12px}.pprev .page{min-height:0}.pisi .para{cursor:default}.pil{color:var(--bad)}.nv.moj{background:var(--sun);border-radius:4px}
 .pisiout{margin:8px 0;min-height:0}.pisiout .para{cursor:default}
 .luk{display:inline-block;min-width:90px;border-bottom:2px solid var(--blue);color:transparent;text-align:center}.luk.vidi{color:var(--bad)}
+/* lastni bloki (risar, Moji bloki kot v Scratchu) */
+.sb.moj{background:#FF6680;border-color:#FF3355}.tool.sb.moj:hover{background:#ff4d6d}.sb.moj.hat{background:#FF6680;border-color:#FF3355;border-radius:16px 16px 8px 8px}
+.mime{background:#ff8fa3;border-radius:8px;padding:0 6px;margin-left:3px}
+.skripta{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 8px 8px;margin-bottom:6px;border-radius:10px;border:2px solid transparent;width:100%;box-sizing:border-box}
+.skripta.zakl{background:#eef2f7}.skripta.ured{cursor:pointer;border:2px dashed #c9d6e3}.skripta.ured.akt{border:2px solid #FF6680;background:#fff5f7;cursor:default}
+.sk-oz{font-size:12px;color:var(--mut);font-weight:600}
+/* eposta: urejevalnik e-poštnega sporočila */
+.eposta .mwrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.mail{flex:1 1 520px;border:2px solid #b9c6d3;border-radius:12px;background:#fff;overflow:hidden}.mail.prejeto{margin-bottom:12px;background:#f7fafc}
+.mbar{background:#e8eef5;padding:6px 12px;font-weight:700;font-size:15px}.mtxt{padding:8px 14px;font-size:16px;line-height:1.45}
+.mrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e3e9f0;padding:6px 12px}.mrow span{width:70px;color:var(--mut);font-weight:600}
+.mrow input{flex:1;font-size:17px;border:0;outline:0;padding:4px;background:transparent}.mrow input.wrong{background:var(--badbg)}
+.mbody{width:100%;box-sizing:border-box;border:0;outline:0;padding:10px 14px;font-size:17px;line-height:1.5;resize:vertical;font-family:inherit}.mbody.wrong{background:var(--badbg)}
+.mail .row{padding:8px 12px;border-top:1px solid #e3e9f0}
+.mchk{list-style:none;margin:0;padding:10px 14px;min-width:230px;border:2px solid #e3e9f0;border-radius:12px;font-size:16px;line-height:1.8}.mchk .mh{font-weight:700}.mchk .ne{color:var(--bad)}.mchk .da{color:#15803d}
