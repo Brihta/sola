@@ -535,6 +535,7 @@
     .step .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
     .step.done .n { background: #22c55e; color: #fff; font-size: 0; }
     .step.done .n::after { content: '✓'; font-size: .95rem; }
+    .step.seen a { opacity: .6; }
     .step.now a { border-color: var(--c1); background: color-mix(in srgb, var(--c1) 9%, white); }
     .step.now .n { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; }
     .steps.mini { flex-basis: 100%; margin: 4px 0 0; }
@@ -1754,8 +1755,11 @@ function korakOpravljen(p, g, k, i) {
   return videniKoraki(g).includes(i);
 }
 function korakPika(p, g, k, i, zdaj) {
-  const stanje = i === zdaj ? ' now' : korakOpravljen(p, g, k, i) ? ' done' : '';
-  return `<li class="step${stanje}"><a href="${hrefKoraka(p, g, i)}"${i === zdaj ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><span class="t">${esc(k.ime)}${k.pot && KLJUKICE[k.pot] ? ' ✅' : ''}</span></a></li>`;
+  /* Teaching (samo učitelj): zelena kljukica = »Done in class«; samo odprt korak je le bled (Nino, 30. 11. 2026). */
+  const kl = p.samoUcitelj && k.pot;
+  const stanje = i === zdaj ? ' now' : kl ? (KLJUKICE[k.pot] ? ' done' : korakOpravljen(p, g, k, i) ? ' seen' : '')
+    : korakOpravljen(p, g, k, i) ? ' done' : '';
+  return `<li class="step${stanje}"><a href="${hrefKoraka(p, g, i)}"${i === zdaj ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><span class="t">${esc(k.ime)}</span></a></li>`;
 }
 function vsebinaKoraka(p, g, k) {
   if (k.besedilo != null) return `<article class="md">${md(k.besedilo)}</article>`;
