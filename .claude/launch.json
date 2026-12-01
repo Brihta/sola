@@ -4,8 +4,77 @@
     {
       "name": "Static HTML Server",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8000"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8000"
+      ],
       "port": 8000
+    },
+    {
+      "name": "Stresni kovcki",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8010",
+        "--directory",
+        "/Users/ninokokalj/Documents/stresni-kovcki"
+      ],
+      "port": 8010
+    },
+    {
+      "name": "Rezervacije prototip",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8031",
+        "--directory",
+        "/Users/ninokokalj/Projekti/rezervacije/docs"
+      ],
+      "port": 8031
+    },
+    {
+      "name": "Rezervacije test",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8032",
+        "--directory",
+        "/private/tmp/claude-501/-Users-ninokokalj--claude-spares-spare-A1Tr8Y/a86a9953-61ab-4056-8b06-ba2b3d551d54/scratchpad/rez-test"
+      ],
+      "port": 8032
+    },
+    {
+      "name": "Pregled slik",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "/Users/ninokokalj/Documents/Urejanje-slik/streznik.py"
+      ],
+      "port": 8020
+    },
+    {
+      "name": "Brihta-ANG",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8040",
+        "--directory",
+        "/Users/ninokokalj/Documents/Shared_documents/GitHub/anglescina"
+      ],
+      "port": 8040
+    },
+    {
+      "name": "Brihta-ANG test",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "/private/tmp/claude-501/-Users-ninokokalj-Documents-Shared-documents-GitHub-sola/17758ed2-bc1a-4875-a0d3-887d938c913c/scratchpad/mock_ang.py",
+        "/Users/ninokokalj/Documents/Shared_documents/GitHub/anglescina"
+      ],
+      "port": 8041
     }
   ]
 }
