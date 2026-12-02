@@ -149,8 +149,13 @@
     .beri { margin: 44px 0 10px; }
     .beri .sec-h { flex-wrap: wrap; align-items: center; }
     .beri .sec-h p { margin: 0; color: var(--muted); font-weight: 700; font-size: .92rem; flex: 1 1 260px; }
-    .beri-stop { margin-left: auto; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; font-size: .85rem; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-    .beri-stop:hover { border-color: var(--accent); }
+    .beri-gumbi { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .beri-stop, .beri-vsi-btn { border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; font-size: .85rem; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .beri-stop:hover, .beri-vsi-btn:hover { border-color: var(--accent); }
+    .beri-stop[hidden] { display: none; }
+    .beri-trak.beri-vsi { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); width: auto; padding: 0; animation: none; }
+    .beri-trak.beri-vsi[hidden] { display: none; }
+    .beri-vsi a { max-width: none; background: color-mix(in srgb, var(--k) 7%, white); }
     .beri-okno {
       overflow: hidden; background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 0;
       mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
@@ -1321,14 +1326,27 @@ function izrisiClanke() {
   const dve = ena + seznam.map(kartica).join('').replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
   $s.innerHTML = `<div class="sec-h"><h2>📰 Beri in raziskuj</h2>
       <p>Zanimivi članki za radovedne. Klikni naslov in beri na izvirni strani.</p>
-      <button class="beri-stop" type="button" aria-pressed="false">⏸ Ustavi</button></div>
-    <div class="beri-okno"><div class="beri-trak" style="--beri-cas:${Math.max(60, seznam.length * 7)}s">${dve}</div></div>`;
+      <span class="beri-gumbi"><button class="beri-stop" type="button" aria-pressed="false">⏸ Ustavi</button>
+      <button class="beri-vsi-btn" type="button" aria-expanded="false" aria-controls="beri-vsi">📋 Vsi članki</button></span></div>
+    <div class="beri-okno"><div class="beri-trak" style="--beri-cas:${Math.max(60, seznam.length * 7)}s">${dve}</div></div>
+    <div class="beri-trak beri-vsi" id="beri-vsi" hidden>${[...CLANKI].sort((a, b) =>
+      Object.keys(VRSTE_CLANKOV).indexOf(a.vrsta) - Object.keys(VRSTE_CLANKOV).indexOf(b.vrsta) || a.naslov.localeCompare(b.naslov, 'sl')).map(kartica).join('')}</div>`;
   $s.hidden = false;
   const b = $s.querySelector('.beri-stop');
   b.onclick = () => {
     const stoji = $s.classList.toggle('ustavljeno');
     b.textContent = stoji ? '▶ Vrti' : '⏸ Ustavi';
     b.setAttribute('aria-pressed', stoji);
+  };
+  /* Seznam vseh: kdor zamudi naslov, ga najde tu (namesto traku, urejeno po vrsti). */
+  const v = $s.querySelector('.beri-vsi-btn');
+  v.onclick = () => {
+    const odprt = $s.classList.toggle('seznam');
+    $s.querySelector('.beri-okno').hidden = odprt;
+    $s.querySelector('#beri-vsi').hidden = !odprt;
+    b.hidden = odprt;
+    v.textContent = odprt ? '🔁 Vrteči trak' : '📋 Vsi članki';
+    v.setAttribute('aria-expanded', odprt);
   };
 }
 naloziClanke();
