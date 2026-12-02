@@ -252,6 +252,12 @@ samo domene s seznama safe.si »Otroške spletne strani« (`DOVOLJENO` v `script
 Izbor naredi načrtovano opravilo »Brihta › Beri in raziskuj« vsako nedeljo ob 18.30 (Haiku izbere 20 do 25 primernih iz `--kandidati --kratko`, skripta neprimerne teme izloči že prej,
 commit in push). Kartice imajo sliko članka, a slik NE kopiramo k sebi (avtorske pravice; sodba SEU Renckhoff C-161/17): `--slike` zapiše povezavo na izvirno sliko (og:image, pri Časorisu ~570 px, pri RTV `<id>.jpg`), stran jo naloži z izvirnega strežnika z `referrerpolicy="no-referrer"` (Nino se je tako odločil 2. 12. 2026). Dovoljeni strežniki slik: `SLIKE_STREZNIKI` v skripti in index.html. `--pregled` naredi sliko vseh slik za pregled (neprimerna slika → članek ven). Emojiji iz clanki.json gredo v pisavo (`scripts/emoji_pisava.py` bere tudi clanki.json).
 
+## Programi in igre (kartica na domači strani, od 2. 12. 2026)
+
+Kartica `ORODJA` z `povezave` (čipi na druge Brihtine strani): matematika, angleščina, potapljanje ladjic, Lego,
+**Zastave sveta** (`svetovni-popotniki/vadba.html`, vadba za učence brez točk). Prijavljen učenec ima tam napredek
+v Supabase: `supabase_zastave.sql` (tabela sola_zastave, RPC sola_zastave_shrani in sola_zastave_moje).
+
 ## Moja besedila (pisanje-besedil/)
 
 Vse znanje o programu Moja besedila (baza, načini popravljanja, objava, odločitve)
