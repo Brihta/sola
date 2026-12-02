@@ -1,0 +1,206 @@
+{
+ "posodobljeno": "2026-12-02",
+ "opomba": "Izbor za kotiček Beri in raziskuj (scripts/clanki.py). Samo povezave na otroške strani s seznama safe.si.",
+ "clanki": [
+  {
+   "naslov": "Povezani na morje: kako hrup vpliva na življenje delfinov?",
+   "url": "https://casoris.si/sola-se-predstavi/povezani-na-morje-kako-hrup-vpliva-na-zivljenje-delfinov/",
+   "vir": "Časoris",
+   "emoji": "🐬",
+   "vrsta": "naravoslovje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Mačje pasme: Devon reks",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/macje-pasme-devon-reks/721408",
+   "vir": "Živ žav",
+   "emoji": "🐱",
+   "vrsta": "okolje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "S pisanjem pesmi po poteh domišljije",
+   "url": "https://casoris.si/sola-se-predstavi/s-pisanjem-pesmi-po-poteh-domisljije/",
+   "vir": "Časoris",
+   "emoji": "✍️",
+   "vrsta": "slovenscina",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "10 brr-illiant reindeer facts!",
+   "url": "https://www.natgeokids.com/uk/discover/animals/general-animals/reindeer-facts/",
+   "vir": "Nat Geo Kids",
+   "emoji": "🦌",
+   "vrsta": "anglescina",
+   "jezik": "en"
+  },
+  {
+   "naslov": "Gams, spreten si po skalah!",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/gams-spreten-si-po-skalah/695098",
+   "vir": "Živ žav",
+   "emoji": "🐐",
+   "vrsta": "okolje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Kosmato jajce je včasih res težko najti (dan stripa)",
+   "url": "https://casoris.si/zabava/kosmato-jajce-je-vcasih-res-tezko-najti/",
+   "vir": "Časoris",
+   "emoji": "💬",
+   "vrsta": "slovenscina",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Kako trd je zob?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/moje-telo/kako-trd-je-zob/690432",
+   "vir": "Živ žav",
+   "emoji": "🦷",
+   "vrsta": "zdravje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "A new penguin species was hiding in plain sight",
+   "url": "https://casoris.si/english/a-new-penguin-species-was-hiding-in-plain-sight/",
+   "vir": "Časoris",
+   "emoji": "🐧",
+   "vrsta": "anglescina",
+   "jezik": "en"
+  },
+  {
+   "naslov": "Divji kostanj, tebe pa ne smemo speči!",
+   "url": "https://ziv-zav.rtvslo.si/clanek/rastline/divji-kostanj-tebe-pa-ne-smemo-speci/707787",
+   "vir": "Živ žav",
+   "emoji": "🌰",
+   "vrsta": "okolje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Girls Do Code: Kako sem odkrila programiranje",
+   "url": "https://casoris.si/sola-se-predstavi/girls-do-code-kako-sem-odkrila-programiranje/",
+   "vir": "Časoris",
+   "emoji": "💻",
+   "vrsta": "novice",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Zakaj je med zdrav?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zakaj-zato/zakaj-je-med-zdrav/733935",
+   "vir": "Živ žav",
+   "emoji": "🍯",
+   "vrsta": "zdravje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Časorisov kviz št. 255",
+   "url": "https://casoris.si/sola-se-predstavi/casorisov-kviz-st-255/",
+   "vir": "Časoris",
+   "emoji": "🧠",
+   "vrsta": "zabava",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Poznate drevo po imenu jesen?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/rastline/poznate-drevo-po-imenu-jesen/723085",
+   "vir": "Živ žav",
+   "emoji": "🌳",
+   "vrsta": "okolje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Meet Jože, Slovenia’s humanoid robot",
+   "url": "https://casoris.si/english/meet-joze-slovenias-humanoid-robot/",
+   "vir": "Časoris",
+   "emoji": "🤖",
+   "vrsta": "anglescina",
+   "jezik": "en"
+  },
+  {
+   "naslov": "Lepo je biti prostovoljec",
+   "url": "https://casoris.si/sola-se-predstavi/lepo-je-biti-prostovoljec/",
+   "vir": "Časoris",
+   "emoji": "🤝",
+   "vrsta": "novice",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Roke izdajo številko noge! Kako?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/moje-telo/roke-izdajo-stevilko-noge-kako/670998",
+   "vir": "Živ žav",
+   "emoji": "🦶",
+   "vrsta": "zdravje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "42. knjižni sejem v Ljubljani",
+   "url": "https://casoris.si/zabava/knjizni-sejem-42-v-razlicnih-barvah-odtenkih-in-glasovih/",
+   "vir": "Časoris",
+   "emoji": "📚",
+   "vrsta": "slovenscina",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Rdeče zelje, ki je v bistvu vijoličasto",
+   "url": "https://ziv-zav.rtvslo.si/clanek/rastline/rdece-zelje-ki-je-v-bistvu-vijolicasto/740473",
+   "vir": "Živ žav",
+   "emoji": "🥬",
+   "vrsta": "okolje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "How to make an advent calendar!",
+   "url": "https://www.natgeokids.com/uk/kids-club/cool-kids/general-kids-club/make-an-advent-calendar/",
+   "vir": "Nat Geo Kids",
+   "emoji": "📅",
+   "vrsta": "anglescina",
+   "jezik": "en"
+  },
+  {
+   "naslov": "Sinhronizacija: ko svoj glas posodiš junakom risank",
+   "url": "https://casoris.si/sola-se-predstavi/sinhronizacija-ko-svoj-glas-posodis-junakom-iz-filmov-in-risank/",
+   "vir": "Časoris",
+   "emoji": "🎙️",
+   "vrsta": "slovenscina",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Zakaj rudarji nosijo čelado?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zakaj-zato/zakaj-rudarji-nosijo-celado/703990",
+   "vir": "Živ žav",
+   "emoji": "⛑️",
+   "vrsta": "okolje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Kaj neki pomeni »Gardyloo!«? (svetovni dan stranišč)",
+   "url": "https://casoris.si/novice/kaj-neki-pomeni-gardyloo/",
+   "vir": "Časoris",
+   "emoji": "🚽",
+   "vrsta": "novice",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Domači golob",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/domaci-golob/716552",
+   "vir": "Živ žav",
+   "emoji": "🕊️",
+   "vrsta": "okolje",
+   "jezik": "sl"
+  },
+  {
+   "naslov": "Have an eco-friendly Christmas!",
+   "url": "https://www.natgeokids.com/uk/kids-club/cool-kids/general-kids-club/eco-friendly-christmas/",
+   "vir": "Nat Geo Kids",
+   "emoji": "🎄",
+   "vrsta": "anglescina",
+   "jezik": "en"
+  },
+  {
+   "naslov": "Kaj veste o hrbtenici?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/moje-telo/kaj-veste-o-hrbtenici/740438",
+   "vir": "Živ žav",
+   "emoji": "🦴",
+   "vrsta": "zdravje",
+   "jezik": "sl"
+  }
+ ]
+}

@@ -42,9 +42,9 @@
        Safari na iPadih obdrži svoje emojije. */
     @font-face {
       font-family: 'Brihta Emoji';
-      src: url('pisave/brihta-emoji.woff2?v=9b0f44c9') format('woff2') tech(color-COLRv1);
+      src: url('pisave/brihta-emoji.woff2?v=4f7d66f4') format('woff2') tech(color-COLRv1);
       font-display: swap;
-      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+26A0-26A1, U+26BD, U+26D4, U+2705, U+270A, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F331, U+1F355, U+1F389, U+1F3A8, U+1F3AE-1F3AF, U+1F3B5, U+1F3C1, U+1F3C6, U+1F3EB, U+1F409-1F40A, U+1F40C, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F431, U+1F436, U+1F438, U+1F441, U+1F449, U+1F44B, U+1F44D, U+1F464-1F465, U+1F468, U+1F47E, U+1F4A1, U+1F4AA, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4, U+1F4CA-1F4CC, U+1F4D0, U+1F4D6, U+1F4DA, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F522, U+1F590, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F914, U+1F916, U+1F938, U+1F941, U+1F947-1F949, U+1F981, U+1F984, U+1F989-1F98B, U+1F992, U+1F996, U+1F9A1, U+1F9AB, U+1F9D1-1F9D2, U+1F9E0, U+1F9E9-1F9EA;
+      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+26A0-26A1, U+26BD, U+26D1, U+26D4, U+2705, U+270A, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F330-1F331, U+1F333, U+1F355, U+1F36F, U+1F384, U+1F389, U+1F399, U+1F3A8, U+1F3AE-1F3AF, U+1F3B5, U+1F3C1, U+1F3C6, U+1F3EB, U+1F409-1F40A, U+1F40C, U+1F410, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F431, U+1F436, U+1F438, U+1F441, U+1F449, U+1F44B, U+1F44D, U+1F464-1F465, U+1F468, U+1F47E, U+1F4A1, U+1F4AA, U+1F4AC, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4-1F4C5, U+1F4CA-1F4CC, U+1F4D0, U+1F4D6, U+1F4DA, U+1F4F0, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F522, U+1F54A, U+1F590, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F6BD, U+1F914, U+1F916, U+1F91D, U+1F938, U+1F941, U+1F947-1F949, U+1F96C, U+1F981, U+1F984, U+1F989-1F98C, U+1F992, U+1F996, U+1F9A1, U+1F9AB, U+1F9B4, U+1F9B6-1F9B7, U+1F9D1-1F9D2, U+1F9E0, U+1F9E9-1F9EA;
     }
     /* emoji-pisava:konec */
     html, body { margin: 0; overflow-x: clip; }
@@ -144,6 +144,31 @@
 
     .sec-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; }
     .sec-h h2 { font-size: 1.5rem; }
+
+    /* ─── Beri in raziskuj: trak varnih člankov (clanki.json, scripts/clanki.py) ─── */
+    .beri { margin: 44px 0 10px; }
+    .beri .sec-h { flex-wrap: wrap; align-items: center; }
+    .beri .sec-h p { margin: 0; color: var(--muted); font-weight: 700; font-size: .92rem; flex: 1 1 260px; }
+    .beri-stop { margin-left: auto; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; font-size: .85rem; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .beri-stop:hover { border-color: var(--accent); }
+    .beri-okno {
+      overflow: hidden; background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 0;
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+    .beri-trak { display: flex; gap: 12px; width: max-content; padding: 0 12px; animation: beri-tece var(--beri-cas, 120s) linear infinite; }
+    .beri-okno:hover .beri-trak, .beri-okno:focus-within .beri-trak, .beri.ustavljeno .beri-trak { animation-play-state: paused; }
+    @keyframes beri-tece { to { transform: translateX(-50%); } }
+    .beri-trak a {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0; max-width: 380px; padding: 10px 16px 10px 12px; border-radius: var(--r-md);
+      text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--k) 9%, white); border: 1.5px solid color-mix(in srgb, var(--k) 22%, white);
+      transition: transform .15s, border-color .15s;
+    }
+    .beri-trak a:hover, .beri-trak a:focus-visible { transform: translateY(-2px); border-color: var(--k); }
+    .beri-trak .em { font-size: 1.7rem; line-height: 1; }
+    .beri-trak b { display: block; font-weight: 800; font-size: .98rem; line-height: 1.25; }
+    .beri-trak small { display: block; color: var(--muted); font-weight: 700; font-size: .78rem; margin-top: 2px; }
+    @media (prefers-reduced-motion: reduce) { .beri-okno { overflow-x: auto; } .beri-stop { display: none; } }
 
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
     .card {
@@ -1258,8 +1283,55 @@ function stranNadzorna() {
       <div class="art"><span class="emoji" aria-hidden="true">＋</span></div>
       <div class="card-body"><div><h3>Nov predmet</h3><p>Kvizi iz Excela za tvoje razrede</p></div>${PUSCICA}</div></a>` : ''}</div>` : ''}
     <div class="sec-h"><h2>Tvoji predmeti</h2></div>
-    <div class="cards">${PREDMETI.map(kartica).join('')}${ORODJA.filter(vidi).map(orodjeKartica).join('')}</div>`;
+    <div class="cards">${PREDMETI.map(kartica).join('')}${ORODJA.filter(vidi).map(orodjeKartica).join('')}</div>
+    <section class="beri" id="beri" hidden></section>`;
+  izrisiClanke();
 }
+
+/* ─── Beri in raziskuj ───
+   clanki.json enkrat na teden posodobi tedensko opravilo (Claude izbere članke s
+   kandidatov iz scripts/clanki.py). Samo povezave na izvirne otroške strani. */
+const VRSTE_CLANKOV = {
+  slovenscina: ['Slovenščina', '#e11d48'], okolje: ['Spoznavanje okolja', '#16a34a'], naravoslovje: ['Naravoslovje', '#0891b2'],
+  anglescina: ['English', '#2563eb'], zabava: ['Zabava', '#f59e0b'], novice: ['Novice', '#7c3aed'], zdravje: ['Moje telo', '#ea580c'],
+};
+let CLANKI = null;
+async function naloziClanke() {
+  try {
+    const r = await fetch('clanki.json?v=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    CLANKI = ((await r.json()).clanki || []).filter(c => /^https:\/\//.test(c.url || ''));
+  } catch (e) { CLANKI = []; }
+  izrisiClanke();
+}
+function izrisiClanke() {
+  const $s = document.getElementById('beri');
+  if (!$s || !CLANKI || !CLANKI.length) return;
+  /* Vsak teden v drugem vrstnem redu, da niso vedno isti na začetku. */
+  const seznam = [...CLANKI].sort(() => Math.random() - .5);
+  const kartica = c => {
+    const [vrsta, barva] = VRSTE_CLANKOV[c.vrsta] || ['', '#6c5ce7'];
+    return `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="--k:${barva}"${c.jezik && c.jezik !== 'sl' ? ` lang="${esc(c.jezik)}"` : ''}>
+      <span class="em" aria-hidden="true">${esc(c.emoji || '📰')}</span>
+      <span><b>${esc(c.naslov)}</b><small>${esc(c.vir)}${vrsta ? ' · ' + vrsta : ''}</small></span></a>`;
+  };
+  const ena = seznam.map(kartica).join('');
+  /* Dvakrat zapovrstjo: trak se premakne za polovico in se brez skoka začne znova.
+     Druga polovica je samo za oko (bralniki zaslona in tipka Tab jo preskočijo). */
+  const dve = ena + seznam.map(kartica).join('').replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+  $s.innerHTML = `<div class="sec-h"><h2>📰 Beri in raziskuj</h2>
+      <p>Zanimivi članki za radovedne. Klikni naslov in beri na izvirni strani.</p>
+      <button class="beri-stop" type="button" aria-pressed="false">⏸ Ustavi</button></div>
+    <div class="beri-okno"><div class="beri-trak" style="--beri-cas:${Math.max(60, seznam.length * 7)}s">${dve}</div></div>`;
+  $s.hidden = false;
+  const b = $s.querySelector('.beri-stop');
+  b.onclick = () => {
+    const stoji = $s.classList.toggle('ustavljeno');
+    b.textContent = stoji ? '▶ Vrti' : '⏸ Ustavi';
+    b.setAttribute('aria-pressed', stoji);
+  };
+}
+naloziClanke();
 
 function stranSkupina(p) {
   drobtine([['Domov', '#/'], ...predniki(p), [p.ime]]);

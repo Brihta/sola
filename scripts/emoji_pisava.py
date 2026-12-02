@@ -59,14 +59,16 @@ def emoji_v_besedilu(besedilo: str) -> set[int]:
 
 def pobrani_znaki() -> set[int]:
     # Samo to, kar izriše index.html. Samostojne HTML strani v gradiva/ ne nalagajo te pisave.
-    viri = [INDEX]
+    viri = [INDEX, KOREN / "clanki.json"]
     g = KOREN / "gradiva"
     if g.is_dir():
         viri += [p for p in g.rglob("*") if p.is_file()]
     znaki: set[int] = set()
     for p in viri:
+        if not p.exists():
+            continue
         besedilo = p.name
-        if p == INDEX or p.suffix.lower() in {".url", ".md", ".txt", ".kviz"}:
+        if p.suffix == ".json" or p == INDEX or p.suffix.lower() in {".url", ".md", ".txt", ".kviz"}:
             besedilo += "\n" + p.read_text(encoding="utf-8", errors="ignore")
         znaki |= emoji_v_besedilu(besedilo)
     return znaki

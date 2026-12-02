@@ -243,6 +243,15 @@ Road Safety Week, Planting Trees, Hanukkah, Winter, New Year Celebrations Around
 The Snowball Fight Poem, All About Penguins, British Garden Birds, Rumpelstiltskin.
 Pred objavo preveri: ni besede »twinkl« in ni »Answers« v besedilu, in poglej vse strani.
 
+## Beri in raziskuj (trak člankov na domači strani, od 2. 12. 2026)
+
+Na dnu domače strani se od desne proti levi vrtijo povezave na varne članke za otroke (`clanki.json`,
+izris `izrisiClanke` v `index.html`; ustavi se ob miški/fokusu in z gumbom ⏸). Samo povezave na izvirne strani,
+samo domene s seznama safe.si »Otroške spletne strani« (`DOVOLJENO` v `scripts/clanki.py`).
+`python3 scripts/clanki.py --kandidati` zbere sveže članke (Časoris, Živ žav, Nat Geo Kids), `--preveri` preveri datoteko.
+Izbor naredi načrtovano opravilo »Brihta › Beri in raziskuj« vsako nedeljo ob 18.30 (Claude izbere 20 do 25 primernih,
+commit in push). Emojiji iz clanki.json gredo v pisavo (`scripts/emoji_pisava.py` bere tudi clanki.json).
+
 ## Moja besedila (pisanje-besedil/)
 
 Vse znanje o programu Moja besedila (baza, načini popravljanja, objava, odločitve)
