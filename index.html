@@ -1305,6 +1305,7 @@ const VRSTE_CLANKOV = {
   slovenscina: ['Slovenščina', '#e11d48'], okolje: ['Spoznavanje okolja', '#16a34a'], naravoslovje: ['Naravoslovje', '#0891b2'],
   anglescina: ['English', '#2563eb'], zabava: ['Zabava', '#f59e0b'], novice: ['Novice', '#7c3aed'], zdravje: ['Moje telo', '#ea580c'],
 };
+const SLIKE_STREZNIKI = /^https:\/\/(casoris\.si|img\.rtvcdn\.si|cdn\.creatureandcoagency\.com|www\.natgeokids\.com)\//;
 let CLANKI = null;
 async function naloziClanke() {
   try {
@@ -1321,10 +1322,12 @@ function izrisiClanke() {
   const seznam = [...CLANKI].sort(() => Math.random() - .5);
   const kartica = c => {
     const [vrsta, barva] = VRSTE_CLANKOV[c.vrsta] || ['', '#6c5ce7'];
-    /* Sličica je pri nas (clanki/, scripts/clanki.py --slike), brez nje velik emoji. */
-    const slika = /^clanki\/[\w-]+\.jpg$/.test(c.slika || '')
-      ? `<img src="${c.slika}" alt="" loading="lazy" width="480" height="270">`
-      : `<span class="em" aria-hidden="true">${esc(c.emoji || '📰')}</span>`;
+    /* Slika se prikaže z izvirnega strežnika vira (pri nas ni kopije: avtorske pravice), brez
+       podatka, s katere strani prihaja (no-referrer). Če se ne naloži ali je ni, velik emoji. */
+    const em = `<span class="em" aria-hidden="true">${esc(c.emoji || '📰')}</span>`;
+    const slika = SLIKE_STREZNIKI.test(c.slika || '')
+      ? `<img src="${esc(c.slika)}" alt="" loading="lazy" referrerpolicy="no-referrer" width="480" height="270" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'em',textContent:${esc(JSON.stringify(c.emoji || '📰'))}}))">`
+      : em;
     return `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="--k:${barva}"${c.jezik && c.jezik !== 'sl' ? ` lang="${esc(c.jezik)}"` : ''}>
       <span class="sl">${slika}<span class="vir">${esc(c.vir)}</span></span>
       <span class="tx">${vrsta ? `<small>${vrsta}</small>` : ''}<b>${esc(c.naslov)}</b></span></a>`;

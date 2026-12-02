@@ -3,7 +3,7 @@
 
   python3 scripts/clanki.py --kandidati --kratko   isto, ena vrstica na članek (za tedensko opravilo)
   python3 scripts/clanki.py --kandidati   zbere sveže članke z dovoljenih strani (JSON na izhod)
-  python3 scripts/clanki.py --slike       za vsak članek prenese sličico (clanki/<id>.jpg), odstrani neuporabljene
+  python3 scripts/clanki.py --slike       za vsak članek poišče povezavo na izvirno sliko (polje slika)
   python3 scripts/clanki.py --pregled <pot.jpg>   vse sličice z zaporednimi številkami na eni sliki
   python3 scripts/clanki.py --preveri     preveri clanki.json (oblika, dovoljene domene, povezave delujejo)
 
@@ -22,7 +22,9 @@ from urllib.parse import urljoin, urlparse
 
 KOREN = Path(__file__).resolve().parent.parent
 DATOTEKA = KOREN / 'clanki.json'
-SLIKE = KOREN / 'clanki'  # sličice člankov (pri nas, ne s tujih strežnikov: GDPR, kot pisave)
+# Slike NE kopiramo k sebi (avtorske pravice, sodba SEU Renckhoff C-161/17): stran jih prikaže
+# z izvirnega strežnika vira (dovoljeno po Svensson/BestWater). Samo s teh strežnikov:
+SLIKE_STREZNIKI = {'casoris.si', 'img.rtvcdn.si', 'cdn.creatureandcoagency.com', 'www.natgeokids.com'}
 UA = 'BrihtaSola/1.0 (https://brihta.github.io/sola)'
 
 # domena -> ime vira na strani
@@ -111,66 +113,66 @@ def kratko(kand):
         print(f"{'*' if c['url'] in zdaj else ' '} {c['vir']} | {c['jezik']} | {c['naslov']} | {kat} | {c['url']}" + (f' | {opis}' if opis else ''))
 
 
-def ime_slike(url):
-    import hashlib
-    return hashlib.sha1(url.encode()).hexdigest()[:12] + '.jpg'
-
-
-def prenesi_sliko(url, cilj):
-    """og:image članka -> 480x270 JPEG (obrezano na 16:9). Vrne True, če je uspelo."""
-    import io
-    from PIL import Image
-    m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', prenesi(url)) or \
-        re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', prenesi(url))
+def najdi_sliko(url):
+    """Povezava na izvirno sliko članka (og:image), po možnosti manjša različica z istega strežnika."""
+    stran = prenesi(url)
+    m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', stran) or \
+        re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', stran)
     if not m:
-        return False
-    req = urllib.request.Request(html.unescape(m.group(1)), headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        im = Image.open(io.BytesIO(r.read())).convert('RGB')
-    s, v = im.size
-    if s / v > 16 / 9:
-        n = int(v * 16 / 9); im = im.crop(((s - n) // 2, 0, (s - n) // 2 + n, v))
-    else:
-        n = int(s * 9 / 16); im = im.crop((0, (v - n) // 2, s, (v - n) // 2 + n))
-    im = im.resize((480, 270), Image.LANCZOS)
-    cilj.parent.mkdir(exist_ok=True)
-    im.save(cilj, 'JPEG', quality=74, optimize=True, progressive=True)
-    return True
+        return None
+    og = html.unescape(m.group(1))
+    # Časoris (WordPress): v članku je ista slika v več velikostih, vzemi okrog 570 px.
+    w = re.match(r'(https://casoris\.si/wp-content/uploads/.+?)(\.(?:jpe?g|png|webp))$', og)
+    if w:
+        osnova = re.sub(r'-scaled$', '', w.group(1))
+        vel = re.findall(re.escape(osnova) + r'-(\d+)x(\d+)' + re.escape(w.group(2)), stran)
+        prave = sorted((int(x), int(y)) for x, y in vel if 450 <= int(x) <= 800)
+        if prave:
+            return f'{osnova}-{prave[0][0]}x{prave[0][1]}{w.group(2)}'
+    # RTV: <id>_fp-bb.jpg je velika, <id>.jpg je približno pol manjša.
+    r = re.match(r'(https://img\.rtvcdn\.si/_up/upload/.+?)_fp-bb\.jpg$', og)
+    if r:
+        try:
+            req = urllib.request.Request(r.group(1) + '.jpg', headers={'User-Agent': UA}, method='HEAD')
+            with urllib.request.urlopen(req, timeout=25) as o:
+                if o.status == 200:
+                    return r.group(1) + '.jpg'
+        except Exception:
+            pass
+    return og
 
 
 def slike():
     podatki = json.loads(DATOTEKA.read_text(encoding='utf-8'))
-    rabim = set()
     for c in podatki['clanki']:
-        ime = ime_slike(c['url'])
-        cilj = SLIKE / ime
-        if not cilj.exists():
-            try:
-                if not prenesi_sliko(c['url'], cilj):
-                    print(f'Brez slike: {c["naslov"]}')
-            except Exception as e:
-                print(f'Slika ni uspela ({e}): {c["naslov"]}')
-        if cilj.exists():
-            c['slika'] = f'clanki/{ime}'
-            rabim.add(ime)
+        if c.get('slika', '').startswith('https://'):
+            continue
+        try:
+            u = najdi_sliko(c['url'])
+        except Exception as e:
+            u = None
+            print(f'Slike ni bilo mogoče najti ({e}): {c["naslov"]}')
+        if u and urlparse(u).hostname in SLIKE_STREZNIKI:
+            c['slika'] = u
         else:
             c.pop('slika', None)
-    for f in SLIKE.glob('*.jpg'):
-        if f.name not in rabim:
-            f.unlink()
+            print(f'Brez slike (pokaže se emoji): {c["naslov"]}')
     DATOTEKA.write_text(json.dumps(podatki, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'Sličic: {len(rabim)} od {len(podatki["clanki"])}')
+    print(f'Slik: {sum(1 for c in podatki["clanki"] if c.get("slika"))} od {len(podatki["clanki"])}')
 
 
 def pregled(cilj):
     """Ena slika z vsemi sličicami in številkami (za hiter pregled, ali je kaka neprimerna)."""
+    import io
     from PIL import Image, ImageDraw
     clanki = [c for c in json.loads(DATOTEKA.read_text(encoding='utf-8'))['clanki'] if c.get('slika')]
     W = Image.new('RGB', (5 * 240, ((len(clanki) + 4) // 5) * 135), 'white')
     d = ImageDraw.Draw(W)
     for i, c in enumerate(clanki):
         x, y = (i % 5) * 240, (i // 5) * 135
-        W.paste(Image.open(KOREN / c['slika']).resize((240, 135)), (x, y))
+        req = urllib.request.Request(c['slika'], headers={'User-Agent': UA})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            W.paste(Image.open(io.BytesIO(r.read())).convert('RGB').resize((240, 135)), (x, y))
         d.rectangle((x, y, x + 34, y + 24), fill='black')
         d.text((x + 6, y + 6), str(i + 1), fill='white')
     W.save(cilj, 'JPEG', quality=70)
@@ -200,8 +202,8 @@ def preveri(splet=True):
         if u in urlji:
             napake.append(f'{k}: podvojena povezava')
         urlji.add(u)
-        if c.get('slika') and not (KOREN / c['slika']).is_file():
-            napake.append(f'{k}: manjka sličica {c["slika"]} (poženi --slike)')
+        if c.get('slika') and (not c['slika'].startswith('https://') or urlparse(c['slika']).hostname not in SLIKE_STREZNIKI):
+            napake.append(f'{k}: slika mora biti povezava na izvirni strežnik vira (poženi --slike)')
         if c.get('vrsta') and c['vrsta'] not in VRSTE:
             napake.append(f'{k}: neznana vrsta "{c["vrsta"]}" (dovoljene: {", ".join(sorted(VRSTE))})')
         if len(c.get('naslov', '')) > 90:
