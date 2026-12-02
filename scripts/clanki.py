@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Kotiček za branje na domači strani: varni članki za otroke (clanki.json).
 
+  python3 scripts/clanki.py --kandidati --kratko   isto, ena vrstica na članek (za tedensko opravilo)
   python3 scripts/clanki.py --kandidati   zbere sveže članke z dovoljenih strani (JSON na izhod)
   python3 scripts/clanki.py --preveri     preveri clanki.json (oblika, dovoljene domene, povezave delujejo)
 
@@ -32,6 +33,12 @@ DOVOLJENO = {
     'veselasola.net': 'Vesela šola',
     'grini.si': 'Grini',
 }
+# Varovalka pred izbiro: kandidati s temi besedami (naslov, opis, kategorije) sploh ne pridejo do AI.
+IZLOCI = re.compile(r'nasilj|spoln|nadlegov|zlorab|posilj|smrt|umrl|umr[eo]|žalovanj|samomor|drog|alkohol|cigaret|'
+                    r'dopolnil|gta|volitv|župan|stranka|vlad[aei]\b|vojn|orožj|teror|greh|cerkev|škandal|'
+                    r'za starše in učitelje|nagradn|akcija|bolezen|kašelj|rak\b|virus', re.I)
+IZLOCI_KATEGORIJE = {'Books', 'Za starše in učitelje'}
+
 VRSTE = {'slovenscina', 'okolje', 'naravoslovje', 'anglescina', 'zabava', 'novice', 'zdravje'}
 
 
@@ -46,7 +53,8 @@ def rss(url, vir, jezik):
     for it in re.findall(r'<item>(.*?)</item>', prenesi(url), re.S):
         g = lambda k: (re.search(rf'<{k}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{k}>', it, re.S) or [None, ''])[1].strip()
         opis = re.sub(r'<[^>]+>', '', html.unescape(g('description')))[:300]
-        out.append({'naslov': html.unescape(g('title')), 'url': g('link'), 'vir': vir, 'jezik': jezik,
+        kat = re.findall(r'<category><!\[CDATA\[(.*?)\]\]>', it)
+        out.append({'naslov': html.unescape(g('title')), 'url': g('link'), 'vir': vir, 'jezik': 'en' if 'English' in kat else jezik,
                     'datum': g('pubDate'), 'kategorije': re.findall(r'<category><!\[CDATA\[(.*?)\]\]>', it)[:4],
                     'opis': opis.strip()})
     return out
@@ -79,7 +87,25 @@ def kandidati():
             vse += v()
         except Exception as e:  # en vir ne sme ustaviti drugih
             print(f'Opozorilo: vir ni dosegljiv ({e})', file=sys.stderr)
-    return vse
+    ostanejo = []
+    for c in vse:
+        besedilo = ' '.join([c['naslov'], c.get('opis', ''), *c.get('kategorije', [])])
+        if IZLOCI.search(besedilo) or IZLOCI_KATEGORIJE & set(c.get('kategorije', [])):
+            continue
+        ostanejo.append(c)
+    return ostanejo
+
+
+def kratko(kand):
+    """Ena vrstica na kandidata (manj žetonov za AI). * = že v clanki.json."""
+    try:
+        zdaj = {c['url'] for c in json.loads(DATOTEKA.read_text(encoding='utf-8'))['clanki']}
+    except Exception:
+        zdaj = set()
+    for c in kand:
+        opis = ' '.join(c.get('opis', '').split())[:110]
+        kat = ','.join(c.get('kategorije', [])[:2])
+        print(f"{'*' if c['url'] in zdaj else ' '} {c['vir']} | {c['jezik']} | {c['naslov']} | {kat} | {c['url']}" + (f' | {opis}' if opis else ''))
 
 
 def preveri(splet=True):
@@ -120,7 +146,9 @@ def preveri(splet=True):
 
 
 if __name__ == '__main__':
-    if '--kandidati' in sys.argv:
+    if '--kandidati' in sys.argv and '--kratko' in sys.argv:
+        kratko(kandidati())
+    elif '--kandidati' in sys.argv:
         json.dump(kandidati(), sys.stdout, ensure_ascii=False, indent=1)
         print()
     elif '--preveri' in sys.argv:

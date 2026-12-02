@@ -249,7 +249,7 @@ Na dnu domače strani se od desne proti levi vrtijo povezave na varne članke za
 izris `izrisiClanke` v `index.html`; ustavi se ob miški/fokusu in z gumbom ⏸). Samo povezave na izvirne strani,
 samo domene s seznama safe.si »Otroške spletne strani« (`DOVOLJENO` v `scripts/clanki.py`).
 `python3 scripts/clanki.py --kandidati` zbere sveže članke (Časoris, Živ žav, Nat Geo Kids), `--preveri` preveri datoteko.
-Izbor naredi načrtovano opravilo »Brihta › Beri in raziskuj« vsako nedeljo ob 18.30 (Claude izbere 20 do 25 primernih,
+Izbor naredi načrtovano opravilo »Brihta › Beri in raziskuj« vsako nedeljo ob 18.30 (Haiku izbere 20 do 25 primernih iz `--kandidati --kratko`, skripta neprimerne teme izloči že prej,
 commit in push). Emojiji iz clanki.json gredo v pisavo (`scripts/emoji_pisava.py` bere tudi clanki.json).
 
 ## Moja besedila (pisanje-besedil/)
