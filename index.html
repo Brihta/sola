@@ -42,9 +42,9 @@
        Safari na iPadih obdrži svoje emojije. */
     @font-face {
       font-family: 'Brihta Emoji';
-      src: url('pisave/brihta-emoji.woff2?v=4f7d66f4') format('woff2') tech(color-COLRv1);
+      src: url('pisave/brihta-emoji.woff2?v=925948f7') format('woff2') tech(color-COLRv1);
       font-display: swap;
-      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+26A0-26A1, U+26BD, U+26D1, U+26D4, U+2705, U+270A, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F330-1F331, U+1F333, U+1F355, U+1F36F, U+1F384, U+1F389, U+1F399, U+1F3A8, U+1F3AE-1F3AF, U+1F3B5, U+1F3C1, U+1F3C6, U+1F3EB, U+1F409-1F40A, U+1F40C, U+1F410, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F431, U+1F436, U+1F438, U+1F441, U+1F449, U+1F44B, U+1F44D, U+1F464-1F465, U+1F468, U+1F47E, U+1F4A1, U+1F4AA, U+1F4AC, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4-1F4C5, U+1F4CA-1F4CC, U+1F4D0, U+1F4D6, U+1F4DA, U+1F4F0, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F522, U+1F54A, U+1F590, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F6BD, U+1F914, U+1F916, U+1F91D, U+1F938, U+1F941, U+1F947-1F949, U+1F96C, U+1F981, U+1F984, U+1F989-1F98C, U+1F992, U+1F996, U+1F9A1, U+1F9AB, U+1F9B4, U+1F9B6-1F9B7, U+1F9D1-1F9D2, U+1F9E0, U+1F9E9-1F9EA;
+      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+26A0-26A1, U+26BD, U+26D1, U+26D4, U+2705, U+270A, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F330-1F331, U+1F333, U+1F355, U+1F36F, U+1F384, U+1F389, U+1F399, U+1F3A8, U+1F3AE-1F3AF, U+1F3B5, U+1F3C1, U+1F3C6, U+1F3EB, U+1F409-1F40A, U+1F40C, U+1F410, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F431, U+1F436, U+1F438, U+1F441, U+1F449, U+1F44B, U+1F44D, U+1F464-1F465, U+1F468, U+1F47E, U+1F4A1, U+1F4AA, U+1F4AC, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4-1F4C5, U+1F4CA-1F4CC, U+1F4D0, U+1F4D6, U+1F4DA, U+1F4F0, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F522, U+1F54A, U+1F590, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F6BD, U+1F914, U+1F916, U+1F91D, U+1F938, U+1F941, U+1F947-1F949, U+1F96C, U+1F981, U+1F984, U+1F989-1F98C, U+1F992, U+1F996, U+1F9A1, U+1F9AB, U+1F9B6-1F9B7, U+1F9D1-1F9D2, U+1F9E0, U+1F9E9-1F9EA, U+1F9F1, U+1FABF;
     }
     /* emoji-pisava:konec */
     html, body { margin: 0; overflow-x: clip; }
@@ -896,6 +896,14 @@ const PREDMETI = [
 /* Orodja: lastne kartice na glavni strani (vodijo na svojo stran). samoUcitelj = vidijo jo le učitelji in testni učenci. */
 const ORODJA = [
   { ime: 'Moja besedila', opis: 'Pisanje in popravljanje besedil', url: 'pisanje-besedil/', emoji: '✍️', c1: '#0ea5e9', c2: '#22c55e' },
+  /* Kartica brez lastne strani: povezave (čipi) na druge Brihtine programe (kazalo: matematika/KAZALO.md). */
+  { ime: 'Programi in igre', opis: 'Še več Brihte za vajo in zabavo', emoji: '🎮', c1: '#f97316', c2: '#facc15',
+    povezave: [
+      { ime: 'Brihta matematika', url: 'https://brihta.github.io/matematika/', emoji: '🔢', c1: '#16a34a' },
+      { ime: 'Angleščina', url: 'https://brihta.github.io/anglescina/', emoji: '🇬🇧', c1: '#2563eb' },
+      { ime: 'Potapljanje ladjic', url: 'https://brihta.github.io/potapljanje-ladjic/', emoji: '🚢', c1: '#0891b2' },
+      { ime: 'Svet Lego junakov', url: 'https://brihta.github.io/lego/', emoji: '🧱', c1: '#e11d48' },
+    ] },
 ];
 /* VSI = predmeti z gradivi (listi), SKUPINE = predmeti z otroki (lahko gnezdeni). */
 const VSI = [], SKUPINE = [];
@@ -1379,7 +1387,10 @@ const TESTNI_UCENCI = ['pik5'];
 const vidi = l => !l.samoUcitelj || ucitelj || (ucenec && TESTNI_UCENCI.includes(ucenec.username));
 /* Podpredmet s samoUcitelj (npr. Fleksi › Teaching) vidi samo učitelj. */
 const vidniOtroci = p => p.otroci.filter(vidi);
-const orodjeKartica = o => `<a class="card" style="${barve(o)}" href="${esc(o.url)}"><div class="art"><span class="emoji" aria-hidden="true">${o.emoji}</span></div>
+const orodjeKartica = o => o.povezave ? `<div class="card" style="${barve(o)}"><div class="art"><span class="emoji" aria-hidden="true">${o.emoji}</span></div>
+    <div class="card-body"><div><h3>${esc(o.ime)}</h3><p>${esc(o.opis)}</p></div></div>
+    <div class="chips">${o.povezave.map(l => `<a class="chip" style="--c1:${l.c1}" href="${esc(l.url)}">${l.emoji} ${esc(l.ime)}</a>`).join('')}</div></div>`
+  : `<a class="card" style="${barve(o)}" href="${esc(o.url)}"><div class="art"><span class="emoji" aria-hidden="true">${o.emoji}</span></div>
     <div class="card-body"><div><h3>${esc(o.ime)}</h3><p>${esc(o.opis)}</p></div>${PUSCICA}</div></a>`;
 /* Razdelek »Uporabne povezave« (skupina ali posamezen predmet z lastnostjo povezave). */
 function povezaveHtml(p) {
