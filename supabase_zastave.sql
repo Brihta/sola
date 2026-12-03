@@ -5,6 +5,7 @@
 -- Brez točk in lestvice: vsak vidi samo svoj napredek.
 -- Od 3. 12. 2026: posebej se beleži še način »Vpišem« (stolpec vpis) in značke po celinah
 -- (⭐ zvezdica = zna vse zastave celine, 🏅 medalja = zna jih vse tudi napisati). Značke ostanejo za vedno.
+-- Napaka pri pisanju ne zniža izbiranja (Nino, 3. 12. 2026).
 --
 -- Zaženi v Supabase → SQL Editor (celo datoteko naenkrat). Varno za ponoven zagon.
 
@@ -45,11 +46,13 @@ begin
     c := case when ok then '1' else '0' end;
     if kk is null or kk !~ '^[a-z]{2}(-[a-z]{3})?$|^kurd$' then continue; end if;
     insert into sola_zastave as z (student_id, k, prav, narobe, zadnji, vpis)
-    values (p_student, kk, case when ok then 1 else 0 end, case when ok then 0 else 1 end, c, case when vp then c else '' end)
+    values (p_student, kk, case when ok then 1 else 0 end, case when ok or vp then 0 else 1 end,
+            case when vp and not ok then '' else c end, case when vp then c else '' end)
     on conflict (student_id, k) do update
+       -- Napaka pri pisanju (vpis) ne kvari izbiranja; pravilno napisana zastava šteje tudi tam.
        set prav = z.prav + case when ok then 1 else 0 end,
-           narobe = z.narobe + case when ok then 0 else 1 end,
-           zadnji = right(z.zadnji || c, 3),
+           narobe = z.narobe + case when ok or vp then 0 else 1 end,
+           zadnji = case when vp and not ok then z.zadnji else right(z.zadnji || c, 3) end,
            vpis = case when vp then right(z.vpis || c, 3) else z.vpis end,
            posodobljeno = now();
   end loop;
