@@ -163,7 +163,10 @@
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
     }
     .beri-trak { display: flex; gap: 12px; width: max-content; padding: 0 12px; animation: beri-tece var(--beri-cas, 120s) linear infinite; }
-    .beri-okno:hover .beri-trak, .beri-okno:focus-within .beri-trak, .beri.ustavljeno .beri-trak { animation-play-state: paused; }
+    /* Ustavitev: gumb (.ustavljeno) ali začasno, dokler je miška na traku ali je fokus s tipkovnico (.pocaka, JS).
+       Ne s :hover/:focus-within: na interaktivni tabli :hover po dotiku obvisi, klik na kartico pa pusti fokus
+       na povezavi, zato je trak po vrnitvi stal in tudi ▶ Vrti ga ni pognal. */
+    .beri.ustavljeno .beri-okno .beri-trak, .beri.pocaka .beri-okno .beri-trak { animation-play-state: paused !important; }
     @keyframes beri-tece { to { transform: translateX(-50%); } }
     .beri-trak a {
       display: flex; flex-direction: column; flex-shrink: 0; width: 260px; border-radius: var(--r-md); overflow: hidden;
@@ -178,7 +181,12 @@
     .beri-trak .tx { padding: 9px 12px 12px; }
     .beri-trak small { display: block; color: var(--k); font-weight: 900; font-size: .72rem; text-transform: uppercase; letter-spacing: .02em; }
     .beri-trak b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 800; font-size: 1rem; line-height: 1.25; margin-top: 1px; }
-    @media (prefers-reduced-motion: reduce) { .beri-okno { overflow-x: auto; } .beri-stop { display: none; } }
+    /* Šolski Windows ima pogosto izklopljene animacije (Nastavitve › Dostopnost › Učinki animacije), kar brskalnik
+       sporoči kot prefers-reduced-motion. Splošno pravilo zgoraj bi trak ustavilo in pokazalo samo drsnico; trak naj
+       vseeno teče (počasneje), ker ga gumb ⏸ in miška ustavita. !important in večja specifičnost premagata pravilo za *. */
+    @media (prefers-reduced-motion: reduce) {
+      .beri-okno .beri-trak { animation: beri-tece calc(var(--beri-cas, 120s) * 1.5) linear infinite !important; }
+    }
 
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
     .card {
@@ -1329,6 +1337,9 @@ function izrisiClanke() {
   if (!$s || !CLANKI || !CLANKI.length) return;
   /* Vsak teden v drugem vrstnem redu, da niso vedno isti na začetku. */
   const seznam = [...CLANKI].sort(() => Math.random() - .5);
+  /* Ena polovica traku mora biti širša od zaslona (tudi velik projektor), sicer ob koncu kroga nastane praznina. */
+  const krog = [...seznam];
+  while (krog.length * 272 < Math.max(2600, screen.width * 1.3)) krog.push(...seznam);
   const kartica = c => {
     const [vrsta, barva] = VRSTE_CLANKOV[c.vrsta] || ['', '#6c5ce7'];
     /* Slika se prikaže z izvirnega strežnika vira (pri nas ni kopije: avtorske pravice), brez
@@ -1341,24 +1352,34 @@ function izrisiClanke() {
       <span class="sl">${slika}<span class="vir">${esc(c.vir)}</span></span>
       <span class="tx">${vrsta ? `<small>${vrsta}</small>` : ''}<b>${esc(c.naslov)}</b></span></a>`;
   };
-  const ena = seznam.map(kartica).join('');
+  const skrij = html => html.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+  const ena = seznam.map(kartica).join('') + skrij(krog.slice(seznam.length).map(kartica).join(''));
   /* Dvakrat zapovrstjo: trak se premakne za polovico in se brez skoka začne znova.
      Druga polovica je samo za oko (bralniki zaslona in tipka Tab jo preskočijo). */
-  const dve = ena + seznam.map(kartica).join('').replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+  const dve = ena + skrij(krog.map(kartica).join(''));
   $s.innerHTML = `<div class="sec-h"><h2>📰 Beri in raziskuj</h2>
       <p>Zanimivi članki za radovedne. Klikni sliko in beri na izvirni strani.</p>
       <span class="beri-gumbi"><button class="beri-stop" type="button" aria-pressed="false">⏸ Ustavi</button>
       <button class="beri-vsi-btn" type="button" aria-expanded="false" aria-controls="beri-vsi">📋 Vsi članki</button></span></div>
-    <div class="beri-okno"><div class="beri-trak" style="--beri-cas:${Math.max(60, seznam.length * 7)}s">${dve}</div></div>
+    <div class="beri-okno"><div class="beri-trak" style="--beri-cas:${Math.max(60, krog.length * 7)}s">${dve}</div></div>
     <div class="beri-trak beri-vsi" id="beri-vsi" hidden>${[...CLANKI].sort((a, b) =>
       Object.keys(VRSTE_CLANKOV).indexOf(a.vrsta) - Object.keys(VRSTE_CLANKOV).indexOf(b.vrsta) || a.naslov.localeCompare(b.naslov, 'sl')).map(kartica).join('')}</div>`;
   $s.hidden = false;
   const b = $s.querySelector('.beri-stop');
   b.onclick = () => {
     const stoji = $s.classList.toggle('ustavljeno');
+    if (!stoji) $s.classList.remove('pocaka');   /* ▶ Vrti vedno požene trak */
     b.textContent = stoji ? '▶ Vrti' : '⏸ Ustavi';
     b.setAttribute('aria-pressed', stoji);
   };
+  /* Začasna ustavitev: samo prava miška (ne dotik na tabli) in fokus s tipkovnico (ne klik). */
+  const okno = $s.querySelector('.beri-okno');
+  okno.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') $s.classList.add('pocaka'); });
+  okno.addEventListener('pointerleave', () => $s.classList.remove('pocaka'));
+  okno.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) $s.classList.add('pocaka'); });
+  okno.addEventListener('focusout', () => $s.classList.remove('pocaka'));
+  /* Po kliku na članek (odpre se v novem zavihku) fokus ne ostane na kartici. */
+  okno.addEventListener('click', e => { const a = e.target.closest('a'); if (a) setTimeout(() => a.blur(), 0); });
   /* Seznam vseh: kdor zamudi naslov, ga najde tu (namesto traku, urejeno po vrsti). */
   const v = $s.querySelector('.beri-vsi-btn');
   v.onclick = () => {
