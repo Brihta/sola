@@ -1,6 +1,6 @@
 {
-  "name": "Rezervacija iPadov",
-  "short_name": "iPadi",
+  "name": "Rezervacije iPadov in učilnice",
+  "short_name": "Rezervacije",
   "lang": "sl",
   "start_url": "./",
   "scope": "./",
