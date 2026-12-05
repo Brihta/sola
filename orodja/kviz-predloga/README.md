@@ -25,6 +25,7 @@ Spremembe vrst ali stolpcev morajo iti hkrati v `predloga.py`, ta opis in bralni
 | `Poveži` | vsak neprazen odgovor je `levo = desno` (presledek, enačaj, presledek); 2 do 6 parov |
 | `Razvrsti` | 2 do 6 odgovorov v PRAVILNEM vrstnem redu |
 | `Število` | D = število (v Excelu številska celica; besedilo z decimalno vejico sprejmi kot število) |
+| `Kratek odgovor` | D do I = vse sprejemljive oblike (vsaj 1); učenec odgovor napiše; ocenjuje `_sola_norm` (velike črke, presledki, pika na koncu niso pomembni) |
 
 Bralnik na strani mora ponoviti vsa preverjanja iz stolpca K (učitelj lahko formule izbriše)
 in učitelju napake pokazati z besedami in številko vrstice, npr. »Vprašanje 7: manjka pravilni odgovor«.

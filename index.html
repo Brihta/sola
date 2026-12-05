@@ -2749,7 +2749,7 @@ async function beriExcel(buf) {
 const brezStresic = s => String(s ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const stevilka = n => String(+(+n).toPrecision(12)).replace('.', ',');
 const celica = x => x == null ? '' : typeof x === 'number' ? stevilka(x) : String(x).replace(/\s+/g, ' ').trim();
-const VRSTE_XL = { izbira: 'izbira', vecpravilnih: 'vec', drzinedrzi: 'drzi', povezi: 'povezi', razvrsti: 'razvrsti', stevilo: 'stevilo' };
+const VRSTE_XL = { izbira: 'izbira', vecpravilnih: 'vec', drzinedrzi: 'drzi', povezi: 'povezi', razvrsti: 'razvrsti', stevilo: 'stevilo', kratekodgovor: 'kratek' };
 /* Iz celic naredi kviz v isti obliki kot razcleniKviz (javni del, ključ) in še besedilo (vir). */
 function kvizIzExcela(cel, seme) {
   const napake = [], javno = [], kljuc = [], vir = [];
@@ -2808,6 +2808,11 @@ function kvizIzExcela(cel, seme) {
       for (let k = 0; k < 10 && m.join('\u0000') === polni.join('\u0000'); k++) m = premesaj(polni, seme + n + 'x' + k);
       javno.push({ t: 'vrstni', b, m }); kljuc.push({ t: 'vrstni', p: polni });
       vir.push(`? ${b}`, ...polni.map((x, i) => `${i + 1}. ${x}`), '');
+    } else if (v === 'kratek') {
+      if (!polni.length) { nap('vpiši vsaj en pravilni odgovor (Odgovor 1).'); continue; }
+      const st = polni.every(x => /^-?\d+([.,]\d+)?$/.test(x.replace(/\s/g, '')));
+      javno.push({ t: 'kratek', b, ...(st ? { n: 1 } : {}) }); kljuc.push({ t: 'kratek', p: polni });
+      vir.push(`? ${b}`, ...polni.map(x => `= ${x}`), '');
     } else {
       const s = odg[0].replace(/\s/g, '');
       const num = typeof surovi[0] === 'number' ? surovi[0] : /^-?\d+([.,]\d+)?$/.test(s) ? +s.replace(',', '.') : NaN;

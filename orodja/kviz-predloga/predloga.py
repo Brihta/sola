@@ -6,7 +6,7 @@ from openpyxl.formatting.rule import FormulaRule
 
 OUT = sys.argv[1]
 F = "Arial"
-VRSTE = ["Izbira", "Več pravilnih", "Drži / Ne drži", "Poveži", "Razvrsti", "Število"]
+VRSTE = ["Izbira", "Več pravilnih", "Drži / Ne drži", "Poveži", "Razvrsti", "Število", "Kratek odgovor"]
 RUMENA = PatternFill("solid", fgColor="FFF8D6")
 GLAVA = PatternFill("solid", fgColor="C0392B")   # rdeča Brihta
 SIVA = PatternFill("solid", fgColor="F2F2F2")
@@ -23,7 +23,8 @@ def pomoc(r):
             f'IF({b}="Drži / Ne drži","Odgovor 1 = Drži ali Ne drži",'
             f'IF({b}="Poveži","Vsak odgovor je par: pojem = razlaga (vsaj 2 para)",'
             f'IF({b}="Razvrsti","Odgovori v PRAVILNEM vrstnem redu (vsaj 2)",'
-            f'IF({b}="Število","Odgovor 1 = pravilno število",""))))))')
+            f'IF({b}="Število","Odgovor 1 = pravilno število",'
+            f'IF({b}="Kratek odgovor","Vse sprejemljive oblike odgovora (1 do 6), npr. erozija, erozijo","")))))))')
 
 def preveri(r):
     b, c, d = f"$B{r}", f"$C{r}", f"$D{r}"
@@ -43,7 +44,8 @@ def preveri(r):
                 f'IF({pari}<COUNTA({vsi}),"Vsak par potrebuje presledek, enačaj, presledek ( = )","✓ V redu")),'
             f'IF({b}="Razvrsti",IF(COUNTA({vsi})<2,"Vsaj 2 odgovora v pravilnem vrstnem redu","✓ V redu"),'
             f'IF({b}="Število",IF(ISNUMBER({d}),"✓ V redu","Odgovor 1 mora biti število"),'
-            f'"Neznana vrsta: izberi s seznama")))))))))')
+            f'IF({b}="Kratek odgovor",IF(COUNTA({vsi})=0,"Vpiši vsaj en pravilni odgovor","✓ V redu"),'
+            f'"Neznana vrsta: izberi s seznama"))))))))))')
 
 def list_kviza(ws, naslov, opis, vprasanja):
     ws.sheet_view.showGridLines = False
@@ -98,6 +100,8 @@ def list_kviza(ws, naslov, opis, vprasanja):
     # barvni namig: pravilni zeleno, napačni roza
     ws.conditional_formatting.add(f"D{PRVA}:D{ZADNJA}", FormulaRule(
         formula=[f'OR($B{PRVA}="Izbira",$B{PRVA}="Drži / Ne drži",$B{PRVA}="Število")'], fill=ZELENA))
+    ws.conditional_formatting.add(f"D{PRVA}:I{ZADNJA}", FormulaRule(
+        formula=[f'AND($B{PRVA}="Kratek odgovor",D{PRVA}<>"")'], fill=ZELENA))
     ws.conditional_formatting.add(f"E{PRVA}:H{ZADNJA}", FormulaRule(
         formula=[f'$B{PRVA}="Izbira"'], fill=ROZA))
     ws.conditional_formatting.add(f"D{PRVA}:I{ZADNJA}", FormulaRule(
@@ -126,6 +130,7 @@ list_kviza(primer, "Živali na kmetiji", "Primer: tako je videti izpolnjen kviz.
     ["Poveži", "Poveži žival z njenim mladičem.", "krava = tele", "ovca = jagnje", "kokoš = pišče", "konj = žrebe"],
     ["Razvrsti", "Razvrsti od najmanjše do največje živali.", "piščanec", "mačka", "ovca", "konj"],
     ["Število", "Koliko nog ima krava?", 4],
+    ["Kratek odgovor", "Kako imenujemo mladiča krave?", "tele", "telička", "teliček"],
 ])
 primer.sheet_properties.tabColor = "7F8C8D"
 
@@ -136,7 +141,7 @@ vr = [
     ("Brihta: predloga za kviz", "naslov"),
     ("1. Shrani svojo kopijo te datoteke (Datoteka › Shrani kopijo). Predloge ne spreminjaj.", "t"),
     ("2. Na listu »Kviz« vpiši naslov in vprašanja: eno vprašanje v eno vrstico.", "t"),
-    ("3. V stolpcu Vrsta klikni celico in nato puščico ▾: izberi Izbira, Več pravilnih, Drži / Ne drži, Poveži, Razvrsti ali Število. Stolpec »Kaj vpišem« ti pove, kaj gre v odgovore.", "t"),
+    ("3. V stolpcu Vrsta klikni celico in nato puščico ▾: izberi Izbira, Več pravilnih, Drži / Ne drži, Poveži, Razvrsti, Število ali Kratek odgovor. Stolpec »Kaj vpišem« ti pove, kaj gre v odgovore.", "t"),
     ("4. Ko je v stolpcu Preverjanje povsod »✓ V redu«, se prijavi na Brihti, odpri modul in naloži datoteko.", "t"),
     ("Lepljenje: ko kaj kopiraš od drugod, prilepi s Ctrl+Shift+V (Mac: Cmd+Shift+V). Tako se prilepi samo besedilo, brez tuje pisave in barv. Lahko tudi desni klik › Možnosti lepljenja › Vrednosti (ikona 123).", "t"),
     ("5. Slike dodaš na Brihti, ko je kviz že narejen. Učencem se odgovori premešajo, zato ne piši »vse zgoraj navedeno«.", "t"),
@@ -164,6 +169,8 @@ tabela = [
      "Od najmanjše do največje.\n1: piščanec  2: mačka  3: konj"),
     ("Število", "Odgovor 1 = pravilno število. Učenec ga vpiše sam. Decimalna vejica je v redu.",
      "Koliko nog ima krava?\n1: 4"),
+    ("Kratek odgovor", "Učenec odgovor napiše sam. V Odgovor 1 do 6 vpiši vse sprejemljive oblike. Velike/male črke, presledki in pika na koncu niso pomembni, tipkarske napake pa so. Samo za nedvoumne odgovore (pojem, ime).",
+     "Kako imenujemo mladiča krave?\n1: tele  2: telička"),
 ]
 for row in tabela:
     for i, x in enumerate(row, 1):
