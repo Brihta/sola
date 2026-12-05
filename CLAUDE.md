@@ -86,6 +86,7 @@ Id predmeta je `u-xxxxxxxx`; kvizi, moduli in razpored ga uporabljajo kot predme
 predmete svojega razreda (razred iz letnika, zato se predmet vsako leto »prenese« na novo generacijo).
 Kvizi tu so VADBA (`sola_vaja_oddaj`): rešuje, kolikokrat želi, shrani se najboljši rezultat, pravila 50 % ni.
 Učitelj kviz skrije/pokaže z gumbom Skrij/Pokaži. Baza: `supabase_predmeti_uciteljev.sql`.
+Po oddaji vadbe učenec pri zgrešenih vprašanjih vidi pravilni odgovor (od 5. 12. 2026, Nino: brez tega ugibajo; `resitevVaje`, baza `supabase_vaja_resitve.sql`).
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
 Kdo vidi kviz: razredi kviza → sicer razredi modula, v katerem je → sicer razredi predmeta. Učenec vidi predmet, če je
 njegov razred pri predmetu ALI pri kakem kvizu/modulu v njem (Nino ima en predmet »Kvizko« za vse razrede).

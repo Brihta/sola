@@ -340,6 +340,9 @@
     .vaja-pregled li > span:first-child { font-weight: 900; }
     .vaja-pregled li.y > span:first-child { color: #1e7b34; }
     .vaja-pregled li.n > span:first-child { color: #c0392b; }
+    .vaja-resitev { display: block; margin-top: 4px; font-weight: 600; color: #2d3a4a; }
+    .vaja-resitev ul, .vaja-resitev ol { margin: 2px 0 0; padding-left: 20px; }
+    .vaja-pregled .vaja-resitev li { display: list-item; padding: 1px 0; border-radius: 0; background: none; font-weight: 600; }
     @media (max-width: 560px) { .vis .lbl { display: none; } }
     /* Naslovi in vrstni red (supabase_razpored.sql) */
     .items .naslov-v { display: flex; align-items: center; gap: 8px; padding: 16px 2px 2px; min-width: 0; }
@@ -2098,15 +2101,28 @@ function poskusiZnova(p, g, o) {
 
 /* Vadba (predmeti učiteljev): po oddaji vidi točke, katera vprašanja so bila pravilna,
    najboljši rezultat in gumb »Reši znova«. Pravilnih odgovorov ne vidi. */
+/* Pravilni odgovor pri zgrešenem vprašanju vadbe (vnos ključa {t, p}). */
+function resitevVaje(k) {
+  const p = Array.isArray(k.p) ? k.p : [];
+  if (!p.length) return '';
+  let html;
+  if (k.t === 'povezi') html = '<ul>' + p.map(x => `<li>${esc(x[0])} → ${esc(x[1])}</li>`).join('') + '</ul>';
+  else if (k.t === 'vrstni') html = '<ol>' + p.map(x => `<li>${esc(x)}</li>`).join('') + '</ol>';
+  else if (k.t === 'vec') html = '<ul>' + p.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  else html = esc(p[0]);
+  return `<b>Pravilno:</b> ${html}`;
+}
+
 function izidVaje(p, g, o, vpr) {
   const odst = o.vseh ? Math.round(o.tocke / o.vseh * 100) : 0;
   const [naslovIzida, emoji] = odst === 100 ? ['Popolno!', '🏆'] : odst >= 80 ? ['Odlično!', '🌟'] : odst >= 50 ? ['Dobro ti gre!', '👍'] : ['Vadi naprej!', '💪'];
   const pr = Array.isArray(o.pravilni) ? o.pravilni : [];
+  const res = Array.isArray(o.resitve) ? o.resitve : [];   // supabase_vaja_resitve.sql; brez nje se rešitev ne pokaže
   okvirKviza(p, g, `<section class="result" id="izid">
       <div class="ring" style="--p:${odst}"><div>${o.tocke}/${o.vseh}<small>${tock(o.vseh)}</small></div></div>
       <h2>${emoji} ${naslovIzida}</h2>
       <p>${o.poskusov}. poskus · najboljši rezultat <b>${o.najboljse}/${o.vseh}</b></p>
-      <ul class="vaja-pregled">${vpr.map((q, i) => `<li class="${pr[i] === true ? 'y' : 'n'}"><span aria-hidden="true">${pr[i] === true ? '✓' : '✗'}</span><span>${esc(q.b)}</span></li>`).join('')}</ul>
+      <ul class="vaja-pregled">${vpr.map((q, i) => `<li class="${pr[i] === true ? 'y' : 'n'}"><span aria-hidden="true">${pr[i] === true ? '✓' : '✗'}</span><span>${esc(q.b)}${pr[i] !== true && res[i] ? `<span class="vaja-resitev">${resitevVaje(res[i])}</span>` : ''}</span></li>`).join('')}</ul>
       <button class="btn btn-go btn-big" type="button" id="k-znova" style="margin-top:16px">🔁 Reši znova</button>
     </section>
     <a class="btn" href="#/p/${p.id}">${SVG.prev} Nazaj na ${esc(p.ime)}</a>`);
