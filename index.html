@@ -675,7 +675,14 @@
     .order li { display: flex; align-items: center; gap: 10px; border: 2px solid var(--line); border-radius: var(--r-md); padding: 8px 8px 8px 12px; background: #fffdf9; font-weight: 700; transition: background .3s; }
     .order li.moved { background: color-mix(in srgb, var(--c1) 12%, white); }
     .order li::before { counter-increment: o; content: counter(o); width: 28px; height: 28px; border-radius: 9px; background: var(--line); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .9rem; flex-shrink: 0; }
-    .order li span { flex: 1; }
+    .order li .txt { flex: 1; }
+    .order li { --b: #6366f1; border-left: 8px solid var(--b); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; position: relative; }
+    .order li.b1 { --b: #ec4899; } .order li.b2 { --b: #22c55e; } .order li.b3 { --b: #f59e0b; } .order li.b4 { --b: #0ea5e9; } .order li.b5 { --b: #a855f7; }
+    .order li .grip { width: 14px; height: 22px; flex-shrink: 0; opacity: .75;
+      background: radial-gradient(circle, var(--b) 2.2px, transparent 2.6px) 0 0 / 7px 7px; }
+    .order li.moved { background: color-mix(in srgb, var(--b) 16%, white); }
+    .order li.vlecem { cursor: grabbing; z-index: 5; box-shadow: 0 12px 28px rgba(0,0,0,.18); background: color-mix(in srgb, var(--b) 12%, white); transition: none; }
+    @media (prefers-reduced-motion: reduce) { .order li { transition: none !important; } }
     .order button { border: 0; background: var(--bg); border-radius: 10px; width: 40px; height: 36px; cursor: pointer; font-size: 16px; font-weight: 800; }
     .order button:hover:not(:disabled) { background: var(--c1); color: #fff; }
     .order button:disabled { background: var(--off-bg); color: var(--off-ink); border-color: var(--off-bg); cursor: not-allowed; }
@@ -2305,8 +2312,8 @@ function htmlVprasanj(vpr, predogled, uredi) {
       telo = `<div class="match">${q.l.map((l, j) => `<div class="l">${esc(l)}</div><span class="eq">→</span>
         <select data-q="${i}" data-l="${j}" aria-label="${esc(l)}"${dis}><option value="">Izberi …</option>${q.d.map(d => `<option>${esc(d)}</option>`).join('')}</select>`).join('')}</div>`;
     } else if (q.t === 'vrstni') {
-      namig = 'Uredi s puščicama ↑ ↓.';
-      telo = `<ol class="order" data-q="${i}">${q.m.map(m => `<li data-v="${esc(m)}"><span>${esc(m)}</span>
+      namig = 'Primi kartico in jo povleci na pravo mesto (ali uporabi puščici ↑ ↓).';
+      telo = `<ol class="order" data-q="${i}">${q.m.map((m, j) => `<li data-v="${esc(m)}" class="b${j % 6}"><span class="grip" aria-hidden="true"></span><span class="txt">${esc(m)}</span>
         <button type="button" data-gor aria-label="Gor"${dis}>↑</button><button type="button" data-dol aria-label="Dol"${dis}>↓</button></li>`).join('')}</ol>`;
     }
     return `<section class="q" id="q${i}">
@@ -2317,6 +2324,57 @@ function htmlVprasanj(vpr, predogled, uredi) {
       ${telo}
     </section>`;
   }).join('');
+}
+
+/* Razvrščanje: premik kartice z animacijo (FLIP), da otrok vidi, kaj se je premaknilo. */
+function animirajVrsto(ol, spremeni, razen) {
+  const li = [...ol.children], prej = new Map(li.map(x => [x, x.getBoundingClientRect().top]));
+  spremeni();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  li.forEach(x => {
+    if (x === razen) return;
+    const d = prej.get(x) - x.getBoundingClientRect().top;
+    if (!d) return;
+    x.style.transition = 'none'; x.style.transform = `translateY(${d}px)`;
+    requestAnimationFrame(() => { x.style.transition = 'transform .22s ease'; x.style.transform = ''; });
+  });
+}
+function oznaciPremik(li) {
+  li.classList.add('moved');
+  clearTimeout(li._t); li._t = setTimeout(() => li.classList.remove('moved'), 1200);
+}
+/* Primi in povleci (miška, prst, pisalo). poPremiku(ol, li) se pokliče, ko kartico spustiš na novo mesto. */
+function vlecenjeVrste(koren, poPremiku) {
+  koren.addEventListener('pointerdown', e => {
+    const li = e.target.closest('ol.order > li');
+    if (!li || e.target.closest('button') || e.button > 0 || li.querySelector('button:disabled[data-gor]') && li.querySelector('button:disabled[data-dol]')) return;
+    const ol = li.parentElement, zacetek = [...ol.children].indexOf(li);
+    let y0 = e.clientY;
+    li.setPointerCapture(e.pointerId);
+    li.classList.add('vlecem');
+    const sred = x => x.offsetTop + x.offsetHeight / 2;   // položaj brez animacije (transform)
+    const premik = ev => {
+      for (let k = 0; k < 10; k++) {   // ob hitrem potegu čez več kartic
+        const dy = ev.clientY - y0, sredina = sred(li) + dy;
+        const prej = li.previousElementSibling, nasl = li.nextElementSibling;
+        let cilj = null;
+        if (nasl && sredina > sred(nasl)) cilj = () => ol.insertBefore(nasl, li);
+        else if (prej && sredina < sred(prej)) cilj = () => ol.insertBefore(prej, li.nextSibling);   // premakni soseda, ne držane kartice (ostane zajeta)
+        if (!cilj) break;
+        const t0 = li.offsetTop;
+        animirajVrsto(ol, cilj, li);
+        y0 += li.offsetTop - t0;
+      }
+      li.style.transform = `translateY(${ev.clientY - y0}px)`;
+    };
+    const konec = () => {
+      li.removeEventListener('pointermove', premik); li.removeEventListener('pointerup', konec); li.removeEventListener('pointercancel', konec);
+      li.classList.remove('vlecem');
+      li.style.transition = 'transform .18s ease'; li.style.transform = '';
+      if ([...ol.children].indexOf(li) !== zacetek) { oznaciPremik(li); poPremiku(ol, li); }
+    };
+    li.addEventListener('pointermove', premik); li.addEventListener('pointerup', konec); li.addEventListener('pointercancel', konec);
+  });
 }
 
 function posodobiPuscice(ol) {
@@ -2402,15 +2460,17 @@ function resujKviz(p, g, vpr, h, red) {
 
   f.addEventListener('input', () => osvezi(true));
   f.addEventListener('change', () => osvezi(true));
+  vlecenjeVrste(f, ol => { premaknjeno[+ol.dataset.q] = true; posodobiPuscice(ol); osvezi(true); });
   f.addEventListener('click', e => {
     const b = e.target.closest('[data-gor],[data-dol]');
     if (!b) return;
     const li = b.closest('li'), ol = li.parentElement;
-    if (b.hasAttribute('data-gor') && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
-    if (b.hasAttribute('data-dol') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
+    animirajVrsto(ol, () => {
+      if (b.hasAttribute('data-gor') && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
+      if (b.hasAttribute('data-dol') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
+    });
     premaknjeno[+ol.dataset.q] = true;
-    li.classList.add('moved');
-    setTimeout(() => li.classList.remove('moved'), 400);
+    oznaciPremik(li);
     posodobiPuscice(ol);
     (b.disabled ? li.querySelector('button:not(:disabled)') : b)?.focus();
     osvezi(true);
@@ -4201,10 +4261,14 @@ async function igraUcenec(id) {
         const b = e.target.closest('[data-gor],[data-dol]');
         if (!b) return;
         const li = b.closest('li'), ol = li.parentElement;
-        if (b.hasAttribute('data-gor') && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
-        if (b.hasAttribute('data-dol') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
+        animirajVrsto(ol, () => {
+          if (b.hasAttribute('data-gor') && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
+          if (b.hasAttribute('data-dol') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
+        });
+        oznaciPremik(li);
         posodobiPuscice(ol);
       });
+      vlecenjeVrste(f, ol => posodobiPuscice(ol));
       f.addEventListener('submit', e => {
         e.preventDefault();
         let a;
