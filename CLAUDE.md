@@ -104,6 +104,9 @@ slike se naložijo znova, razredi kviza se ne kopirajo, velja modul oz. predmet)
 in vanj podvoji kviz. Brez sprememb v bazi.
 Slike pri vprašanjih (od 26. 11. 2026): učitelj jih doda v predogledu kviza (🔎 Poišči sliko: Wikimedia Commons + Openverse, slovenska beseda se prevede prek Wikidate; ali lastna slika); vezane so na besedilo vprašanja
 (ostanejo po popravljenem Excelu), v shrambi `sola-gradiva/kvizi/`. Baza: `supabase_kvizi_slike.sql`.
+Slike so skupne znotraj predmeta (od 5. 12. 2026): vprašanje brez lastne slike dobi sliko iz drugega kviza istega predmeta z ENAKIM
+besedilom (npr. veliki mešani preizkus iz kvizov poglavij); izposojene ni mogoče odstraniti tam (stran pove, iz katerega kviza je).
+Baza: `supabase_kvizi_slike_skupne.sql`; če kdaj znova poženeš `supabase_kvizi_slike.sql`, nato poženi še to.
 Igra v živo (od 26. 11. 2026): pri kvizu v predmetu učitelja gumb 🎮 Igraj v živo → velik zaslon `#/igra/<id>`
 (čakalnica, vprašanje s časom, pravilni odgovor, lestvica top 10 s premiki, stopničke razkrite po vrsti 3.–2.–bobni–1. s fanfarami;
 naprave učencev mesto pokažejo šele po razkritju). Gumb 🔊 ▾ odpre nastavitve: glasba, teme, »Rezultat takoj, ko odgovorijo vsi« (privzeto vklopljeno). Učenci razredov predmeta dobijo pasico in odgovarjajo
