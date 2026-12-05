@@ -4,6 +4,9 @@ Stran za učence: predmeti, gradiva za uro in spletni kvizi. Kazalo vseh projekt
 (repozitorij Brihta/matematika). Nino je učitelj;
 piši mu v slovenščini.
 
+**SQL za Supabase:** ko mora Nino pognati SQL, mu ga VEDNO daj v klepet v enem bloku kode (celotno besedilo, pripravljeno
+za kopiranje), ne samo imena datoteke. Datoteko v repozitoriju vseeno shrani. (Nino, 5. 12. 2026)
+
 ## Kvizi — naredi IN objavi jih sam
 
 Ko Nino prosi za kviz (ali ko pri pripravi ure nastane kviz), ga ne daj Ninu
