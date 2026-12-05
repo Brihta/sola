@@ -705,7 +705,8 @@
     .tbl-rez .ftable th, .tbl-rez .ftable td { padding-left: 10px; padding-right: 10px; }
     .tbl-rez .ftable td.m { white-space: normal; }
     .cell { display: inline-block; width: 16px; height: 16px; border-radius: 5px; margin-right: 3px; vertical-align: -3px; }
-    .cell.y { background: #22c55e; } .cell.n { background: #fecaca; }
+    .cell.y { background: #22c55e; } .cell.n { background: #fecaca; } .cell.nic { background: #e5e7eb; }
+    .izbor-sel { border: 0; background: transparent; font: inherit; font-weight: 800; color: inherit; cursor: pointer; padding: 0 2px; }
     .bars li { display: grid; grid-template-columns: 90px 1fr 44px; align-items: center; gap: 10px; }
     .bars .b { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
     .bars .b i { display: block; height: 100%; background: linear-gradient(90deg, var(--c1), var(--c2)); border-radius: 999px; }
@@ -2054,7 +2055,14 @@ async function stranKviz(p, g) {
     okvirKviza(p, g, `<div class="empty"><img src="brihta.png" alt=""><strong>Ups!</strong>${r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv. Preveri povezavo in osveži stran.' : 'Tega kviza ni več.'}</div>`);
     return;
   }
-  resujKviz(p, g, r[0].vprasanja, h);
+  let red = null;
+  if (jeTP(p.id)) {   // vadba: strežnik izžreba vprašanja in vrstni red (supabase_vaja_izbor.sql)
+    const x = await rpc('sola_vaja_zacni', { p_student: ucenec.id, p_kviz: g.id });
+    if (!enakaStran(h)) return;
+    const n = r[0].vprasanja.length;
+    if (Array.isArray(x) && x.length && x.every(i => Number.isInteger(i) && i >= 0 && i < n)) red = x;
+  }
+  resujKviz(p, g, r[0].vprasanja, h, red);
 }
 
 function konfeti(el) {
@@ -2122,7 +2130,7 @@ function izidVaje(p, g, o, vpr) {
       <div class="ring" style="--p:${odst}"><div>${o.tocke}/${o.vseh}<small>${tock(o.vseh)}</small></div></div>
       <h2>${emoji} ${naslovIzida}</h2>
       <p>${o.poskusov}. poskus · najboljši rezultat <b>${o.najboljse}/${o.vseh}</b></p>
-      <ul class="vaja-pregled">${vpr.map((q, i) => `<li class="${pr[i] === true ? 'y' : 'n'}"><span aria-hidden="true">${pr[i] === true ? '✓' : '✗'}</span><span>${esc(q.b)}${pr[i] !== true && res[i] ? `<span class="vaja-resitev">${resitevVaje(res[i])}</span>` : ''}</span></li>`).join('')}</ul>
+      <ul class="vaja-pregled">${vpr.map((q, j) => { const i = q.orig ?? j; return `<li class="${pr[i] === true ? 'y' : 'n'}"><span aria-hidden="true">${pr[i] === true ? '✓' : '✗'}</span><span>${esc(q.b)}${pr[i] !== true && res[i] ? `<span class="vaja-resitev">${resitevVaje(res[i])}</span>` : ''}</span></li>`; }).join('')}</ul>
       <button class="btn btn-go btn-big" type="button" id="k-znova" style="margin-top:16px">🔁 Reši znova</button>
     </section>
     <a class="btn" href="#/p/${p.id}">${SVG.prev} Nazaj na ${esc(p.ime)}</a>`);
@@ -2316,9 +2324,34 @@ function posodobiPuscice(ol) {
   li.forEach((x, j) => { x.querySelector('[data-gor]').disabled = j === 0; x.querySelector('[data-dol]').disabled = j === li.length - 1; });
 }
 
-function resujKviz(p, g, vpr, h) {
-  const vaja = jeTP(p.id), prej = MOJE[g.id];
-  okvirKviza(p, g, `${vaja ? `<p class="note" style="margin:-8px 0 14px">🔁 Vadba: rešuješ lahko, kolikokrat želiš.${prej ? ` Tvoj najboljši rezultat: <b>${prej.tocke}/${prej.vseh}</b>.` : ''}</p>` : ''}<div class="progress" aria-live="polite"><span id="k-st">0 / ${vpr.length}</span><span class="bar"><i id="k-bar"></i></span><span aria-hidden="true">🎯</span></div>
+/* Vadba: vsakič drug vrstni red vprašanj in odgovorov. Vrne kopije vprašanj z .orig (indeks v ključu). */
+function nakljucno(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
+function vrstniRedVaje(vpr, red) {
+  return red.map(i => {
+    const q = { ...vpr[i], orig: i };
+    const dn = q.m && q.m.length === 2 && q.m[0] === 'Drži' && q.m[1] === 'Ne drži';
+    if ((q.t === 'izbira' || q.t === 'vec') && q.m && !dn) q.m = nakljucno(q.m);
+    if (q.t === 'povezi' && q.d) q.d = nakljucno(q.d);
+    return q;   // vrstni: ostane premešan, kot je shranjen (nikoli v pravilnem vrstnem redu)
+  });
+}
+
+function resujKviz(p, g, vpr, h, red) {
+  const vaja = jeTP(p.id), prej = MOJE[g.id], vsaVpr = vpr;
+  let osnutek = null;
+  try { osnutek = JSON.parse(preberi(osnutekKljuc(g.id)) || 'null'); } catch (e) {}
+  if (vaja) {
+    const veljaven = x => Array.isArray(x) && x.length && x.every(i => Number.isInteger(i) && i >= 0 && i < vsaVpr.length);
+    if (!veljaven(red)) red = veljaven(osnutek && osnutek.red) ? osnutek.red : nakljucno(vsaVpr.map((_, i) => i));
+    if (osnutek && JSON.stringify(osnutek.red || null) !== JSON.stringify(red)) osnutek = null;   // osnutek drugega poskusa
+    vpr = vrstniRedVaje(vsaVpr, red);
+  }
+  const vNazaj = a => { const v = vsaVpr.map(() => null); vpr.forEach((q, j) => { v[q.orig] = a[j]; }); return v; };
+  okvirKviza(p, g, `${vaja ? `<p class="note" style="margin:-8px 0 14px">🔁 Vadba: rešuješ lahko, kolikokrat želiš.${vpr.length < vsaVpr.length ? ` 🎲 Vsakič dobiš ${vpr.length} ${({1:'naključno vprašanje',2:'naključni vprašanji',3:'naključna vprašanja',4:'naključna vprašanja'})[vpr.length % 100] || 'naključnih vprašanj'} od ${vsaVpr.length}.` : ' Vprašanja so vsakič v drugem vrstnem redu.'}${prej ? ` Tvoj najboljši rezultat: <b>${prej.tocke}/${prej.vseh}</b>.` : ''}</p>` : ''}<div class="progress" aria-live="polite"><span id="k-st">0 / ${vpr.length}</span><span class="bar"><i id="k-bar"></i></span><span aria-hidden="true">🎯</span></div>
     <form id="kviz" novalidate>${htmlVprasanj(vpr)}
     <div class="quiz-foot"><span class="saved" id="k-shranjeno"></span><span class="msg" id="k-msg"></span>
       <button class="btn btn-go btn-big" type="submit" id="k-oddaj">Oddaj kviz 🚀</button></div></form>`);
@@ -2341,14 +2374,14 @@ function resujKviz(p, g, vpr, h) {
     document.getElementById('k-st').textContent = `${n} / ${vpr.length}`;
     document.getElementById('k-bar').style.width = (n / vpr.length * 100) + '%';
     if (shraniOsnutek) {
-      shrani(osnutekKljuc(g.id), JSON.stringify({ a, premaknjeno }));
+      shrani(osnutekKljuc(g.id), JSON.stringify(vaja ? { a, premaknjeno, red } : { a, premaknjeno }));
       document.getElementById('k-shranjeno').textContent = '💾 Odgovori so shranjeni na tej napravi.';
     }
   }
 
   // Obnovi osnutek (npr. po nenamernem osveževanju strani).
   try {
-    const o = JSON.parse(preberi(osnutekKljuc(g.id)) || 'null');
+    const o = osnutek;
     if (o && Array.isArray(o.a)) {
       vpr.forEach((q, i) => {
         const a = o.a[i];
@@ -2394,7 +2427,7 @@ function resujKviz(p, g, vpr, h) {
     const btn = document.getElementById('k-oddaj'), msg = document.getElementById('k-msg');
     btn.disabled = true; btn.textContent = 'Oddajam …'; msg.textContent = '';
     if (vaja) {
-      const v = await rpc('sola_vaja_oddaj', { p_student: ucenec.id, p_kviz: g.id, p_odgovori: a });
+      const v = await rpc('sola_vaja_oddaj', { p_student: ucenec.id, p_kviz: g.id, p_odgovori: vNazaj(a) });
       if (!Array.isArray(v) || !v.length) {
         btn.disabled = false; btn.textContent = 'Oddaj kviz 🚀';
         msg.textContent = v === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv. Odgovori so shranjeni — poskusi znova.' : 'Oddaja ni uspela. Povej učitelju.';
@@ -2424,6 +2457,24 @@ function resujKviz(p, g, vpr, h) {
   });
 }
 
+/* 🎲 Koliko naključnih vprašanj dobi učenec ob vsakem poskusu vadbe (supabase_vaja_izbor.sql). */
+async function nastaviIzbor(g, vseh) {
+  const w = document.getElementById('r-izbor-w'), sel = document.getElementById('r-izbor');
+  const zdaj = await rpc('sola_tp_kviz_izbor', { p_seja: ucitelj.seja, p_id: g.id, p_n: -1 });
+  if (typeof zdaj !== 'number' || !document.body.contains(sel)) return;   // SQL še ni zagnan ali ni lastnik
+  const moznosti = [...new Set([5, 10, 15, 20, 25, 30, 40, 50, zdaj])].filter(k => k > 0 && k < vseh).sort((a, b) => a - b);
+  sel.innerHTML = `<option value="0">vsa vprašanja (${vseh})</option>` + moznosti.map(k => `<option value="${k}">${k} naključnih od ${vseh}</option>`).join('');
+  sel.value = String(zdaj > 0 && zdaj < vseh ? zdaj : 0);
+  w.hidden = false;
+  sel.addEventListener('change', async () => {
+    sel.disabled = true;
+    const r = await rpc('sola_tp_kviz_izbor', { p_seja: ucitelj.seja, p_id: g.id, p_n: +sel.value });
+    sel.disabled = false;
+    if (typeof r !== 'number') { alert('Shranjevanje ni uspelo. Se moraš znova prijaviti?'); return; }
+    sel.value = String(r);
+  });
+}
+
 async function rezultatiKviza(p, g, h) {
   okvirKviza(p, g, '<p class="note">Nalagam rezultate …</p>');
   const [rez, kv] = await Promise.all([
@@ -2439,8 +2490,9 @@ async function rezultatiKviza(p, g, h) {
   if (vpr.length) { await dodajSlike(g.id, vpr); if (!enakaStran(h)) return; }
   const n = rez.length;
   const povp = n ? Math.round(rez.reduce((s, r) => s + (r.vseh ? r.tocke / r.vseh : 0), 0) / n * 100) : 0;
-  const poVpr = vpr.map((_, i) => n ? Math.round(rez.filter(r => r.pravilni && r.pravilni[i] === true).length / n * 100) : 0);
-  const celice = r => (r.pravilni || []).map((ok, i) => `<span class="cell ${ok ? 'y' : 'n'}" title="Vprašanje ${i + 1}: ${ok ? 'pravilno' : 'napačno'}"></span>`).join('');
+  const resili = i => rez.filter(r => r.pravilni && r.pravilni[i] != null);   // pri naključnem izboru ni vsak dobil vsakega
+  const poVpr = vpr.map((_, i) => { const m = resili(i).length; return m ? Math.round(resili(i).filter(r => r.pravilni[i] === true).length / m * 100) : null; });
+  const celice = r => (r.pravilni || []).map((ok, i) => `<span class="cell ${ok == null ? 'nic' : ok ? 'y' : 'n'}" title="Vprašanje ${i + 1}: ${ok == null ? 'ni bilo izžrebano' : ok ? 'pravilno' : 'napačno'}"></span>`).join('');
   const vsebina = `<div class="stats">
       <div class="stat"><strong>${n}</strong><span>${n === 1 ? 'oddaja' : n === 2 ? 'oddaji' : n < 5 ? 'oddaje' : 'oddaj'}</span></div>
       <div class="stat"><strong>${n ? povp + ' %' : '–'}</strong><span>povprečje</span></div>
@@ -2453,17 +2505,18 @@ async function rezultatiKviza(p, g, h) {
         <td><button class="btn" type="button" data-ponastavi="${esc(r.student_id)}" data-ime="${esc(r.ime)}" title="Izbriše oddajo, da lahko učenec kviz reši znova">Ponastavi</button></td></tr>`).join('')}
       </tbody></table></div>` : '<div class="empty"><img src="brihta.png" alt=""><strong>Še nobene oddaje</strong>Ko učenci oddajo kviz, se pokažejo tukaj.</div>'}
     <div style="margin:18px 0 30px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="r-osvezi">↻ Osveži</button>
-      ${jeTP(p.id) ? `<button class="btn btn-go" type="button" id="r-igra">🎮 Igraj v živo</button><a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a><button class="btn" type="button" id="r-podvoji">📋 Podvoji v …</button><a class="btn" href="#/p/${p.id}/excel">📊 Naloži popravljen Excel</a>${gumbObjave(g)}` : `<a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a>
+      ${jeTP(p.id) ? `<button class="btn btn-go" type="button" id="r-igra">🎮 Igraj v živo</button><a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a><button class="btn" type="button" id="r-podvoji">📋 Podvoji v …</button><a class="btn" href="#/p/${p.id}/excel">📊 Naloži popravljen Excel</a>${gumbObjave(g)}<label class="btn" id="r-izbor-w" hidden title="Koliko vprašanj dobi učenec ob vsakem poskusu">🎲 <select id="r-izbor" class="izbor-sel" aria-label="Vprašanj na poskus"></select></label>` : `<a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a>
       <button class="btn" type="button" id="r-skrij">🙈 Skrij kviz</button>`}</div>
     ${vpr.length ? `<div class="sec-h"><h2>Predogled vprašanj</h2></div><p class="note" style="margin:-6px 0 14px">K vprašanju lahko dodaš sliko. Učenci jo vidijo nad odgovori.</p>${htmlVprasanj(vpr, true, true)}` : ''}`;
   const stranska = `<div class="box"><h3>👨‍🏫 Učiteljski pogled</h3><p class="note" style="margin:0">${jeTP(p.id)
       ? `Vadba: učenci kviz rešujejo, kolikokrat želijo. V tabeli je najboljši rezultat vsakega učenca.${g.skrit ? ' <b>Kviz je skrit</b>: učenci ga ne vidijo.' : ''}`
       : 'Učenci tukaj rešujejo kviz. Po oddaji vidijo samo svoje točke. Kdor ima manj kot 50 %, reši znova (ta poskus se ne shrani).'}</p></div>
-    ${vpr.length ? `<div class="box"><h3>Uspešnost po vprašanjih</h3><ul class="bars">${poVpr.map((x, i) => `<li><span>Vprašanje ${i + 1}</span><span class="b"><i style="width:${n ? x : 0}%"></i></span><b>${n ? x + '%' : '–'}</b></li>`).join('')}</ul></div>` : ''}`;
+    ${vpr.length ? `<div class="box"><h3>Uspešnost po vprašanjih</h3><ul class="bars">${poVpr.map((x, i) => `<li><span>Vprašanje ${i + 1}</span><span class="b"><i style="width:${x ?? 0}%"></i></span><b>${x != null ? x + '%' : '–'}</b></li>`).join('')}</ul></div>` : ''}`;
   okvirKviza(p, g, vsebina, stranska);
   document.getElementById('r-osvezi').addEventListener('click', () => rezultatiKviza(p, g, h));
   document.getElementById('r-igra')?.addEventListener('click', () => zacniIgro(g));
   document.getElementById('r-podvoji')?.addEventListener('click', () => podvojiKviz(g));
+  if (jeTP(p.id) && vpr.length > 2) nastaviIzbor(g, vpr.length);
   document.getElementById('r-skrij')?.addEventListener('click', async () => {
     if (!confirm(`Skrijem kviz »${g.ime}«? Učenci ga ne bodo več videli, oddaje ostanejo.`)) return;
     await rpc('sola_kviz_skrij', { p_seja: ucitelj.seja, p_id: g.id });
