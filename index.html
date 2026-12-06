@@ -1132,7 +1132,8 @@ function gumbObjave(g) {
   if (ucitelj && g.vrsta === 'kviz' && jeTP(g.predmet)) {
     const s = !!g.skrit;
     return gumbRazredov('kviz', g.id, g.razredi, razrediKviza(g)) + `<button class="vis${s ? '' : ' on'}" type="button" data-kviz-skrit="${esc(g.id)}" data-skrito="${s ? 1 : 0}"
-      title="${s ? 'Učenci kviza ne vidijo. Klikni, da ga pokažeš.' : 'Učenci kviz vidijo. Klikni, da ga skriješ.'}">${s ? '👁 <span class="lbl">Pokaži</span>' : '🙈 <span class="lbl">Skrij</span>'}</button>`;
+      title="${s ? 'Učenci kviza ne vidijo. Klikni, da ga pokažeš.' : 'Učenci kviz vidijo. Klikni, da ga skriješ.'}">${s ? '👁 <span class="lbl">Pokaži</span>' : '🙈 <span class="lbl">Skrij</span>'}</button>`
+      + `<button class="vis" type="button" data-kviz-preimenuj="${esc(g.id)}" title="Preimenuj kviz">✎</button><button class="vis" type="button" data-kviz-izbrisi="${esc(g.id)}" title="Izbriši kviz">🗑</button>`;
   }
   if (!ucitelj || !kljucObjave(g)) return '';
   const s = skrito(g);
@@ -1193,6 +1194,34 @@ document.addEventListener('click', e => {
       shrani: async izbor => { const r = await rpc('sola_tp_modul_razredi', { p_seja: ucitelj.seja, p_id: n.id, p_razredi: izbor });
         if (r !== true) return napaka(r); n.razredi = izbor; return true; } });
   }
+}, true);
+/* Preimenuj / izbriši kviz v predmetu učitelja (supabase_kvizi_preimenuj_izbrisi.sql). */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-kviz-preimenuj], [data-kviz-izbrisi]');
+  if (!b || !ucitelj) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.kvizPreimenuj || b.dataset.kvizIzbrisi, k = KVIZI.find(x => x.id === id);
+  if (!k) return;
+  const napaka = r => alert(r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni uspelo. Se moraš znova prijaviti? (Ali pa v Supabase še ni zagnan supabase_kvizi_preimenuj_izbrisi.sql.)');
+  const y = window.scrollY;
+  if (b.dataset.kvizPreimenuj) {
+    const t = (prompt('Novo ime kviza:', k.ime) || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+    if (!t || t === k.ime) return;
+    b.disabled = true;
+    const r = await rpc('sola_tp_kviz_preimenuj', { p_seja: ucitelj.seja, p_id: id, p_naslov: t });
+    if (r !== true) { b.disabled = false; return napaka(r); }
+    k.ime = t; usmeri(); window.scrollTo(0, y);
+    return;
+  }
+  if (!confirm(`Izbrišem kviz »${k.ime}«?\n\nIzbrišejo se tudi vse oddaje in rezultati učencev ter slike. Tega ni mogoče razveljaviti.\n(Če ga želiš samo umakniti, raje klikni »Skrij«.)`)) return;
+  b.disabled = true;
+  const r = await rpc('sola_tp_kviz_izbrisi', { p_seja: ucitelj.seja, p_id: id });
+  if (r !== true) { b.disabled = false; return napaka(r); }
+  KVIZI = KVIZI.filter(x => x.id !== id);
+  const rp = RAZPORED[k.predmet];
+  if (Array.isArray(rp)) RAZPORED[k.predmet] = rp.filter(x => x !== 'kviz:' + id).map(x => x && x.v ? { ...x, v: x.v.filter(v => v !== 'kviz:' + id) } : x);
+  if (location.hash.includes(encodeURIComponent('kviz:' + id))) location.hash = `#/p/${k.predmet}`;
+  else { usmeri(); window.scrollTo(0, y); }
 }, true);
 /* Skrij / Pokaži kviz v predmetu učitelja (oddaje ostanejo). */
 document.addEventListener('click', async e => {

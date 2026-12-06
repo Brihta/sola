@@ -102,6 +102,8 @@ v `pravilni` je pri neizžrebanih null (siva celica, statistika jih ne šteje). 
 Excel ima vrsto »Kratek odgovor« (do 6 sprejemljivih oblik).
 Razvrščanje (od 5. 12. 2026): kartico primeš in povlečeš (`vlecenjeVrste`, miška in prst), puščici ostaneta; vsaka kartica ima svojo barvo,
 ki potuje z njo, premiki so animirani (`animirajVrsto`). Nino: otroci s samimi puščicami niso vedeli, kaj se je premaknilo. Velja tudi v igri v živo.
+Preimenuj in izbriši (od 6. 12. 2026): na seznamu predmeta ima vsak kviz gumba ✎ (spremeni naslov in vrstico »Naslov:« v `vir`; id,
+oddaje in slike ostanejo) in 🗑 (dokončno, z oddajami in slikami; za umik raje Skrij). Baza: `supabase_kvizi_preimenuj_izbrisi.sql`.
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
 Kdo vidi kviz: razredi kviza → sicer razredi modula, v katerem je → sicer razredi predmeta. Učenec vidi predmet, če je
 njegov razred pri predmetu ALI pri kakem kvizu/modulu v njem (Nino ima en predmet »Kvizko« za vse razrede).
