@@ -373,6 +373,8 @@
     .modul:not(.odprt) .modul-g .chev { transform: rotate(-90deg); }
     .modul:not(.odprt) > .modul-v { display: none; }
     .modul-v { padding: 4px 4px 6px 14px; }
+    .modul-v .naslov-v { padding: 12px 2px 2px 6px; }
+    .modul-v .naslov-v h3 { font-size: 1.05rem; }
     .modul-v .prazno { color: var(--muted); font-weight: 700; font-size: .9rem; padding: 10px 12px; border: 2px dashed var(--line-2); border-radius: 14px; }
     .v-modul { flex-shrink: 0; max-width: 150px; font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); }
     @media (max-width: 860px) { .v-modul { max-width: 46px; padding: 6px 4px; } .item.ucit .tag.hid { display: none; } }
@@ -1521,15 +1523,26 @@ function drevoPredmeta(p, seznam) {
       const k = 'modul:' + e.m;
       if (!poKljucu.has(k) || porabljeno.has(k)) continue;
       porabljeno.add(k);
-      drevo.push({ tip: 'modul', n: poKljucu.get(k), v: (e.v || []).map(vzemi).filter(Boolean) });
+      /* V modulu so gradiva in naslovi (podnaslovi, npr. »Naravoslovje« v modulu »6. razred«). */
+      const x = (e.v || []).map(y => {
+        if (typeof y === 'string' && y.startsWith('naslov:')) {
+          if (!poKljucu.has(y) || porabljeno.has(y)) return null;
+          porabljeno.add(y); return { tip: 'naslov', n: poKljucu.get(y) };
+        }
+        const g = vzemi(y); return g ? { tip: 'g', g } : null;
+      }).filter(Boolean);
+      drevo.push({ tip: 'modul', n: poKljucu.get(k), x, v: x.filter(y => y.tip === 'g').map(y => y.g) });
     }
   }
   const noviRazd = razd.filter(n => !porabljeno.has(vrstaRazd(n) + ':' + n.id))
-    .map(n => vrstaRazd(n) === 'modul' ? { tip: 'modul', n, v: [] } : { tip: 'naslov', n });
+    .map(n => vrstaRazd(n) === 'modul' ? { tip: 'modul', n, x: [], v: [] } : { tip: 'naslov', n });
   const novaGradiva = [...gradiva.keys()].filter(k => !porabljeno.has(k)).map(k => ({ tip: 'g', g: gradiva.get(k) }));
   return [...noviRazd, ...novaGradiva, ...drevo];
 }
-const redIzDrevesa = drevo => drevo.map(e => e.tip === 'g' ? kljuc(e.g) : e.tip === 'naslov' ? 'naslov:' + e.n.id : { m: e.n.id, v: e.v.map(g => kljuc(g)) });
+const kljucEl = e => e.tip === 'g' ? kljuc(e.g) : 'naslov:' + e.n.id;
+const redIzDrevesa = drevo => drevo.map(e => e.tip === 'modul' ? { m: e.n.id, v: e.x.map(kljucEl) } : kljucEl(e));
+/* Učenec ne vidi naslova, pod katerim do naslednjega naslova ni ničesar. */
+const brezPraznihNaslovov = s => s.filter((e, i) => e.tip !== 'naslov' || (s[i + 1] && s[i + 1].tip !== 'naslov'));
 const gradivaVRedu = drevo => drevo.flatMap(e => e.tip === 'g' ? [e.g] : e.tip === 'modul' ? e.v : []);
 const modulOdprt = id => preberi('sola_modul_odprt:' + id) === '1';
 
@@ -1544,8 +1557,8 @@ function htmlRazporeda(p, seznam) {
   let drevo = drevoPredmeta(p, seznam);
   if (!ucitelj) {
     /* Učenec ne vidi praznega modula in ne naslova, pod katerim do naslednjega naslova ni ničesar. */
-    drevo = drevo.filter(e => e.tip !== 'modul' || e.v.length);
-    drevo = drevo.filter((e, i) => e.tip !== 'naslov' || (drevo[i + 1] && drevo[i + 1].tip !== 'naslov'));
+    drevo = drevo.filter(e => e.tip !== 'modul' || e.v.length).map(e => e.tip === 'modul' ? { ...e, x: brezPraznihNaslovov(e.x) } : e);
+    drevo = brezPraznihNaslovov(drevo);
   }
   const moduli = drevo.filter(e => e.tip === 'modul');
   const n = drevo.length;
@@ -1553,14 +1566,15 @@ function htmlRazporeda(p, seznam) {
       <option value="">📁 brez modula</option>${moduli.map(m => `<option value="${esc(m.n.id)}"${m === v ? ' selected' : ''}>📁 ${esc(m.n.besedilo)}</option>`).join('')}</select>` : '';
   const kontrole = (g, v) => ucitelj ? `<span class="premik"><span class="rocaj" title="Primi in povleci">⋮⋮</span></span>${g ? vModul(g, v) : ''}` : '';
   const akcije = n => ucitelj ? `<span class="nasl-akc">${p.tp && vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : p.razredi) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
+  const naslovV = (n, v) => `<li class="naslov-v"${ucitelj ? ` data-k="naslov:${esc(n.id)}"` : ''}>${kontrole(true, v)}<h3>${esc(n.besedilo)}</h3>${akcije(n)}</li>`;
   const vrstice = drevo.map((e, i) => {
     if (e.tip === 'g') return vrsticaGradiva(p, e.g, kontrole(e.g, null));
-    if (e.tip === 'naslov') return `<li class="naslov-v"${ucitelj ? ` data-k="naslov:${esc(e.n.id)}"` : ''}>${kontrole()}<h3>${esc(e.n.besedilo)}</h3>${akcije(e.n)}</li>`;
+    if (e.tip === 'naslov') return naslovV(e.n, null);
     const odprt = modulOdprt(e.n.id), vidnih = e.v.filter(g => !skrito(g)).length;
     return `<li class="modul${odprt ? ' odprt' : ''}" data-m="${esc(e.n.id)}">
       <div class="modul-h">${kontrole()}<button class="modul-g" type="button" aria-expanded="${odprt}">
         <span class="modul-i" aria-hidden="true">📁</span><b>${esc(e.n.besedilo)}</b><span class="count">${ucitelj ? e.v.length : vidnih}</span><span class="chev">${SVG.chev}</span></button>${akcije(e.n)}</div>
-      <ul class="items modul-v">${e.v.map(g => vrsticaGradiva(p, g, kontrole(g, e))).join('')}${ucitelj && !e.v.length ? '<li class="prazno">Prazen modul. Gradivo povleci sem (ali na ime modula) ali ga izberi z 📁.</li>' : ''}</ul>
+      <ul class="items modul-v">${e.x.map(y => y.tip === 'g' ? vrsticaGradiva(p, y.g, kontrole(y.g, e)) : naslovV(y.n, e)).join('')}${ucitelj && !e.x.length ? '<li class="prazno">Prazen modul. Gradivo ali naslov povleci sem (ali na ime modula) ali ga izberi z 📁.</li>' : ''}</ul>
     </li>`;
   }).join('');
   const imaRazd = drevo.some(e => e.tip !== 'g');
@@ -1589,19 +1603,19 @@ function urejanjeRazporeda(p) {
     const s = e.target.closest('.v-modul');
     if (!s) return;
     const k = s.closest('li[data-k]').dataset.k, d = drevo();
-    let g = null, iz = -1;
+    let el = null, izModula = null;
     d.forEach((x, i) => {
-      if (x.tip === 'g' && kljuc(x.g) === k) { g = x.g; iz = i; }
-      if (x.tip === 'modul') { const j = x.v.findIndex(y => kljuc(y) === k); if (j >= 0) { g = x.v[j]; x.v.splice(j, 1); iz = i; } }
+      if (x.tip !== 'modul' && kljucEl(x) === k) el = x;
+      if (x.tip === 'modul') { const j = x.x.findIndex(y => kljucEl(y) === k); if (j >= 0) { el = x.x[j]; x.x.splice(j, 1); izModula = x; } }
     });
-    if (!g) return;
-    if (d[iz].tip === 'g') d.splice(iz, 1);
+    if (!el) return;
+    if (!izModula) d.splice(d.indexOf(el), 1);
     if (s.value) {
       const m = d.find(x => x.tip === 'modul' && x.n.id === s.value);
-      m.v.push(g); shrani('sola_modul_odprt:' + m.n.id, '1');
+      m.x.push(el); shrani('sola_modul_odprt:' + m.n.id, '1');
     } else {
-      const mi = d.findIndex(x => x.tip === 'modul' && x === d[iz]);
-      d.splice(mi >= 0 ? mi + 1 : 0, 0, { tip: 'g', g });
+      const mi = izModula ? d.indexOf(izModula) : -1;
+      d.splice(mi >= 0 ? mi + 1 : 0, 0, el);
     }
     shraniRazpored(p, redIzDrevesa(d));
   });
@@ -1624,7 +1638,8 @@ function urejanjeRazporeda(p) {
       const id = b.dataset.razdIzbrisi, n = NASLOVI.find(x => x.id === id), modul = vrstaRazd(n) === 'modul';
       if (!confirm(modul ? `Izbrišem modul »${n.besedilo}«? Gradiva iz njega ostanejo na seznamu.` : `Izbrišem naslov »${n.besedilo}«? Gradiva pod njim ostanejo.`)) return;
       const d = drevo(), i = d.findIndex(x => x.tip !== 'g' && x.n.id === id);
-      if (i >= 0) d.splice(i, 1, ...(modul ? d[i].v.map(g => ({ tip: 'g', g })) : []));
+      if (i >= 0) d.splice(i, 1, ...(modul ? d[i].x : []));
+      d.forEach(m => { if (m.tip === 'modul') m.x = m.x.filter(y => !(y.tip === 'naslov' && y.n.id === id)); });
       const r = await rpc('sola_naslov_izbrisi', { p_seja: ucitelj.seja, p_id: id });
       if (r !== true) return alert('Ni uspelo. Se moraš znova prijaviti?');
       NASLOVI = NASLOVI.filter(x => x.id !== id);
@@ -1634,7 +1649,7 @@ function urejanjeRazporeda(p) {
 
   /* Vlečenje: primi katerokoli vrstico (gradivo, naslov, modul) in jo povleci. Z miško takoj,
      na telefonu po kratkem pritisku (sicer se stran premika). Gradivo spustiš med vrstice,
-     v odprt modul ali na ime modula (gre na konec modula); naslov in modul samo zunaj modulov. */
+     v odprt modul ali na ime modula (gre na konec modula); tja gre tudi naslov (podnaslov v modulu), modul samo zunaj modulov. */
   ul.classList.add('ured');
   const izDom = () => [...ul.children].filter(li => li.dataset.k || li.dataset.m).map(li => li.dataset.m
     ? { m: li.dataset.m, v: [...li.querySelector('.modul-v').children].filter(x => x.dataset.k).map(x => x.dataset.k) }
@@ -1655,7 +1670,7 @@ function urejanjeRazporeda(p) {
   const postavi = (x, y) => {
     const el = document.elementFromPoint(x, y);
     if (!el || !ul.contains(el) || vl.mesto.contains(el)) return;
-    const gradivo = !!vl.li.dataset.k && !vl.li.classList.contains('naslov-v');
+    const gradivo = !!vl.li.dataset.k;   // gradivo ali naslov (tudi v modul); modul samo zunaj modulov
     let cilj = el.closest('li[data-k], li.modul, li.prazno');
     if (!cilj || cilj === vl.li) return;
     ul.querySelectorAll('.modul.cilj').forEach(m => m.classList.remove('cilj'));
