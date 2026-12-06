@@ -105,7 +105,8 @@ ki potuje z njo, premiki so animirani (`animirajVrsto`). Nino: otroci s samimi p
 Preimenuj in izbriši (od 6. 12. 2026): na seznamu predmeta ima vsak kviz gumba ✎ (spremeni naslov in vrstico »Naslov:« v `vir`; id,
 oddaje in slike ostanejo) in 🗑 (dokončno, z oddajami in slikami; za umik raje Skrij). Baza: `supabase_kvizi_preimenuj_izbrisi.sql`.
 Podnaslovi v modulu (od 6. 12. 2026): na dnu vsakega modula je gumb ＋ Naslov (npr. modul »6. razred« → »Naravoslovje«, »Matematika«);
-naslov se premika z 📁 ali vlečenjem. V predmetih učiteljev zgoraj ni več gumba ＋ Naslov (Nino), drugje ostane.
+naslov se premika z 📁 ali vlečenjem. Naslov v modulu je zložljiv (harmonika, `sola_naslov_odprt:<id>` v brskalniku, privzeto zaprt;
+nov naslov in naslov, pod katerega povlečeš kviz, se odpre). V predmetih učiteljev zgoraj ni več gumba ＋ Naslov (Nino), drugje ostane.
 V razporedu je v `v` modula ključ `naslov:<id>`; baza brez sprememb.
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
 Kdo vidi kviz: razredi kviza → sicer razredi modula, v katerem je → sicer razredi predmeta. Učenec vidi predmet, če je

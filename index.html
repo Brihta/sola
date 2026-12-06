@@ -375,6 +375,15 @@
     .modul-v { padding: 4px 4px 6px 14px; }
     .modul-v .naslov-v { padding: 12px 2px 2px 6px; }
     .modul-v .naslov-v h3 { font-size: 1.05rem; }
+    .modul-v .pod-zaprt { display: none; }
+    .naslov-v.pod { padding: 6px 0 0; }
+    .naslov-v.pod h3::before { display: none; }
+    .pod-g { width: 100%; display: flex; align-items: center; gap: 10px; background: color-mix(in srgb, var(--c1) 10%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--c1) 30%, var(--line-2)); border-radius: 14px; padding: 10px 12px; font: inherit; font-weight: 900; color: var(--ink); cursor: pointer; text-align: left; }
+    .pod-g .pod-ime { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pod-g .count { background: var(--surface); border: 1.5px solid var(--line-2); border-radius: 999px; font-size: .8rem; font-weight: 800; padding: 1px 9px; color: var(--muted); }
+    .pod-g .chev { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line-2); display: flex; align-items: center; justify-content: center; transition: transform .2s; flex-shrink: 0; background: var(--surface); }
+    .pod-g .chev svg { width: 14px; height: 14px; }
+    .naslov-v.zaprt .pod-g .chev { transform: rotate(-90deg); }
     .modul-v .dodaj-v { list-style: none; padding: 6px 2px 2px 6px; }
     .modul-v .dodaj-v .vis { border-style: dashed; color: var(--muted); }
     .modul-v .prazno { color: var(--muted); font-weight: 700; font-size: .9rem; padding: 10px 12px; border: 2px dashed var(--line-2); border-radius: 14px; }
@@ -1547,6 +1556,7 @@ const redIzDrevesa = drevo => drevo.map(e => e.tip === 'modul' ? { m: e.n.id, v:
 const brezPraznihNaslovov = s => s.filter((e, i) => e.tip !== 'naslov' || (s[i + 1] && s[i + 1].tip !== 'naslov'));
 const gradivaVRedu = drevo => drevo.flatMap(e => e.tip === 'g' ? [e.g] : e.tip === 'modul' ? e.v : []);
 const modulOdprt = id => preberi('sola_modul_odprt:' + id) === '1';
+const naslovOdprt = id => preberi('sola_naslov_odprt:' + id) === '1';
 
 async function shraniRazpored(p, red) {
   RAZPORED[p.id] = red;
@@ -1569,6 +1579,17 @@ function htmlRazporeda(p, seznam) {
   const kontrole = (g, v) => ucitelj ? `<span class="premik"><span class="rocaj" title="Primi in povleci">⋮⋮</span></span>${g ? vModul(g, v) : ''}` : '';
   const akcije = n => ucitelj ? `<span class="nasl-akc">${p.tp && vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : p.razredi) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
   const naslovV = (n, v) => `<li class="naslov-v"${ucitelj ? ` data-k="naslov:${esc(n.id)}"` : ''}>${kontrole(true, v)}<h3>${esc(n.besedilo)}</h3>${akcije(n)}</li>`;
+  /* Naslov v modulu je zložljiv (kot harmonika): skrije oz. pokaže vse do naslednjega naslova. Privzeto zaprt. */
+  const vsebinaModula = e => {
+    let zaprt = false;
+    return e.x.map((y, j) => {
+      if (y.tip === 'g') return vrsticaGradiva(p, y.g, kontrole(y.g, e)).replace('<li class="item', `<li class="item${zaprt ? ' pod-zaprt' : ''}`);
+      zaprt = !naslovOdprt(y.n.id);
+      let st = 0;
+      for (let i = j + 1; i < e.x.length && e.x[i].tip === 'g'; i++) st++;
+      return `<li class="naslov-v pod${zaprt ? ' zaprt' : ''}" data-pod="${esc(y.n.id)}"${ucitelj ? ` data-k="naslov:${esc(y.n.id)}"` : ''}>${kontrole(true, e)}<h3><button class="pod-g" type="button" aria-expanded="${!zaprt}"><span class="pod-ime">${esc(y.n.besedilo)}</span><span class="count">${st}</span><span class="chev">${SVG.chev}</span></button></h3>${akcije(y.n)}</li>`;
+    }).join('');
+  };
   const vrstice = drevo.map((e, i) => {
     if (e.tip === 'g') return vrsticaGradiva(p, e.g, kontrole(e.g, null));
     if (e.tip === 'naslov') return naslovV(e.n, null);
@@ -1576,7 +1597,7 @@ function htmlRazporeda(p, seznam) {
     return `<li class="modul${odprt ? ' odprt' : ''}" data-m="${esc(e.n.id)}">
       <div class="modul-h">${kontrole()}<button class="modul-g" type="button" aria-expanded="${odprt}">
         <span class="modul-i" aria-hidden="true">📁</span><b>${esc(e.n.besedilo)}</b><span class="count">${ucitelj ? e.v.length : vidnih}</span><span class="chev">${SVG.chev}</span></button>${akcije(e.n)}</div>
-      <ul class="items modul-v">${e.x.map(y => y.tip === 'g' ? vrsticaGradiva(p, y.g, kontrole(y.g, e)) : naslovV(y.n, e)).join('')}${ucitelj && !e.x.length ? '<li class="prazno">Prazen modul. Gradivo ali naslov povleci sem (ali na ime modula) ali ga izberi z 📁.</li>' : ''}${ucitelj ? `<li class="dodaj-v"><button class="vis" type="button" data-naslov-v-modul="${esc(e.n.id)}" title="Dodaj naslov (npr. predmet) na konec tega modula">＋ Naslov</button></li>` : ''}</ul>
+      <ul class="items modul-v">${vsebinaModula(e)}${ucitelj && !e.x.length ? '<li class="prazno">Prazen modul. Gradivo ali naslov povleci sem (ali na ime modula) ali ga izberi z 📁.</li>' : ''}${ucitelj ? `<li class="dodaj-v"><button class="vis" type="button" data-naslov-v-modul="${esc(e.n.id)}" title="Dodaj naslov (npr. predmet) na konec tega modula">＋ Naslov</button></li>` : ''}</ul>
     </li>`;
   }).join('');
   const imaRazd = drevo.some(e => e.tip !== 'g');
@@ -1635,6 +1656,7 @@ function urejanjeRazporeda(p) {
       const id = await rpc('sola_razdelek_dodaj', { p_seja: ucitelj.seja, p_predmet: p.id, p_besedilo: t, p_vrsta: 'naslov' });
       if (typeof id !== 'string') { b.disabled = false; alert(id === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni bilo mogoče dodati. Se moraš znova prijaviti?'); return; }
       NASLOVI.push({ id, predmet: p.id, besedilo: t, vrsta: 'naslov' });
+      shrani('sola_naslov_odprt:' + id, '1');
       const d = drevo(), mod = d.find(x => x.tip === 'modul' && x.n.id === mid);
       d.forEach(x => { if (x.tip === 'modul') x.x = x.x.filter(y => !(y.tip === 'naslov' && y.n.id === id)); });
       const i = d.findIndex(x => x.tip === 'naslov' && x.n.id === id); if (i >= 0) d.splice(i, 1);
@@ -1713,6 +1735,8 @@ function urejanjeRazporeda(p) {
     if (!d.zacel) return;
     zadnjiVlek = Date.now();
     d.mesto.replaceWith(d.li);
+    for (let n = d.li.previousElementSibling; n; n = n.previousElementSibling)
+      if (n.dataset.pod) { if (n.classList.contains('zaprt')) shrani('sola_naslov_odprt:' + n.dataset.pod, '1'); break; }
     d.li.classList.remove('lebdi'); d.li.removeAttribute('style');
     document.body.classList.remove('vlecenje');
     ul.querySelectorAll('.modul.cilj').forEach(m => m.classList.remove('cilj'));
@@ -1777,6 +1801,12 @@ function stranPredmet(p) {
   okvirPredmeta(p, 'domov', vsebina, null);
   if (ucitelj) urejanjeRazporeda(p);
   else { const b = document.getElementById('dodaj-naslov'); if (b) b.remove(); }
+  $main.querySelectorAll('.pod-g').forEach(b => b.addEventListener('click', () => {
+    const li = b.closest('.naslov-v'), odpri = li.classList.contains('zaprt');
+    li.classList.toggle('zaprt', !odpri); b.setAttribute('aria-expanded', odpri);
+    shrani('sola_naslov_odprt:' + li.dataset.pod, odpri ? '1' : '0');
+    for (let n = li.nextElementSibling; n && !n.dataset.pod && !n.classList.contains('dodaj-v'); n = n.nextElementSibling) n.classList.toggle('pod-zaprt', !odpri);
+  }));
   $main.querySelectorAll('.modul-g').forEach(b => b.addEventListener('click', () => {
     const m = b.closest('.modul'), odprt = !m.classList.contains('odprt');
     m.classList.toggle('odprt', odprt); b.setAttribute('aria-expanded', odprt);
