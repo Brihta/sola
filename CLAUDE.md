@@ -81,6 +81,11 @@ pojem B = razlaga B
 - Učenec ima en poskus in po oddaji vidi samo svoje točke. Pod 50 % se oddaja
   ne shrani: dobi »Poskusi znova« in reši ponovno.
 
+## Kvizko za učenje (vprašanja za test → kvizi za vadbo)
+
+Ko Nino reče »Kvizko za učenje« ali pošlje seznam vprašanj za preverjanje/test, ki naj postane kviz za vadbo:
+sledi `orodja/kvizko-ucenje/PROTOKOL.md` (pregled, načrt, Excel, objava, sporočilo učencu). Najprej pregled, nič ne izdelaj pred potrditvijo.
+
 ## Predmeti učiteljev in kvizi iz Excela (od 26. 11. 2026)
 
 Vsak učitelj si na strani (prijavljen) naredi predmete (kvadratki »Moji predmeti s kvizi«), jih dodeli
