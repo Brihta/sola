@@ -375,6 +375,8 @@
     .modul-v { padding: 4px 4px 6px 14px; }
     .modul-v .naslov-v { padding: 12px 2px 2px 6px; }
     .modul-v .naslov-v h3 { font-size: 1.05rem; }
+    .modul-v .dodaj-v { list-style: none; padding: 6px 2px 2px 6px; }
+    .modul-v .dodaj-v .vis { border-style: dashed; color: var(--muted); }
     .modul-v .prazno { color: var(--muted); font-weight: 700; font-size: .9rem; padding: 10px 12px; border: 2px dashed var(--line-2); border-radius: 14px; }
     .v-modul { flex-shrink: 0; max-width: 150px; font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); }
     @media (max-width: 860px) { .v-modul { max-width: 46px; padding: 6px 4px; } .item.ucit .tag.hid { display: none; } }
@@ -1488,7 +1490,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
   const pas = ['gradivo', 'kviz', 'urejevalnik'].includes(zavihek) ? '' : `<section class="banner" style="${barve(p)}">
       <div class="banner-top"><span class="emoji" aria-hidden="true">${p.emoji}</span>
         <div><h1>${esc(p.ime)}</h1><p>${esc(p.opis || p.koda)}</p></div>
-        ${ucitelj ? `<div class="banner-akcije">${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/excel">📊 Kviz iz Excela</a>` : `<a class="btn banner-btn" href="#/p/${p.id}/nalozi">⬆ Naloži</a><a class="btn banner-btn" href="#/p/${p.id}/nov-kviz">＋ Nov kviz</a>`}${zavihek === 'domov' ? `<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button><button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ Predmet</a>` : ''}</div>` : ''}</div>
+        ${ucitelj ? `<div class="banner-akcije">${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/excel">📊 Kviz iz Excela</a>` : `<a class="btn banner-btn" href="#/p/${p.id}/nalozi">⬆ Naloži</a><a class="btn banner-btn" href="#/p/${p.id}/nov-kviz">＋ Nov kviz</a>`}${zavihek === 'domov' ? `${p.tp ? '' : '<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button>'}<button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ Predmet</a>` : ''}</div>` : ''}</div>
       ${s ? `<div class="banner-sw">${s.otroci.filter(o => o !== p).map(o => `<a href="${hrefPredmeta(o)}">${o.emoji} ${esc(o.kratko || o.ime)}</a>`).join('')}</div>` : ''}
       <nav class="tabs" aria-label="Zavihki">
         <a href="#/p/${p.id}" class="${zavihek === 'domov' ? 'active' : ''}">Domov</a>
@@ -1574,7 +1576,7 @@ function htmlRazporeda(p, seznam) {
     return `<li class="modul${odprt ? ' odprt' : ''}" data-m="${esc(e.n.id)}">
       <div class="modul-h">${kontrole()}<button class="modul-g" type="button" aria-expanded="${odprt}">
         <span class="modul-i" aria-hidden="true">📁</span><b>${esc(e.n.besedilo)}</b><span class="count">${ucitelj ? e.v.length : vidnih}</span><span class="chev">${SVG.chev}</span></button>${akcije(e.n)}</div>
-      <ul class="items modul-v">${e.x.map(y => y.tip === 'g' ? vrsticaGradiva(p, y.g, kontrole(y.g, e)) : naslovV(y.n, e)).join('')}${ucitelj && !e.x.length ? '<li class="prazno">Prazen modul. Gradivo ali naslov povleci sem (ali na ime modula) ali ga izberi z 📁.</li>' : ''}</ul>
+      <ul class="items modul-v">${e.x.map(y => y.tip === 'g' ? vrsticaGradiva(p, y.g, kontrole(y.g, e)) : naslovV(y.n, e)).join('')}${ucitelj && !e.x.length ? '<li class="prazno">Prazen modul. Gradivo ali naslov povleci sem (ali na ime modula) ali ga izberi z 📁.</li>' : ''}${ucitelj ? `<li class="dodaj-v"><button class="vis" type="button" data-naslov-v-modul="${esc(e.n.id)}" title="Dodaj naslov (npr. predmet) na konec tega modula">＋ Naslov</button></li>` : ''}</ul>
     </li>`;
   }).join('');
   const imaRazd = drevo.some(e => e.tip !== 'g');
@@ -1625,6 +1627,21 @@ function urejanjeRazporeda(p) {
     if (zlozi) return;   // zlaganje ureja stranPredmet (za vse)
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.dataset.naslovVModul) {
+      const mid = b.dataset.naslovVModul, m = NASLOVI.find(x => x.id === mid);
+      const t = (prompt(`Naslov v modulu »${m ? m.besedilo : ''}« (npr. »Naravoslovje«):`) || '').trim().slice(0, 120);
+      if (!t) return;
+      b.disabled = true;
+      const id = await rpc('sola_razdelek_dodaj', { p_seja: ucitelj.seja, p_predmet: p.id, p_besedilo: t, p_vrsta: 'naslov' });
+      if (typeof id !== 'string') { b.disabled = false; alert(id === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni bilo mogoče dodati. Se moraš znova prijaviti?'); return; }
+      NASLOVI.push({ id, predmet: p.id, besedilo: t, vrsta: 'naslov' });
+      const d = drevo(), mod = d.find(x => x.tip === 'modul' && x.n.id === mid);
+      d.forEach(x => { if (x.tip === 'modul') x.x = x.x.filter(y => !(y.tip === 'naslov' && y.n.id === id)); });
+      const i = d.findIndex(x => x.tip === 'naslov' && x.n.id === id); if (i >= 0) d.splice(i, 1);
+      if (mod) mod.x.push({ tip: 'naslov', n: NASLOVI.at(-1) }); else d.unshift({ tip: 'naslov', n: NASLOVI.at(-1) });
+      await shraniRazpored(p, redIzDrevesa(d));
+      return;
+    }
     if (b.dataset.razdUredi) {
       const n = NASLOVI.find(x => x.id === b.dataset.razdUredi);
       const t = (prompt(vrstaRazd(n) === 'modul' ? 'Novo ime modula:' : 'Nov naslov:', n.besedilo) || '').trim().slice(0, 120);
@@ -1671,7 +1688,7 @@ function urejanjeRazporeda(p) {
     const el = document.elementFromPoint(x, y);
     if (!el || !ul.contains(el) || vl.mesto.contains(el)) return;
     const gradivo = !!vl.li.dataset.k;   // gradivo ali naslov (tudi v modul); modul samo zunaj modulov
-    let cilj = el.closest('li[data-k], li.modul, li.prazno');
+    let cilj = el.closest('li[data-k], li.modul, li.prazno, li.dodaj-v');
     if (!cilj || cilj === vl.li) return;
     ul.querySelectorAll('.modul.cilj').forEach(m => m.classList.remove('cilj'));
     if (!gradivo) {
@@ -1682,7 +1699,7 @@ function urejanjeRazporeda(p) {
       const v = cilj.querySelector('.modul-v');
       v.insertBefore(vl.mesto, v.querySelector('.prazno'));
       return;
-    } else if (cilj.classList.contains('prazno')) {
+    } else if (cilj.classList.contains('prazno') || cilj.classList.contains('dodaj-v')) {
       cilj.parentElement.insertBefore(vl.mesto, cilj);
       return;
     }
@@ -1705,7 +1722,7 @@ function urejanjeRazporeda(p) {
   };
   ul.addEventListener('pointerdown', e => {
     if (vl || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    if (e.target.closest('select, .vis, .nasl-akc, input, .prazno')) return;
+    if (e.target.closest('select, .vis, .nasl-akc, input, .prazno, .dodaj-v')) return;
     const li = e.target.closest('li[data-k], li[data-m]');
     if (!li || !ul.contains(li)) return;
     vl = { li, x: e.clientX, y: e.clientY, zacel: false, dotik: e.pointerType !== 'mouse' };
