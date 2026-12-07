@@ -144,8 +144,15 @@ Meni ✏️ Uredi (od 7. 12. 2026, Nino: gumbi so bodli v oči): vsa dejanja uč
 Kdo vidi, Nastavitve, Izvoz v Excel. Novih gumbov v pas ne dodajaj, dodaj postavko v meni.
 Kartica s čipi (npr. Programi in igre) se ob kliku odpre kot svoja stran `#/k/<id>` (`stranKartice`): vsaka povezava je velika
 kartica z ikono, imenom in neobveznim opisom (Nino, 7. 12. 2026); čipi na domači strani ostanejo bližnjice.
+Isti meni povsod (od 7. 12. 2026, Nino: »v katerokoli smer grem«): Računalništvo, Fleksi (in njihovi sklopi), Programi in igre in vsaka
+nova kartica s povezavami so strani kot predmet (`stranPredmet`; skupina zgoraj pokaže razrede/sklope, kartica povezave, nato ploščice,
+gradiva in moduli). Meni ✏️ Uredi: Dodaj gradivo, Nov modul, Nov naslov (vsak učitelj), Nova ploščica, Kdo vidi, Uredi kartico (skrbnik).
+Kartice brez lastne povezave so v `KARTICE` (id je predmet: `o-programi`, `k-…`); izjema je Moja besedila (svoja stran, url).
+Ploščica v vgrajeni strani je predmet učitelja s `stars` = id strani (`povezajPloscice`, `najdiVgrajeno`); naredi jo samo skrbnik,
+vidnost dobi ob nastanku (ne podeduje, ker je vgrajena vidnost v sola_domov). Vsi učitelji jo vidijo, ureja jo lastnik (`urejam`).
+Baza: `supabase_ploscice_povsod.sql` (po supabase_vidnost.sql).
 Povezave gredo skozi `varenUrl` (samo https, notranje poti, #/). Baza: `supabase_domov.sql` (po supabase_racuni_uciteljev.sql).
-Če spreminjaš ORODJA v kodi, ne menjaj njihovih `id` (`o:besedila`, `o:programi`): nanje so vezane nastavitve.
+Če spreminjaš ORODJA v kodi, ne menjaj njihovih `id` (`o-besedila`, `o-programi`; do 7. 12. 2026 z dvopičjem, `preimenujDomov` stare ključe prevede): nanje so vezane nastavitve.
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
 Kdo vidi kviz: razredi kviza → sicer razredi modula, v katerem je → sicer razredi predmeta. Učenec vidi predmet, če je
 njegov razred pri predmetu ALI pri kakem kvizu/modulu v njem (Nino ima en predmet »Kvizko« za vse razrede).
