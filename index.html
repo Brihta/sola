@@ -246,6 +246,8 @@
     .banner::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 1.4px, transparent 1.5px); background-size: 20px 20px; mask-image: linear-gradient(90deg, transparent 40%, #000); -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000); pointer-events: none; }
     .banner > * { position: relative; z-index: 1; }
     .banner-top { display: flex; align-items: center; gap: 18px; }
+    /* Meni ✏️ Uredi (v banner-top) mora biti nad ikonami kartic spodaj (.art .emoji ima z-index 1). */
+    .banner > .banner-top { z-index: 10; }
     .banner .emoji { font-size: 64px; line-height: 1; filter: drop-shadow(0 8px 12px rgba(0,0,0,.25)); }
     .banner h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
     .banner p { margin: 4px 0 0; font-weight: 700; opacity: .9; }
