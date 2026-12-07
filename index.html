@@ -364,6 +364,10 @@
     .items .naslov-v { display: flex; align-items: center; gap: 8px; padding: 16px 2px 2px; min-width: 0; }
     .items .naslov-v:first-child { padding-top: 0; }
     .naslov-v h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.2rem; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+    /* Velik naslov (»# « na začetku besedila): kot »Uporabne povezave« (Nino, 7. 12. 2026). */
+    .items .naslov-v.velik { padding-top: 30px; }
+    .items .naslov-v.velik:first-child { padding-top: 0; }
+    .naslov-v h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
     .naslov-v h3::before { content: ''; display: inline-block; width: 6px; height: 1em; border-radius: 3px; margin-right: 10px; vertical-align: -.12em;
                            background: linear-gradient(var(--c1), var(--c2)); }
     .premik { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
@@ -1938,7 +1942,8 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
         ${ucitelj && (!p.tp || p.urejam) ? `<div class="banner-akcije">${meniUrejanja([
           mi(`#/p/${p.id}/dodaj`, '＋', 'Dodaj gradivo', 'Datoteka, povezava, stran z besedilom ali kviz'),
           zavihek === 'domov' && mi('#dodaj-modul', '📁', 'Nov modul', 'Zložljiva skupina gradiv, npr. »Ulomki«'),
-          zavihek === 'domov' && !p.tp && mi('#dodaj-naslov', '🔤', 'Nov naslov', 'Napis med gradivi'),
+          zavihek === 'domov' && !p.tp && mi('#dodaj-naslov', '🔠', 'Nov naslov', 'Velik, kot »Uporabne povezave«'),
+          zavihek === 'domov' && !p.tp && mi('#dodaj-podnaslov', '🔤', 'Nov podnaslov', 'Manjši napis med gradivi'),
           (p.tp || SKRBNIK) && mi(`#/p/${p.id}/nova-ploscica`, '🧩', 'Nova ploščica', 'Podstran tukaj, npr. »Spelling«'),
           '—',
           (p.tp || SKRBNIK) && miVidnosti(p.id),
@@ -1966,6 +1971,9 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
    Gradiva, ki jih v razporedu še ni (na novo naložena), so na vrhu; brez razporeda so
    objavljena (najnovejša zgoraj), nato skrita (po vrsti, v kateri pridejo na vrsto). */
 const vrstaRazd = n => n.vrsta === 'modul' ? 'modul' : 'naslov';
+/* Velik naslov ima v bazi pred besedilom »# « (brez spremembe baze); na strani se »# « ne vidi. */
+const velikNaslov = n => n.vrsta !== 'modul' && /^#\s/.test(n.besedilo || '');
+const imeRazd = n => String(n.besedilo || '').replace(/^#\s+/, '');
 function drevoPredmeta(p, seznam) {
   const vidni = seznam.filter(g => !skrito(g)), skriti = seznam.filter(g => skrito(g)).reverse();
   const gradiva = new Map([...vidni, ...skriti].map(g => [kljuc(g), g]));
@@ -2025,10 +2033,10 @@ function htmlRazporeda(p, seznam) {
   /* Izbira mesta: modul, pri gradivu še naslov v modulu (npr. 6. razred › Naravoslovje). Vrednost »modul« ali »modul|naslov«. */
   const vModul = (g, v, nas) => moduli.length ? `<select class="v-modul" title="Premakni v modul ali pod naslov" aria-label="Modul in naslov">
       <option value="">📁 brez modula</option>${moduli.map(m => `<option value="${esc(m.n.id)}"${m === v && !nas ? ' selected' : ''}>📁 ${esc(m.n.besedilo)}</option>`
-        + (g === true ? '' : m.x.filter(y => y.tip === 'naslov').map(y => `<option value="${esc(m.n.id + '|' + y.n.id)}"${m === v && nas === y.n ? ' selected' : ''}>📁 ${esc(m.n.besedilo)} › ${esc(y.n.besedilo)}</option>`).join(''))).join('')}</select>` : '';
+        + (g === true ? '' : m.x.filter(y => y.tip === 'naslov').map(y => `<option value="${esc(m.n.id + '|' + y.n.id)}"${m === v && nas === y.n ? ' selected' : ''}>📁 ${esc(m.n.besedilo)} › ${esc(imeRazd(y.n))}</option>`).join(''))).join('')}</select>` : '';
   const kontrole = (g, v, nas) => ucitelj ? `<span class="premik"><span class="rocaj" title="Primi in povleci">⋮⋮</span></span>${g ? vModul(g, v, nas) : ''}` : '';
-  const akcije = n => ucitelj ? `<span class="nasl-akc">${vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : p.tp ? vidnostTP(p) : vidnostVgrajene(p)) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
-  const naslovV = (n, v) => `<li class="naslov-v"${ucitelj ? ` data-k="naslov:${esc(n.id)}"` : ''}>${kontrole(true, v)}<h3>${esc(n.besedilo)}</h3>${akcije(n)}</li>`;
+  const akcije = (n, vrh) => ucitelj ? `<span class="nasl-akc">${vrh ? `<button class="vis" type="button" data-razd-velikost="${esc(n.id)}" title="${velikNaslov(n) ? 'Spremeni v podnaslov' : 'Spremeni v velik naslov'}">${velikNaslov(n) ? 'A↓' : 'A↑'}</button>` : ''}${vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : p.tp ? vidnostTP(p) : vidnostVgrajene(p)) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
+  const naslovV = (n, v) => `<li class="naslov-v${velikNaslov(n) && !v ? ' velik' : ''}"${ucitelj ? ` data-k="naslov:${esc(n.id)}"` : ''}>${kontrole(true, v)}${velikNaslov(n) && !v ? `<h2>${esc(imeRazd(n))}</h2>` : `<h3>${esc(imeRazd(n))}</h3>`}${akcije(n, !v)}</li>`;
   /* Naslov v modulu je zložljiv (kot harmonika): skrije oz. pokaže vse do naslednjega naslova. Privzeto zaprt. */
   const vsebinaModula = e => {
     let zaprt = false, nas = null;
@@ -2037,7 +2045,7 @@ function htmlRazporeda(p, seznam) {
       zaprt = !naslovOdprt(y.n.id); nas = y.n;
       let st = 0;
       for (let i = j + 1; i < e.x.length && e.x[i].tip === 'g'; i++) st++;
-      return `<li class="naslov-v pod${zaprt ? ' zaprt' : ''}" data-pod="${esc(y.n.id)}"${ucitelj ? ` data-k="naslov:${esc(y.n.id)}"` : ''}>${kontrole(true, e)}<h3><button class="pod-g" type="button" aria-expanded="${!zaprt}"><span class="pod-ime">${esc(y.n.besedilo)}</span><span class="count">${st}</span><span class="chev">${SVG.chev}</span></button></h3>${akcije(y.n)}</li>`;
+      return `<li class="naslov-v pod${zaprt ? ' zaprt' : ''}" data-pod="${esc(y.n.id)}"${ucitelj ? ` data-k="naslov:${esc(y.n.id)}"` : ''}>${kontrole(true, e)}<h3><button class="pod-g" type="button" aria-expanded="${!zaprt}"><span class="pod-ime">${esc(imeRazd(y.n))}</span><span class="count">${st}</span><span class="chev">${SVG.chev}</span></button></h3>${akcije(y.n)}</li>`;
     }).join('');
   };
   const vrstice = drevo.map((e, i) => {
@@ -2059,16 +2067,18 @@ let odstraniVlecenje = () => {};
 function urejanjeRazporeda(p) {
   const ul = document.getElementById('razpored');
   const drevo = () => drevoPredmeta(p, gradivaZa(p.id));
-  const dodaj = vrsta => async () => {
-    const t = (prompt(vrsta === 'modul' ? 'Ime modula (npr. »Unit 1: Animals«):' : 'Naslov (npr. »Stories« ali »Poems«):') || '').trim().slice(0, 120);
+  const dodaj = (vrsta, velik) => async () => {
+    let t = (prompt(vrsta === 'modul' ? 'Ime modula (npr. »Unit 1: Animals«):' : velik ? 'Velik naslov (kot »Uporabne povezave«):' : 'Podnaslov (npr. »Stories« ali »Poems«):') || '').trim().replace(/^#\s*/, '').slice(0, 116);
     if (!t) return;
+    if (velik) t = '# ' + t;
     const id = await rpc('sola_razdelek_dodaj', { p_seja: ucitelj.seja, p_predmet: p.id, p_besedilo: t, p_vrsta: vrsta });
     if (typeof id !== 'string') { alert(id === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni bilo mogoče dodati. Se moraš znova prijaviti? (Ali pa v Supabase še ni zagnan zadnji supabase_razpored.sql.)'); return; }
     NASLOVI.push({ id, predmet: p.id, besedilo: t, vrsta });
     if (vrsta === 'modul') shrani('sola_modul_odprt:' + id, '1');
     await shraniRazpored(p, [vrsta === 'modul' ? { m: id, v: [] } : 'naslov:' + id, ...redIzDrevesa(drevo()).filter(x => x !== 'naslov:' + id && !(x && x.m === id))]);
   };
-  document.getElementById('dodaj-naslov')?.addEventListener('click', dodaj('naslov'));
+  document.getElementById('dodaj-naslov')?.addEventListener('click', dodaj('naslov', true));
+  document.getElementById('dodaj-podnaslov')?.addEventListener('click', dodaj('naslov'));
   document.getElementById('dodaj-modul')?.addEventListener('click', dodaj('modul'));
   if (!ul) return;
 
@@ -2126,9 +2136,14 @@ function urejanjeRazporeda(p) {
       await shraniRazpored(p, redIzDrevesa(d));
       return;
     }
-    if (b.dataset.razdUredi) {
-      const n = NASLOVI.find(x => x.id === b.dataset.razdUredi);
-      const t = (prompt(vrstaRazd(n) === 'modul' ? 'Novo ime modula:' : 'Nov naslov:', n.besedilo) || '').trim().slice(0, 120);
+    if (b.dataset.razdUredi || b.dataset.razdVelikost) {
+      const n = NASLOVI.find(x => x.id === (b.dataset.razdUredi || b.dataset.razdVelikost));
+      let t;
+      if (b.dataset.razdVelikost) t = velikNaslov(n) ? imeRazd(n) : '# ' + imeRazd(n);
+      else {
+        t = (prompt(vrstaRazd(n) === 'modul' ? 'Novo ime modula:' : 'Nov naslov:', imeRazd(n)) || '').trim().replace(/^#\s*/, '').slice(0, 116);
+        if (t && velikNaslov(n)) t = '# ' + t;
+      }
       if (!t || t === n.besedilo) return;
       const r = await rpc('sola_naslov_uredi', { p_seja: ucitelj.seja, p_id: n.id, p_besedilo: t });
       if (r !== true) return alert('Ni uspelo. Se moraš znova prijaviti?');
@@ -2137,7 +2152,7 @@ function urejanjeRazporeda(p) {
     }
     if (b.dataset.razdIzbrisi) {
       const id = b.dataset.razdIzbrisi, n = NASLOVI.find(x => x.id === id), modul = vrstaRazd(n) === 'modul';
-      if (!confirm(modul ? `Izbrišem modul »${n.besedilo}«? Gradiva iz njega ostanejo na seznamu.` : `Izbrišem naslov »${n.besedilo}«? Gradiva pod njim ostanejo.`)) return;
+      if (!confirm(modul ? `Izbrišem modul »${n.besedilo}«? Gradiva iz njega ostanejo na seznamu.` : `Izbrišem naslov »${imeRazd(n)}«? Gradiva pod njim ostanejo.`)) return;
       const d = drevo(), i = d.findIndex(x => x.tip !== 'g' && x.n.id === id);
       if (i >= 0) d.splice(i, 1, ...(modul ? d[i].x : []));
       d.forEach(m => { if (m.tip === 'modul') m.x = m.x.filter(y => !(y.tip === 'naslov' && y.n.id === id)); });
@@ -2264,7 +2279,7 @@ function stranPredmet(p) {
   okvirPredmeta(p, 'domov', vsebina, null);
   vleciKartice();
   if (ucitelj) urejanjeRazporeda(p);
-  else { const b = document.getElementById('dodaj-naslov'); if (b) b.remove(); }
+  else ['dodaj-naslov', 'dodaj-podnaslov'].forEach(id => document.getElementById(id)?.remove());
   $main.querySelectorAll('.pod-g').forEach(b => b.addEventListener('click', () => {
     const li = b.closest('.naslov-v'), odpri = li.classList.contains('zaprt');
     li.classList.toggle('zaprt', !odpri); b.setAttribute('aria-expanded', odpri);
