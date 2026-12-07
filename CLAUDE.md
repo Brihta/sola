@@ -108,6 +108,13 @@ Podnaslovi v modulu (od 6. 12. 2026): na dnu vsakega modula je gumb ＋ Naslov (
 naslov se premika z 📁 ali vlečenjem. Naslov v modulu je zložljiv (harmonika, `sola_naslov_odprt:<id>` v brskalniku, privzeto zaprt;
 nov naslov in naslov, pod katerega povlečeš kviz, se odpre). V predmetih učiteljev zgoraj ni več gumba ＋ Naslov (Nino), drugje ostane.
 V razporedu je v `v` modula ključ `naslov:<id>`; baza brez sprememb.
+Učiteljski računi in souredniki (od 7. 12. 2026): učitelj si račun naredi kar v Šoli (👤 › Prijava za učitelje › ✨ Nov učiteljski račun,
+`register_teacher` iz Brihta-MAT, potrebna je šolska koda), Nino ga potrdi v Računih učencev (pasica »čaka na potrditev«, filter 👨‍🏫 Učitelji).
+Lastnik predmeta na ⚙ Predmet › 👩‍🏫 Souredniki doda učitelja z e-naslovom: ta vidi predmet med svojimi in ureja kvize, module in naslove;
+briše predmet in ureja sourednike samo lastnik. Baza: `supabase_predmeti_souredniki.sql` (po `supabase_predmeti_uciteljev.sql`).
+Izvoz v Excel (od 7. 12. 2026): gumb 📥 Izvoz v Excel na predmetu učitelja (celoten predmet, modul ali naslov) → ena datoteka, list Kazalo
+in en list na kviz v obliki predloge (pravilni zeleni, oznaka kviza v C3). Popravljeno datoteko naložiš z 📊 Kviz iz Excela: vsak list popravi
+svoj kviz po oznaki (rezultati in slike ostanejo, skrit ostane skrit, popravljeni ostanejo na svojem mestu; v izbrani modul gredo samo novi).
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
 Kdo vidi kviz: razredi kviza → sicer razredi modula, v katerem je → sicer razredi predmeta. Učenec vidi predmet, če je
 njegov razred pri predmetu ALI pri kakem kvizu/modulu v njem (Nino ima en predmet »Kvizko« za vse razrede).

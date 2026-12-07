@@ -42,9 +42,9 @@
        Safari na iPadih obdrži svoje emojije. */
     @font-face {
       font-family: 'Brihta Emoji';
-      src: url('pisave/brihta-emoji.woff2?v=2d757eb9') format('woff2') tech(color-COLRv1);
+      src: url('pisave/brihta-emoji.woff2?v=0f910844') format('woff2') tech(color-COLRv1);
       font-display: swap;
-      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+26A0-26A1, U+26BD, U+26D1, U+26D4, U+2705, U+270A, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F330-1F331, U+1F333, U+1F355, U+1F36F, U+1F384, U+1F389, U+1F399, U+1F3A8, U+1F3AE-1F3AF, U+1F3B2, U+1F3B5, U+1F3C1, U+1F3C6, U+1F3EB, U+1F409-1F40A, U+1F40C, U+1F410, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F431, U+1F436, U+1F438, U+1F441, U+1F449, U+1F44B, U+1F44D, U+1F464-1F465, U+1F468, U+1F47E, U+1F4A1, U+1F4AA, U+1F4AC, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4-1F4C5, U+1F4CA-1F4CC, U+1F4D0, U+1F4D6, U+1F4DA, U+1F4F0, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F522, U+1F54A, U+1F590, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F6BD, U+1F914, U+1F916, U+1F91D, U+1F938, U+1F941, U+1F947-1F949, U+1F96C, U+1F981, U+1F984, U+1F989-1F98C, U+1F992, U+1F996, U+1F9A1, U+1F9AB, U+1F9B6-1F9B7, U+1F9D1-1F9D2, U+1F9E0, U+1F9E9-1F9EA, U+1F9F1, U+1FABF;
+      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+26A0-26A1, U+26BD, U+26D4, U+2705, U+270A, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F331, U+1F34E, U+1F355, U+1F384, U+1F389, U+1F3A8, U+1F3AC, U+1F3AE-1F3AF, U+1F3B2, U+1F3B5, U+1F3C1, U+1F3C3, U+1F3C6, U+1F3EB, U+1F408-1F40A, U+1F40C, U+1F410, U+1F412, U+1F414, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F431, U+1F436, U+1F438, U+1F441, U+1F449, U+1F44B, U+1F44D, U+1F464-1F465, U+1F468-1F469, U+1F47E, U+1F4A1, U+1F4AA, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4, U+1F4CA-1F4CC, U+1F4D0, U+1F4D6, U+1F4DA, U+1F4E5, U+1F4F0, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F522, U+1F54A, U+1F590, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F914, U+1F916, U+1F91D, U+1F927, U+1F938, U+1F941, U+1F944, U+1F947-1F949, U+1F963, U+1F96C, U+1F981, U+1F984, U+1F989-1F98C, U+1F992, U+1F996, U+1F9A1, U+1F9AB, U+1F9D1-1F9D2, U+1F9D9, U+1F9E0, U+1F9E9-1F9EA, U+1F9F1;
     }
     /* emoji-pisava:konec */
     html, body { margin: 0; overflow-x: clip; }
@@ -1499,7 +1499,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
   const pas = ['gradivo', 'kviz', 'urejevalnik'].includes(zavihek) ? '' : `<section class="banner" style="${barve(p)}">
       <div class="banner-top"><span class="emoji" aria-hidden="true">${p.emoji}</span>
         <div><h1>${esc(p.ime)}</h1><p>${esc(p.opis || p.koda)}</p></div>
-        ${ucitelj ? `<div class="banner-akcije">${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/excel">📊 Kviz iz Excela</a>` : `<a class="btn banner-btn" href="#/p/${p.id}/nalozi">⬆ Naloži</a><a class="btn banner-btn" href="#/p/${p.id}/nov-kviz">＋ Nov kviz</a>`}${zavihek === 'domov' ? `${p.tp ? '' : '<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button>'}<button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ Predmet</a>` : ''}</div>` : ''}</div>
+        ${ucitelj ? `<div class="banner-akcije">${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/excel">📊 Kviz iz Excela</a><button class="btn banner-btn" type="button" id="izvozi-xl">📥 Izvoz v Excel</button>` : `<a class="btn banner-btn" href="#/p/${p.id}/nalozi">⬆ Naloži</a><a class="btn banner-btn" href="#/p/${p.id}/nov-kviz">＋ Nov kviz</a>`}${zavihek === 'domov' ? `${p.tp ? '' : '<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button>'}<button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ Predmet</a>` : ''}</div>` : ''}</div>
       ${s ? `<div class="banner-sw">${s.otroci.filter(o => o !== p).map(o => `<a href="${hrefPredmeta(o)}">${o.emoji} ${esc(o.kratko || o.ime)}</a>`).join('')}</div>` : ''}
       <nav class="tabs" aria-label="Zavihki">
         <a href="#/p/${p.id}" class="${zavihek === 'domov' ? 'active' : ''}">Domov</a>
@@ -1509,6 +1509,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
   const ozko = zavihek === 'kviz' && !stranska;
   $main.innerHTML = `${pas}<div class="layout${stranska ? '' : ' solo'}${ozko ? ' ozko' : ''}" style="${barve(p)}">
     <div>${vsebina}</div>${stranska ? `<aside class="side">${stranska}</aside>` : ''}</div>`;
+  document.getElementById('izvozi-xl')?.addEventListener('click', () => izvoziExcel(p));
 }
 
 /* ─── Razpored strani predmeta (supabase_razpored.sql) ───────────────────────
@@ -2923,34 +2924,44 @@ async function razsiriZip(buf) {
     return new Response(new Blob([surovo]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
   };
 }
-/* Vrne { 'C1': 'Naslov', 'B6': 'Izbira', 'D10': 4, … } ali { brezLista: true }. */
+/* Vrne { listi: [{ ime, cel: { 'C1': 'Naslov', 'B6': 'Izbira', 'D10': 4, … } }] } ali { brezLista: true }.
+   Predloga: samo list »Kviz«. Izvoz (izvoziExcel): vsak list z »Naslov kviza« v A1 je en kviz. */
 async function beriExcel(buf) {
   const beri = await razsiriZip(buf);
   const xml = async ime => { const t = await beri(ime); return t == null ? null : new DOMParser().parseFromString(t, 'application/xml'); };
   const vsi = (d, tag) => d ? [...d.getElementsByTagNameNS('*', tag)] : [];
   const wb = await xml('xl/workbook.xml');
   if (!wb) throw new Error('ni Excel');
-  const list = vsi(wb, 'sheet').find(s => (s.getAttribute('name') || '').trim().toLowerCase() === 'kviz');
-  if (!list) return { brezLista: true };
-  const rid = list.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || list.getAttribute('r:id');
-  const rel = vsi(await xml('xl/_rels/workbook.xml.rels'), 'Relationship').find(r => r.getAttribute('Id') === rid);
-  if (!rel) throw new Error('ni lista');
-  const cilj = rel.getAttribute('Target');
-  const pot = cilj.startsWith('/') ? cilj.slice(1) : 'xl/' + cilj.replace(/^\.\//, '');
+  const listi = vsi(wb, 'sheet'), rels = vsi(await xml('xl/_rels/workbook.xml.rels'), 'Relationship');
   const nizi = vsi(await xml('xl/sharedStrings.xml'), 'si').map(si => vsi(si, 't').map(t => t.textContent).join(''));
-  const celice = {};
-  vsi(await xml(pot), 'c').forEach(c => {
-    const r = c.getAttribute('r'), t = c.getAttribute('t'), v = vsi(c, 'v')[0];
-    if (!r || !/^[A-I]\d+$/.test(r)) return;   // J in K sta formuli za pomoč
-    let x = null;
-    if (t === 's') x = v ? nizi[+v.textContent] : null;
-    else if (t === 'inlineStr') x = vsi(c, 't').map(e => e.textContent).join('');
-    else if (t === 'str' || t === 'e') x = v ? v.textContent : null;
-    else if (t === 'b') x = v && v.textContent === '1' ? 'TRUE' : 'FALSE';
-    else if (v) x = +v.textContent;
-    if (x != null && x !== '') celice[r] = x;
-  });
-  return celice;
+  const preberiList = async list => {
+    const rid = list.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || list.getAttribute('r:id');
+    const rel = rels.find(r => r.getAttribute('Id') === rid);
+    if (!rel) throw new Error('ni lista');
+    const cilj = rel.getAttribute('Target');
+    const pot = cilj.startsWith('/') ? cilj.slice(1) : 'xl/' + cilj.replace(/^\.\//, '');
+    const celice = {};
+    vsi(await xml(pot), 'c').forEach(c => {
+      const r = c.getAttribute('r'), t = c.getAttribute('t'), v = vsi(c, 'v')[0];
+      if (!r || !/^[A-I]\d+$/.test(r)) return;   // J in K sta formuli za pomoč
+      let x = null;
+      if (t === 's') x = v ? nizi[+v.textContent] : null;
+      else if (t === 'inlineStr') x = vsi(c, 't').map(e => e.textContent).join('');
+      else if (t === 'str' || t === 'e') x = v ? v.textContent : null;
+      else if (t === 'b') x = v && v.textContent === '1' ? 'TRUE' : 'FALSE';
+      else if (v) x = +v.textContent;
+      if (x != null && x !== '') celice[r] = x;
+    });
+    return { ime: (list.getAttribute('name') || '').trim(), cel: celice };
+  };
+  const kviz = listi.find(s => (s.getAttribute('name') || '').trim().toLowerCase() === 'kviz');
+  if (kviz) return { listi: [await preberiList(kviz)] };
+  const out = [];
+  for (const l of listi) {
+    const x = await preberiList(l);
+    if (String(x.cel.A1 || '').trim().toLowerCase() === 'naslov kviza') out.push(x);
+  }
+  return out.length ? { listi: out } : { brezLista: true };
 }
 const brezStresic = s => String(s ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const stevilka = n => String(+(+n).toPrecision(12)).replace('.', ',');
@@ -3033,6 +3044,187 @@ function kvizIzExcela(cel, seme) {
   return { naslov, opis, vprasanja: javno, kljuc, napake, vir: `Naslov: ${naslov}\n${opis ? `Opis: ${opis}\n` : ''}\n${vir.join('\n')}` };
 }
 
+/* ─── Izvoz kvizov v Excel (en list na kviz, oblika Brihtine predloge) ─────────
+   Učitelj (ali sourednik) dobi vse kvize predmeta, modula ali naslova v eni datoteki, jih popravi
+   in datoteko naloži nazaj (📊 Kviz iz Excela): vsak list posodobi svoj kviz (oznaka v C3). */
+const VRSTE_XL_IME = ['Izbira', 'Več pravilnih', 'Drži / Ne drži', 'Poveži', 'Razvrsti', 'Število', 'Kratek odgovor'];
+function vrsticaXL(q, x) {
+  if (x.t === 'izbira') {
+    if (q.m.length === 2 && q.m.includes('Drži') && q.m.includes('Ne drži')) return { v: 'Drži / Ne drži', o: [x.p[0]], z: [0] };
+    return { v: 'Izbira', o: [x.p[0], ...q.m.filter(o => o !== x.p[0])], z: [0] };
+  }
+  if (x.t === 'vec') { const o = q.m.map(o => x.p.includes(o) ? '*' + o : o); return { v: 'Več pravilnih', o, z: o.map((y, i) => y.startsWith('*') ? i : -1).filter(i => i >= 0) }; }
+  if (x.t === 'povezi') return { v: 'Poveži', o: x.p.map(([a, b]) => `${a} = ${b}`), z: [] };
+  if (x.t === 'vrstni') return { v: 'Razvrsti', o: x.p.slice(), z: [] };
+  return { v: 'Kratek odgovor', o: x.p.slice(), z: x.p.map((y, i) => i) };
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+/* Zip brez stiskanja (Excel ga odpre brez težav). */
+function narediZip(datoteke) {
+  const enc = new TextEncoder(), deli = [], centralni = [];
+  let odmik = 0;
+  for (const [ime, vsebina] of datoteke) {
+    const im = enc.encode(ime), pod = enc.encode(vsebina), crc = crc32(pod);
+    const glava = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, 0, 2], [12, 0x21, 2], [14, crc, 4], [18, pod.length, 4], [22, pod.length, 4], [26, im.length, 2], [28, 0, 2]]
+      .forEach(([o, v, n]) => n === 4 ? glava.setUint32(o, v, true) : glava.setUint16(o, v, true));
+    const c = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, 0, 2], [14, 0x21, 2], [16, crc, 4], [20, pod.length, 4], [24, pod.length, 4], [28, im.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, odmik, 4]]
+      .forEach(([o, v, n]) => n === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+    deli.push(new Uint8Array(glava.buffer), im, pod);
+    centralni.push(new Uint8Array(c.buffer), im);
+    odmik += 30 + im.length + pod.length;
+  }
+  const velC = centralni.reduce((a, b) => a + b.length, 0), konec = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, datoteke.length, 2], [10, datoteke.length, 2], [12, velC, 4], [16, odmik, 4], [20, 0, 2]]
+    .forEach(([o, v, n]) => n === 4 ? konec.setUint32(o, v, true) : konec.setUint16(o, v, true));
+  return new Blob([...deli, ...centralni, new Uint8Array(konec.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const xmlEsc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+/* listi: [{ ime, vrstice: [[{ v, s }|null, …], …], sirine: [..], zdruzi: ['A4:I4'], visine: {4: 60}, seznam: 'B6:B200' }] */
+function narediXlsx(listi) {
+  const STIL = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><i/><sz val="9"/><color rgb="FF555555"/><name val="Calibri"/></font></fonts>
+<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF6D28D9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF8D6"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC8F2CF"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1F1F1"/></patternFill></fill></fills>
+<borders count="2"><border/><border><left style="thin"><color rgb="FFD0D0D0"/></left><right style="thin"><color rgb="FFD0D0D0"/></right><top style="thin"><color rgb="FFD0D0D0"/></top><bottom style="thin"><color rgb="FFD0D0D0"/></bottom></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="8">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" xfId="0" fontId="2" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf fontId="0" numFmtId="0" xfId="0" fillId="3" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" xfId="0" fontId="1" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" xfId="0" fontId="3" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf borderId="0" fillId="0" numFmtId="0" xfId="0" fontId="4" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf borderId="0" fillId="0" numFmtId="0" xfId="0" fontId="1" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" xfId="0" fontId="4" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const stolpec = i => String.fromCharCode(65 + i);
+  const list = l => {
+    const vrst = l.vrstice.map((r, ri) => `<row r="${ri + 1}"${l.visine && l.visine[ri + 1] ? ` ht="${l.visine[ri + 1]}" customHeight="1"` : ''}>${r.map((c, ci) => {
+      if (!c) return '';
+      const ref = stolpec(ci) + (ri + 1), st = c.s ? ` s="${c.s}"` : '';
+      if (c.v === '' || c.v == null) return `<c r="${ref}"${st}/>`;
+      if (typeof c.v === 'number') return `<c r="${ref}"${st}><v>${c.v}</v></c>`;
+      return `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xmlEsc(c.v)}</t></is></c>`;
+    }).join('')}</row>`).join('');
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+${l.zamrzni ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${l.zamrzni}" topLeftCell="A${l.zamrzni + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` : ''}
+<cols>${l.sirine.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${vrst}</sheetData>
+${(l.zdruzi || []).length ? `<mergeCells count="${l.zdruzi.length}">${l.zdruzi.map(z => `<mergeCell ref="${z}"/>`).join('')}</mergeCells>` : ''}
+${l.seznam ? `<dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${l.seznam}"><formula1>&quot;${xmlEsc(VRSTE_XL_IME.join(','))}&quot;</formula1></dataValidation></dataValidations>` : ''}
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+  };
+  return narediZip([
+    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${listi.map((l, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${listi.map((l, i) => `<sheet name="${xmlEsc(l.ime)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${listi.map((l, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${listi.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', STIL],
+    ...listi.map((l, i) => [`xl/worksheets/sheet${i + 1}.xml`, list(l)]),
+  ]);
+}
+/* Kvizi predmeta po vrsti, s potjo (modul › naslov). */
+function kviziSPotjo(p) {
+  const out = [];
+  const obdelaj = (sez, modul) => { let naslov = null; sez.forEach(e => {
+    if (e.tip === 'naslov') naslov = e.n;
+    else if (e.tip === 'modul') { obdelaj(e.x, e.n); naslov = null; }
+    else if (e.tip === 'g' && e.g.vrsta === 'kviz') out.push({ g: e.g, modul, naslov });
+  }); };
+  obdelaj(drevoPredmeta(p, gradivaZa(p.id)), null);
+  return out;
+}
+async function izvoziExcel(p) {
+  if (!ucitelj) return;
+  const vsi = kviziSPotjo(p);
+  if (!vsi.length) return void alert('V tem predmetu še ni kvizov.');
+  const moznosti = [{ k: '', t: `Celoten predmet (${kvizov(vsi.length)})` }];
+  const dodaj = (k, t, n) => { if (n && !moznosti.some(m => m.k === k)) moznosti.push({ k, t: `${t} (${kvizov(n)})` }); };
+  vsi.forEach(x => {
+    if (x.modul) dodaj('m:' + x.modul.id, '📁 ' + x.modul.besedilo, vsi.filter(y => y.modul === x.modul).length);
+    if (x.naslov) dodaj('n:' + x.naslov.id, (x.modul ? '📁 ' + x.modul.besedilo + ' › ' : '') + x.naslov.besedilo, vsi.filter(y => y.naslov === x.naslov).length);
+  });
+  const o = document.createElement('div');
+  o.className = 'raz-okno';
+  o.innerHTML = `<div class="upl" role="dialog" aria-modal="true" aria-labelledby="ix-n">
+      <h2 id="ix-n">📥 Izvoz kvizov v Excel</h2>
+      <p class="note">Vsak kviz dobi svoj list z vsemi vprašanji in odgovori (pravilni so zeleni). Popravljeno datoteko naložiš nazaj z <b>📊 Kviz iz Excela</b>: popravijo se isti kvizi, rezultati in slike ostanejo.</p>
+      <div class="field"><label for="ix-obseg">Kaj izvozim?</label><select id="ix-obseg" class="sel">${moznosti.map(m => `<option value="${esc(m.k)}">${esc(m.t)}</option>`).join('')}</select></div>
+      <p class="msg" id="ix-msg"></p>
+      <div class="raz-gumbi"><button class="btn" type="button" id="ix-x">Prekliči</button><button class="btn btn-go" type="button" id="ix-ok">⬇ Prenesi Excel</button></div></div>`;
+  const zapri = () => o.remove();
+  o.addEventListener('click', e => { if (e.target === o) zapri(); });
+  o.querySelector('#ix-x').addEventListener('click', zapri);
+  document.body.appendChild(o);
+  const $sel = o.querySelector('#ix-obseg'), $msg = o.querySelector('#ix-msg'), $ok = o.querySelector('#ix-ok');
+  const zadnji = preberi('sola_izvoz:' + p.id);
+  if (moznosti.some(m => m.k === zadnji)) $sel.value = zadnji;
+  $sel.focus();
+  $ok.addEventListener('click', async () => {
+    const k = $sel.value, izbor = vsi.filter(x => !k || (k.startsWith('m:') ? x.modul && 'm:' + x.modul.id === k : x.naslov && 'n:' + x.naslov.id === k));
+    shrani('sola_izvoz:' + p.id, k);
+    $ok.disabled = true;
+    const listi = [], kazalo = [], imena = new Set(['Kazalo']);
+    for (const [i, x] of izbor.entries()) {
+      $msg.textContent = `Berem kviz ${i + 1} od ${izbor.length} …`;
+      const r = await rpc('sola_kviz_vir', { p_seja: ucitelj.seja, p_id: x.g.id });
+      const src = Array.isArray(r) && r[0];
+      const pot = [x.modul && x.modul.besedilo, x.naslov && x.naslov.besedilo].filter(Boolean).join(' › ');
+      if (!src || !src.vir) { kazalo.push([x.g.ime, pot, '', !src ? 'ni mogoče prebrati' : 'kviz nima besedila (ni izvožen)']); continue; }
+      const q = razcleniKviz(src.vir, x.g.id);
+      if (q.napake.length && !q.vprasanja.length) { kazalo.push([x.g.ime, pot, '', 'besedila ni mogoče prebrati']); continue; }
+      let ime = `${listi.length + 1} ${q.naslov || x.g.ime}`.replace(/[\[\]:*?\/\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 31).trim();
+      for (let n = 2; imena.has(ime.toLowerCase()); n++) ime = ime.slice(0, 28) + ' ' + n;
+      imena.add(ime.toLowerCase());
+      const c = (v, st) => ({ v, s: st });
+      const vrstice = [
+        [c('Naslov kviza', 6), null, c(q.naslov || x.g.ime, 4), c('', 4), c('', 4), c('', 4)],
+        [c('Opis', 6), null, c(q.opis || '', 2), c('', 2), c('', 2), c('', 2)],
+        [c('Oznaka', 5), null, c(x.g.id, 5), null, null, null, null, null, null],
+        [c('Rumena polja lahko popraviš. Pravilni odgovori so zeleni. Izbira: Odgovor 1 je pravilni, ostali so napačni. Več pravilnih: pravilni imajo spredaj *. Drži / Ne drži: v Odgovor 1 napiši Drži ali Ne drži. Poveži: pojem = razlaga. Razvrsti: v pravilnem vrstnem redu. Kratek odgovor: vse sprejemljive oblike. Vprašanje dodaš v prazno vrstico spodaj, izbrišeš ga tako, da vrstico počistiš. Oznake v vrstici 3 ne spreminjaj.', 5)],
+        ['Št.', 'Vrsta', 'Vprašanje', 'Odgovor 1', 'Odgovor 2', 'Odgovor 3', 'Odgovor 4', 'Odgovor 5', 'Odgovor 6'].map(t => c(t, 1)),
+      ];
+      let opozorilo = '';
+      q.vprasanja.forEach((vq, j) => {
+        const v = vrsticaXL(vq, q.kljuc[j]);
+        if (v.o.length > 6) opozorilo = 'pri nekem vprašanju je več kot 6 odgovorov: v Excelu jih je samo prvih 6';
+        vrstice.push([c(j + 1, 7), c(v.v, 2), c(vq.b, 2), ...Array.from({ length: 6 }, (_, a) => c(v.o[a] ?? '', v.z.includes(a) && v.o[a] != null ? 3 : 2))]);
+      });
+      for (let j = 0; j < 5; j++) vrstice.push([c(q.vprasanja.length + j + 1, 7), ...Array.from({ length: 8 }, () => c('', 2))]);
+      listi.push({ ime, vrstice, sirine: [6, 16, 50, 26, 26, 26, 26, 22, 22], zdruzi: ['A1:B1', 'C1:F1', 'A2:B2', 'C2:F2', 'A3:B3', 'C3:F3', 'A4:I4'],
+        visine: { 1: 24, 4: 54 }, zamrzni: 5, seznam: `B6:B${vrstice.length}` });
+      kazalo.push([q.naslov || x.g.ime, pot, ime, opozorilo || (x.g.skrit ? 'skrit' : '')]);
+    }
+    $ok.disabled = false;
+    if (!listi.length) return void ($msg.textContent = 'Nobenega kviza ni bilo mogoče prebrati. Se moraš znova prijaviti?');
+    const c = (v, st) => ({ v, s: st });
+    listi.unshift({ ime: 'Kazalo', sirine: [44, 36, 30, 40], zdruzi: ['A2:D2'], visine: { 2: 44 },
+      vrstice: [[c(`${p.ime}: kvizi${k ? ' · ' + (moznosti.find(m => m.k === k)?.t || '') : ''}`, 6)],
+        [c('Vsak kviz je na svojem listu (zavihki spodaj). Popravi rumena polja, shrani in datoteko naloži na Brihti: predmet › 📊 Kviz iz Excela. Ta list se pri nalaganju ne bere.', 5)],
+        ['Kviz', 'Modul › naslov', 'List', 'Opomba'].map(t => c(t, 1)),
+        ...kazalo.map(r => r.map(t => c(t, 0)))] });
+    const datum = new Date().toISOString().slice(0, 10);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(narediXlsx(listi));
+    a.download = `${p.ime}${k ? ' - ' + (moznosti.find(m => m.k === k)?.t || '').replace(/^📁 /, '').replace(/ \(\d+ kviz\w*\)$/, '').replace(/ › /g, ' - ') : ''} ${datum}.xlsx`.replace(/[\\/:*?"<>|]/g, ' ');
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $msg.textContent = `✅ Izvoženo: ${kvizov(listi.length - 1)}.`;
+    setTimeout(zapri, 1500);
+  });
+}
+
 async function stranExcel(p) {
   if (!ucitelj) { location.replace(`#/p/${p.id}`); odpriPredal('racun'); return; }
   const moduli = () => NASLOVI.filter(n => n.predmet === p.id && n.vrsta === 'modul');
@@ -3042,7 +3234,8 @@ async function stranExcel(p) {
     <div class="editor">
       <div class="ed-left">
         <div class="help">1. <a href="${PREDLOGA_KVIZA}" download="Brihta predloga za kviz.xlsx"><b>⬇ Prenesi predlogo</b></a> ali odpri svojo kopijo.<br>
-          2. Na listu <b>Kviz</b> vpiši naslov in vprašanja.<br>3. Shrani datoteko in jo izberi spodaj.</div>
+          2. Na listu <b>Kviz</b> vpiši naslov in vprašanja.<br>3. Shrani datoteko in jo izberi spodaj.<br>
+          <small class="note">Popravljaš kvize iz <b>📥 Izvoz v Excel</b>? Izberi kar to datoteko: vsak list popravi svoj kviz (rezultati in slike ostanejo).</small></div>
         <form class="upl" id="xl-form" novalidate>
           <div class="field"><label class="drop" id="xl-drop">
             <input type="file" id="xl-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
@@ -3078,50 +3271,79 @@ async function stranExcel(p) {
     await rpc('sola_razpored_shrani', { p_seja: ucitelj.seja, p_predmet: p.id, p_red: red });
     napolniModule(id); prejsnji = id;
   });
-  let kviz = null;
+  let kvizi = null;
   const izberi = async f => {
     if (!f) return;
-    kviz = null; $ok.disabled = true; $nap.innerHTML = ''; $msg.textContent = '';
+    kvizi = null; $ok.disabled = true; $nap.innerHTML = ''; $msg.textContent = '';
     if (!/\.xlsx$/i.test(f.name)) { $msg.textContent = 'Izberi Excelovo datoteko (.xlsx).'; return; }
     if (f.size > 5 * 1048576) { $msg.textContent = 'Datoteka je prevelika (največ 5 MB).'; return; }
     $drop.classList.add('ima');
     document.getElementById('xl-ime').innerHTML = `✅ <b>${esc(f.name)}</b>`;
-    let cel;
-    try { cel = await beriExcel(await f.arrayBuffer()); }
+    let wb;
+    try { wb = await beriExcel(await f.arrayBuffer()); }
     catch (err) { $msg.textContent = 'Datoteke ni mogoče prebrati. Je to Excelova datoteka (.xlsx), narejena iz Brihtine predloge?'; return; }
-    const k = cel.brezLista ? { napake: ['V datoteki ni lista »Kviz«. Uporabi Brihtino predlogo.'], vprasanja: [] }
-      : kvizIzExcela(cel, `${p.id}/${slugKviza(celica(cel.C1))}`);
-    $nap.innerHTML = k.napake.length ? `<div class="help"><b>Popravi v Excelu in datoteko izberi znova:</b><ul style="margin:6px 0 0;padding-left:20px">${k.napake.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '';
-    document.getElementById('xl-povzetek').textContent = k.vprasanja.length ? `${k.naslov || 'brez naslova'} · ${k.vprasanja.length} vpr.` : '';
     const $p = document.getElementById('xl-predogled');
-    if (k.vprasanja.length) predogledKviza($p, k); else $p.innerHTML = '';
-    if (k.napake.length) return;
-    kviz = { ...k, id: `${p.id}/${slugKviza(k.naslov)}` };
+    if (wb.brezLista) {
+      $nap.innerHTML = `<div class="help"><b>V datoteki ni lista »Kviz«.</b> Uporabi Brihtino predlogo ali datoteko iz 📥 Izvoz v Excel.</div>`;
+      $p.innerHTML = ''; document.getElementById('xl-povzetek').textContent = ''; return;
+    }
+    const vec = wb.listi.length > 1, napake = [];
+    const ks = wb.listi.map(l => {
+      /* Oznaka v C3 (izvoz) pove, kateri kviz list popravlja; sicer id iz naslova. */
+      const oz = celica(l.cel.C3), naslov = celica(l.cel.C1);
+      const id = oz.startsWith(p.id + '/') && /^u-[a-z0-9]{8}\/[a-z0-9-]+$/.test(oz) ? oz : `${p.id}/${slugKviza(naslov)}`;
+      const k = kvizIzExcela(l.cel, id);
+      k.napake.forEach(n => napake.push(vec ? `List »${l.ime}«: ${n}` : n));
+      return { ...k, id, list: l.ime };
+    });
+    const ponovljeni = ks.filter((k, i) => ks.findIndex(y => y.id === k.id) !== i);
+    ponovljeni.forEach(k => napake.push(`List »${k.list}«: isti kviz je v datoteki dvakrat (enak naslov ali oznaka).`));
+    $nap.innerHTML = napake.length ? `<div class="help"><b>Popravi v Excelu in datoteko izberi znova:</b><ul style="margin:6px 0 0;padding-left:20px">${napake.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '';
+    const vprasanj = ks.reduce((a, k) => a + k.vprasanja.length, 0);
+    document.getElementById('xl-povzetek').textContent = !vprasanj ? '' : vec ? `${kvizov(ks.length)} · ${vprasanj} vpr.` : `${ks[0].naslov || 'brez naslova'} · ${vprasanj} vpr.`;
+    if (vec) {
+      $p.innerHTML = ks.map((k, i) => `<details class="xl-kv"${i === 0 ? ' open' : ''}><summary><b>${esc(k.naslov || k.list)}</b> <small class="note">· ${k.vprasanja.length} vpr. · ${KVIZI.some(x => x.id === k.id) ? 'posodobi obstoječi kviz' : '✨ nov kviz'}</small></summary><div data-pv="${i}"></div></details>`).join('');
+      ks.forEach((k, i) => { if (k.vprasanja.length) predogledKviza($p.querySelector(`[data-pv="${i}"]`), k); });
+    } else if (ks[0].vprasanja.length) predogledKviza($p, ks[0]); else $p.innerHTML = '';
+    if (napake.length) return;
+    kvizi = ks;
+    $ok.textContent = vec ? `Shrani ${kvizov(ks.length)} 🚀` : 'Ustvari kviz 🚀';
     $ok.disabled = false;
   };
   $f.addEventListener('change', () => { izberi($f.files[0]); $f.value = ''; });
   $drop.addEventListener('dragover', e => { e.preventDefault(); $drop.classList.add('ima'); });
-  $drop.addEventListener('dragleave', () => { if (!kviz) $drop.classList.remove('ima'); });
+  $drop.addEventListener('dragleave', () => { if (!kvizi) $drop.classList.remove('ima'); });
   $drop.addEventListener('drop', e => { e.preventDefault(); izberi(e.dataTransfer.files[0]); });
   document.getElementById('xl-form').addEventListener('submit', async e => {
     e.preventDefault();
-    if (!kviz) return;
-    if (KVIZI.some(x => x.id === kviz.id) && !confirm(`Kviz »${kviz.naslov}« v tem predmetu že obstaja. Ga zamenjam z novo različico? Rezultati učencev ostanejo.`)) return;
-    $ok.disabled = true; $ok.textContent = 'Ustvarjam …'; $msg.textContent = '';
-    const r = await rpc('sola_kviz_shrani', { p_seja: ucitelj.seja, p_vir: kviz.vir,
-      p_kviz: { id: kviz.id, predmet: p.id, naslov: kviz.naslov, opis: kviz.opis || '', vprasanja: kviz.vprasanja, kljuc: kviz.kljuc } });
-    if (r !== 'NOV' && r !== 'POSODOBLJEN') {
-      $ok.disabled = false; $ok.textContent = 'Ustvari kviz 🚀';
-      $msg.textContent = r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : r === 'NAPACEN_KVIZ' ? 'Kviz ni pravilen.' : 'Kviza ni bilo mogoče shraniti. Se moraš znova prijaviti?';
-      return;
+    if (!kvizi) return;
+    const obstojeci = kvizi.filter(k => KVIZI.some(x => x.id === k.id));
+    if (kvizi.length === 1 && obstojeci.length && !confirm(`Kviz »${kvizi[0].naslov}« v tem predmetu že obstaja. Ga zamenjam z novo različico? Rezultati učencev ostanejo.`)) return;
+    if (kvizi.length > 1 && !confirm(`Shranim ${kvizov(kvizi.length)}? ${obstojeci.length ? `${obstojeci.length} obstoječih se zamenja z novo različico (rezultati učencev ostanejo)` : ''}${obstojeci.length && obstojeci.length < kvizi.length ? ', ' : ''}${obstojeci.length < kvizi.length ? `${kvizi.length - obstojeci.length} novih` : ''}.`)) return;
+    $ok.disabled = true; $msg.textContent = '';
+    const modul = $m.value === '+' ? '' : $m.value, novi = [];
+    let napaka = null;
+    for (const [i, kviz] of kvizi.entries()) {
+      $ok.textContent = kvizi.length > 1 ? `Shranjujem ${i + 1}/${kvizi.length} …` : 'Ustvarjam …';
+      const prej = KVIZI.find(x => x.id === kviz.id);
+      const r = await rpc('sola_kviz_shrani', { p_seja: ucitelj.seja, p_vir: kviz.vir,
+        p_kviz: { id: kviz.id, predmet: p.id, naslov: kviz.naslov, opis: kviz.opis || '', vprasanja: kviz.vprasanja, kljuc: kviz.kljuc } });
+      if (r !== 'NOV' && r !== 'POSODOBLJEN') {
+        napaka = (kvizi.length > 1 ? `»${kviz.naslov}«: ` : '') + (r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : r === 'NAPACEN_KVIZ' ? 'Kviz ni pravilen.' : 'Kviza ni bilo mogoče shraniti. Se moraš znova prijaviti?');
+        break;
+      }
+      /* Strežnik ob shranjevanju kviz pokaže; skrit kviz naj ostane skrit. */
+      if (prej && prej.skrit) await rpc('sola_tp_kviz_skrit', { p_seja: ucitelj.seja, p_id: kviz.id, p_skrit: true });
+      if (!prej) novi.push(kviz.id);
     }
     await naloziKvize();
-    const modul = $m.value === '+' ? '' : $m.value;
+    if (napaka) { $ok.disabled = false; $ok.textContent = 'Poskusi znova'; $msg.textContent = napaka; return; }
     shrani('sola_xl_modul:' + p.id, modul);
-    if (modul) {
-      const kk = 'kviz:' + kviz.id;
-      const red = redIzDrevesa(drevoPredmeta(p, gradivaZa(p.id))).filter(x => x !== kk)
-        .map(x => x && x.m ? { m: x.m, v: x.v.filter(y => y !== kk).concat(x.m === modul ? [kk] : []) } : x);
+    /* V izbrani modul gredo samo novi kvizi; popravljeni ostanejo, kjer so. */
+    if (modul && novi.length) {
+      const kk = novi.map(id => 'kviz:' + id);
+      const red = redIzDrevesa(drevoPredmeta(p, gradivaZa(p.id))).filter(x => !kk.includes(x))
+        .map(x => x && x.m ? { m: x.m, v: x.v.filter(y => !kk.includes(y)).concat(x.m === modul ? kk : []) } : x);
       RAZPORED[p.id] = red;
       shrani('sola_modul_odprt:' + modul, '1');
       await rpc('sola_razpored_shrani', { p_seja: ucitelj.seja, p_predmet: p.id, p_red: red });
@@ -3228,7 +3450,11 @@ function stranPredmetTP(p) {
       <div class="field"><label>Razredi <small class="note">— predmet vidijo samo učenci teh razredov</small></label><div class="tp-izbira">${RAZREDI.map(r => `<label class="tp-moz"><input type="checkbox" name="tp-razred" value="${r}"${t.razredi.includes(r) ? ' checked' : ''}><span class="tp-raz">${r}</span></label>`).join('')}</div></div>
       <div class="ed-actions">${p ? '<button class="btn" type="button" id="tp-izbrisi">🗑 Izbriši predmet</button>' : ''}<span class="msg" id="tp-msg"></span>
         <button class="btn btn-go btn-big" type="submit" id="tp-ok">${p ? 'Shrani' : 'Ustvari predmet'}</button></div>
-    </form>`;
+    </form>
+    ${p ? `<div class="upl" id="tp-ured" style="margin-top:18px"><h2 style="margin:0 0 6px">👩‍🏫 Souredniki</h2>
+      <p class="note" style="margin:0 0 10px">Učitelji, ki lahko v tem predmetu urejajo kvize, module in naslove. Najprej si naredijo račun (👤 › Prijava za učitelje › ✨ Nov učiteljski račun), ti ga potrdiš v Računih učencev (👨‍🏫 Učitelji).</p>
+      <ul class="ru-list" id="tp-ured-sez"><li class="ru-vec">Nalagam …</li></ul>
+      <div id="tp-ured-dodaj"></div></div>` : ''}`;
   if (p) okvirPredmeta(p, 'urejevalnik', html, null, 'Uredi predmet');
   else { drobtine([['Domov', '#/'], ['Nov predmet']]); $main.innerHTML = `<div class="layout solo"><div>${html}</div></div>`; }
   const $ime = document.getElementById('tp-ime'), $msg = document.getElementById('tp-msg'), $ok = document.getElementById('tp-ok');
@@ -3249,6 +3475,7 @@ function stranPredmetTP(p) {
     await naloziTP();
     location.hash = `#/p/${id}`;
   });
+  if (p) souredniki(p);
   document.getElementById('tp-izbrisi')?.addEventListener('click', async () => {
     const t2 = prompt(`Izbrišem predmet »${p.ime}« z vsemi kvizi, moduli in rezultati učencev? Tega ni mogoče razveljaviti.\n\nZa potrditev vpiši ime predmeta:`);
     if (t2 == null) return;
@@ -3257,6 +3484,41 @@ function stranPredmetTP(p) {
     if (r !== true) { alert('Brisanje ni uspelo. Se moraš znova prijaviti?'); return; }
     await Promise.all([naloziTP(), naloziKvize(), naloziObjave()]);
     location.hash = '#/';
+  });
+}
+
+/* Souredniki predmeta (supabase_predmeti_souredniki.sql): lastnik doda učitelja z e-naslovom. */
+async function souredniki(p) {
+  const $s = document.getElementById('tp-ured-sez'), $d = document.getElementById('tp-ured-dodaj');
+  const r = await rpc('sola_tp_uredniki', { p_seja: ucitelj.seja, p_predmet: p.id });
+  if (!document.body.contains($s)) return;
+  if (!Array.isArray(r)) { $s.innerHTML = `<li class="ru-vec">${r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni mogoče naložiti (je v Supabase zagnan supabase_predmeti_souredniki.sql?).'}</li>`; return; }
+  const jazLastnik = r.some(x => x.lastnik && x.jaz);
+  if (!jazLastnik) document.getElementById('tp-izbrisi')?.remove();
+  $s.innerHTML = r.map(x => `<li class="ru-row"><div class="ru-main"><span class="ru-em" aria-hidden="true">👨‍🏫</span>
+      <span class="ru-nm"><b>${esc(x.username)}${x.jaz ? ' (jaz)' : ''}</b><small>${esc(x.email || '')}</small></span>
+      <span class="ru-ok">${x.lastnik ? '<span class="tag done">Lastnik</span>' : '<span class="tag">Sourednik</span>'}</span>
+      <span class="ru-akcije">${!x.lastnik && (jazLastnik || x.jaz) ? `<button class="btn" type="button" data-odstrani="${esc(x.email)}">${x.jaz ? 'Zapusti' : 'Odstrani'}</button>` : ''}</span>
+    </div></li>`).join('');
+  $s.querySelectorAll('[data-odstrani]').forEach(b => b.addEventListener('click', async () => {
+    const jaz = b.textContent === 'Zapusti';
+    if (!confirm(jaz ? `Zapustim predmet »${p.ime}«? Ne bo ga več med tvojimi.` : `Odstranim ${b.dataset.odstrani} iz predmeta »${p.ime}«? Kvizi ostanejo.`)) return;
+    const ok = await rpc('sola_tp_urednik_odstrani', { p_seja: ucitelj.seja, p_predmet: p.id, p_email: b.dataset.odstrani });
+    if (ok !== true) return void alert('Ni uspelo. Se moraš znova prijaviti?');
+    if (jaz) { await naloziTP(); location.hash = '#/'; return; }
+    souredniki(p);
+  }));
+  $d.innerHTML = jazLastnik ? `<form id="tp-ured-form" novalidate style="margin-top:12px"><div class="field" style="margin:0"><label for="tp-ured-mail">Dodaj sourednika</label>
+      <div style="display:flex;gap:8px;align-items:center"><input id="tp-ured-mail" type="email" placeholder="e-naslov učitelja" autocapitalize="none" style="flex:1;min-width:0">
+      <button class="btn btn-go" type="submit">＋ Dodaj</button></div></div><p class="msg" id="tp-ured-msg"></p></form>` : '';
+  document.getElementById('tp-ured-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const mail = document.getElementById('tp-ured-mail').value.trim(), $m = document.getElementById('tp-ured-msg');
+    if (!mail) return void ($m.textContent = 'Vpiši e-naslov.');
+    const res = await rpc('sola_tp_urednik_dodaj', { p_seja: ucitelj.seja, p_predmet: p.id, p_email: mail });
+    if (res === 'OK') return souredniki(p);
+    $m.textContent = res === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : res === 'NI_UCITELJA' ? 'Učitelja s tem e-naslovom ni. Naj si najprej naredi račun.'
+      : res === 'JAZ' ? 'To si ti.' : 'Ni uspelo. Se moraš znova prijaviti?';
   });
 }
 
@@ -3304,6 +3566,7 @@ async function stranRacuni() {
         ${UCITELJI ? `<option value="UCITELJI"${shranjen === 'UCITELJI' ? ' selected' : ''}>👨‍🏫 Učitelji</option>` : ''}
       </select>
     </div>
+    ${UCITELJI && UCITELJI.some(t => !t.approved) ? `<div class="help" style="margin:0 0 12px">👨‍🏫 Na potrditev ${UCITELJI.filter(t => !t.approved).length === 1 ? 'čaka 1 učiteljski račun' : `čaka ${UCITELJI.filter(t => !t.approved).length} učiteljskih računov`}: ${UCITELJI.filter(t => !t.approved).map(t => `<b>${esc(t.email || t.username)}</b>`).join(', ')}. <button class="btn" type="button" id="ru-cakajo">Pokaži</button></div>` : ''}
     <p class="note" style="margin:0 0 12px">Razred se shrani takoj, ko ga izbereš. Pri <b>🔑 Geslo</b> izbereš 4 živali in jih poveš učencu. <b>✏️ Ime</b> spremeni prikazano ime, <b>🔗</b> združi dva računa istega učenca, <b>🗑️</b> izbriše račun.</p>
     <ul class="ru-list" id="ru-list"></ul></div>`;
   const $isci = document.getElementById('ru-isci'), $filter = document.getElementById('ru-filter'), $list = document.getElementById('ru-list');
@@ -3348,6 +3611,7 @@ async function stranRacuni() {
       : '<li class="ru-vec">Ni takih računov.</li>';
   }
   $isci.addEventListener('input', izris);
+  document.getElementById('ru-cakajo')?.addEventListener('click', () => { $filter.value = 'UCITELJI'; $filter.dispatchEvent(new Event('change')); });
   $filter.addEventListener('change', () => { try { localStorage.setItem('sola_ru_razred', $filter.value); } catch (e) {} izris(); });
   const najdiT = el => UCITELJI.find(t => t.username === el.closest('[data-t]').dataset.t);
   $list.addEventListener('click', async e => {
@@ -3645,6 +3909,40 @@ function izrisiRacun(pogled) {
         <button class="btn btn-go btn-block" type="button" id="n-naprej">Naprej</button>`;
       document.getElementById('n-naprej').addEventListener('click', poPrijavi);
     });
+  } else if (pogled === 'ucitelj-nov') {
+    /* Registracija učitelja (register_teacher iz Brihta-MAT, isti strežnik): račun čaka na potrditev
+       skrbnika (Računi učencev › 👨‍🏫 Učitelji › ✅ Potrdi). Šolsko kodo da Nino. */
+    $t.textContent = 'Nov učiteljski račun';
+    $b.innerHTML = `<form id="r-form" novalidate>
+      <div class="field"><label for="r-mail">E-naslov</label><input id="r-mail" type="email" autocomplete="username" autocapitalize="none" placeholder="ime.priimek@os-sempeter.si"></div>
+      <div class="field"><label for="r-pass">Geslo (vsaj 8 znakov)</label><input id="r-pass" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="r-pass2">Ponovi geslo</label><input id="r-pass2" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="r-koda">Šolska koda</label><input id="r-koda" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="dobiš jo pri Ninu"></div>
+      <button class="btn btn-go btn-block" type="submit" id="r-ok">Ustvari račun ✓</button>
+      <div class="msg" id="r-msg"></div></form>
+      <p class="note">Račun velja za Brihto Šola in Brihta-MAT. Aktiven je, ko ga skrbnik potrdi.</p>
+      <button class="linkbtn" type="button" data-pogled="ucitelj">← Prijava za učitelje</button>`;
+    document.getElementById('r-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = id => document.getElementById(id).value;
+      const mail = v('r-mail').trim().toLowerCase(), p1 = v('r-pass'), p2 = v('r-pass2'), koda = v('r-koda').trim();
+      const msg = document.getElementById('r-msg');
+      if (!mail) return void (msg.textContent = 'Vpiši svoj e-naslov.');
+      if (p1.length < 8) return void (msg.textContent = 'Geslo naj ima vsaj 8 znakov.');
+      if (p1 !== p2) return void (msg.textContent = 'Gesli se ne ujemata.');
+      if (!koda) return void (msg.textContent = 'Vpiši šolsko kodo.');
+      const btn = document.getElementById('r-ok'); btn.disabled = true; btn.textContent = 'Ustvarjam …';
+      const r = await rpc('register_teacher', { p_email: mail, p_password: p1, p_code: koda });
+      btn.disabled = false; btn.textContent = 'Ustvari račun ✓';
+      if (r === 'PENDING') {
+        $b.innerHTML = `<div class="help" style="margin-top:0">✅ Račun za <b>${esc(mail)}</b> je ustvarjen, a še <b>ni aktiven</b>.<br>Nino ga mora potrditi. Nato se prijaviš s tem e-naslovom in geslom.</div>
+          <button class="btn btn-go btn-block" type="button" data-pogled="ucitelj">Na prijavo</button>`;
+        $b.querySelectorAll('[data-pogled]').forEach(b => b.addEventListener('click', () => izrisiRacun(b.dataset.pogled)));
+        return;
+      }
+      msg.textContent = r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : ({ BAD_CODE: 'Šolska koda ni pravilna.', BAD_EMAIL: 'E-naslov ni veljaven.',
+        WEAK_PASSWORD: 'Geslo naj ima vsaj 8 znakov.', EXISTS: 'Račun s tem e-naslovom že obstaja. Prijavi se.' })[r] || 'Računa ni bilo mogoče ustvariti. Poskusi znova.';
+    });
   } else if (pogled === 'ucitelj') {
     $t.textContent = 'Prijava za učitelje';
     $b.innerHTML = `<form id="u-form">
@@ -3652,7 +3950,8 @@ function izrisiRacun(pogled) {
       <div class="field"><label for="u-pass">Geslo</label><input id="u-pass" type="password" autocomplete="current-password"></div>
       <button class="btn btn-go btn-block" type="submit" id="u-ok">Prijava</button>
       <div class="msg" id="u-msg"></div></form>
-      <p class="note">Isti račun kot v Brihta-MAT. Novega učiteljskega računa ustvariš tam.</p>
+      <p class="note">Isti račun velja tudi v Brihta-MAT.</p>
+      <button class="linkbtn" type="button" data-pogled="ucitelj-nov">✨ Nov učiteljski račun</button>
       <button class="linkbtn" type="button" data-pogled="prijava">← Prijava za učence</button>`;
     document.getElementById('u-form').addEventListener('submit', async e => {
       e.preventDefault();

@@ -8,6 +8,10 @@ Spremembe vrst ali stolpcev morajo iti hkrati v `predloga.py`, ta opis in bralni
 
 ## Oblika, ki jo bere stran
 
+- Izvoz s strani (📥 Izvoz v Excel) ima list `Kazalo` in en list na kviz v isti obliki; v `C3` je oznaka (id) kviza.
+  Če datoteka nima lista `Kviz`, stran prebere vse liste z `Naslov kviza` v `A1`; vsak posodobi kviz z oznako iz `C3`
+  (če je ni, kviz z enakim naslovom).
+
 - Bere se SAMO list z imenom **`Kviz`**. Listi `Navodila` in `Primer` ter skriti list `Seznami` (vrste za spustni seznam) se ne berejo
   (za poskusno nalaganje primera ga učitelj skopira na list Kviz).
 - `C1` = naslov kviza (obvezen), `C2` = opis (neobvezen).
