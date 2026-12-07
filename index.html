@@ -1136,10 +1136,16 @@ function vidnostTP(p) {
   return [];
 }
 const oznakaVidnosti = v => v === 'vsi' ? 'Vidijo vsi' : v.length ? v.slice().sort().join(', ') : 'nihče';
+/* Modul z razredi (👥 pri modulu): gradiva v njem vidijo samo ti razredi, na vsaki strani (tudi Računalništvo,
+   Programi in igre). Kviz v predmetu učitelja: kviz → modul → predmet. Obiskovalec brez prijave ne vidi gradiv
+   modula z razredi; učenec, čigar razreda ne poznamo, vidi vse. */
+const modulGradiva = g => { const k = kljuc(g), e = (RAZPORED[g.predmet] || []).find(x => x && x.m && (x.v || []).includes(k)); return e ? NASLOVI.find(n => n.id === e.m) : null; };
 const zaMojRazred = g => {
-  if (ucitelj || g.vrsta !== 'kviz' || !jeTP(g.predmet) || (ucenec && !MOJ_RAZRED)) return true;
-  const r = razrediKviza(g);
-  return r === 'vsi' || (!!MOJ_RAZRED && r.includes(MOJ_RAZRED));
+  if (ucitelj || (ucenec && !MOJ_RAZRED)) return true;
+  const vRaz = r => r === 'vsi' || (!!MOJ_RAZRED && r.includes(MOJ_RAZRED));
+  if (g.vrsta === 'kviz' && jeTP(g.predmet)) return vRaz(razrediKviza(g));
+  const m = modulGradiva(g);
+  return !(m && (m.razredi || []).length) || vRaz(m.razredi);
 };
 const jeTP = id => /^u-[a-z0-9]{8}$/.test(String(id || ''));
 function vPredmetTP(t) {
@@ -1403,9 +1409,9 @@ document.addEventListener('click', e => {
   } else {
     const n = NASLOVI.find(x => x.id === b.dataset.razrediModul);
     if (!n) return;
-    const p = TP.find(t => t.id === n.predmet);
+    const p = najdi(n.predmet);
     oknoRazredov({ naslov: `Kdo vidi modul »${n.besedilo}«?`, izbrani: n.razredi || [],
-      opis: `Izberi razrede, ki vidijo kvize v tem modulu (kviz z lastnimi razredi ima prednost). Če ne izbereš nobenega, velja predmet (${p ? oznakaVidnosti(vidnostTP(p)) : 'brez razreda'}).`,
+      opis: `Izberi razrede, ki vidijo gradiva in kvize v tem modulu (kviz z lastnimi razredi ima prednost). Če ne izbereš nobenega, velja ${p && !p.tp ? 'stran' : 'predmet'} (${p ? oznakaVidnosti(p.tp ? vidnostTP(p) : vidnostVgrajene(p)) : 'brez razreda'}). Datoteke so po povezavi še vedno dosegljive.`,
       shrani: async izbor => { const r = await rpc('sola_tp_modul_razredi', { p_seja: ucitelj.seja, p_id: n.id, p_razredi: izbor });
         if (r !== true) return napaka(r); n.razredi = izbor; return true; } });
   }
@@ -2007,7 +2013,7 @@ function htmlRazporeda(p, seznam) {
       <option value="">📁 brez modula</option>${moduli.map(m => `<option value="${esc(m.n.id)}"${m === v && !nas ? ' selected' : ''}>📁 ${esc(m.n.besedilo)}</option>`
         + (g === true ? '' : m.x.filter(y => y.tip === 'naslov').map(y => `<option value="${esc(m.n.id + '|' + y.n.id)}"${m === v && nas === y.n ? ' selected' : ''}>📁 ${esc(m.n.besedilo)} › ${esc(y.n.besedilo)}</option>`).join(''))).join('')}</select>` : '';
   const kontrole = (g, v, nas) => ucitelj ? `<span class="premik"><span class="rocaj" title="Primi in povleci">⋮⋮</span></span>${g ? vModul(g, v, nas) : ''}` : '';
-  const akcije = n => ucitelj ? `<span class="nasl-akc">${p.tp && vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : vidnostTP(p)) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
+  const akcije = n => ucitelj ? `<span class="nasl-akc">${vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : p.tp ? vidnostTP(p) : vidnostVgrajene(p)) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
   const naslovV = (n, v) => `<li class="naslov-v"${ucitelj ? ` data-k="naslov:${esc(n.id)}"` : ''}>${kontrole(true, v)}<h3>${esc(n.besedilo)}</h3>${akcije(n)}</li>`;
   /* Naslov v modulu je zložljiv (kot harmonika): skrije oz. pokaže vse do naslednjega naslova. Privzeto zaprt. */
   const vsebinaModula = e => {

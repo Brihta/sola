@@ -151,6 +151,8 @@ Kartice brez lastne povezave so v `KARTICE` (id je predmet: `o-programi`, `k-…
 Ploščica v vgrajeni strani je predmet učitelja s `stars` = id strani (`povezajPloscice`, `najdiVgrajeno`); naredi jo samo skrbnik,
 vidnost dobi ob nastanku (ne podeduje, ker je vgrajena vidnost v sola_domov). Vsi učitelji jo vidijo, ureja jo lastnik (`urejam`).
 Baza: `supabase_ploscice_povsod.sql` (po supabase_vidnost.sql).
+Modul na vsaki strani ima 👥 (od 7. 12. 2026): gradiva v modulu z razredi vidijo samo ti razredi (`zaMojRazred`, `modulGradiva`;
+obiskovalec brez prijave jih ne vidi). Na vgrajenih straneh razrede modula nastavi vsak učitelj. Baza: `supabase_modul_razredi_povsod.sql`.
 Povezave gredo skozi `varenUrl` (samo https, notranje poti, #/). Baza: `supabase_domov.sql` (po supabase_racuni_uciteljev.sql).
 Če spreminjaš ORODJA v kodi, ne menjaj njihovih `id` (`o-besedila`, `o-programi`; do 7. 12. 2026 z dvopičjem, `preimenujDomov` stare ključe prevede): nanje so vezane nastavitve.
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
