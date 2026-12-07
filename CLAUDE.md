@@ -139,6 +139,9 @@ predmetu učitelja tudi v ⚙. Predmeti učiteljev: stolpec `javno` (`vidnostTP`
 nadrejeni samo za pot imajo `vidno = false` in ne pokažejo gradiv); vgrajeni: `DOMOV.kartice[id].vidnost` (`vidnostVgrajene`).
 Pri izbranih razredih jih vidijo samo prijavljeni učenci teh razredov; učitelji vidijo vse. Datoteke so še vedno javne (skrivanje s strani).
 Baza: `supabase_vidnost.sql` (po supabase_predmeti_ploscice.sql).
+Meni ✏️ Uredi (od 7. 12. 2026, Nino: gumbi so bodli v oči): vsa dejanja učitelja v pasu predmeta so v enem neopaznem spustnem meniju
+(`meniUrejanja`, `mi`, `miVidnosti`), ob kliku kontrasten seznam v vrstnem redu: Dodaj gradivo, Nov modul, (Nov naslov), Nova ploščica |
+Kdo vidi, Nastavitve, Izvoz v Excel. Novih gumbov v pas ne dodajaj, dodaj postavko v meni.
 Kartica s čipi (npr. Programi in igre) se ob kliku odpre kot svoja stran `#/k/<id>` (`stranKartice`): vsaka povezava je velika
 kartica z ikono, imenom in neobveznim opisom (Nino, 7. 12. 2026); čipi na domači strani ostanejo bližnjice.
 Povezave gredo skozi `varenUrl` (samo https, notranje poti, #/). Baza: `supabase_domov.sql` (po supabase_racuni_uciteljev.sql).
