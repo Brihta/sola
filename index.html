@@ -1259,7 +1259,7 @@ function gumbObjave(g) {
   }
   if (!ucitelj || !kljucObjave(g)) return '';
   const s = skrito(g);
-  return `<button class="vis${s ? '' : ' on'}" type="button" data-objava="${esc(kljucObjave(g))}" data-skrito="${s ? 1 : 0}"
+  return (g.dodano && (g.vrsta === 'povezava' || g.vrsta === 'besedilo') ? `<a class="vis" href="#/p/${esc(g.predmet)}/${g.vrsta}/${esc(g.dodano)}" title="Uredi">✎</a>` : '') + `<button class="vis${s ? '' : ' on'}" type="button" data-objava="${esc(kljucObjave(g))}" data-skrito="${s ? 1 : 0}"
     title="${s ? 'Učenci tega ne vidijo. Klikni, da objaviš.' : 'Učenci to vidijo. Klikni, da skriješ.'}">${s ? '🙈 <span class="lbl">Skrito</span>' : '👁 <span class="lbl">Objavljeno</span>'}</button>`;
 }
 /* Razredi pri kvizu ali modulu v predmetu učitelja (supabase_kvizi_razredi.sql).
@@ -1505,6 +1505,8 @@ document.addEventListener('click', async e => {
 const vsaZa = p => p.otroci ? p.otroci.flatMap(o => vsaZa(o)) : gradivaZa(p.id);
 const kljuc = g => g.vrsta === 'kviz' ? 'kviz:' + g.id : (g.kljucR || g.pot || g.url);
 const hrefGradiva = (p, g) => `#/p/${p.id}/${encodeURIComponent(kljuc(g))}`;
+/* Povezava na seznamu gradiv odpre cilj neposredno (Nino, 7. 12. 2026: brez vmesne kartice »Gremo!«). */
+const hrefVrstice = (p, g) => g.vrsta === 'povezava' && g.url ? `${esc(varenUrl(g.url))}"${atrCilja(g.url)} data-x="` : hrefGradiva(p, g);
 
 /* ─── Računi (isti kot v Brihta-MAT; ista domena, zato tudi ista prijava) ─── */
 const KLJUC_UCENEC = 'brihta_profile_v1';
@@ -1929,7 +1931,7 @@ function oznaka(g) {
 }
 function vrsticaGradiva(p, g, kontrole) {
   const ucit = ucitelj && (kljucObjave(g) || (g.vrsta === 'kviz' && jeTP(g.predmet)));
-  return `<li class="item${ucit || kontrole ? ' ucit' : ''}${ucit && skrito(g) ? ' skrito' : ''}"${kontrole ? ` data-k="${esc(kljuc(g))}"` : ''}>${kontrole || ''}<a href="${hrefGradiva(p, g)}" draggable="false">
+  return `<li class="item${ucit || kontrole ? ' ucit' : ''}${ucit && skrito(g) ? ' skrito' : ''}"${kontrole ? ` data-k="${esc(kljuc(g))}"` : ''}>${kontrole || ''}<a href="${hrefVrstice(p, g)}" draggable="false">
     ${tile(g.vrsta, 'sm')}
     <span class="nm"><b>${esc(g.ime)}</b><small>${IMENA_VRST[g.vrsta] || 'Datoteka'}${g.vrsta === 'ura' ? ' · ' + g.koraki.map(k => k.ime).join(' → ') : g.velikost ? ' · ' + velikost(g.velikost) : ''}</small></span>
     ${oznaka(g)}<svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>
@@ -2340,7 +2342,7 @@ function vleciKartice() {
 function stranDatoteke(p) {
   const seznam = gradivaVRedu(drevoPredmeta(p, gradivaZa(p.id)));
   const vsebina = seznam.length ? `<table class="ftable"><thead><tr><th>Ime</th><th class="hide-m">Vrsta</th><th class="hide-m">Velikost</th></tr></thead><tbody>
-      ${seznam.map(g => `<tr><td class="n"><a href="${hrefGradiva(p, g)}">${tile(g.vrsta, 'xs')}${esc(g.ime)}${ucitelj && skrito(g) ? ' <span class="tag hid">Skrito</span>' : ''}</a></td>
+      ${seznam.map(g => `<tr><td class="n"><a href="${hrefVrstice(p, g)}">${tile(g.vrsta, 'xs')}${esc(g.ime)}${ucitelj && skrito(g) ? ' <span class="tag hid">Skrito</span>' : ''}</a></td>
         <td class="m hide-m">${IMENA_VRST[g.vrsta] || ''}</td><td class="m hide-m">${velikost(g.velikost)}</td></tr>`).join('')}
     </tbody></table>` : `<div class="empty"><img src="brihta.png" alt=""><strong>Tukaj je še prazno</strong>Ko učitelj objavi gradivo, se pokaže tukaj.</div>`;
   okvirPredmeta(p, 'datoteke', vsebina, null, 'Vsa gradiva');
@@ -2409,7 +2411,7 @@ function stranDodaj(p) {
   if (!ucitelj) { location.replace(`#/p/${p.id}`); odpriPredal('racun'); return; }
   const moz = [
     ['nalozi', 'datoteka', 'Datoteka', 'PDF, Word ali slika (do 25 MB)'],
-    ['povezava', 'povezava', 'Povezava', 'Kartica z gumbom »Gremo!« na drugo stran'],
+    ['povezava', 'povezava', 'Povezava', 'Klik odpre drugo spletno stran neposredno'],
     ['besedilo', 'besedilo', 'Stran z besedilom', 'Navodila ali razlaga, napišeš kar tukaj'],
     p.tp ? ['excel', 'kviz', 'Kviz iz Excela', 'Iz predloge; učenci ga rešujejo za vajo'] : ['nov-kviz', 'kviz', 'Kviz', 'Napišeš ga v urejevalniku'],
   ];

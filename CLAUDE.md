@@ -122,7 +122,7 @@ učenec vidi ploščico, če je zanj kaj v njej, in vse nadrejene. Ureja lastnik
 (z vsemi ploščicami v njej). Kartice predmetov in ploščic učitelj premika z vlečenjem (`vleciKartice`, stolpec `red`).
 Baza: `supabase_predmeti_ploscice.sql` (po souredniki in kvizi_razredi).
 ＋ Dodaj (od 7. 12. 2026, korak 2; v pasu vsakega predmeta, tudi Računalništva in Fleksija) odpre izbiro: ⬆ Datoteka (kot prej),
-🔗 Povezava (kartica »Gremo!«: naslov, https naslov, opis, emoji), 📝 Stran z besedilom (napiše se na strani; ## naslov, **krepko**,
+🔗 Povezava (na seznamu se odpre neposredno, od 7. 12. 2026 brez vmesne kartice »Gremo!«; učitelj ureja z ✎ v vrstici: naslov, https naslov, opis, emoji), 📝 Stran z besedilom (napiše se na strani; ## naslov, **krepko**,
 *ležeče*, alineje, [besedilo](https://…), predogled sproti) in kviz (predmet učitelja: Kviz iz Excela, sicer urejevalnik). Ob dodajanju
 izbereš modul (`vModul` doda ključ na konec modula). Povezava in stran sta vrstici v `sola_gradiva_dodana` (stolpci url, besedilo, opis,
 emoji; ključ v razporedu `dodano:<id>`, `kljucR`), urejaš ju z ✏️ Uredi na strani gradiva. V predmetu učitelja ureja lastnik/sourednik
@@ -209,7 +209,7 @@ jih učenci prehodijo po vrsti:
 
 Povezava je korak `N Ime.url`: prva vrstica je spletni naslov, neobvezno še
 `opis=…` (ena kratka poved), `emoji=…` ali `slika=…` (pot od korena strani, npr.
-`brihta.png`). Učenec dobi kartico s sliko in gumbom »Gremo!«.
+`brihta.png`). Na seznamu se odpre neposredno (od 7. 12. 2026).
 
 Številka določa vrstni red in se ne pokaže. Nato commit in push na `main`;
 GitHub Action posodobi `gradiva.json` (v 1–2 minutah). Posamezne datoteke
