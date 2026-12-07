@@ -1591,7 +1591,7 @@ const skritaKartica = k => !!(DOMOV.kartice && DOMOV.kartice[k] && DOMOV.kartice
 const vgrajena = k => PREDMETI.find(p => p.id === k) || ORODJA.find(o => o.id === k);
 const novaKartica = o => { const [c1, c2] = BARVE_TP[o.barva] || BARVE_TP[0]; return { ...o, c1, c2, emoji: o.emoji || '🔗', povezave: o.url ? null : (o.povezave || []) }; };
 function uporabiDomov() {
-  [...PREDMETI, ...ORODJA].forEach(p => {
+  [...SKUPINE, ...VSI.filter(p => !p.tp), ...ORODJA].forEach(p => {
     if (!IZVIRNO.has(p.id)) IZVIRNO.set(p.id, Object.fromEntries(POLJA_KARTICE.map(x => [x, p[x]])));
     Object.assign(p, IZVIRNO.get(p.id));
     const o = (DOMOV.kartice || {})[p.id];
@@ -1601,7 +1601,7 @@ function uporabiDomov() {
     if (typeof o.opis === 'string') { if (p.otroci) p.izbira = o.opis; else p.opis = o.opis; }
     if (Number.isInteger(o.barva) && BARVE_TP[o.barva]) [p.c1, p.c2] = BARVE_TP[o.barva];
     if (!p.otroci && typeof o.url === 'string' && o.url) { p.url = o.url; p.povezave = undefined; }
-    else if (!p.otroci && Array.isArray(o.povezave)) p.povezave = o.povezave;
+    else if (Array.isArray(o.povezave)) p.povezave = o.povezave;   // pri skupini/strani: »Uporabne povezave«
   });
   /* Kartice brez lastne povezave so strani (gradiva, moduli, ploščice); Moja besedila ima svojo stran (url). */
   KARTICE = [...ORODJA.filter(o => !o.url), ...(DOMOV.nove || []).filter(o => !o.url).map(novaKartica)].map(k =>
@@ -1703,7 +1703,8 @@ function urejanjeDomov() {
 /* Okno za urejanje kartice: ime, opis, ikona, barva; pri karticah s povezavami še povezava ali čipi. */
 function urediKartico(k, nova) {
   if (jeTP(k)) { location.hash = `#/p/${k}/predmet`; return; }
-  const vg = vgrajena(k);
+  /* vg = vgrajena kartica domače strani ali katera koli vgrajena stran (npr. Računalništvo › 3. razred, Fleksi › Angleščina). */
+  const vg = vgrajena(k) || (p => p && !p.tp && !p.kartica ? p : null)(najdi(k));
   const zapis = nova ? { id: k, ime: '', opis: '', emoji: '🔗', barva: 0, povezave: [] }
     : vg ? null : (DOMOV.nove || []).find(o => o.id === k);
   if (!vg && !zapis) return;
@@ -1711,8 +1712,9 @@ function urediKartico(k, nova) {
   const izv = vg ? IZVIRNO.get(k) : null;
   const t = vg ? { ime: vg.ime, opis: vg.otroci ? vg.izbira : vg.opis, emoji: vg.emoji, barva: Number.isInteger(prej.barva) ? prej.barva : -1,
     url: vg.otroci ? null : vg.url, povezave: vg.otroci ? null : vg.povezave } : { ...zapis, url: zapis.url || '' };
-  const sCipi = !vg || !vg.otroci;    // vgrajena skupina (Računalništvo, Fleksi) ima namesto čipov razrede/predmete
-  const vrsticaCipa = l => `<div class="dom-vrstica"><input type="text" class="dv-em" maxlength="16" value="${esc(l.emoji || '')}" placeholder="🔗" aria-label="Ikona"><input type="text" class="dv-ime" maxlength="60" value="${esc(l.ime || '')}" placeholder="Ime" aria-label="Ime"><input type="text" class="dv-url" maxlength="500" value="${esc(l.url || '')}" placeholder="https://…" aria-label="Povezava"><button class="btn" type="button" data-x="ven" title="Odstrani">🗑</button><input type="text" class="dv-opis" maxlength="120" value="${esc(l.opis || '')}" placeholder="Kratek opis na strani kartice (neobvezno)" aria-label="Opis"></div>`;
+  const sCipi = !vg || ORODJA.includes(vg);    // kartica s čipi (Programi in igre, nove kartice)
+  const sPov = !!vg && !sCipi;                  // vgrajena stran: »Uporabne povezave« spodaj in kartice (razredi, sklopi) zgoraj
+  const vrsticaCipa = l => `<div class="dom-vrstica" data-slika="${esc(l.slika || '')}" data-c1="${esc(l.c1 || '')}"><input type="text" class="dv-em" maxlength="16" value="${esc(l.emoji || '')}" placeholder="🔗" aria-label="Ikona"><input type="text" class="dv-ime" maxlength="60" value="${esc(l.ime || '')}" placeholder="Ime" aria-label="Ime"><input type="text" class="dv-url" maxlength="500" value="${esc(l.url || '')}" placeholder="https://…" aria-label="Povezava"><button class="btn" type="button" data-x="ven" title="Odstrani">🗑</button><input type="text" class="dv-opis" maxlength="120" value="${esc(l.opis || '')}" placeholder="Kratek opis na strani kartice (neobvezno)" aria-label="Opis"></div>`;
   const o = document.createElement('div');
   o.className = 'raz-okno';
   o.innerHTML = `<div class="upl" role="dialog" aria-modal="true" aria-label="Uredi kartico">
@@ -1724,7 +1726,10 @@ function urediKartico(k, nova) {
     <div class="field"><label>Barva</label><div class="tp-izbira">${vg ? `<label class="tp-moz"><input type="radio" name="dk-barva" value="-1"${t.barva < 0 ? ' checked' : ''}><span class="tp-bar" style="background:linear-gradient(135deg,${izv.c1},${izv.c2})" title="Izvirna"></span></label>` : ''}${BARVE_TP.map(([a, b], i) => `<label class="tp-moz"><input type="radio" name="dk-barva" value="${i}"${i === t.barva ? ' checked' : ''}><span class="tp-bar" style="background:linear-gradient(135deg,${a},${b})"></span></label>`).join('')}</div></div>
     ${sCipi ? `<div class="field"><label for="dk-url">Kartica vodi na <small class="note">— ena povezava; pusti prazno, če ima kartica čipe spodaj</small></label><input type="text" id="dk-url" maxlength="500" value="${esc(t.povezave ? '' : t.url || '')}" placeholder="https://… ali pisanje-besedil/"></div>
     <div class="field"><label>Čipi s povezavami <small class="note">— ikona, ime, povezava. Klik na kartico odpre stran z vsemi povezavami.</small></label><div id="dk-cipi">${(t.povezave || []).map(vrsticaCipa).join('')}</div>
-      <button class="btn" type="button" data-x="cip">＋ Povezava</button></div>` : '<p class="note">Razrede in predmete v tej kartici urejaš v kodi (Računalništvo, Fleksi); tu spremeniš videz kartice.</p>'}
+      <button class="btn" type="button" data-x="cip">＋ Povezava</button></div>` : ''}
+    ${sPov && vg.otroci ? `<div class="field"><label>Kartice na strani <small class="note">— brez kljukice = skrita za vse (vrneš jo s kljukico)</small></label><div class="vid-nacin">${vg.otroci.map(c => `<label class="chk"><input type="checkbox" name="dk-otrok" value="${esc(c.id)}"${skritaKartica(c.id) ? '' : ' checked'}> ${esc(c.emoji)} ${esc(c.ime)}</label>`).join('')}</div></div>` : ''}
+    ${sPov ? `<div class="field"><label>Uporabne povezave <small class="note">— na dnu strani; 🗑 odstrani, ＋ doda</small></label><div id="dk-cipi">${(vg.povezave || []).map(vrsticaCipa).join('')}</div>
+      <button class="btn" type="button" data-x="cip">＋ Povezava</button></div>` : ''}
     <div class="raz-gumbi">${vg && !nova ? '<button class="btn" type="button" data-x="ponastavi">↺ Izvirno</button>' : ''}${!vg && !nova ? '<button class="btn" type="button" data-x="izbrisi">🗑 Izbriši kartico</button>' : ''}<button class="btn" type="button" data-x="preklici">Prekliči</button><button class="btn btn-go" type="button" data-x="shrani">Shrani</button></div></div>`;
   const zapri = () => { o.remove(); document.removeEventListener('keydown', tipka); };
   const tipka = e => { if (e.key === 'Escape') zapri(); };
@@ -1754,8 +1759,9 @@ function urediKartico(k, nova) {
       const emoji = $('dk-emoji-svoj').value.trim() || o.querySelector('input[name=dk-emoji]:checked')?.value || t.emoji || '🔗';
       const barva = +(o.querySelector('input[name=dk-barva]:checked')?.value ?? -1);
       const url = sCipi ? $('dk-url').value.trim() : '';
-      const povezave = sCipi ? [...o.querySelectorAll('.dom-vrstica')].map(v => ({ emoji: v.querySelector('.dv-em').value.trim() || '🔗',
-        ime: v.querySelector('.dv-ime').value.trim(), url: v.querySelector('.dv-url').value.trim(), opis: v.querySelector('.dv-opis').value.trim() || undefined })).filter(l => l.ime && l.url) : [];
+      const povezave = sCipi || sPov ? [...o.querySelectorAll('.dom-vrstica')].map(v => ({ emoji: v.querySelector('.dv-em').value.trim() || '🔗',
+        ime: v.querySelector('.dv-ime').value.trim(), url: v.querySelector('.dv-url').value.trim(), opis: v.querySelector('.dv-opis').value.trim() || undefined,
+        ...(v.dataset.slika ? { slika: v.dataset.slika } : {}), ...(v.dataset.c1 ? { c1: v.dataset.c1 } : {}) })).filter(l => l.ime && l.url) : [];
       const slab = [url, ...povezave.map(l => l.url)].find(u => u && varenUrl(u) === '#/' && u !== '#/');
       if (slab) { alert(`Povezava »${slab}« ni veljavna. Začeti se mora s https://.`); return; }
       if (vg) {
@@ -1763,6 +1769,14 @@ function urediKartico(k, nova) {
         const z = { ime, opis: $('dk-opis').value.trim(), emoji };
         if (barva >= 0) z.barva = barva;
         if (sCipi) { if (url) z.url = url; else z.povezave = povezave.map(l => stare.get(l.url) ? { ...l, c1: stare.get(l.url) } : l); }
+        /* Uporabne povezave shrani samo, če so drugačne od izvirnih (da kasnejši popravki v kodi še veljajo). */
+        const sled = a => JSON.stringify((a || []).map(l => [l.ime, l.url, l.opis || '', l.emoji || '']));
+        if (sPov && sled(povezave) !== sled(izv.povezave)) z.povezave = povezave;
+        if (sPov) o.querySelectorAll('input[name=dk-otrok]').forEach(c => {
+          const y = { ...(DOMOV.kartice[c.value] || {}) };
+          if (c.checked) delete y.skrito; else y.skrito = true;
+          if (Object.keys(y).length) DOMOV.kartice[c.value] = y; else delete DOMOV.kartice[c.value];
+        });
         if (skritaKartica(k)) z.skrito = true;
         if (prej.vidnost) z.vidnost = prej.vidnost;
         DOMOV.kartice[k] = z;
@@ -1778,7 +1792,7 @@ function urediKartico(k, nova) {
     const ok = await shraniDomov();
     zapri();
     if (!ok) await naloziDomov();
-    if (location.hash.startsWith('#/k/')) usmeri(); else narisiDomov();
+    if (location.hash.replace(/^#\/?/, '') === '') narisiDomov(); else { const y = window.scrollY; usmeri(); window.scrollTo(0, y); }
   });
   o.querySelectorAll('input[name=dk-emoji]').forEach(r => r.addEventListener('change', () => { $('dk-emoji-svoj').value = ''; }));
   document.body.appendChild(o);
@@ -1877,7 +1891,7 @@ function stranKartice(id) {
 const TESTNI_UCENCI = ['pik5'];
 const vidi = l => !l.samoUcitelj || ucitelj || (ucenec && TESTNI_UCENCI.includes(ucenec.username));
 /* Podpredmet s samoUcitelj (npr. Fleksi › Teaching) vidi samo učitelj. */
-const vidniOtroci = p => p.otroci.filter(o => vidi(o) && vidiVgrajeno(o));
+const vidniOtroci = p => p.otroci.filter(o => vidi(o) && vidiVgrajeno(o) && !skritaKartica(o.id));
 /* Povezave na kartice vpisuje skrbnik na strani: dovoljeni so samo http(s), notranje poti in #/… */
 const varenUrl = u => /^(https?:\/\/[^\s"'<>]+|#\/[^\s"'<>]*|[\w.\-\/%]+\/?[\w.\-\/%?=&#]*)$/i.test(String(u || '').trim()) ? String(u).trim() : '#/';
 const varnaBarva = c => /^#[0-9a-f]{3,8}$/i.test(String(c || '')) ? c : 'var(--c1)';
@@ -1928,7 +1942,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
           (p.tp || SKRBNIK) && mi(`#/p/${p.id}/nova-ploscica`, '🧩', 'Nova ploščica', 'Podstran tukaj, npr. »Spelling«'),
           '—',
           (p.tp || SKRBNIK) && miVidnosti(p.id),
-          !p.tp && SKRBNIK && (p.kartica || vgrajena(p.id)) && mi('#k-uredi', '✎', 'Uredi kartico', p.kartica ? 'Ime, opis, ikona, barva in povezave' : 'Ime, opis, ikona in barva na domači strani'),
+          !p.tp && SKRBNIK && mi('#k-uredi', '✎', p.kartica ? 'Uredi kartico' : 'Uredi stran', p.kartica ? 'Ime, opis, ikona, barva in povezave' : 'Ime, ikona, barva, ' + (p.otroci ? 'kartice, ' : '') + 'uporabne povezave'),
           p.tp && mi(`#/p/${p.id}/predmet`, '⚙', p.stars ? 'Nastavitve ploščice' : 'Nastavitve predmeta', 'Ime, ikona, barva' + (p.stars ? ', brisanje' : ', souredniki, brisanje')),
           p.tp && mi('#izvozi-xl', '📥', 'Izvoz v Excel', 'Kvizi tega predmeta v eni datoteki'),
         ])}</div>` : ''}</div>
@@ -5470,6 +5484,7 @@ function usmeri() {
   if (deli[0] === 'igra' && deli[1]) return stranIgra(deli[1]);
   if (deli[0] === 'p' && deli[1]) {
     const p = najdi(deli[1]);
+    if (p && !p.tp && skritaKartica(p.id) && !ucitelj) { location.replace('#/'); return; }
     if (p && !p.tp && !vidiVgrajeno(p)) { if (!ucenec) odpriPredal('racun'); location.replace('#/'); return; }
     if (!p || !vidi(p) || p.url) return stranNadzorna();
     if (deli[2] === 'datoteke') return stranDatoteke(p);
@@ -5488,7 +5503,8 @@ function usmeri() {
   if (deli[0] === 'k' && deli[1]) return stranKartice(decodeURIComponent(deli[1]));
   if (deli[0] === 'nov-predmet') return stranPredmetTP(null);
   const p = deli[0] && najdi(deli[0]);
-  if (p && !p.tp && !vidiVgrajeno(p)) { if (!ucenec) odpriPredal('racun'); location.replace('#/'); return; }
+  if (p && !p.tp && skritaKartica(p.id) && !ucitelj) { location.replace('#/'); return; }
+    if (p && !p.tp && !vidiVgrajeno(p)) { if (!ucenec) odpriPredal('racun'); location.replace('#/'); return; }
   if (p && p.otroci) return stranSkupina(p);
   if (p) { location.replace(`#/p/${p.id}`); return; }
   stranNadzorna();
