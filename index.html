@@ -2659,7 +2659,7 @@ async function rezultatiKviza(p, g, h) {
         <td><button class="btn" type="button" data-ponastavi="${esc(r.student_id)}" data-ime="${esc(r.ime)}" title="Izbriše oddajo, da lahko učenec kviz reši znova">Ponastavi</button></td></tr>`).join('')}
       </tbody></table></div>` : '<div class="empty"><img src="brihta.png" alt=""><strong>Še nobene oddaje</strong>Ko učenci oddajo kviz, se pokažejo tukaj.</div>'}
     <div style="margin:18px 0 30px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="r-osvezi">↻ Osveži</button>
-      ${jeTP(p.id) ? `<button class="btn btn-go" type="button" id="r-igra">🎮 Igraj v živo</button><a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a><button class="btn" type="button" id="r-podvoji">📋 Podvoji v …</button><a class="btn" href="#/p/${p.id}/excel">📊 Naloži popravljen Excel</a>${gumbObjave(g)}<label class="btn" id="r-izbor-w" hidden title="Koliko vprašanj dobi učenec ob vsakem poskusu">🎲 <select id="r-izbor" class="izbor-sel" aria-label="Vprašanj na poskus"></select></label>` : `<a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a>
+      ${jeTP(p.id) ? `<button class="btn btn-go" type="button" id="r-igra">🎮 Igraj v živo</button><a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a><button class="btn" type="button" id="r-podvoji">📋 Podvoji v …</button><button class="btn" type="button" id="r-izvozi">📥 Izvoz v Excel</button><a class="btn" href="#/p/${p.id}/excel">📊 Naloži popravljen Excel</a>${gumbObjave(g)}<label class="btn" id="r-izbor-w" hidden title="Koliko vprašanj dobi učenec ob vsakem poskusu">🎲 <select id="r-izbor" class="izbor-sel" aria-label="Vprašanj na poskus"></select></label>` : `<a class="btn" href="#/p/${p.id}/uredi/${encodeURIComponent(g.id)}">✏️ Uredi kviz</a>
       <button class="btn" type="button" id="r-skrij">🙈 Skrij kviz</button>`}</div>
     ${vpr.length ? `<div class="sec-h"><h2>Predogled vprašanj</h2></div><p class="note" style="margin:-6px 0 14px">K vprašanju lahko dodaš sliko. Učenci jo vidijo nad odgovori.</p>${htmlVprasanj(vpr, true, true)}` : ''}`;
   const stranska = `<div class="box"><h3>👨‍🏫 Učiteljski pogled</h3><p class="note" style="margin:0">${jeTP(p.id)
@@ -2670,6 +2670,7 @@ async function rezultatiKviza(p, g, h) {
   document.getElementById('r-osvezi').addEventListener('click', () => rezultatiKviza(p, g, h));
   document.getElementById('r-igra')?.addEventListener('click', () => zacniIgro(g));
   document.getElementById('r-podvoji')?.addEventListener('click', () => podvojiKviz(g));
+  document.getElementById('r-izvozi')?.addEventListener('click', () => izvoziExcel(p, g.id));
   if (jeTP(p.id) && vpr.length > 2) nastaviIzbor(g, vpr.length);
   document.getElementById('r-skrij')?.addEventListener('click', async () => {
     if (!confirm(`Skrijem kviz »${g.ime}«? Učenci ga ne bodo več videli, oddaje ostanejo.`)) return;
@@ -3145,12 +3146,12 @@ function kviziSPotjo(p) {
   obdelaj(drevoPredmeta(p, gradivaZa(p.id)), null);
   return out;
 }
-async function izvoziExcel(p) {
+async function izvoziExcel(p, izbran) {
   if (!ucitelj) return;
   const vsi = kviziSPotjo(p);
   if (!vsi.length) return void alert('V tem predmetu še ni kvizov.');
-  const moznosti = [{ k: '', t: `Celoten predmet (${kvizov(vsi.length)})` }];
-  const dodaj = (k, t, n) => { if (n && !moznosti.some(m => m.k === k)) moznosti.push({ k, t: `${t} (${kvizov(n)})` }); };
+  const moznosti = [{ k: '', t: `Celoten predmet (${kvizov(vsi.length)})`, ime: '' }];
+  const dodaj = (k, t, n) => { if (n && !moznosti.some(m => m.k === k)) moznosti.push({ k, t: `${t} (${kvizov(n)})`, ime: t.replace(/^📁 /, '') }); };
   vsi.forEach(x => {
     if (x.modul) dodaj('m:' + x.modul.id, '📁 ' + x.modul.besedilo, vsi.filter(y => y.modul === x.modul).length);
     if (x.naslov) dodaj('n:' + x.naslov.id, (x.modul ? '📁 ' + x.modul.besedilo + ' › ' : '') + x.naslov.besedilo, vsi.filter(y => y.naslov === x.naslov).length);
@@ -3160,7 +3161,8 @@ async function izvoziExcel(p) {
   o.innerHTML = `<div class="upl" role="dialog" aria-modal="true" aria-labelledby="ix-n">
       <h2 id="ix-n">📥 Izvoz kvizov v Excel</h2>
       <p class="note">Vsak kviz dobi svoj list z vsemi vprašanji in odgovori (pravilni so zeleni). Popravljeno datoteko naložiš nazaj z <b>📊 Kviz iz Excela</b>: popravijo se isti kvizi, rezultati in slike ostanejo.</p>
-      <div class="field"><label for="ix-obseg">Kaj izvozim?</label><select id="ix-obseg" class="sel">${moznosti.map(m => `<option value="${esc(m.k)}">${esc(m.t)}</option>`).join('')}</select></div>
+      <div class="field"><label for="ix-obseg">Kaj izvozim?</label><select id="ix-obseg" class="sel"><optgroup label="Več kvizov">${moznosti.map(m => `<option value="${esc(m.k)}">${esc(m.t)}</option>`).join('')}</optgroup>
+        <optgroup label="En kviz">${vsi.map(x => `<option value="${esc('k:' + x.g.id)}">📝 ${esc(x.g.ime)}${x.g.skrit ? ' (skrit)' : ''}</option>`).join('')}</optgroup></select></div>
       <p class="msg" id="ix-msg"></p>
       <div class="raz-gumbi"><button class="btn" type="button" id="ix-x">Prekliči</button><button class="btn btn-go" type="button" id="ix-ok">⬇ Prenesi Excel</button></div></div>`;
   const zapri = () => o.remove();
@@ -3168,12 +3170,13 @@ async function izvoziExcel(p) {
   o.querySelector('#ix-x').addEventListener('click', zapri);
   document.body.appendChild(o);
   const $sel = o.querySelector('#ix-obseg'), $msg = o.querySelector('#ix-msg'), $ok = o.querySelector('#ix-ok');
-  const zadnji = preberi('sola_izvoz:' + p.id);
+  vsi.forEach(x => moznosti.push({ k: 'k:' + x.g.id, ime: x.g.ime }));
+  const zadnji = izbran ? 'k:' + izbran : preberi('sola_izvoz:' + p.id);
   if (moznosti.some(m => m.k === zadnji)) $sel.value = zadnji;
   $sel.focus();
   $ok.addEventListener('click', async () => {
-    const k = $sel.value, izbor = vsi.filter(x => !k || (k.startsWith('m:') ? x.modul && 'm:' + x.modul.id === k : x.naslov && 'n:' + x.naslov.id === k));
-    shrani('sola_izvoz:' + p.id, k);
+    const k = $sel.value, izbor = vsi.filter(x => !k || (k.startsWith('k:') ? 'k:' + x.g.id === k : k.startsWith('m:') ? x.modul && 'm:' + x.modul.id === k : x.naslov && 'n:' + x.naslov.id === k));
+    if (!k.startsWith('k:')) shrani('sola_izvoz:' + p.id, k);
     $ok.disabled = true;
     const listi = [], kazalo = [], imena = new Set(['Kazalo']);
     for (const [i, x] of izbor.entries()) {
@@ -3210,14 +3213,14 @@ async function izvoziExcel(p) {
     if (!listi.length) return void ($msg.textContent = 'Nobenega kviza ni bilo mogoče prebrati. Se moraš znova prijaviti?');
     const c = (v, st) => ({ v, s: st });
     listi.unshift({ ime: 'Kazalo', sirine: [44, 36, 30, 40], zdruzi: ['A2:D2'], visine: { 2: 44 },
-      vrstice: [[c(`${p.ime}: kvizi${k ? ' · ' + (moznosti.find(m => m.k === k)?.t || '') : ''}`, 6)],
+      vrstice: [[c(`${p.ime}: kvizi${k ? ' · ' + (moznosti.find(m => m.k === k)?.ime || '') : ''}`, 6)],
         [c('Vsak kviz je na svojem listu (zavihki spodaj). Popravi rumena polja, shrani in datoteko naloži na Brihti: predmet › 📊 Kviz iz Excela. Ta list se pri nalaganju ne bere.', 5)],
         ['Kviz', 'Modul › naslov', 'List', 'Opomba'].map(t => c(t, 1)),
         ...kazalo.map(r => r.map(t => c(t, 0)))] });
     const datum = new Date().toISOString().slice(0, 10);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(narediXlsx(listi));
-    a.download = `${p.ime}${k ? ' - ' + (moznosti.find(m => m.k === k)?.t || '').replace(/^📁 /, '').replace(/ \(\d+ kviz\w*\)$/, '').replace(/ › /g, ' - ') : ''} ${datum}.xlsx`.replace(/[\\/:*?"<>|]/g, ' ');
+    a.download = `${p.ime}${k ? ' - ' + (moznosti.find(m => m.k === k)?.ime || '').replace(/ › /g, ' - ') : ''} ${datum}.xlsx`.replace(/[\\/:*?"<>|]/g, ' ');
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     $msg.textContent = `✅ Izvoženo: ${kvizov(listi.length - 1)}.`;

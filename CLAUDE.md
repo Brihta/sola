@@ -112,7 +112,7 @@ Učiteljski računi in souredniki (od 7. 12. 2026): učitelj si račun naredi ka
 `register_teacher` iz Brihta-MAT, potrebna je šolska koda), Nino ga potrdi v Računih učencev (pasica »čaka na potrditev«, filter 👨‍🏫 Učitelji).
 Lastnik predmeta na ⚙ Predmet › 👩‍🏫 Souredniki doda učitelja z e-naslovom: ta vidi predmet med svojimi in ureja kvize, module in naslove;
 briše predmet in ureja sourednike samo lastnik. Baza: `supabase_predmeti_souredniki.sql` (po `supabase_predmeti_uciteljev.sql`).
-Izvoz v Excel (od 7. 12. 2026): gumb 📥 Izvoz v Excel na predmetu učitelja (celoten predmet, modul ali naslov) → ena datoteka, list Kazalo
+Izvoz v Excel (od 7. 12. 2026): gumb 📥 Izvoz v Excel na predmetu učitelja (celoten predmet, modul, naslov ali en kviz; na strani kviza je isti gumb z izbranim tem kvizom) → ena datoteka, list Kazalo
 in en list na kviz v obliki predloge (pravilni zeleni, oznaka kviza v C3). Popravljeno datoteko naložiš z 📊 Kviz iz Excela: vsak list popravi
 svoj kviz po oznaki (rezultati in slike ostanejo, skrit ostane skrit, popravljeni ostanejo na svojem mestu; v izbrani modul gredo samo novi).
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
