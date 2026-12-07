@@ -943,19 +943,11 @@
 /* ─── Predmeti ───
    id = ime mape v gradiva/ (in kvizi/). c1/c2 = barvi preliva. */
 const PREDMETI = [
+  /* »Uporabne povezave« niso več v kodi (od 7. 12. 2026): učitelj jih doda na strani (＋ Dodaj › Povezava, Nov naslov). */
   { id: 'racunalnistvo', ime: 'Računalništvo', koda: 'RAČ', c1: '#6366f1', c2: '#a855f7', emoji: '💻',
-    /* Povezave za vse razrede (stran »V kateri razred hodiš?«). slika = predogled. */
-    povezave: [
-      { ime: 'Brihta – matematika', opis: 'Vaje iz poštevanke in računanja', url: 'https://brihta.github.io/matematika/', emoji: '🦉', c1: '#6c5ce7', c2: '#a855f7' },
-      { ime: 'Potapljanje ladjic', opis: 'Igra za dva igralca', url: 'https://brihta.github.io/potapljanje-ladjic/', emoji: '🚢', c1: '#0a3d4a', c2: '#14b8a6' },
-      { ime: 'Slepo tipkanje', opis: 'Drža telesa in postavitev prstov', url: 'slike/slepo-tipkanje.jpg', slika: 'slike/slepo-tipkanje.jpg', c1: '#ef4444', c2: '#f97316' },
-    ],
     otroci: [
       { id: 'racunalnistvo-3',   ime: 'Računalništvo 3',   kratko: '3. razred',    koda: 'RAČ 3',   c1: '#eab308', c2: '#22c55e', emoji: '🐝', opis: '3. razred' },
-      { id: 'racunalnistvo-4',   ime: 'Računalništvo 4',   kratko: '4. razred',    koda: 'RAČ 4',   c1: '#0ea5e9', c2: '#6366f1', emoji: '🖱️', opis: '4. razred',
-        povezave: [
-          { ime: 'Brihta – matematika', opis: 'Vaje iz poštevanke in računanja', url: 'https://brihta.github.io/matematika/', emoji: '🦉', c1: '#6c5ce7', c2: '#a855f7' },
-        ] },
+      { id: 'racunalnistvo-4',   ime: 'Računalništvo 4',   kratko: '4. razred',    koda: 'RAČ 4',   c1: '#0ea5e9', c2: '#6366f1', emoji: '🖱️', opis: '4. razred' },
       { id: 'racunalnistvo-5',   ime: 'Računalništvo 5',   kratko: '5. razred',    koda: 'RAČ 5',   c1: '#a855f7', c2: '#ec4899', emoji: '🧩', opis: '5. razred' },
       { id: 'racunalnistvo-6',   ime: 'Računalništvo 6',   kratko: '6. razred',    koda: 'RAČ 6',   c1: '#10b981', c2: '#0ea5e9', emoji: '🤖', opis: '6. razred' },
       { id: 'racunalnistvo-6-9', ime: 'Računalništvo 6–9', kratko: '6.–9. razred', koda: 'RAČ 6–9', c1: '#f97316', c2: '#e11d48', emoji: '🧑‍💻', opis: 'od 6. do 9. razreda' },
@@ -1613,7 +1605,7 @@ function uporabiDomov() {
     if (typeof o.opis === 'string') { if (p.otroci) p.izbira = o.opis; else p.opis = o.opis; }
     if (Number.isInteger(o.barva) && BARVE_TP[o.barva]) [p.c1, p.c2] = BARVE_TP[o.barva];
     if (!p.otroci && typeof o.url === 'string' && o.url) { p.url = o.url; p.povezave = undefined; }
-    else if (Array.isArray(o.povezave)) p.povezave = o.povezave;   // pri skupini/strani: »Uporabne povezave«
+    else if (!p.otroci && ORODJA.includes(p) && Array.isArray(o.povezave)) p.povezave = o.povezave;
   });
   /* Kartice brez lastne povezave so strani (gradiva, moduli, ploščice); Moja besedila ima svojo stran (url). */
   KARTICE = [...ORODJA.filter(o => !o.url), ...(DOMOV.nove || []).filter(o => !o.url).map(novaKartica)].map(k =>
@@ -1725,7 +1717,7 @@ function urediKartico(k, nova) {
   const t = vg ? { ime: vg.ime, opis: vg.otroci ? vg.izbira : vg.opis, emoji: vg.emoji, barva: Number.isInteger(prej.barva) ? prej.barva : -1,
     url: vg.otroci ? null : vg.url, povezave: vg.otroci ? null : vg.povezave } : { ...zapis, url: zapis.url || '' };
   const sCipi = !vg || ORODJA.includes(vg);    // kartica s čipi (Programi in igre, nove kartice)
-  const sPov = !!vg && !sCipi;                  // vgrajena stran: »Uporabne povezave« spodaj in kartice (razredi, sklopi) zgoraj
+  const sPov = !!vg && !sCipi;                  // vgrajena stran: kartice (razredi, sklopi) skriješ/vrneš
   const vrsticaCipa = l => `<div class="dom-vrstica" data-slika="${esc(l.slika || '')}" data-c1="${esc(l.c1 || '')}"><input type="text" class="dv-em" maxlength="16" value="${esc(l.emoji || '')}" placeholder="🔗" aria-label="Ikona"><input type="text" class="dv-ime" maxlength="60" value="${esc(l.ime || '')}" placeholder="Ime" aria-label="Ime"><input type="text" class="dv-url" maxlength="500" value="${esc(l.url || '')}" placeholder="https://…" aria-label="Povezava"><button class="btn" type="button" data-x="ven" title="Odstrani">🗑</button><input type="text" class="dv-opis" maxlength="120" value="${esc(l.opis || '')}" placeholder="Kratek opis na strani kartice (neobvezno)" aria-label="Opis"></div>`;
   const o = document.createElement('div');
   o.className = 'raz-okno';
@@ -1740,8 +1732,7 @@ function urediKartico(k, nova) {
     <div class="field"><label>Čipi s povezavami <small class="note">— ikona, ime, povezava. Klik na kartico odpre stran z vsemi povezavami.</small></label><div id="dk-cipi">${(t.povezave || []).map(vrsticaCipa).join('')}</div>
       <button class="btn" type="button" data-x="cip">＋ Povezava</button></div>` : ''}
     ${sPov && vg.otroci ? `<div class="field"><label>Kartice na strani <small class="note">— brez kljukice = skrita za vse (vrneš jo s kljukico)</small></label><div class="vid-nacin">${vg.otroci.map(c => `<label class="chk"><input type="checkbox" name="dk-otrok" value="${esc(c.id)}"${skritaKartica(c.id) ? '' : ' checked'}> ${esc(c.emoji)} ${esc(c.ime)}</label>`).join('')}</div></div>` : ''}
-    ${sPov ? `<div class="field"><label>Uporabne povezave <small class="note">— na dnu strani; 🗑 odstrani, ＋ doda</small></label><div id="dk-cipi">${(vg.povezave || []).map(vrsticaCipa).join('')}</div>
-      <button class="btn" type="button" data-x="cip">＋ Povezava</button></div>` : ''}
+    ${sPov ? '<p class="note">Povezave in naslove na strani dodaš z ✏️ Uredi › Dodaj gradivo › Povezava in Nov naslov; v vrstici jih urejaš (✎) in brišeš (🗑).</p>' : ''}
     <div class="raz-gumbi">${vg && !nova ? '<button class="btn" type="button" data-x="ponastavi">↺ Izvirno</button>' : ''}${!vg && !nova ? '<button class="btn" type="button" data-x="izbrisi">🗑 Izbriši kartico</button>' : ''}<button class="btn" type="button" data-x="preklici">Prekliči</button><button class="btn btn-go" type="button" data-x="shrani">Shrani</button></div></div>`;
   const zapri = () => { o.remove(); document.removeEventListener('keydown', tipka); };
   const tipka = e => { if (e.key === 'Escape') zapri(); };
@@ -1781,9 +1772,6 @@ function urediKartico(k, nova) {
         const z = { ime, opis: $('dk-opis').value.trim(), emoji };
         if (barva >= 0) z.barva = barva;
         if (sCipi) { if (url) z.url = url; else z.povezave = povezave.map(l => stare.get(l.url) ? { ...l, c1: stare.get(l.url) } : l); }
-        /* Uporabne povezave shrani samo, če so drugačne od izvirnih (da kasnejši popravki v kodi še veljajo). */
-        const sled = a => JSON.stringify((a || []).map(l => [l.ime, l.url, l.opis || '', l.emoji || '']));
-        if (sPov && sled(povezave) !== sled(izv.povezave)) z.povezave = povezave;
         if (sPov) o.querySelectorAll('input[name=dk-otrok]').forEach(c => {
           const y = { ...(DOMOV.kartice[c.value] || {}) };
           if (c.checked) delete y.skrito; else y.skrito = true;
@@ -1915,16 +1903,6 @@ const orodjeKartica = o => o.povezave || !o.url ? `<div class="card" style="${ba
     <div class="chips">${(o.povezave || []).map(l => `<a class="chip" style="--c1:${varnaBarva(l.c1 || o.c1)}" href="${esc(varenUrl(l.url))}"${atrCilja(l.url)}>${esc(l.emoji || '🔗')} ${esc(l.ime)}</a>`).join('')}</div></div>`
   : `<a class="card" style="${barve(o)}" href="${esc(varenUrl(o.url))}"><div class="art"><span class="emoji" aria-hidden="true">${esc(o.emoji)}</span></div>
     <div class="card-body"><div><h3>${esc(o.ime)}</h3><p>${esc(o.opis)}</p></div>${PUSCICA}</div></a>`;
-/* Razdelek »Uporabne povezave« (skupina ali posamezen predmet z lastnostjo povezave). */
-function povezaveHtml(p) {
-  /* samoUcitelj: povezava je še v pripravi, vidi jo samo prijavljen učitelj. */
-  const povezave = (p.povezave || []).filter(vidi);
-  return povezave.length ? `<div class="sec-h" style="margin-top:34px"><h2>Uporabne povezave</h2></div>
-    <div class="links">${povezave.map(l => `<a class="link" style="${barve(l)}" href="${esc(l.url)}" target="_blank" rel="noopener">
-      <span class="ln-art">${l.slika ? `<img src="${esc(l.slika)}" alt="">` : `<span aria-hidden="true">${l.emoji}</span>`}</span>
-      <span class="nm"><b>${esc(l.ime)}</b><small>${esc(l.opis)}</small></span>${SVG.ext}</a>`).join('')}</div>` : '';
-}
-
 function oznaka(g) {
   if (ucitelj && skrito(g)) return '<span class="tag hid">Skrito</span>';
   const o = g.vrsta === 'kviz' && MOJE[g.id];
@@ -1955,7 +1933,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
           (p.tp || SKRBNIK) && mi(`#/p/${p.id}/nova-ploscica`, '🧩', 'Nova ploščica', 'Podstran tukaj, npr. »Spelling«'),
           '—',
           (p.tp || SKRBNIK) && miVidnosti(p.id),
-          !p.tp && SKRBNIK && mi('#k-uredi', '✎', p.kartica ? 'Uredi kartico' : 'Uredi stran', p.kartica ? 'Ime, opis, ikona, barva in povezave' : 'Ime, ikona, barva, ' + (p.otroci ? 'kartice, ' : '') + 'uporabne povezave'),
+          !p.tp && SKRBNIK && mi('#k-uredi', '✎', p.kartica ? 'Uredi kartico' : 'Uredi stran', p.kartica ? 'Ime, opis, ikona, barva in povezave' : 'Ime, ikona, barva' + (p.otroci ? ', kartice na strani' : '')),
           p.tp && mi(`#/p/${p.id}/predmet`, '⚙', p.stars ? 'Nastavitve ploščice' : 'Nastavitve predmeta', 'Ime, ikona, barva' + (p.stars ? ', brisanje' : ', souredniki, brisanje')),
           p.tp && mi('#izvozi-xl', '📥', 'Izvoz v Excel', 'Kvizi tega predmeta v eni datoteki'),
         ])}</div>` : ''}</div>
@@ -2283,7 +2261,7 @@ function stranPredmet(p) {
   } else {
     vsebina = htmlRazporeda(p, seznam);
   }
-  vsebina = zgoraj + vsebina + (p.kartica ? '' : povezaveHtml(p));
+  vsebina = zgoraj + vsebina;
   okvirPredmeta(p, 'domov', vsebina, null);
   vleciKartice();
   if (ucitelj) urejanjeRazporeda(p);

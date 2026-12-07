@@ -152,10 +152,12 @@ Ploščica v vgrajeni strani je predmet učitelja s `stars` = id strani (`poveza
 vidnost dobi ob nastanku (ne podeduje, ker je vgrajena vidnost v sola_domov). Vsi učitelji jo vidijo, ureja jo lastnik (`urejam`).
 Baza: `supabase_ploscice_povsod.sql` (po supabase_vidnost.sql).
 ✏️ Uredi › Uredi stran (skrbnik, na vsaki vgrajeni strani, od 7. 12. 2026, Nino: »jaz odstranim in jaz dodam«): ime, ikona, barva,
-»Uporabne povezave« (🗑/＋, v `DOMOV.kartice[id].povezave`, shrani se samo, če se razlikuje od kode) in kljukice »Kartice na strani«
+kljukice »Kartice na strani«
 (brez kljukice = `skrito`, skrito za vse, tudi v čipih in meniju; učenec skrite strani ne odpre).
 Velik naslov in podnaslov (od 7. 12. 2026): ✏️ Uredi › Nov naslov (velik, kot »Uporabne povezave«) ali Nov podnaslov; gumb A↑/A↓ ob naslovu
 preklopi velikost. Velik naslov ima v `sola_naslovi.besedilo` predpono »# « (`velikNaslov`, `imeRazd`), baza brez sprememb.
+»Uporabne povezave« niso več v kodi (od 7. 12. 2026, Nino): povezave na vgrajenih straneh so gradiva (＋ Dodaj › Povezava,
+velik naslov), urejaš/brišeš jih z ✎/🗑 v vrstici. Ne dodajaj `povezave` v PREDMETI (velja samo še za čipe ORODJA in kartic).
 Modul na vsaki strani ima 👥 (od 7. 12. 2026): gradiva v modulu z razredi vidijo samo ti razredi (`zaMojRazred`, `modulGradiva`;
 obiskovalec brez prijave jih ne vidi). Na vgrajenih straneh razrede modula nastavi vsak učitelj. Baza: `supabase_modul_razredi_povsod.sql`.
 Povezave gredo skozi `varenUrl` (samo https, notranje poti, #/). Baza: `supabase_domov.sql` (po supabase_racuni_uciteljev.sql).
