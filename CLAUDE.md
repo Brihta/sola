@@ -132,6 +132,8 @@ kartice) in kartica ＋ Nov predmet za vsakega učitelja. Skrbnik (teachers.admi
 🙈 skrije (tudi iz menija Predmeti), ✎ ureja ime, opis, ikono, barvo, povezavo ali čipe; ＋ Kartica s povezavami doda novo (id `k-…`).
 Vse je v eni vrstici `sola_domov.nastavitve` (red, kartice, nove), `DOMOV` v index.html; vgrajene kartice dobijo prekrivne lastnosti
 (`uporabiDomov`, ↺ Izvirno jih vrne). Računalništvo in Fleksi ostaneta v kodi (razredi, Max, Spelling), urejaš samo videz.
+Kartica s čipi (npr. Programi in igre) se ob kliku odpre kot svoja stran `#/k/<id>` (`stranKartice`): vsaka povezava je velika
+kartica z ikono, imenom in neobveznim opisom (Nino, 7. 12. 2026); čipi na domači strani ostanejo bližnjice.
 Povezave gredo skozi `varenUrl` (samo https, notranje poti, #/). Baza: `supabase_domov.sql` (po supabase_racuni_uciteljev.sql).
 Če spreminjaš ORODJA v kodi, ne menjaj njihovih `id` (`o:besedila`, `o:programi`): nanje so vezane nastavitve.
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
