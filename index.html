@@ -365,8 +365,13 @@
     .items .naslov-v:first-child { padding-top: 0; }
     .naslov-v h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.2rem; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
     /* Velik naslov (»# « na začetku besedila): kot »Uporabne povezave« (Nino, 7. 12. 2026). */
-    .items .naslov-v.velik { padding-top: 30px; }
+    .items .naslov-v.velik { padding: 34px 0 4px; position: relative; }
     .items .naslov-v.velik:first-child { padding-top: 0; }
+    /* Učitelj: ročaj in gumbi se pokažejo šele ob miški, da je naslov videti kot samostojen razdelek. */
+    .naslov-v.velik .premik, .naslov-v.velik .nasl-akc { opacity: 0; transition: opacity .15s; }
+    .naslov-v.velik:hover .premik, .naslov-v.velik:hover .nasl-akc, .naslov-v.velik:focus-within .premik, .naslov-v.velik:focus-within .nasl-akc { opacity: 1; }
+    @media (min-width: 900px) { .naslov-v.velik .premik { position: absolute; left: -40px; bottom: 4px; } }
+    @media (hover: none) { .naslov-v.velik .premik, .naslov-v.velik .nasl-akc { opacity: 1; } }
     .naslov-v h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
     .naslov-v h3::before { content: ''; display: inline-block; width: 6px; height: 1em; border-radius: 3px; margin-right: 10px; vertical-align: -.12em;
                            background: linear-gradient(var(--c1), var(--c2)); }
