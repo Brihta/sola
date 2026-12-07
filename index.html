@@ -1028,7 +1028,7 @@ function gradiv(n) { const m = n % 100; return n + ' ' + (m === 1 ? 'gradivo' : 
 const shrani = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const preberi = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const absolutno = pot => new URL(pot.split('/').map(encodeURIComponent).join('/'), location.href).href;
-const naslov = g => g.url || absolutno(g.pot);
+const naslov = g => g.url || (g.pot ? absolutno(g.pot) : '');
 
 /* ─── Podatki ─── */
 let GRADIVA = {};
@@ -1159,9 +1159,13 @@ async function naloziObjave() {
   if (Array.isArray(kl)) { KLJUKICE = {}; kl.forEach(x => { if (x.opravljeno) KLJUKICE[x.kljuc] = x.posodobljeno; }); }
   if (r && Array.isArray(r.naslovi)) { NASLOVI = r.naslovi; RAZPORED = r.razpored || {}; }
   if (Array.isArray(s)) { STANJE = {}; s.forEach(x => { STANJE[x.kljuc] = x.objavljeno; }); }
-  if (Array.isArray(d)) DODANA = d.map(x => ({ vrsta: x.vrsta, ime: x.naslov, datum: x.datum, velikost: x.velikost,
+  /* Povezava in stran z besedilom (supabase_gradiva_vsebine.sql) nimata datoteke: ključ je »dodano:<id>«. */
+  if (Array.isArray(d)) DODANA = d.map(x => x.vrsta === 'povezava' || x.vrsta === 'besedilo'
+    ? { vrsta: x.vrsta, ime: x.naslov, datum: x.datum, predmet: x.predmet, dodano: x.id, kljucR: 'dodano:' + x.id, vsebina: true,
+        url: x.vrsta === 'povezava' ? x.url : undefined, besedilo: x.vrsta === 'besedilo' ? x.besedilo || '' : undefined, opis: x.opis, emoji: x.emoji }
+    : { vrsta: x.vrsta, ime: x.naslov, datum: x.datum, velikost: x.velikost,
     predmet: x.predmet, dodano: x.id, imeDatoteke: x.ime_datoteke,
-    url: `${SUPABASE.url}/storage/v1/object/public/${SHRAMBA}/${potShrambe(x.pot)}` }));
+    url: `${SUPABASE.url}/storage/v1/object/public/${SHRAMBA}/${potShrambe(x.pot)}` });
 }
 const kljucObjave = g => g.vrsta === 'kviz' ? null : g.dodano ? 'dodano:' + g.dodano : (g.pot || g.url);
 function skrito(g) {
@@ -1320,7 +1324,7 @@ document.addEventListener('click', async e => {
   alert(r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni uspelo. Se moraš znova prijaviti? (Ali pa v Supabase še ni zagnan supabase_gradiva.sql.)');
 });
 const vsaZa = p => p.otroci ? p.otroci.flatMap(o => vsaZa(o)) : gradivaZa(p.id);
-const kljuc = g => g.vrsta === 'kviz' ? 'kviz:' + g.id : (g.pot || g.url);
+const kljuc = g => g.vrsta === 'kviz' ? 'kviz:' + g.id : (g.kljucR || g.pot || g.url);
 const hrefGradiva = (p, g) => `#/p/${p.id}/${encodeURIComponent(kljuc(g))}`;
 
 /* ─── Računi (isti kot v Brihta-MAT; ista domena, zato tudi ista prijava) ─── */
@@ -1728,7 +1732,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
   const pas = ['gradivo', 'kviz', 'urejevalnik'].includes(zavihek) ? '' : `<section class="banner" style="${barve(p)}">
       <div class="banner-top"><span class="emoji" aria-hidden="true">${p.emoji}</span>
         <div><h1>${esc(p.ime)}</h1><p>${esc(p.opis || p.koda)}</p></div>
-        ${ucitelj ? `<div class="banner-akcije">${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/excel">📊 Kviz iz Excela</a><button class="btn banner-btn" type="button" id="izvozi-xl">📥 Izvoz v Excel</button>` : `<a class="btn banner-btn" href="#/p/${p.id}/nalozi">⬆ Naloži</a><a class="btn banner-btn" href="#/p/${p.id}/nov-kviz">＋ Nov kviz</a>`}${zavihek === 'domov' ? `${p.tp ? '' : '<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button>'}<button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp && zavihek === 'domov' ? `<a class="btn banner-btn" href="#/p/${p.id}/nova-ploscica">＋ Ploščica</a>` : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ ${p.stars ? 'Ploščica' : 'Predmet'}</a>` : ''}</div>` : ''}</div>
+        ${ucitelj ? `<div class="banner-akcije"><a class="btn banner-btn" href="#/p/${p.id}/dodaj">＋ Dodaj</a>${p.tp ? `<button class="btn banner-btn" type="button" id="izvozi-xl">📥 Izvoz v Excel</button>` : ''}${zavihek === 'domov' ? `${p.tp ? '' : '<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button>'}<button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp && zavihek === 'domov' ? `<a class="btn banner-btn" href="#/p/${p.id}/nova-ploscica">＋ Ploščica</a>` : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ ${p.stars ? 'Ploščica' : 'Predmet'}</a>` : ''}</div>` : ''}</div>
       ${s ? `<div class="banner-sw">${(s.otroci || s.ploscice).filter(o => o !== p).map(o => `<a href="${hrefPredmeta(o)}">${o.emoji} ${esc(o.kratko || o.ime)}</a>`).join('')}</div>` : ''}
       <nav class="tabs" aria-label="Zavihki">
         <a href="#/p/${p.id}" class="${zavihek === 'domov' ? 'active' : ''}">Domov</a>
@@ -2036,7 +2040,7 @@ function stranPredmet(p) {
     vsebina = `<div class="empty"><img src="brihta.png" alt=""><strong>Ups!</strong>Gradiv trenutno ni mogoče naložiti. Osveži stran.</div>`;
   } else if (!seznam.length && !(ucitelj && NASLOVI.some(n => n.predmet === p.id))) {
     vsebina = p.tp && p.ploscice.length ? '' : ucitelj && p.tp
-      ? `<div class="empty"><img src="brihta.png" alt=""><strong>Tukaj je še prazno</strong>Najprej dodaj modul (＋ Modul), npr. »Ulomki«, nato naloži prvi kviz (📊 Kviz iz Excela).</div>`
+      ? `<div class="empty"><img src="brihta.png" alt=""><strong>Tukaj je še prazno</strong>Z ＋ Dodaj dodaš datoteko, povezavo, stran z besedilom ali kviz iz Excela. Z ＋ Modul jih združiš (npr. »Ulomki«), z ＋ Ploščica narediš podpredmet.</div>`
       : `<div class="empty"><img src="brihta.png" alt=""><strong>Tukaj je še prazno</strong>Ko učitelj objavi gradivo, se pokaže tukaj.</div>`;
   } else {
     vsebina = htmlRazporeda(p, seznam);
@@ -2117,10 +2121,10 @@ function stranGradivo(p, k, korak) {
       <a class="btn" href="#/p/${p.id}" aria-label="Nazaj">${SVG.prev}</a>
       ${tile(g.vrsta, 'sm')}
       <h1>${esc(g.ime)}</h1>
-      ${gumbObjave(g)}${ucitelj && g.dodano ? `<button class="btn" type="button" id="v-izbrisi" title="Izbriši naloženo datoteko">🗑 <span class="lbl">Izbriši</span></button>` : ''}
+      ${gumbObjave(g)}${ucitelj && g.vsebina ? `<a class="btn" href="#/p/${p.id}/${g.vrsta}/${g.dodano}" title="Uredi">✏️ <span class="lbl">Uredi</span></a>` : ''}${ucitelj && g.dodano ? `<button class="btn" type="button" id="v-izbrisi" title="Izbriši gradivo">🗑 <span class="lbl">Izbriši</span></button>` : ''}
       ${gumbiOgleda(g, g.imeDatoteke)}
     </div>
-    <div class="frame" id="frame">${notri}</div>
+    ${g.besedilo != null ? `<article class="md">${md(g.besedilo)}</article>` : `<div class="frame" id="frame">${notri}</div>`}
     ${opomba ? `<p class="note">${opomba}</p>` : ''}
     <div class="seq">
       ${starejse ? `<a class="btn" href="${hrefGradiva(p, starejse)}">${SVG.prev} Prejšnje</a>` : '<span></span>'}
@@ -2130,16 +2134,95 @@ function stranGradivo(p, k, korak) {
   poveziCelZaslon(url);
   const izb = document.getElementById('v-izbrisi');
   if (izb) izb.addEventListener('click', async () => {
-    if (!confirm(`Izbrišem »${g.ime}«? Datoteka bo odstranjena s strani za vedno.`)) return;
+    if (!confirm(`Izbrišem »${g.ime}«? ${g.vsebina ? 'Gradivo bo' : 'Datoteka bo'} odstranjen${g.vsebina ? 'o' : 'a'} s strani za vedno.`)) return;
     izb.disabled = true;
     const pot = await rpc('sola_gradivo_izbrisi', { p_seja: ucitelj.seja, p_id: g.dodano });
     if (typeof pot !== 'string') { izb.disabled = false; alert('Brisanje ni uspelo. Se moraš znova prijaviti?'); return; }
-    try {
+    if (!g.vsebina) try {
       await fetch(`${SUPABASE.url}/storage/v1/object/${SHRAMBA}/${potShrambe(pot)}`,
         { method: 'DELETE', headers: { apikey: SUPABASE.key, Authorization: `Bearer ${SUPABASE.key}` } });
     } catch (e) {}
     await naloziObjave();
     location.hash = `#/p/${p.id}`;
+  });
+}
+
+/* ─── Učitelj: ＋ Dodaj (datoteka, povezava, stran z besedilom, kviz) ───
+   Povezava in stran z besedilom sta v sola_gradiva_dodana (supabase_gradiva_vsebine.sql). */
+function izbiraModula(p, id, izbran) {
+  const moduli = NASLOVI.filter(n => n.predmet === p.id && n.vrsta === 'modul');
+  return moduli.length ? `<div class="field"><label for="${id}">Modul</label><select id="${id}"><option value="">📁 brez modula (na vrh)</option>
+    ${moduli.map(n => `<option value="${esc(n.id)}"${n.id === izbran ? ' selected' : ''}>📁 ${esc(n.besedilo)}</option>`).join('')}</select></div>` : '';
+}
+/* Novo gradivo postavi na konec izbranega modula. */
+async function vModul(p, k, m) {
+  if (!m) return;
+  const red = JSON.parse(JSON.stringify(RAZPORED[p.id] || []));
+  let e = red.find(x => x && x.m === m);
+  if (!e) { e = { m, v: [] }; red.push(e); }
+  e.v = (e.v || []).filter(x => x !== k).concat(k);
+  RAZPORED[p.id] = red;
+  await rpc('sola_razpored_shrani', { p_seja: ucitelj.seja, p_predmet: p.id, p_red: red });
+}
+function stranDodaj(p) {
+  if (!ucitelj) { location.replace(`#/p/${p.id}`); odpriPredal('racun'); return; }
+  const moz = [
+    ['nalozi', 'datoteka', 'Datoteka', 'PDF, Word ali slika (do 25 MB)'],
+    ['povezava', 'povezava', 'Povezava', 'Kartica z gumbom »Gremo!« na drugo stran'],
+    ['besedilo', 'besedilo', 'Stran z besedilom', 'Navodila ali razlaga, napišeš kar tukaj'],
+    p.tp ? ['excel', 'kviz', 'Kviz iz Excela', 'Iz predloge; učenci ga rešujejo za vajo'] : ['nov-kviz', 'kviz', 'Kviz', 'Napišeš ga v urejevalniku'],
+  ];
+  okvirPredmeta(p, 'urejevalnik', `
+    <div class="vhead"><a class="btn" href="#/p/${p.id}" aria-label="Nazaj">${SVG.prev}</a><h1>Kaj dodaš v »${esc(p.ime)}«?</h1></div>
+    <ul class="items">${moz.map(([pot, vrsta, ime, opis]) => `<li class="item"><a href="#/p/${p.id}/${pot}">${tile(vrsta, 'sm')}
+      <span class="nm"><b>${ime}</b><small>${opis}</small></span>${SVG.next}</a></li>`).join('')}</ul>
+    ${p.tp ? `<p class="note" style="margin-top:14px">Podpredmet (npr. »Spelling«) narediš z ＋ Ploščica, skupino gradiv z ＋ Modul.</p>` : ''}`, null, 'Dodaj');
+}
+function stranVsebina(p, vrsta, id) {
+  if (!ucitelj) { location.replace(`#/p/${p.id}`); odpriPredal('racun'); return; }
+  const g = id ? DODANA.find(x => x.dodano === id && x.vrsta === vrsta) : null;
+  if (id && !g) { location.replace(`#/p/${p.id}`); return; }
+  const pov = vrsta === 'povezava';
+  const ime = pov ? 'povezavo' : 'stran z besedilom';
+  okvirPredmeta(p, 'urejevalnik', `
+    <div class="vhead"><a class="btn" href="${g ? hrefGradiva(p, g) : `#/p/${p.id}/dodaj`}" aria-label="Nazaj">${SVG.prev}</a>${tile(vrsta, 'sm')}<h1>${g ? 'Uredi ' + ime : pov ? 'Nova povezava' : 'Nova stran z besedilom'}</h1></div>
+    <form class="upl" id="vs-form" novalidate>
+      <div class="field"><label for="vs-naslov">Naslov, ki ga vidijo učenci</label><input type="text" id="vs-naslov" maxlength="200" value="${esc(g ? g.ime : '')}" autocomplete="off" placeholder="${pov ? 'npr. Igra poštevanke' : 'npr. Navodila za projekt'}"></div>
+      ${pov ? `<div class="field"><label for="vs-url">Spletni naslov</label><input type="url" id="vs-url" maxlength="1000" value="${esc(g ? g.url : '')}" placeholder="https://…"></div>
+      <div class="field"><label for="vs-opis">Kratek opis <small class="note">— ena poved na kartici</small></label><input type="text" id="vs-opis" maxlength="300" value="${esc(g ? g.opis || '' : '')}" placeholder="Klikni in začni!"></div>
+      <div class="field"><label for="vs-emoji">Ikona <small class="note">— en emoji</small></label><input type="text" id="vs-emoji" maxlength="16" value="${esc(g ? g.emoji || '' : '')}" placeholder="🚀" style="width:90px"></div>`
+      : `<div class="field"><label for="vs-besedilo">Besedilo</label><textarea id="vs-besedilo" rows="14" maxlength="50000" placeholder="## Naslov&#10;&#10;Navaden odstavek. **krepko**, *ležeče*&#10;&#10;- alineja&#10;1. oštevilčeno&#10;&#10;[povezava](https://…)">${esc(g ? g.besedilo : '')}</textarea>
+        <small class="note">## naslov · **krepko** · *ležeče* · - alineja · 1. oštevilčeno · [besedilo](https://…) povezava · prazna vrstica = nov odstavek</small></div>
+      <div class="field"><label>Predogled</label><article class="md" id="vs-pred"></article></div>`}
+      ${g ? '' : izbiraModula(p, 'vs-modul') + '<label class="chk"><input type="checkbox" id="vs-objavi" checked> Učenci ga vidijo takoj</label>'}
+      <div class="ed-actions"><span class="msg" id="vs-msg"></span>
+        <button class="btn btn-go btn-big" type="submit" id="vs-ok">${g ? 'Shrani' : 'Dodaj'}</button></div>
+    </form>`, null, g ? 'Uredi' : pov ? 'Nova povezava' : 'Nova stran');
+  const $ = x => document.getElementById(x), $msg = $('vs-msg');
+  if (!pov) { const osvezi = () => { $('vs-pred').innerHTML = md($('vs-besedilo').value) || '<p class="note">Tu bo besedilo, kot ga vidijo učenci.</p>'; }; $('vs-besedilo').addEventListener('input', osvezi); osvezi(); }
+  $('vs-naslov').focus();
+  $('vs-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const naslov = $('vs-naslov').value.trim();
+    if (!naslov) { $msg.textContent = 'Vpiši naslov.'; $('vs-naslov').focus(); return; }
+    let url = pov ? $('vs-url').value.trim() : null;
+    if (pov && url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+    if (pov && !/^https?:\/\/[^\s"<>]+\.[^\s"<>]+$/i.test(url || '')) { $msg.textContent = 'Vpiši pravi spletni naslov (https://…).'; $('vs-url').focus(); return; }
+    const besedilo = pov ? null : $('vs-besedilo').value;
+    if (!pov && !besedilo.trim()) { $msg.textContent = 'Napiši besedilo.'; $('vs-besedilo').focus(); return; }
+    $('vs-ok').disabled = true; $msg.textContent = '';
+    const r = await rpc('sola_gradivo_vsebina', { p_seja: ucitelj.seja, p_id: g ? g.dodano : null, p_predmet: p.id, p_vrsta: vrsta,
+      p_naslov: naslov, p_url: url, p_besedilo: besedilo, p_opis: pov ? $('vs-opis').value.trim() : null,
+      p_emoji: pov ? $('vs-emoji').value.trim() : null, p_objavljeno: g ? null : $('vs-objavi').checked });
+    if (typeof r !== 'string') {
+      $('vs-ok').disabled = false;
+      $msg.textContent = r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni shranjeno. Se moraš znova prijaviti? (Ali pa v Supabase še ni zagnan supabase_gradiva_vsebine.sql.)';
+      return;
+    }
+    if (!g) await vModul(p, 'dodano:' + r, $('vs-modul')?.value);
+    await naloziObjave();
+    const novo = DODANA.find(x => x.dodano === r);
+    location.hash = novo ? hrefGradiva(p, novo) : `#/p/${p.id}`;
   });
 }
 
@@ -2161,6 +2244,7 @@ function stranNalozi(p) {
         <span id="up-ime">📄 Izberi ali sem povleci datoteko<br><small class="note">PDF, Word, JPG ali PNG, do ${NAJVEC_MB} MB</small></span>
       </label></div>
       <div class="field"><label for="up-naslov">Naslov, ki ga vidijo učenci</label><input type="text" id="up-naslov" maxlength="200" autocomplete="off"></div>
+      ${izbiraModula(p, 'up-modul')}
       <label class="chk"><input type="checkbox" id="up-objavi" checked> Učenci ga vidijo takoj</label>
       <div class="ed-actions"><span class="msg" id="up-msg"></span>
         <button class="btn btn-go btn-big" type="submit" id="up-ok">Naloži ⬆</button></div>
@@ -2203,6 +2287,7 @@ function stranNalozi(p) {
       p_ime_datoteke: datoteka.name, p_velikost: datoteka.size, p_datum: new Date().toISOString(),
       p_objavljeno: document.getElementById('up-objavi').checked });
     if (typeof id !== 'string') return konec('Datoteka je naložena, a je ni bilo mogoče dodati med gradiva. Poskusi znova.');
+    await vModul(p, `${SUPABASE.url}/storage/v1/object/public/${SHRAMBA}/${potShrambe(pot)}`, document.getElementById('up-modul')?.value);
     await naloziObjave();
     location.hash = `#/p/${p.id}`;
   });
@@ -2244,7 +2329,8 @@ function poveziCelZaslon(url) {
 
 /* Zelo preprost Markdown za navodila ure: ## naslovi, seznami, **krepko**, odstavki. */
 function md(besedilo) {
-  const vrstica = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  const vrstica = t => esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*]+?)\*/g, '$1<i>$2</i>');
   let html = '', seznam = null;
   const zapri = () => { if (seznam) { html += `</${seznam}>`; seznam = null; } };
   for (const v of String(besedilo).split(/\r?\n/)) {
@@ -5173,6 +5259,8 @@ function usmeri() {
     if (deli[2] === 'datoteke') return stranDatoteke(p);
     if (deli[2] === 'nov-kviz') return stranNovKviz(p);
     if (deli[2] === 'nalozi') return stranNalozi(p);
+    if (deli[2] === 'dodaj') return stranDodaj(p);
+    if ((deli[2] === 'povezava' || deli[2] === 'besedilo') && (!deli[3] || /^[0-9a-f-]{36}$/.test(deli[3]))) return stranVsebina(p, deli[2], deli[3]);
     if (deli[2] === 'excel' && p.tp) return stranExcel(p);
     if (deli[2] === 'predmet' && p.tp) return stranPredmetTP(p);
     if (deli[2] === 'nova-ploscica' && p.tp) return stranPredmetTP(null, p);

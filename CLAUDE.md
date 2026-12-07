@@ -113,15 +113,20 @@ Učiteljski računi in souredniki (od 7. 12. 2026): učitelj si račun naredi ka
 Lastnik predmeta na ⚙ Predmet › 👩‍🏫 Souredniki doda učitelja z e-naslovom: ta vidi predmet med svojimi in ureja kvize, module in naslove;
 briše predmet in ureja sourednike samo lastnik. Baza: `supabase_predmeti_souredniki.sql` (po `supabase_predmeti_uciteljev.sql`).
 Izvoz v Excel (od 7. 12. 2026): gumb 📥 Izvoz v Excel na predmetu učitelja (najprej del predmeta: celoten predmet, modul ali naslov; nato v drugem seznamu Vsi ali en kviz iz tega dela; na strani kviza je isti gumb z izbranim tem kvizom) → ena datoteka, list Kazalo
-in en list na kviz v obliki predloge (pravilni zeleni, oznaka kviza v C3). Popravljeno datoteko naložiš z 📊 Kviz iz Excela: vsak list popravi
+in en list na kviz v obliki predloge (pravilni zeleni, oznaka kviza v C3). Popravljeno datoteko naložiš z ＋ Dodaj › Kviz iz Excela (ali »📊 Naloži popravljen Excel« na strani kviza): vsak list popravi
 svoj kviz po oznaki (rezultati in slike ostanejo, skrit ostane skrit, popravljeni ostanejo na svojem mestu; v izbrani modul gredo samo novi).
 Ploščice v predmetu (od 7. 12. 2026, korak 1 načrta »platno in škarje«: Nino želi vse sestavljati brez kode): v predmetu učitelja
 gumb ＋ Ploščica naredi podpredmet (npr. Angleščina › Spelling), gnezdeno do 8 ravni; ploščica je navaden `sola_tpredmeti` s stolpcem
 `stars` (ima module, naslove, kvize, svoje ploščice). Ploščica brez razredov ima razrede nadrejenega (`razrediTP`, `_sola_tp_razredi`);
 učenec vidi ploščico, če je zanj kaj v njej, in vse nadrejene. Ureja lastnik ali sourednik kateregakoli nadrejenega, briše samo lastnik
 (z vsemi ploščicami v njej). Kartice predmetov in ploščic učitelj premika z vlečenjem (`vleciKartice`, stolpec `red`).
-Baza: `supabase_predmeti_ploscice.sql` (po souredniki in kvizi_razredi). Naslednji korak (2): gradiva v predmetu (datoteka, povezava,
-stran z besedilom).
+Baza: `supabase_predmeti_ploscice.sql` (po souredniki in kvizi_razredi).
+＋ Dodaj (od 7. 12. 2026, korak 2; v pasu vsakega predmeta, tudi Računalništva in Fleksija) odpre izbiro: ⬆ Datoteka (kot prej),
+🔗 Povezava (kartica »Gremo!«: naslov, https naslov, opis, emoji), 📝 Stran z besedilom (napiše se na strani; ## naslov, **krepko**,
+*ležeče*, alineje, [besedilo](https://…), predogled sproti) in kviz (predmet učitelja: Kviz iz Excela, sicer urejevalnik). Ob dodajanju
+izbereš modul (`vModul` doda ključ na konec modula). Povezava in stran sta vrstici v `sola_gradiva_dodana` (stolpci url, besedilo, opis,
+emoji; ključ v razporedu `dodano:<id>`, `kljucR`), urejaš ju z ✏️ Uredi na strani gradiva. V predmetu učitelja ureja lastnik/sourednik
+(`_sola_sme_gradivo`), drugje vsak učitelj. Baza: `supabase_gradiva_vsebine.sql` (po supabase_gradiva.sql in ploscice).
 Domača stran kot platno (od 7. 12. 2026, korak 3): ena mreža »Tvoji predmeti« (vgrajeni PREDMETI, predmeti učiteljev, ORODJA, nove
 kartice) in kartica ＋ Nov predmet za vsakega učitelja. Skrbnik (teachers.admin, Nino) ima gumb ✏️ Uredi domačo stran: kartice vleče,
 🙈 skrije (tudi iz menija Predmeti), ✎ ureja ime, opis, ikono, barvo, povezavo ali čipe; ＋ Kartica s povezavami doda novo (id `k-…`).
