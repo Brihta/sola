@@ -120,8 +120,15 @@ gumb ＋ Ploščica naredi podpredmet (npr. Angleščina › Spelling), gnezdeno
 `stars` (ima module, naslove, kvize, svoje ploščice). Ploščica brez razredov ima razrede nadrejenega (`razrediTP`, `_sola_tp_razredi`);
 učenec vidi ploščico, če je zanj kaj v njej, in vse nadrejene. Ureja lastnik ali sourednik kateregakoli nadrejenega, briše samo lastnik
 (z vsemi ploščicami v njej). Kartice predmetov in ploščic učitelj premika z vlečenjem (`vleciKartice`, stolpec `red`).
-Baza: `supabase_predmeti_ploscice.sql` (po souredniki in kvizi_razredi). Naslednja koraka: gradiva v predmetu (datoteka, povezava,
-stran z besedilom), nato urejanje domače strani (Računalništvo in Fleksi ostaneta v kodi, odpreta se za urejanje videza).
+Baza: `supabase_predmeti_ploscice.sql` (po souredniki in kvizi_razredi). Naslednji korak (2): gradiva v predmetu (datoteka, povezava,
+stran z besedilom).
+Domača stran kot platno (od 7. 12. 2026, korak 3): ena mreža »Tvoji predmeti« (vgrajeni PREDMETI, predmeti učiteljev, ORODJA, nove
+kartice) in kartica ＋ Nov predmet za vsakega učitelja. Skrbnik (teachers.admin, Nino) ima gumb ✏️ Uredi domačo stran: kartice vleče,
+🙈 skrije (tudi iz menija Predmeti), ✎ ureja ime, opis, ikono, barvo, povezavo ali čipe; ＋ Kartica s povezavami doda novo (id `k-…`).
+Vse je v eni vrstici `sola_domov.nastavitve` (red, kartice, nove), `DOMOV` v index.html; vgrajene kartice dobijo prekrivne lastnosti
+(`uporabiDomov`, ↺ Izvirno jih vrne). Računalništvo in Fleksi ostaneta v kodi (razredi, Max, Spelling), urejaš samo videz.
+Povezave gredo skozi `varenUrl` (samo https, notranje poti, #/). Baza: `supabase_domov.sql` (po supabase_racuni_uciteljev.sql).
+Če spreminjaš ORODJA v kodi, ne menjaj njihovih `id` (`o:besedila`, `o:programi`): nanje so vezane nastavitve.
 Razredi pri kvizu in modulu (od 27. 11. 2026): pri vsakem kvizu in modulu predmeta je gumb 👥 z izbiro razredov.
 Kdo vidi kviz: razredi kviza → sicer razredi modula, v katerem je → sicer razredi predmeta. Učenec vidi predmet, če je
 njegov razred pri predmetu ALI pri kakem kvizu/modulu v njem (Nino ima en predmet »Kvizko« za vse razrede).
