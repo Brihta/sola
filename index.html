@@ -1729,7 +1729,7 @@ function urejanjeRazporeda(p) {
     const r = cilj.getBoundingClientRect();
     cilj.parentElement.insertBefore(vl.mesto, y > r.top + r.height / 2 ? cilj.nextSibling : cilj);
   };
-  const koncaj = shrani => {
+  const koncaj = shraniRed => {
     if (!vl) return;
     const d = vl; vl = null;
     clearTimeout(d.cas);
@@ -1742,7 +1742,7 @@ function urejanjeRazporeda(p) {
     document.body.classList.remove('vlecenje');
     ul.querySelectorAll('.modul.cilj').forEach(m => m.classList.remove('cilj'));
     const red = izDom();
-    if (shrani && JSON.stringify(red) !== JSON.stringify(redIzDrevesa(drevo()))) shraniRazpored(p, red);
+    if (shraniRed && JSON.stringify(red) !== JSON.stringify(redIzDrevesa(drevo()))) shraniRazpored(p, red);
     else { const y = window.scrollY; stranPredmet(p); window.scrollTo(0, y); }
   };
   ul.addEventListener('pointerdown', e => {
