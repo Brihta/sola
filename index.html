@@ -1513,7 +1513,8 @@ function kartica(p) {
   }
   const vseh = vsaZa(p).length;
   const pl = p.tp ? p.ploscice.length : 0;
-  const pod = p.tp ? [pl ? ploscic(pl) : '', vseh ? kvizov(vseh) : pl ? '' : 'Še ni kvizov', ucitelj ? p.koda : ''].filter(Boolean).join(' · ') : vseh ? gradiv(vseh) : p.opis || p.koda;
+  /* Razredov na kartici in v pasu ni (Nino: ko je enkrat nastavljeno, ni pomembno); so v ✏️ Uredi › Kdo vidi. */
+  const pod = p.tp ? [pl ? ploscic(pl) : '', vseh ? kvizov(vseh) : pl ? '' : 'Še ni kvizov'].filter(Boolean).join(' · ') : vseh ? gradiv(vseh) : p.opis || p.koda;
   return `<a class="card" style="${barve(p)}" href="${hrefPredmeta(p)}"${p.tp && ucitelj ? ` data-tp="${p.id}"` : ''}>${art}
     <div class="card-body"><div><h3>${esc(p.ime)}</h3><p>${esc(pod)}</p></div>${PUSCICA}</div></a>`;
 }
@@ -1906,7 +1907,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
   drobtine([['Domov', '#/'], ...predniki(p), [p.ime, `#/p/${p.id}`], ...(zadnjaDrobtina ? [[zadnjaDrobtina]] : [])]);
   const pas = ['gradivo', 'kviz', 'urejevalnik'].includes(zavihek) ? '' : `<section class="banner" style="${barve(p)}">
       <div class="banner-top"><span class="emoji" aria-hidden="true">${p.emoji}</span>
-        <div><h1>${esc(p.ime)}</h1><p>${esc(p.opis || p.koda)}</p></div>
+        <div><h1>${esc(p.ime)}</h1>${p.tp ? '' : `<p>${esc(p.opis || p.koda)}</p>`}</div>
         ${ucitelj ? `<div class="banner-akcije">${meniUrejanja([
           mi(`#/p/${p.id}/dodaj`, '＋', 'Dodaj gradivo', p.tp ? 'Datoteka, povezava, stran z besedilom ali kviz' : 'Datoteka, povezava, stran z besedilom ali kviz'),
           zavihek === 'domov' && mi('#dodaj-modul', '📁', 'Nov modul', 'Zložljiva skupina gradiv, npr. »Ulomki«'),
