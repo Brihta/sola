@@ -107,7 +107,7 @@ oddaje in slike ostanejo) in 🗑 (dokončno, z oddajami in slikami; za umik raj
 Podnaslovi v modulu (od 6. 12. 2026): na dnu vsakega modula je gumb ＋ Naslov (npr. modul »6. razred« → »Naravoslovje«, »Matematika«);
 naslov se premika z 📁 ali vlečenjem. Naslov v modulu je zložljiv (harmonika, `sola_naslov_odprt:<id>` v brskalniku, privzeto zaprt;
 nov naslov in naslov, pod katerega povlečeš kviz, se odpre). V predmetih učiteljev zgoraj ni več gumba ＋ Naslov (Nino), drugje ostane.
-V razporedu je v `v` modula ključ `naslov:<id>`; baza brez sprememb.
+Izbira 📁 levo od kviza ima tudi naslove modula (»📁 6. razred › Naravoslovje«, od 7. 12. 2026): kviz gre na konec dela pod tem naslovom; izbira samo modula ga da pred prvi naslov. V razporedu je v `v` modula ključ `naslov:<id>`; baza brez sprememb.
 Učiteljski računi in souredniki (od 7. 12. 2026): učitelj si račun naredi kar v Šoli (👤 › Prijava za učitelje › ✨ Nov učiteljski račun,
 `register_teacher` iz Brihta-MAT, potrebna je šolska koda), Nino ga potrdi v Računih učencev (pasica »čaka na potrditev«, filter 👨‍🏫 Učitelji).
 Lastnik predmeta na ⚙ Predmet › 👩‍🏫 Souredniki doda učitelja z e-naslovom: ta vidi predmet med svojimi in ureja kvize, module in naslove;

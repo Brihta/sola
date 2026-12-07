@@ -387,13 +387,13 @@
     .modul-v .dodaj-v { list-style: none; padding: 6px 2px 2px 6px; }
     .modul-v .dodaj-v .vis { border-style: dashed; color: var(--muted); }
     .modul-v .prazno { color: var(--muted); font-weight: 700; font-size: .9rem; padding: 10px 12px; border: 2px dashed var(--line-2); border-radius: 14px; }
-    .v-modul { flex-shrink: 0; max-width: 150px; font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); }
+    .v-modul { flex-shrink: 0; max-width: 210px; font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); }
     @media (max-width: 860px) { .v-modul { max-width: 46px; padding: 6px 4px; } .item.ucit .tag.hid { display: none; } }
     @media (max-width: 560px) {
       .modul-v { padding-left: 4px; }
       #razpored .item.ucit { flex-wrap: wrap; gap: 6px; }
       #razpored .item.ucit > a { order: -1; flex-basis: 100%; }
-      #razpored .item.ucit .v-modul { max-width: 140px; padding: 6px 8px; }
+      #razpored .item.ucit .v-modul { max-width: 210px; padding: 6px 8px; }
       #razpored .item.ucit .vis { margin-left: auto; }
       .naslov-v, .modul-h { flex-wrap: wrap; }
       .modul-h .modul-g { order: -1; flex-basis: 100%; }
@@ -1575,17 +1575,19 @@ function htmlRazporeda(p, seznam) {
   }
   const moduli = drevo.filter(e => e.tip === 'modul');
   const n = drevo.length;
-  const vModul = (g, v) => moduli.length ? `<select class="v-modul" title="Premakni v modul" aria-label="Modul">
-      <option value="">📁 brez modula</option>${moduli.map(m => `<option value="${esc(m.n.id)}"${m === v ? ' selected' : ''}>📁 ${esc(m.n.besedilo)}</option>`).join('')}</select>` : '';
-  const kontrole = (g, v) => ucitelj ? `<span class="premik"><span class="rocaj" title="Primi in povleci">⋮⋮</span></span>${g ? vModul(g, v) : ''}` : '';
+  /* Izbira mesta: modul, pri gradivu še naslov v modulu (npr. 6. razred › Naravoslovje). Vrednost »modul« ali »modul|naslov«. */
+  const vModul = (g, v, nas) => moduli.length ? `<select class="v-modul" title="Premakni v modul ali pod naslov" aria-label="Modul in naslov">
+      <option value="">📁 brez modula</option>${moduli.map(m => `<option value="${esc(m.n.id)}"${m === v && !nas ? ' selected' : ''}>📁 ${esc(m.n.besedilo)}</option>`
+        + (g === true ? '' : m.x.filter(y => y.tip === 'naslov').map(y => `<option value="${esc(m.n.id + '|' + y.n.id)}"${m === v && nas === y.n ? ' selected' : ''}>📁 ${esc(m.n.besedilo)} › ${esc(y.n.besedilo)}</option>`).join(''))).join('')}</select>` : '';
+  const kontrole = (g, v, nas) => ucitelj ? `<span class="premik"><span class="rocaj" title="Primi in povleci">⋮⋮</span></span>${g ? vModul(g, v, nas) : ''}` : '';
   const akcije = n => ucitelj ? `<span class="nasl-akc">${p.tp && vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : p.razredi) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
   const naslovV = (n, v) => `<li class="naslov-v"${ucitelj ? ` data-k="naslov:${esc(n.id)}"` : ''}>${kontrole(true, v)}<h3>${esc(n.besedilo)}</h3>${akcije(n)}</li>`;
   /* Naslov v modulu je zložljiv (kot harmonika): skrije oz. pokaže vse do naslednjega naslova. Privzeto zaprt. */
   const vsebinaModula = e => {
-    let zaprt = false;
+    let zaprt = false, nas = null;
     return e.x.map((y, j) => {
-      if (y.tip === 'g') return vrsticaGradiva(p, y.g, kontrole(y.g, e)).replace('<li class="item', `<li class="item${zaprt ? ' pod-zaprt' : ''}`);
-      zaprt = !naslovOdprt(y.n.id);
+      if (y.tip === 'g') return vrsticaGradiva(p, y.g, kontrole(y.g, e, nas)).replace('<li class="item', `<li class="item${zaprt ? ' pod-zaprt' : ''}`);
+      zaprt = !naslovOdprt(y.n.id); nas = y.n;
       let st = 0;
       for (let i = j + 1; i < e.x.length && e.x[i].tip === 'g'; i++) st++;
       return `<li class="naslov-v pod${zaprt ? ' zaprt' : ''}" data-pod="${esc(y.n.id)}"${ucitelj ? ` data-k="naslov:${esc(y.n.id)}"` : ''}>${kontrole(true, e)}<h3><button class="pod-g" type="button" aria-expanded="${!zaprt}"><span class="pod-ime">${esc(y.n.besedilo)}</span><span class="count">${st}</span><span class="chev">${SVG.chev}</span></button></h3>${akcije(y.n)}</li>`;
@@ -1635,8 +1637,20 @@ function urejanjeRazporeda(p) {
     if (!el) return;
     if (!izModula) d.splice(d.indexOf(el), 1);
     if (s.value) {
-      const m = d.find(x => x.tip === 'modul' && x.n.id === s.value);
-      m.x.push(el); shrani('sola_modul_odprt:' + m.n.id, '1');
+      const [mid, nid] = s.value.split('|');
+      const m = d.find(x => x.tip === 'modul' && x.n.id === mid);
+      shrani('sola_modul_odprt:' + m.n.id, '1');
+      if (nid) {
+        /* Na konec dela pod tem naslovom (pred naslednji naslov) in naslov odpri. */
+        const ni = m.x.findIndex(y => y.tip === 'naslov' && y.n.id === nid);
+        let j = ni + 1;
+        while (j < m.x.length && m.x[j].tip !== 'naslov') j++;
+        m.x.splice(j, 0, el); shrani('sola_naslov_odprt:' + nid, '1');
+      } else if (el.tip === 'g') {
+        /* Samo modul: gradivo gre na konec dela pred prvim naslovom (da ne pade pod naslov). */
+        const ni = m.x.findIndex(y => y.tip === 'naslov');
+        m.x.splice(ni < 0 ? m.x.length : ni, 0, el);
+      } else m.x.push(el);
     } else {
       const mi = izModula ? d.indexOf(izModula) : -1;
       d.splice(mi >= 0 ? mi + 1 : 0, 0, el);
