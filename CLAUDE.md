@@ -132,6 +132,13 @@ kartice) in kartica ＋ Nov predmet za vsakega učitelja. Skrbnik (teachers.admi
 🙈 skrije (tudi iz menija Predmeti), ✎ ureja ime, opis, ikono, barvo, povezavo ali čipe; ＋ Kartica s povezavami doda novo (id `k-…`).
 Vse je v eni vrstici `sola_domov.nastavitve` (red, kartice, nove), `DOMOV` v index.html; vgrajene kartice dobijo prekrivne lastnosti
 (`uporabiDomov`, ↺ Izvirno jih vrne). Računalništvo in Fleksi ostaneta v kodi (razredi, Max, Spelling), urejaš samo videz.
+Kdo vidi (od 7. 12. 2026, Nino: za VSAK predmet, ploščico in kartico izbere sam): »👀 Vidijo vsi (tudi brez prijave)«, »👥 Samo izbrani
+razredi« ali (pri ploščici in podpredmetu) »↪ Kot nadrejeni«. Gumb 👥 je v pasu predmeta (predmeti učiteljev: lastnik/sourednik;
+vgrajeni Računalništvo, Fleksi in njihovi razredi/sklopi ter kartice s povezavami: skrbnik) in v načinu urejanja domače strani; pri
+predmetu učitelja tudi v ⚙. Predmeti učiteljev: stolpec `javno` (`vidnostTP`, `_sola_tp_javno`, obiskovalec dobi `sola_tp_javni`,
+nadrejeni samo za pot imajo `vidno = false` in ne pokažejo gradiv); vgrajeni: `DOMOV.kartice[id].vidnost` (`vidnostVgrajene`).
+Pri izbranih razredih jih vidijo samo prijavljeni učenci teh razredov; učitelji vidijo vse. Datoteke so še vedno javne (skrivanje s strani).
+Baza: `supabase_vidnost.sql` (po supabase_predmeti_ploscice.sql).
 Kartica s čipi (npr. Programi in igre) se ob kliku odpre kot svoja stran `#/k/<id>` (`stranKartice`): vsaka povezava je velika
 kartica z ikono, imenom in neobveznim opisom (Nino, 7. 12. 2026); čipi na domači strani ostanejo bližnjice.
 Povezave gredo skozi `varenUrl` (samo https, notranje poti, #/). Baza: `supabase_domov.sql` (po supabase_racuni_uciteljev.sql).

@@ -204,6 +204,7 @@
     .urejam-domov .card { cursor: grab; outline: 2px dashed color-mix(in srgb, var(--ink) 25%, transparent); outline-offset: 3px; }
     .urejam-domov .card:hover { transform: none; }
     .card.dom-skrito { opacity: .45; }
+    .vid-nacin { display: flex; flex-direction: column; gap: 6px; }
     .dom-gumbi { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
     .dom-vrstica { display: grid; grid-template-columns: 58px minmax(0, 1fr) minmax(0, 1.4fr) 44px; gap: 6px; margin: 0 0 6px; }
     .dom-vrstica input { min-width: 0; }
@@ -1088,31 +1089,43 @@ function modulKviza(k) {
   const e = (RAZPORED[k.predmet] || []).find(x => x && x.m && (x.v || []).includes('kviz:' + k.id));
   return e ? NASLOVI.find(n => n.id === e.m) : null;
 }
+/* Vrne seznam razredov ali 'vsi' (predmet »Vidijo vsi«, supabase_vidnost.sql). */
 function razrediKviza(k) {
   if ((k.razredi || []).length) return k.razredi;
   const m = modulKviza(k);
   if (m && (m.razredi || []).length) return m.razredi;
   const p = TP.find(t => t.id === k.predmet);
-  return p ? razrediTP(p) : [];
+  return p ? vidnostTP(p) : [];
 }
 /* Razredi predmeta učitelja: svoji, sicer od najbližjega nadrejenega (ploščice). */
 function razrediTP(p) {
   for (let t = p; t; t = t.stars) if ((t.razredi || []).length) return t.razredi;
   return [];
 }
-const zaMojRazred = g => ucitelj || g.vrsta !== 'kviz' || !jeTP(g.predmet) || !MOJ_RAZRED || razrediKviza(g).includes(MOJ_RAZRED);
+/* Kdo vidi predmet učitelja: najbližji (sam ali nadrejeni) z »javno« ali razredi; 'vsi' ali seznam razredov. */
+function vidnostTP(p) {
+  for (let t = p; t; t = t.stars) { if (t.javno) return 'vsi'; if ((t.razredi || []).length) return t.razredi; }
+  return [];
+}
+const oznakaVidnosti = v => v === 'vsi' ? 'Vidijo vsi' : v.length ? v.slice().sort().join(', ') : 'nihče';
+const zaMojRazred = g => {
+  if (ucitelj || g.vrsta !== 'kviz' || !jeTP(g.predmet) || (ucenec && !MOJ_RAZRED)) return true;
+  const r = razrediKviza(g);
+  return r === 'vsi' || (!!MOJ_RAZRED && r.includes(MOJ_RAZRED));
+};
 const jeTP = id => /^u-[a-z0-9]{8}$/.test(String(id || ''));
 function vPredmetTP(t) {
   const [c1, c2] = BARVE_TP[t.barva] || BARVE_TP[0];
   const razredi = (t.razredi || []).slice().sort();
   return { id: t.id, ime: t.ime, kratko: t.ime, polno: t.ime, emoji: t.emoji || '📚', c1, c2, barva: t.barva || 0, razredi, tp: true,
-    starsId: t.stars || null, red: t.red || 0, ploscice: [],
+    starsId: t.stars || null, red: t.red || 0, ploscice: [], javno: !!t.javno, vidno: t.vidno !== false,
     koda: razredi.join(', ') || 'brez razreda', naslovSeznama: 'Kvizi',
     opis: razredi.length ? 'Razredi: ' + razredi.join(', ') : 'Še ni dodeljen nobenemu razredu' };
 }
 async function naloziTP() {
   const [r, raz] = ucitelj ? [await rpc('sola_tp_moji', { p_seja: ucitelj.seja }), null]
-    : ucenec ? await Promise.all([rpc('sola_tp_ucenec', { p_student: ucenec.id }), rpc('sola_ucenec_moj_razred', { p_student: ucenec.id })]) : [[], null];
+    : ucenec ? await Promise.all([rpc('sola_tp_ucenec', { p_student: ucenec.id }), rpc('sola_ucenec_moj_razred', { p_student: ucenec.id })])
+    : [await rpc('sola_tp_javni'), null];
   MOJ_RAZRED = typeof raz === 'string' ? raz : null;
   if (!Array.isArray(r)) return;   // strežnik ni dosegljiv ali SQL še ni zagnan: obdrži, kar je
   TP = r.map(vPredmetTP);
@@ -1122,10 +1135,14 @@ async function naloziTP() {
   TP.forEach(t => {
     t.ploscice.sort((a, b) => a.red - b.red);
     t.polno = [...predniki(t).map(x => x[0]), t.ime].join(' › ');
-    if (t.stars && !t.razredi.length) { const raz = razrediTP(t); t.koda = raz.join(', ') || 'brez razreda'; t.opis = raz.length ? 'Razredi: ' + raz.join(', ') + ' (kot ' + t.stars.ime + ')' : t.opis; }
+    const v = vidnostTP(t), lastna = t.javno || t.razredi.length;
+    t.koda = v === 'vsi' ? 'vidijo vsi' : v.length ? v.join(', ') : 'brez razreda';
+    t.opis = (v === 'vsi' ? 'Vidijo vsi (tudi brez prijave)' : v.length ? 'Razredi: ' + v.join(', ') : 'Še ni dodeljen nobenemu razredu')
+      + (t.stars && !lastna ? ' (kot ' + t.stars.ime + ')' : '');
   });
   for (let i = VSI.length - 1; i >= 0; i--) if (VSI[i].tp) VSI.splice(i, 1);
   VSI.push(...TP);
+  napolniPredal();
 }
 const ploscic = n => n + ' ' + (n % 100 === 1 ? 'ploščica' : n % 100 === 2 ? 'ploščici' : (n % 100 === 3 || n % 100 === 4) ? 'ploščice' : 'ploščic');
 const kvizov = n => n + ' ' + (n % 100 === 1 ? 'kviz' : n % 100 === 2 ? 'kviza' : (n % 100 === 3 || n % 100 === 4) ? 'kvizi' : 'kvizov');
@@ -1176,7 +1193,8 @@ function skrito(g) {
   if (k in STANJE) return !STANJE[k];
   return !!g.vnaprej;
 }
-const gradivaZa = id => [...(GRADIVA[id] || []), ...DODANA.filter(g => g.predmet === id), ...KVIZI.filter(k => k.predmet === id && !uraKviza(id, k))]
+const gradivaZa = id => (ucitelj || !jeTP(id) || TP.find(t => t.id === id)?.vidno !== false
+  ? [...(GRADIVA[id] || []), ...DODANA.filter(g => g.predmet === id), ...KVIZI.filter(k => k.predmet === id && !uraKviza(id, k))] : [])
   .filter(g => ucitelj || !skrito(g))
   .filter(zaMojRazred)
   .sort((a, b) => new Date(b.datum) - new Date(a.datum));
@@ -1195,11 +1213,89 @@ function gumbObjave(g) {
 /* Razredi pri kvizu ali modulu v predmetu učitelja (supabase_kvizi_razredi.sql).
    Gumb kaže, kdo vidi; brez lastnih razredov velja modul oz. predmet. */
 function gumbRazredov(vrsta, id, lastni, ucinkoviti) {
-  const svoji = (lastni || []).length > 0, raz = (ucinkoviti || []).slice().sort();
-  const nap = raz.length ? raz.join(', ') : 'nihče';
+  const svoji = (lastni || []).length > 0, nap = oznakaVidnosti(ucinkoviti || []);
   return `<button class="vis raz${svoji ? '' : ' podedovano'}" type="button" data-razredi-${vrsta}="${esc(id)}"
     title="${svoji ? 'Vidijo samo: ' + esc(nap) : 'Vidijo razredi ' + (vrsta === 'kviz' ? 'modula oz. predmeta' : 'predmeta') + ': ' + esc(nap)}. Klikni, da izbereš razrede.">👥 <span class="lbl">${esc(nap)}</span></button>`;
 }
+/* ─── Kdo vidi: »Vidijo vsi (tudi brez prijave)« / izbrani razredi / kot nadrejeni (supabase_vidnost.sql) ─── */
+function poljeVidnosti(pre, nacin, razredi, podedovano) {
+  const moz = [['vsi', '👀 Vidijo vsi (tudi brez prijave)'], ['razredi', '👥 Samo izbrani razredi'], ...(podedovano ? [['podeduj', '↪ Kot ' + podedovano]] : [])];
+  return `<div class="vid-nacin">${moz.map(([v, t]) => `<label class="chk"><input type="radio" name="${pre}-nacin" value="${v}"${v === nacin ? ' checked' : ''}> ${esc(t)}</label>`).join('')}</div>
+    <div class="tp-izbira" id="${pre}-razredi"${nacin === 'razredi' ? '' : ' hidden'} style="margin-top:8px">${RAZREDI.map(r => `<label class="tp-moz"><input type="checkbox" name="${pre}-razred" value="${r}"${(razredi || []).includes(r) ? ' checked' : ''}><span class="tp-raz">${r}</span></label>`).join('')}</div>`;
+}
+function poveziVidnost(root, pre) {
+  root.querySelectorAll(`input[name=${pre}-nacin]`).forEach(i => i.addEventListener('change', () => {
+    root.querySelector('#' + pre + '-razredi').hidden = root.querySelector(`input[name=${pre}-nacin]:checked`).value !== 'razredi';
+  }));
+}
+const preberiVidnost = (root, pre) => ({ nacin: root.querySelector(`input[name=${pre}-nacin]:checked`)?.value || 'razredi',
+  razredi: [...root.querySelectorAll(`input[name=${pre}-razred]:checked`)].map(i => i.value) });
+function oknoVidnosti({ naslov, nacin, razredi, podedovano, shrani }) {
+  const o = document.createElement('div');
+  o.className = 'raz-okno';
+  o.innerHTML = `<div class="upl" role="dialog" aria-modal="true" aria-label="${esc(naslov)}">
+    <h2>${esc(naslov)}</h2><p class="note" style="margin:0 0 12px">Brez prijave vidijo stran vsi obiskovalci. Pri izbranih razredih jo vidijo samo prijavljeni učenci teh razredov (in učitelji).</p>
+    ${poljeVidnosti('ov', nacin, razredi, podedovano)}
+    <div class="raz-gumbi"><button class="btn" type="button" data-x="preklici">Prekliči</button><button class="btn btn-go" type="button" data-x="shrani">Shrani</button></div></div>`;
+  const zapri = () => { o.remove(); document.removeEventListener('keydown', tipka); };
+  const tipka = e => { if (e.key === 'Escape') zapri(); };
+  document.addEventListener('keydown', tipka);
+  poveziVidnost(o, 'ov');
+  o.addEventListener('click', async e => {
+    if (e.target === o) return zapri();
+    const x = e.target.closest('[data-x]')?.dataset.x;
+    if (x === 'preklici') return zapri();
+    if (x !== 'shrani') return;
+    o.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    if (await shrani(preberiVidnost(o, 'ov'))) { zapri(); const y = window.scrollY; usmeri(); window.scrollTo(0, y); }
+    else o.querySelectorAll('button').forEach(b => { b.disabled = false; });
+  });
+  document.body.appendChild(o);
+}
+/* Vgrajeni predmeti in kartice domače strani: vidnost v DOMOV.kartice[id].vidnost ({vsi:true} ali {razredi:[…]}),
+   brez nje velja nadrejeni (npr. Računalništvo › 3. razred), na vrhu »vsi«. */
+function vidnostVgrajene(p) {
+  for (let t = p; t; t = t.stars) { const v = ((DOMOV.kartice || {})[t.id] || {}).vidnost; if (v) return v.vsi ? 'vsi' : (v.razredi || []); }
+  return 'vsi';
+}
+const vidimVidnost = v => !!ucitelj || v === 'vsi' || (!!MOJ_RAZRED && v.includes(MOJ_RAZRED));
+const vidiVgrajeno = p => vidimVidnost(vidnostVgrajene(p));
+const vidnostKljuca = k => jeTP(k) ? (TP.find(t => t.id === k) ? vidnostTP(TP.find(t => t.id === k)) : []) : vidnostVgrajene(najdi(k) || { id: k });
+const gumbVidnosti = (k, cls = 'btn banner-btn') => `<button class="${cls}" type="button" data-vidnost="${esc(k)}" title="Kdo vidi">👥 ${esc(oznakaVidnosti(vidnostKljuca(k)))}</button>`;
+function urediVidnost(k) {
+  const napaka = r => alert(r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Ni shranjeno. Se moraš znova prijaviti? (Ali pa v Supabase še ni zagnan supabase_vidnost.sql oz. supabase_domov.sql.)');
+  if (jeTP(k)) {
+    const t = TP.find(x => x.id === k);
+    if (!t) return;
+    oknoVidnosti({ naslov: `Kdo vidi »${t.ime}«?`, nacin: t.javno ? 'vsi' : t.razredi.length || !t.stars ? 'razredi' : 'podeduj', razredi: t.razredi,
+      podedovano: t.stars ? `»${t.stars.ime}« (${oznakaVidnosti(vidnostTP(t.stars))})` : null,
+      shrani: async v => {
+        const r = await rpc('sola_tp_vidnost', { p_seja: ucitelj.seja, p_id: k, p_javno: v.nacin === 'vsi', p_razredi: v.nacin === 'podeduj' ? [] : v.razredi });
+        if (r !== true) { napaka(r); return false; }
+        await naloziTP(); return true;
+      } });
+    return;
+  }
+  const p = najdi(k) || ORODJA.find(o => o.id === k) || (DOMOV.nove || []).find(o => o.id === k);
+  if (!p) return;
+  const lastna = ((DOMOV.kartice || {})[k] || {}).vidnost;
+  oknoVidnosti({ naslov: `Kdo vidi »${p.ime}«?`, nacin: lastna ? (lastna.vsi ? 'vsi' : 'razredi') : p.stars ? 'podeduj' : 'vsi',
+    razredi: lastna && lastna.razredi || [], podedovano: p.stars ? `»${p.stars.ime}« (${oznakaVidnosti(vidnostVgrajene(p.stars))})` : null,
+    shrani: async v => {
+      DOMOV.kartice = DOMOV.kartice || {};
+      const z = { ...(DOMOV.kartice[k] || {}) };
+      if (v.nacin === 'podeduj' || (v.nacin === 'vsi' && !p.stars)) delete z.vidnost;
+      else z.vidnost = v.nacin === 'vsi' ? { vsi: true } : { razredi: v.razredi };
+      if (Object.keys(z).length) DOMOV.kartice[k] = z; else delete DOMOV.kartice[k];
+      return await shraniDomov();
+    } });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-vidnost]');
+  if (!b || !ucitelj) return;
+  e.preventDefault(); e.stopPropagation();
+  urediVidnost(b.dataset.vidnost);
+});
 function oknoRazredov({ naslov, opis, izbrani, shrani }) {
   const o = document.createElement('div');
   o.className = 'raz-okno';
@@ -1232,7 +1328,7 @@ document.addEventListener('click', e => {
     const k = KVIZI.find(x => x.id === b.dataset.razrediKviz);
     if (!k) return;
     const m = modulKviza(k), p = TP.find(t => t.id === k.predmet);
-    const privzeto = m && (m.razredi || []).length ? `modul »${m.besedilo}« (${m.razredi.join(', ')})` : `predmet (${(p?.razredi || []).join(', ') || 'brez razreda'})`;
+    const privzeto = m && (m.razredi || []).length ? `modul »${m.besedilo}« (${m.razredi.join(', ')})` : `predmet (${p ? oznakaVidnosti(vidnostTP(p)) : 'brez razreda'})`;
     oknoRazredov({ naslov: `Kdo vidi kviz »${k.ime}«?`, izbrani: k.razredi || [],
       opis: `Izberi razrede, ki vidijo ta kviz. Če ne izbereš nobenega, velja ${privzeto}. Izbrani razredi vidijo tvoj predmet, v njem pa samo kvize zanje.`,
       shrani: async izbor => { const r = await rpc('sola_tp_kviz_razredi', { p_seja: ucitelj.seja, p_id: k.id, p_razredi: izbor });
@@ -1242,7 +1338,7 @@ document.addEventListener('click', e => {
     if (!n) return;
     const p = TP.find(t => t.id === n.predmet);
     oknoRazredov({ naslov: `Kdo vidi modul »${n.besedilo}«?`, izbrani: n.razredi || [],
-      opis: `Izberi razrede, ki vidijo kvize v tem modulu (kviz z lastnimi razredi ima prednost). Če ne izbereš nobenega, velja predmet (${(p?.razredi || []).join(', ') || 'brez razreda'}).`,
+      opis: `Izberi razrede, ki vidijo kvize v tem modulu (kviz z lastnimi razredi ima prednost). Če ne izbereš nobenega, velja predmet (${p ? oznakaVidnosti(vidnostTP(p)) : 'brez razreda'}).`,
       shrani: async izbor => { const r = await rpc('sola_tp_modul_razredi', { p_seja: ucitelj.seja, p_id: n.id, p_razredi: izbor });
         if (r !== true) return napaka(r); n.razredi = izbor; return true; } });
   }
@@ -1445,10 +1541,10 @@ async function naloziDomov() {
 /* Kartice domače strani v vrstnem redu skrbnika; česar v redu ni (npr. nov predmet), gre na konec. */
 function karticeDomov() {
   const vse = [
-    ...PREDMETI.map(p => ({ k: p.id, html: kartica(p) })),
+    ...PREDMETI.filter(vidiVgrajeno).map(p => ({ k: p.id, html: kartica(p) })),
     ...TP.filter(t => !t.stars).map(t => ({ k: t.id, tp: true, html: kartica(t) })),
-    ...ORODJA.filter(vidi).map(o => ({ k: o.id, html: orodjeKartica(o) })),
-    ...(DOMOV.nove || []).map(o => ({ k: o.id, nova: true, html: orodjeKartica(novaKartica(o)) })),
+    ...ORODJA.filter(o => vidi(o) && vidiVgrajeno(o)).map(o => ({ k: o.id, html: orodjeKartica(o) })),
+    ...(DOMOV.nove || []).filter(vidiVgrajeno).map(o => ({ k: o.id, nova: true, html: orodjeKartica(novaKartica(o)) })),
   ];
   const red = DOMOV.red || [];
   const mesto = (x, i) => { const j = red.indexOf(x.k); return j < 0 ? 1000 + i : j; };
@@ -1479,7 +1575,7 @@ function urejanjeDomov() {
     c.querySelectorAll('a').forEach(a => { a.draggable = false; });
     const t = document.createElement('div');
     t.className = 'dom-orodja';
-    t.innerHTML = `<button type="button" class="rocaj" title="Primi in povleci">⋮⋮</button><button type="button" data-dom-uredi title="Uredi">✎ Uredi</button><button type="button" data-dom-skrij title="${skritaKartica(x.k) ? 'Pokaži' : 'Skrij'}">${skritaKartica(x.k) ? '🙈 Skrito' : '👁 Vidno'}</button>`;
+    t.innerHTML = `<button type="button" class="rocaj" title="Primi in povleci">⋮⋮</button><button type="button" data-dom-uredi title="Uredi">✎ Uredi</button><button type="button" data-dom-skrij title="${skritaKartica(x.k) ? 'Pokaži' : 'Skrij'}">${skritaKartica(x.k) ? '🙈 Skrito' : '👁 Vidno'}</button>${gumbVidnosti(x.k, '')}`;
     c.appendChild(t);
   });
   /* V načinu urejanja kartice ne odpirajo strani. */
@@ -1489,6 +1585,7 @@ function urejanjeDomov() {
     e.preventDefault(); e.stopPropagation();
     const k = c.dataset.k;
     if (e.target.closest('[data-dom-uredi]')) return urediKartico(k);
+    if (e.target.closest('[data-vidnost]')) return urediVidnost(k);
     if (e.target.closest('[data-dom-skrij]')) {
       DOMOV.kartice = DOMOV.kartice || {};
       const o = DOMOV.kartice[k] = DOMOV.kartice[k] || {};
@@ -1557,12 +1654,13 @@ function urediKartico(k, nova) {
     DOMOV.kartice = DOMOV.kartice || {};
     if (x === 'ponastavi') {
       if (!confirm('Kartici vrnem izvirno ime, opis, ikono, barvo in povezave?')) return;
-      const sk = skritaKartica(k);
+      const { skrito, vidnost } = DOMOV.kartice[k] || {};
       delete DOMOV.kartice[k];
-      if (sk) DOMOV.kartice[k] = { skrito: true };
+      if (skrito || vidnost) DOMOV.kartice[k] = { ...(skrito ? { skrito } : {}), ...(vidnost ? { vidnost } : {}) };
     } else if (x === 'izbrisi') {
       if (!confirm(`Izbrišem kartico »${zapis.ime}«?`)) return;
       DOMOV.nove = (DOMOV.nove || []).filter(n => n.id !== k);
+      delete DOMOV.kartice[k];
       DOMOV.red = (DOMOV.red || []).filter(n => n !== k);
     } else if (x === 'shrani') {
       const ime = $('dk-ime').value.trim();
@@ -1580,6 +1678,7 @@ function urediKartico(k, nova) {
         if (barva >= 0) z.barva = barva;
         if (sCipi) { if (url) z.url = url; else z.povezave = povezave.map(l => stare.get(l.url) ? { ...l, c1: stare.get(l.url) } : l); }
         if (skritaKartica(k)) z.skrito = true;
+        if (prej.vidnost) z.vidnost = prej.vidnost;
         DOMOV.kartice[k] = z;
       } else {
         const z = { id: k, ime, opis: $('dk-opis').value.trim(), emoji, barva: Math.max(0, barva), ...(url ? { url } : { povezave }) };
@@ -1683,7 +1782,8 @@ function stranSkupina(p) {
   $main.innerHTML = `
     <section class="banner" style="${barve(p)};padding-bottom:26px">
       <div class="banner-top"><span class="emoji" aria-hidden="true">${p.emoji}</span>
-        <div><h1>${esc(p.ime)}</h1><p>${esc(p.vprasanje || 'V kateri razred hodiš?')}</p></div></div>
+        <div><h1>${esc(p.ime)}</h1><p>${esc(p.vprasanje || 'V kateri razred hodiš?')}</p></div>
+        ${SKRBNIK ? `<div class="banner-akcije">${gumbVidnosti(p.id)}</div>` : ''}</div>
     </section>
     <div class="cards">${vidniOtroci(p).map(kartica).join('')}</div>
     ${povezaveHtml(p)}`;
@@ -1695,13 +1795,14 @@ function stranKartice(id) {
   const n = !v && (DOMOV.nove || []).find(o => o.id === id);
   const o = v || (n && novaKartica(n));
   if (!o || !o.povezave) { location.replace('#/'); return; }
+  if (!vidiVgrajeno(o)) { location.replace('#/'); if (!ucenec) odpriPredal('racun'); return; }
   drobtine([['Domov', '#/'], [o.ime]]);
   const gost = u => { try { const h = new URL(u).hostname.replace(/^www\./, ''); return h === 'brihta.github.io' ? '' : h; } catch (e) { return ''; } };
   $main.innerHTML = `
     <section class="banner" style="${barve(o)};padding-bottom:26px">
       <div class="banner-top"><span class="emoji" aria-hidden="true">${esc(o.emoji)}</span>
         <div><h1>${esc(o.ime)}</h1><p>${esc(o.opis || 'Izberi in začni!')}</p></div>
-        ${SKRBNIK ? `<div class="banner-akcije"><button class="btn banner-btn" type="button" id="k-uredi">✎ Uredi</button></div>` : ''}</div>
+        ${SKRBNIK ? `<div class="banner-akcije"><button class="btn banner-btn" type="button" id="k-uredi">✎ Uredi</button>${gumbVidnosti(id)}</div>` : ''}</div>
     </section>
     ${o.povezave.length ? `<div class="cards">${o.povezave.map(l => `<a class="card" style="--c1:${varnaBarva(l.c1 || o.c1)};--c2:${varnaBarva(o.c2)}" href="${esc(varenUrl(l.url))}"${atrCilja(l.url)}>
       <div class="art"><span class="emoji" aria-hidden="true">${esc(l.emoji || '🔗')}</span></div>
@@ -1714,7 +1815,7 @@ function stranKartice(id) {
 const TESTNI_UCENCI = ['pik5'];
 const vidi = l => !l.samoUcitelj || ucitelj || (ucenec && TESTNI_UCENCI.includes(ucenec.username));
 /* Podpredmet s samoUcitelj (npr. Fleksi › Teaching) vidi samo učitelj. */
-const vidniOtroci = p => p.otroci.filter(vidi);
+const vidniOtroci = p => p.otroci.filter(o => vidi(o) && vidiVgrajeno(o));
 /* Povezave na kartice vpisuje skrbnik na strani: dovoljeni so samo http(s), notranje poti in #/… */
 const varenUrl = u => /^(https?:\/\/[^\s"'<>]+|#\/[^\s"'<>]*|[\w.\-\/%]+\/?[\w.\-\/%?=&#]*)$/i.test(String(u || '').trim()) ? String(u).trim() : '#/';
 const varnaBarva = c => /^#[0-9a-f]{3,8}$/i.test(String(c || '')) ? c : 'var(--c1)';
@@ -1758,7 +1859,7 @@ function okvirPredmeta(p, zavihek, vsebina, stranska, zadnjaDrobtina) {
   const pas = ['gradivo', 'kviz', 'urejevalnik'].includes(zavihek) ? '' : `<section class="banner" style="${barve(p)}">
       <div class="banner-top"><span class="emoji" aria-hidden="true">${p.emoji}</span>
         <div><h1>${esc(p.ime)}</h1><p>${esc(p.opis || p.koda)}</p></div>
-        ${ucitelj ? `<div class="banner-akcije"><a class="btn banner-btn" href="#/p/${p.id}/dodaj">＋ Dodaj</a>${p.tp ? `<button class="btn banner-btn" type="button" id="izvozi-xl">📥 Izvoz v Excel</button>` : ''}${zavihek === 'domov' ? `${p.tp ? '' : '<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button>'}<button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp && zavihek === 'domov' ? `<a class="btn banner-btn" href="#/p/${p.id}/nova-ploscica">＋ Ploščica</a>` : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ ${p.stars ? 'Ploščica' : 'Predmet'}</a>` : ''}</div>` : ''}</div>
+        ${ucitelj ? `<div class="banner-akcije"><a class="btn banner-btn" href="#/p/${p.id}/dodaj">＋ Dodaj</a>${p.tp ? `<button class="btn banner-btn" type="button" id="izvozi-xl">📥 Izvoz v Excel</button>` : ''}${zavihek === 'domov' ? `${p.tp ? '' : '<button class="btn banner-btn" type="button" id="dodaj-naslov">＋ Naslov</button>'}<button class="btn banner-btn" type="button" id="dodaj-modul">＋ Modul</button>` : ''}${p.tp && zavihek === 'domov' ? `<a class="btn banner-btn" href="#/p/${p.id}/nova-ploscica">＋ Ploščica</a>` : ''}${zavihek === 'domov' && (p.tp || SKRBNIK) ? gumbVidnosti(p.id) : ''}${p.tp ? `<a class="btn banner-btn" href="#/p/${p.id}/predmet">⚙ ${p.stars ? 'Ploščica' : 'Predmet'}</a>` : ''}</div>` : ''}</div>
       ${s ? `<div class="banner-sw">${(s.otroci || s.ploscice).filter(o => o !== p).map(o => `<a href="${hrefPredmeta(o)}">${o.emoji} ${esc(o.kratko || o.ime)}</a>`).join('')}</div>` : ''}
       <nav class="tabs" aria-label="Zavihki">
         <a href="#/p/${p.id}" class="${zavihek === 'domov' ? 'active' : ''}">Domov</a>
@@ -1839,7 +1940,7 @@ function htmlRazporeda(p, seznam) {
       <option value="">📁 brez modula</option>${moduli.map(m => `<option value="${esc(m.n.id)}"${m === v && !nas ? ' selected' : ''}>📁 ${esc(m.n.besedilo)}</option>`
         + (g === true ? '' : m.x.filter(y => y.tip === 'naslov').map(y => `<option value="${esc(m.n.id + '|' + y.n.id)}"${m === v && nas === y.n ? ' selected' : ''}>📁 ${esc(m.n.besedilo)} › ${esc(y.n.besedilo)}</option>`).join(''))).join('')}</select>` : '';
   const kontrole = (g, v, nas) => ucitelj ? `<span class="premik"><span class="rocaj" title="Primi in povleci">⋮⋮</span></span>${g ? vModul(g, v, nas) : ''}` : '';
-  const akcije = n => ucitelj ? `<span class="nasl-akc">${p.tp && vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : p.razredi) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
+  const akcije = n => ucitelj ? `<span class="nasl-akc">${p.tp && vrstaRazd(n) === 'modul' ? gumbRazredov('modul', n.id, n.razredi, (n.razredi || []).length ? n.razredi : vidnostTP(p)) : ''}<button class="vis" type="button" data-razd-uredi="${esc(n.id)}" title="Preimenuj">✎</button><button class="vis" type="button" data-razd-izbrisi="${esc(n.id)}" title="Izbriši">🗑</button></span>` : '';
   const naslovV = (n, v) => `<li class="naslov-v"${ucitelj ? ` data-k="naslov:${esc(n.id)}"` : ''}>${kontrole(true, v)}<h3>${esc(n.besedilo)}</h3>${akcije(n)}</li>`;
   /* Naslov v modulu je zložljiv (kot harmonika): skrije oz. pokaže vse do naslednjega naslova. Privzeto zaprt. */
   const vsebinaModula = e => {
@@ -3853,7 +3954,7 @@ function stranPredmetTP(p, stars) {
   const t = p || { ime: '', emoji: EMOJI_TP[0], barva: stars ? (stars.barva + 1) % BARVE_TP.length : 0, razredi: [] };
   const beseda = nad ? 'ploščico' : 'predmet';
   const naslov = p ? (nad ? 'Uredi ploščico' : 'Uredi predmet') : nad ? 'Nova ploščica' : 'Nov predmet';
-  const podRaz = nad ? razrediTP(nad) : [];
+  const nacin0 = p ? (p.javno ? 'vsi' : p.razredi.length || !nad ? 'razredi' : 'podeduj') : nad ? 'podeduj' : 'razredi';
   const html = `
     <div class="vhead"><a class="btn" href="${p ? `#/p/${p.id}` : nad ? `#/p/${nad.id}` : '#/'}" aria-label="Nazaj">${SVG.prev}</a><h1>${naslov}</h1></div>
     ${nad && !p ? `<p class="note" style="margin:-6px 0 14px">Ploščica bo v predmetu »${esc(nad.polno)}«. Vanjo lahko dodajaš module, naslove, kvize in nove ploščice.</p>` : ''}
@@ -3861,7 +3962,7 @@ function stranPredmetTP(p, stars) {
       <div class="field"><label for="tp-ime">Ime ${nad ? 'ploščice' : 'predmeta'}</label><input type="text" id="tp-ime" maxlength="60" value="${esc(t.ime)}" placeholder="${nad ? 'npr. Spelling' : 'npr. Matematika 4'}" autocomplete="off"></div>
       <div class="field"><label>Ikona</label><div class="tp-izbira">${[...new Set([t.emoji, ...EMOJI_TP])].map(e => `<label class="tp-moz"><input type="radio" name="tp-emoji" value="${e}"${e === t.emoji ? ' checked' : ''}><span class="tp-em">${e}</span></label>`).join('')}</div></div>
       <div class="field"><label>Barva</label><div class="tp-izbira">${BARVE_TP.map(([a, b], i) => `<label class="tp-moz"><input type="radio" name="tp-barva" value="${i}"${i === t.barva ? ' checked' : ''}><span class="tp-bar" style="background:linear-gradient(135deg,${a},${b})"></span></label>`).join('')}</div></div>
-      <div class="field"><label>Razredi <small class="note">— ${nad ? `če ne izbereš nobenega, velja kot »${esc(nad.ime)}« (${esc(podRaz.join(', ') || 'brez razreda')})` : 'predmet vidijo samo učenci teh razredov'}</small></label><div class="tp-izbira">${RAZREDI.map(r => `<label class="tp-moz"><input type="checkbox" name="tp-razred" value="${r}"${t.razredi.includes(r) ? ' checked' : ''}><span class="tp-raz">${r}</span></label>`).join('')}</div></div>
+      <div class="field"><label>Kdo vidi ${nad ? 'ploščico' : 'predmet'}</label>${poljeVidnosti('tp', nacin0, t.razredi, nad ? `»${nad.ime}« (${oznakaVidnosti(vidnostTP(nad))})` : null)}</div>
       <div class="ed-actions">${p ? `<button class="btn" type="button" id="tp-izbrisi">🗑 Izbriši ${beseda}</button>` : ''}<span class="msg" id="tp-msg"></span>
         <button class="btn btn-go btn-big" type="submit" id="tp-ok">${p ? 'Shrani' : nad ? 'Ustvari ploščico' : 'Ustvari predmet'}</button></div>
     </form>
@@ -3873,19 +3974,22 @@ function stranPredmetTP(p, stars) {
   else if (nad) okvirPredmeta(nad, 'urejevalnik', html, null, naslov);
   else { drobtine([['Domov', '#/'], ['Nov predmet']]); $main.innerHTML = `<div class="layout solo"><div>${html}</div></div>`; }
   const $ime = document.getElementById('tp-ime'), $msg = document.getElementById('tp-msg'), $ok = document.getElementById('tp-ok');
+  poveziVidnost(document.getElementById('tp-form'), 'tp');
   if (!p) $ime.focus();
   document.getElementById('tp-form').addEventListener('submit', async e => {
     e.preventDefault();
     const ime = $ime.value.trim();
     if (!ime) { $msg.textContent = `Vpiši ime ${nad ? 'ploščice' : 'predmeta'}.`; $ime.focus(); return; }
     const izbrano = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
+    const vid = preberiVidnost(document.getElementById('tp-form'), 'tp');
     $ok.disabled = true; $msg.textContent = '';
     const id = await rpc('sola_tp_shrani', { p_seja: ucitelj.seja, p_id: p ? p.id : null, p_ime: ime,
-      p_emoji: izbrano('tp-emoji')[0] || '📚', p_barva: +(izbrano('tp-barva')[0] || 0), p_razredi: izbrano('tp-razred'),
+      p_emoji: izbrano('tp-emoji')[0] || '📚', p_barva: +(izbrano('tp-barva')[0] || 0),
+      p_razredi: vid.nacin === 'podeduj' ? [] : vid.razredi, p_javno: vid.nacin === 'vsi',
       ...(!p && nad ? { p_stars: nad.id } : {}) });
     $ok.disabled = false;
     if (typeof id !== 'string') {
-      $msg.textContent = id === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : `Ni shranjeno. Se moraš znova prijaviti? (Ali pa v Supabase še ni zagnan ${nad ? 'supabase_predmeti_ploscice.sql' : 'supabase_predmeti_uciteljev.sql'}.)`;
+      $msg.textContent = id === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : `Ni shranjeno. Se moraš znova prijaviti? (Ali pa v Supabase še ni zagnan supabase_vidnost.sql.)`;
       return;
     }
     await naloziTP();
@@ -4430,8 +4534,8 @@ function napolniPredal() {
       : `<li><a href="#/p/${p.id}" style="${barve(p)}"><span class="ic">${p.emoji}</span><span>${esc(p.ime)}<small>${esc(p.koda)}</small></span></a></li>`)
     : `<li class="sub"${globina > 1 ? ` style="padding-left:${(globina - 1) * 22}px"` : ''}><a href="${hrefPredmeta(p)}" style="${barve(p)}"><span class="ic">${p.emoji}</span><span>${p.emoji} ${esc(p.kratko || p.ime)}</span></a></li>`;
   const drevo = (p, globina) => vrstica(p, globina) + (p.otroci ? vidniOtroci(p).map(o => drevo(o, globina + 1)).join('') : '');
-  document.getElementById('tray-list').innerHTML = PREDMETI.filter(p => !skritaKartica(p.id)).map(p => drevo(p, 0)).join('')
-    + ORODJA.filter(o => vidi(o) && o.url && !skritaKartica(o.id)).map(o => `<li><a href="${esc(varenUrl(o.url))}" style="${barve(o)}"><span class="ic">${o.emoji}</span><span>${esc(o.ime)}<small>${esc(o.opis)}</small></span></a></li>`).join('');
+  document.getElementById('tray-list').innerHTML = PREDMETI.filter(p => !skritaKartica(p.id) && vidiVgrajeno(p)).map(p => drevo(p, 0)).join('')
+    + ORODJA.filter(o => vidi(o) && vidiVgrajeno(o) && o.url && !skritaKartica(o.id)).map(o => `<li><a href="${esc(varenUrl(o.url))}" style="${barve(o)}"><span class="ic">${o.emoji}</span><span>${esc(o.ime)}<small>${esc(o.opis)}</small></span></a></li>`).join('');
 }
 const PREDALI = {
   predmeti: [document.getElementById('tray'), document.getElementById('nav-courses')],
@@ -5281,6 +5385,7 @@ function usmeri() {
   if (deli[0] === 'igra' && deli[1]) return stranIgra(deli[1]);
   if (deli[0] === 'p' && deli[1]) {
     const p = najdi(deli[1]);
+    if (p && !p.tp && !vidiVgrajeno(p)) { if (!ucenec) odpriPredal('racun'); location.replace('#/'); return; }
     if (!p || p.otroci || !vidi(p)) return stranNadzorna();
     if (deli[2] === 'datoteke') return stranDatoteke(p);
     if (deli[2] === 'nov-kviz') return stranNovKviz(p);
@@ -5298,6 +5403,7 @@ function usmeri() {
   if (deli[0] === 'k' && deli[1]) return stranKartice(decodeURIComponent(deli[1]));
   if (deli[0] === 'nov-predmet') return stranPredmetTP(null);
   const p = deli[0] && najdi(deli[0]);
+  if (p && !p.tp && !vidiVgrajeno(p)) { if (!ucenec) odpriPredal('racun'); location.replace('#/'); return; }
   if (p && p.otroci) return stranSkupina(p);
   if (p) { location.replace(`#/p/${p.id}`); return; }
   stranNadzorna();
