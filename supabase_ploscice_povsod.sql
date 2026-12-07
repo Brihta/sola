@@ -9,6 +9,9 @@
 --
 -- Zaženi v Supabase → SQL Editor (celo datoteko naenkrat), PO supabase_vidnost.sql. Varno za ponoven zagon.
 
+-- Če supabase_vidnost.sql še ni zagnan, ta datoteka ne zadošča: najprej poženi tistega.
+alter table sola_tpredmeti add column if not exists javno boolean not null default false;
+
 -- »stars« ni več nujno predmet učitelja: lahko je id vgrajene strani.
 alter table sola_tpredmeti drop constraint if exists sola_tpredmeti_stars_fkey;
 alter table sola_tpredmeti drop constraint if exists sola_tpredmeti_stars_oblika;
