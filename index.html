@@ -2416,7 +2416,7 @@ function stranDodaj(p) {
   okvirPredmeta(p, 'urejevalnik', `
     <div class="vhead"><a class="btn" href="#/p/${p.id}" aria-label="Nazaj">${SVG.prev}</a><h1>Kaj dodaš v »${esc(p.ime)}«?</h1></div>
     <ul class="items">${moz.map(([pot, vrsta, ime, opis]) => `<li class="item"><a href="#/p/${p.id}/${pot}">${tile(vrsta, 'sm')}
-      <span class="nm"><b>${ime}</b><small>${opis}</small></span>${SVG.next}</a></li>`).join('')}</ul>
+      <span class="nm"><b>${ime}</b><small>${opis}</small></span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></a></li>`).join('')}</ul>
     ${p.tp ? `<p class="note" style="margin-top:14px">Podpredmet (npr. »Spelling«) narediš z ＋ Ploščica, skupino gradiv z ＋ Modul.</p>` : ''}`, null, 'Dodaj');
 }
 function stranVsebina(p, vrsta, id) {
