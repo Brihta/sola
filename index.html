@@ -3161,22 +3161,36 @@ async function izvoziExcel(p, izbran) {
   o.innerHTML = `<div class="upl" role="dialog" aria-modal="true" aria-labelledby="ix-n">
       <h2 id="ix-n">📥 Izvoz kvizov v Excel</h2>
       <p class="note">Vsak kviz dobi svoj list z vsemi vprašanji in odgovori (pravilni so zeleni). Popravljeno datoteko naložiš nazaj z <b>📊 Kviz iz Excela</b>: popravijo se isti kvizi, rezultati in slike ostanejo.</p>
-      <div class="field"><label for="ix-obseg">Kaj izvozim?</label><select id="ix-obseg" class="sel"><optgroup label="Več kvizov">${moznosti.map(m => `<option value="${esc(m.k)}">${esc(m.t)}</option>`).join('')}</optgroup>
-        <optgroup label="En kviz">${vsi.map(x => `<option value="${esc('k:' + x.g.id)}">📝 ${esc(x.g.ime)}${x.g.skrit ? ' (skrit)' : ''}</option>`).join('')}</optgroup></select></div>
+      <div class="field"><label for="ix-obseg">Iz katerega dela predmeta?</label><select id="ix-obseg" class="sel">${moznosti.map(m => `<option value="${esc(m.k)}">${esc(m.t)}</option>`).join('')}</select></div>
+      <div class="field"><label for="ix-kviz">Kateri kviz?</label><select id="ix-kviz" class="sel"></select></div>
       <p class="msg" id="ix-msg"></p>
       <div class="raz-gumbi"><button class="btn" type="button" id="ix-x">Prekliči</button><button class="btn btn-go" type="button" id="ix-ok">⬇ Prenesi Excel</button></div></div>`;
   const zapri = () => o.remove();
   o.addEventListener('click', e => { if (e.target === o) zapri(); });
   o.querySelector('#ix-x').addEventListener('click', zapri);
   document.body.appendChild(o);
-  const $sel = o.querySelector('#ix-obseg'), $msg = o.querySelector('#ix-msg'), $ok = o.querySelector('#ix-ok');
-  vsi.forEach(x => moznosti.push({ k: 'k:' + x.g.id, ime: x.g.ime }));
-  const zadnji = izbran ? 'k:' + izbran : preberi('sola_izvoz:' + p.id);
+  const $sel = o.querySelector('#ix-obseg'), $kv = o.querySelector('#ix-kviz'), $msg = o.querySelector('#ix-msg'), $ok = o.querySelector('#ix-ok');
+  const vObsegu = k => vsi.filter(x => !k || (k.startsWith('m:') ? x.modul && 'm:' + x.modul.id === k : x.naslov && 'n:' + x.naslov.id === k));
+  /* Drugi seznam: kvizi izbranega dela; pri širšem delu še pot, da se enaka imena ločijo. */
+  const napolniKvize = () => {
+    const k = $sel.value, v = vObsegu(k);
+    $kv.innerHTML = `<option value="">Vsi (${kvizov(v.length)})</option>` + v.map(x => {
+      const pot = k.startsWith('n:') ? '' : [k.startsWith('m:') ? null : x.modul && x.modul.besedilo, x.naslov && x.naslov.besedilo].filter(Boolean).join(' › ');
+      return `<option value="${esc(x.g.id)}">📝 ${esc(x.g.ime)}${pot ? ` · ${esc(pot)}` : ''}${x.g.skrit ? ' (skrit)' : ''}</option>`;
+    }).join('');
+  };
+  $sel.addEventListener('change', napolniKvize);
+  const iz = izbran && vsi.find(x => x.g.id === izbran);
+  const zadnji = iz ? (iz.naslov ? 'n:' + iz.naslov.id : iz.modul ? 'm:' + iz.modul.id : '') : preberi('sola_izvoz:' + p.id);
   if (moznosti.some(m => m.k === zadnji)) $sel.value = zadnji;
-  $sel.focus();
+  napolniKvize();
+  if (iz) $kv.value = iz.g.id;
+  (iz ? $kv : $sel).focus();
   $ok.addEventListener('click', async () => {
-    const k = $sel.value, izbor = vsi.filter(x => !k || (k.startsWith('k:') ? 'k:' + x.g.id === k : k.startsWith('m:') ? x.modul && 'm:' + x.modul.id === k : x.naslov && 'n:' + x.naslov.id === k));
-    if (!k.startsWith('k:')) shrani('sola_izvoz:' + p.id, k);
+    const enKviz = vsi.find(x => x.g.id === $kv.value);
+    const k = enKviz ? 'k:' + enKviz.g.id : $sel.value, izbor = enKviz ? [enKviz] : vObsegu(k);
+    shrani('sola_izvoz:' + p.id, $sel.value);
+    if (enKviz) moznosti.push({ k, ime: enKviz.g.ime });
     $ok.disabled = true;
     const listi = [], kazalo = [], imena = new Set(['Kazalo']);
     for (const [i, x] of izbor.entries()) {
