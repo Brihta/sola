@@ -128,6 +128,12 @@ Slike pri vprašanjih (od 26. 11. 2026): učitelj jih doda v predogledu kviza (�
 Slike so skupne znotraj predmeta (od 5. 12. 2026): vprašanje brez lastne slike dobi sliko iz drugega kviza istega predmeta z ENAKIM
 besedilom (npr. veliki mešani preizkus iz kvizov poglavij); izposojene ni mogoče odstraniti tam (stran pove, iz katerega kviza je).
 Baza: `supabase_kvizi_slike_skupne.sql`; če kdaj znova poženeš `supabase_kvizi_slike.sql`, nato poženi še to.
+🎮 Igraj sam (od 7. 12. 2026, Nino: učenci so bili žalostni, ker sami ne morejo igrati v živo): pri vsakem kvizu vadbe ima učenec
+pasico z gumbom »🎮 Igraj sam« (`igraSam`). Videti je kot igra v živo, a samo zanj (jasno napisano, da to NI igra v živo z razredom;
+učenci ne odpirajo svojih iger za sošolce, ker bi bila zmeda). 60 s na vprašanje, konča se, ko odgovori; točke 500–1000 za hitrost
+in rekord sta samo na napravi (zabava); strežnik oceni vsak odgovor posebej, en odgovor na vprašanje (`sola_vaja_igra_odgovori`),
+na koncu se poskus shrani kot običajna vadba (najboljši rezultat). Brez sprotnega spraševanja strežnika. Baza: `supabase_vaja_igra.sql`
+(po `supabase_vaja_izbor.sql`). Vnos odgovora na napravi delita z igro v živo (`htmlVprasanjaIgre`, `poveziVnosIgre`).
 Igra v živo (od 26. 11. 2026): pri kvizu v predmetu učitelja gumb 🎮 Igraj v živo → velik zaslon `#/igra/<id>`
 (čakalnica, vprašanje s časom, pravilni odgovor, lestvica top 10 s premiki, stopničke razkrite po vrsti 3.–2.–bobni–1. s fanfarami;
 naprave učencev mesto pokažejo šele po razkritju). Gumb 🔊 ▾ odpre nastavitve: glasba, teme, »Rezultat takoj, ko odgovorijo vsi« (privzeto vklopljeno). Učenci razredov predmeta dobijo pasico in odgovarjajo

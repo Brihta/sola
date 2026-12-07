@@ -509,6 +509,13 @@
     .ig-sovica canvas { display: block; width: 100%; aspect-ratio: 3 / 1; background: rgba(255,255,255,.1); border-radius: 18px; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
     .ig-sovica small { display: block; margin-top: 8px; opacity: .8; font-weight: 700; }
     .ig-ucenec .ig-sredisce:has(.ig-sovica) { margin-top: 4vh; }
+    .ig-sam-info { max-width: 560px; margin: 14px auto 6px; font-size: 1.15rem; line-height: 1.45; background: rgba(255,255,255,.14); border-radius: 16px; padding: 12px 18px; }
+    .ig-odst { font-size: 8rem; font-weight: 900; animation: igpop .35s ease; }
+    .ig-slabo .ig-pari, .ig-slabo .ig-vrsta { margin: 8px auto 0; display: inline-flex; }
+    .ig-sam-gumbi { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    .igra-sam-pas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(120deg, #2d1b69, #6c5ce7); color: #fff; border-radius: 16px; padding: 12px 16px; margin: 0 0 16px; }
+    .igra-sam-pas span { flex: 1; min-width: 220px; }
+    .igra-sam-pas .btn-go { background: var(--sun); color: #2d1b69; box-shadow: 0 5px 0 #c98200; }
     .ig-siv { opacity: .85; font-weight: 700; }
     .ig-plus { font-size: 2.6rem; font-weight: 900; margin: 6px 0; }
     .ig-dobro .ig-plus { color: #b9f6ca; }
@@ -2517,12 +2524,15 @@ function resujKviz(p, g, vpr, h, red) {
     vpr = vrstniRedVaje(vsaVpr, red);
   }
   const vNazaj = a => { const v = vsaVpr.map(() => null); vpr.forEach((q, j) => { v[q.orig] = a[j]; }); return v; };
-  okvirKviza(p, g, `${vaja ? `<p class="note" style="margin:-8px 0 14px">🔁 Vadba: rešuješ lahko, kolikokrat želiš.${vpr.length < vsaVpr.length ? ` 🎲 Vsakič dobiš ${vpr.length} ${({1:'naključno vprašanje',2:'naključni vprašanji',3:'naključna vprašanja',4:'naključna vprašanja'})[vpr.length % 100] || 'naključnih vprašanj'} od ${vsaVpr.length}.` : ' Vprašanja so vsakič v drugem vrstnem redu.'}${prej ? ` Tvoj najboljši rezultat: <b>${prej.tocke}/${prej.vseh}</b>.` : ''}</p>` : ''}<div class="progress" aria-live="polite"><span id="k-st">0 / ${vpr.length}</span><span class="bar"><i id="k-bar"></i></span><span aria-hidden="true">🎯</span></div>
+  okvirKviza(p, g, `${vaja ? `<p class="note" style="margin:-8px 0 14px">🔁 Vadba: rešuješ lahko, kolikokrat želiš.${vpr.length < vsaVpr.length ? ` 🎲 Vsakič dobiš ${vpr.length} ${({1:'naključno vprašanje',2:'naključni vprašanji',3:'naključna vprašanja',4:'naključna vprašanja'})[vpr.length % 100] || 'naključnih vprašanj'} od ${vsaVpr.length}.` : ' Vprašanja so vsakič v drugem vrstnem redu.'}${prej ? ` Tvoj najboljši rezultat: <b>${prej.tocke}/${prej.vseh}</b>.` : ''}</p>
+    <div class="igra-sam-pas"><span>🎮 <b>Raje igraš?</b> Reši ta kviz kot igro: 60 sekund na vprašanje, točke za hitrost. Igraš sam, to ni igra v živo z razredom.</span>
+      <button class="btn btn-go" type="button" id="k-igra">🎮 Igraj sam</button></div>` : ''}<div class="progress" aria-live="polite"><span id="k-st">0 / ${vpr.length}</span><span class="bar"><i id="k-bar"></i></span><span aria-hidden="true">🎯</span></div>
     <form id="kviz" novalidate>${htmlVprasanj(vpr)}
     <div class="quiz-foot"><span class="saved" id="k-shranjeno"></span><span class="msg" id="k-msg"></span>
       <button class="btn btn-go btn-big" type="submit" id="k-oddaj">Oddaj kviz 🚀</button></div></form>`);
   const f = document.getElementById('kviz');
   const premaknjeno = {};
+  document.getElementById('k-igra')?.addEventListener('click', () => igraSam(p, g, vsaVpr));
 
   const zberi = () => vpr.map((q, i) => {
     if (q.t === 'izbira') { const x = f.querySelector(`input[name=q${i}]:checked`); return x ? x.value : null; }
@@ -4607,6 +4617,199 @@ function sovicaTece($platno) {
   requestAnimationFrame(zanka);
 }
 
+/* Vprašanje na napravi učenca (igra v živo in 🎮 Igraj sam): ploščice ali obrazec, časovni trak. */
+function htmlVprasanjaIgre(q) {
+  let vnos;
+  if (q.t === 'izbira') vnos = htmlPloscic(q);
+  else if (q.t === 'vec') vnos = htmlPloscic(q, []) + '<button class="btn btn-go btn-big ig-oddaj" type="button" id="ig-oddaj">Oddaj ✓</button>';
+  else vnos = `<form id="ig-f" class="ig-obr" novalidate>${htmlVprasanj([q]).replace(/<p class="q-text">[\s\S]*?<\/p>/, '').replace(/<img class="q-img"[^>]*>/, '')}
+    <button class="btn btn-go btn-big ig-oddaj" type="submit">Oddaj ✓</button></form>`;
+  return `<div class="ig-casbar"><i data-casbar></i></div><div class="ig-vpr-u">
+    <h1 class="ig-b">${esc(q.b)}</h1>${q.slika ? `<img class="ig-slika" src="${esc(q.slika)}" alt="">` : ''}
+    ${q.t === 'vec' ? '<p class="ig-siv">Označi VSE pravilne, nato Oddaj.</p>' : ''}${vnos}<p class="msg ig-msg"></p></div>`;
+}
+/* Poveže gumbe vprašanja; poslji(odgovor) se pokliče enkrat, ko učenec odgovori. */
+function poveziVnosIgre($ig, q, poslji) {
+  if (q.t === 'izbira') $ig.querySelectorAll('.ig-plo').forEach(b => b.addEventListener('click', () => { b.classList.add('on'); poslji(b.dataset.v); }));
+  else if (q.t === 'vec') {
+    $ig.querySelectorAll('.ig-plo').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+    $ig.querySelector('#ig-oddaj').addEventListener('click', () => {
+      const a = [...$ig.querySelectorAll('.ig-plo.on')].map(b => b.dataset.v);
+      if (!a.length) { $ig.querySelector('.ig-msg').textContent = 'Označi vsaj en odgovor.'; return; }
+      poslji(a);
+    });
+  } else {
+    const f = $ig.querySelector('#ig-f');
+    f.querySelectorAll('ol.order').forEach(posodobiPuscice);
+    f.addEventListener('click', e => {
+      const b = e.target.closest('[data-gor],[data-dol]');
+      if (!b) return;
+      const li = b.closest('li'), ol = li.parentElement;
+      animirajVrsto(ol, () => {
+        if (b.hasAttribute('data-gor') && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
+        if (b.hasAttribute('data-dol') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
+      });
+      oznaciPremik(li);
+      posodobiPuscice(ol);
+    });
+    vlecenjeVrste(f, ol => posodobiPuscice(ol));
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      let a;
+      if (q.t === 'kratek') { a = f.querySelector('input[data-q="0"]').value.trim(); if (!a) { $ig.querySelector('.ig-msg').textContent = 'Vpiši odgovor.'; return; } }
+      else if (q.t === 'povezi') { a = {}; f.querySelectorAll('select[data-q="0"]').forEach(x => { if (x.value) a[q.l[+x.dataset.l]] = x.value; }); }
+      else a = [...f.querySelector('ol[data-q="0"]').children].map(li => li.dataset.v);
+      poslji(a);
+    });
+    f.querySelector('input.short')?.focus();
+  }
+}
+
+/* ── 🎮 Igraj sam (supabase_vaja_igra.sql) ──
+   Vadba v obliki igre v živo, samo za enega učenca: 60 s na vprašanje, vprašanje se konča, ko odgovori,
+   točke 500–1000 glede na hitrost (samo za zabavo; rekord je na napravi). Strežnik oceni vsak odgovor
+   posebej (en odgovor na vprašanje), na koncu se poskus shrani kot običajna vadba (najboljši rezultat). */
+const CAS_SAM = 60;
+const kljucRekorda = id => `sola_igra_sam:${ucenec ? ucenec.id : ''}:${id}`;
+function resitevIgre(k) {
+  const p = k && Array.isArray(k.p) ? k.p : [];
+  if (!p.length) return '';
+  if (k.t === 'povezi') return `<div class="ig-pari">${p.map(x => `<span>${esc(x[0])} → ${esc(x[1])}</span>`).join('')}</div>`;
+  if (k.t === 'vrstni') return `<ol class="ig-vrsta">${p.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  if (k.t === 'vec') return `<div class="ig-pari">${p.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+  return `<div class="ig-pari"><span>${esc(p[0])}</span></div>`;
+}
+async function igraSam(p, g, vsaVpr) {
+  const gen = ++igraGen;
+  clearInterval(igraUra); igraUra = null;
+  GLASBA.odkleni();
+  document.body.classList.add('igra-full');
+  window.scrollTo(0, 0);
+  $main.innerHTML = '<div class="ig ig-ucenec"><p class="ig-nal">Pripravljam igro …</p></div>';
+  const $ig = $main.querySelector('.ig');
+  const ziva = () => gen === igraGen;
+  const izhod = () => { ustaviIgro(); stranKviz(p, g); };
+  const napaka = besedilo => {
+    GLASBA.ustavi();
+    $ig.innerHTML = `<div class="empty"><img src="brihta.png" alt=""><strong>Ups!</strong>${besedilo}
+      <p style="margin:16px 0 0"><button class="btn" type="button" id="ig-nazaj">Nazaj na kviz</button></p></div>`;
+    $ig.querySelector('#ig-nazaj').addEventListener('click', izhod);
+  };
+  const red = await rpc('sola_vaja_igra_zacni', { p_student: ucenec.id, p_kviz: g.id });
+  if (!ziva()) return;
+  if (!Array.isArray(red) || !red.length || !red.every(i => Number.isInteger(i) && i >= 0 && i < vsaVpr.length))
+    return napaka(red === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv. Preveri povezavo.' : 'Igre ni mogoče začeti. Povej učitelju.');
+  const vpr = vrstniRedVaje(vsaVpr, red);
+  const rekord = +(preberi(kljucRekorda(g.id)) || 0);
+  let j = 0, tocke = 0, pravilnih = 0, ura = null, zadnjaSek = 0, oddano = false, avtoNaprej = null;
+  const jaz = `<span class="ig-jaz">${esc(ucenec.emoji || '🦉')} ${esc(ucenec.display_name || ucenec.username)}</span>`;
+  const glava = st => `<div class="ig-glava">${jaz}${st ? `<span class="ig-st">${j + 1} / ${vpr.length}</span>` : ''}<span class="ig-tocke">⭐ ${tocke}</span>
+    <button class="btn" type="button" id="ig-zvok" title="Glasba">${GLASBA.tiho ? '🔇' : '🔊'}</button>
+    <button class="btn" type="button" id="ig-x" title="Končaj igro">✕</button></div>`;
+  const poveziGlavo = () => {
+    $ig.querySelector('#ig-zvok').addEventListener('click', e => { e.currentTarget.textContent = GLASBA.preklopi() ? '🔇' : '🔊'; });
+    $ig.querySelector('#ig-x').addEventListener('click', () => { if (confirm('Končam igro? Ta poskus se ne bo štel.')) izhod(); });
+  };
+
+  const uvod = () => {
+    $ig.innerHTML = glava(false) + `<div class="ig-sredisce"><div class="ig-velik">🎮</div><h1>Igra za enega</h1><p class="ig-plus" style="font-size:1.6rem">${esc(g.ime)}</p>
+      <p class="ig-sam-info">To <b>ni</b> igra v živo z razredom: igraš sam in treniraš.<br>
+      Vsako vprašanje ima ${CAS_SAM} sekund. Hitreje ko pravilno odgovoriš, več točk dobiš (500 do 1000).</p>
+      <p class="ig-siv">${vpr.length} ${vpr.length === 1 ? 'vprašanje' : vpr.length === 2 ? 'vprašanji' : vpr.length < 5 ? 'vprašanja' : 'vprašanj'}${rekord ? ` · tvoj rekord: 🏆 ${rekord}` : ''}</p>
+      <button class="btn btn-go btn-big" type="button" id="ig-start" style="margin-top:14px">Začni ▶</button></div>`;
+    poveziGlavo();
+    $ig.querySelector('#ig-start').addEventListener('click', () => { GLASBA.odkleni(); odstej(3); });
+  };
+  const odstej = n => {
+    if (!ziva()) return;
+    if (!n) return vprasanje();
+    $ig.innerHTML = glava(false) + `<div class="ig-sredisce"><div class="ig-velik ig-odst">${n}</div><h1>Pripravi se …</h1></div>`;
+    poveziGlavo();
+    GLASBA.zvok('tik', n === 1);
+    setTimeout(() => odstej(n - 1), 900);
+  };
+  const vprasanje = () => {
+    if (!ziva()) return;
+    const q = vpr[j];
+    oddano = false; zadnjaSek = 0;
+    $ig.innerHTML = glava(true) + htmlVprasanjaIgre(q);
+    window.scrollTo(0, 0);
+    poveziGlavo();
+    ura = odstevalnik($ig, CAS_SAM);
+    ura.nastavi(CAS_SAM * 1000);
+    GLASBA.igraj('vprasanje');
+    poveziVnosIgre($ig, q, poslji);
+    const moje = j;
+    (function tik() {
+      if (!ziva() || oddano || j !== moje) return;
+      ura.risi();
+      const sek = Math.ceil(ura.ostalo() / 1000);
+      if (sek !== zadnjaSek) { zadnjaSek = sek; if (sek >= 1 && sek <= 5) GLASBA.zvok('tik', sek === 1); }
+      if (ura.ostalo() <= 0) { poslji(null); return; }
+      requestAnimationFrame(tik);
+    })();
+  };
+  async function poslji(a) {
+    if (oddano) return;
+    oddano = true;
+    const porabil = (CAS_SAM * 1000 - ura.ostalo()) / 1000;
+    $ig.querySelectorAll('.ig-vpr-u button, .ig-vpr-u input, .ig-vpr-u select').forEach(x => { x.disabled = true; });
+    const q = vpr[j];
+    let r = null;
+    for (let k = 0; k < 3 && ziva(); k++) {   // ob slabi povezavi še dvakrat
+      r = await rpc('sola_vaja_igra_odgovori', { p_student: ucenec.id, p_kviz: g.id, p_i: q.orig, p_odgovor: a });
+      if (r !== NEDOSEGLJIVO) break;
+      await new Promise(x => setTimeout(x, 1500));
+    }
+    if (!ziva()) return;
+    if (!r || typeof r !== 'object' || r === NEDOSEGLJIVO)
+      return napaka(r === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv. Preveri povezavo in začni znova.' : 'Odgovor ni bil sprejet. Začni igro znova.');
+    GLASBA.ustavi();
+    const dobil = r.ok ? 500 + Math.round(500 * Math.max(0, 1 - porabil / CAS_SAM)) : 0;
+    tocke += dobil; if (r.ok) pravilnih++;
+    const zadnje = j === vpr.length - 1;
+    $ig.innerHTML = glava(true) + (r.ok
+      ? `<div class="ig-sredisce ig-dobro"><div class="ig-velik">🎯</div><h1>Pravilno!</h1><p class="ig-plus">+${dobil}</p></div>`
+      : `<div class="ig-sredisce ig-slabo"><div class="ig-velik">${a == null ? '⏰' : '😬'}</div><h1>${a == null ? 'Čas je potekel' : 'Napačno'}</h1>
+          <p class="ig-siv">Pravilno je:</p>${resitevIgre(r.resitev)}</div>`)
+      + `<button class="btn btn-go btn-big ig-naprej${r.ok ? ' avto' : ''}" type="button" id="ig-naprej" style="--avto:2.5s">${zadnje ? 'Rezultat 🏁' : 'Naprej ▶'}</button>`;
+    window.scrollTo(0, 0);
+    poveziGlavo();
+    GLASBA.zvok(r.ok ? 'razkrij' : 'tik', !r.ok);
+    const naprej = () => { clearTimeout(avtoNaprej); if (!ziva()) return; if (zadnje) konec(); else { j++; vprasanje(); } };
+    $ig.querySelector('#ig-naprej').addEventListener('click', naprej, { once: true });
+    if (r.ok) avtoNaprej = setTimeout(() => { if (ziva() && $ig.querySelector('#ig-naprej')) naprej(); }, 2500);
+    else $ig.querySelector('#ig-naprej').focus();
+  }
+  const konec = async () => {
+    $ig.innerHTML = '<p class="ig-nal">Shranjujem rezultat …</p>';
+    let v = null;
+    for (let k = 0; k < 3 && ziva(); k++) {
+      v = await rpc('sola_vaja_igra_konec', { p_student: ucenec.id, p_kviz: g.id });
+      if (v !== NEDOSEGLJIVO) break;
+      await new Promise(x => setTimeout(x, 1500));
+    }
+    if (!ziva()) return;
+    const o = Array.isArray(v) && v[0];
+    if (o) MOJE[g.id] = { kviz_id: g.id, tocke: o.najboljse, vseh: o.vseh, oddano: new Date().toISOString() };
+    const nov = tocke > rekord;
+    if (nov) shrani(kljucRekorda(g.id), String(tocke));
+    $ig.innerHTML = glava(false) + `<div class="ig-sredisce"><div class="ig-velik">${nov ? '🏆' : '🏁'}</div><h1>${nov ? 'Nov rekord!' : 'Konec igre!'}</h1>
+      <p class="ig-plus">⭐ ${tocke}</p>
+      <p class="ig-siv">Pravilnih: ${pravilnih} / ${vpr.length}${!nov && rekord ? ` · tvoj rekord: 🏆 ${rekord}` : ''}</p>
+      ${o ? `<p class="ig-siv">Najboljši rezultat vadbe: ${o.najboljse}/${o.vseh}</p>` : `<p class="ig-siv">${v === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv: rezultat ni shranjen.' : 'Rezultat ni shranjen.'}</p>`}
+      <p class="ig-sam-gumbi"><button class="btn btn-go btn-big" type="button" id="ig-znova">🔁 Igraj znova</button>
+        <button class="btn btn-big" type="button" id="ig-kviz">📝 Reši kot kviz</button>
+        <a class="btn btn-big" href="#/p/${p.id}">Nazaj na ${esc(p.ime)}</a></p></div>`;
+    poveziGlavo();
+    $ig.querySelector('#ig-znova').addEventListener('click', () => igraSam(p, g, vsaVpr));
+    $ig.querySelector('#ig-kviz').addEventListener('click', izhod);
+    if (nov || pravilnih === vpr.length) { GLASBA.zvok('konec'); konfeti($ig); }
+    else GLASBA.zvok('stopnicka');
+  };
+  uvod();
+}
+
 async function igraUcenec(id) {
   const gen = ++igraGen;
   document.body.classList.add('igra-full');
@@ -4642,14 +4845,7 @@ async function igraUcenec(id) {
       telo = `<div class="ig-sredisce"><div class="ig-velik">✅</div><h1>Odgovor oddan</h1><p class="ig-siv">Poglej na tablo in počakaj na rezultat.</p></div>`;
     } else if (s.stanje === 'vprasanje') {
       oddano = false;
-      let vnos;
-      if (q.t === 'izbira') vnos = htmlPloscic(q);
-      else if (q.t === 'vec') vnos = htmlPloscic(q, []) + '<button class="btn btn-go btn-big ig-oddaj" type="button" id="ig-oddaj">Oddaj ✓</button>';
-      else vnos = `<form id="ig-f" class="ig-obr" novalidate>${htmlVprasanj([q]).replace(/<p class="q-text">[\s\S]*?<\/p>/, '').replace(/<img class="q-img"[^>]*>/, '')}
-        <button class="btn btn-go btn-big ig-oddaj" type="submit">Oddaj ✓</button></form>`;
-      telo = `<div class="ig-casbar"><i data-casbar></i></div><div class="ig-vpr-u">
-        <h1 class="ig-b">${esc(q.b)}</h1>${q.slika ? `<img class="ig-slika" src="${esc(q.slika)}" alt="">` : ''}
-        ${q.t === 'vec' ? '<p class="ig-siv">Označi VSE pravilne, nato Oddaj.</p>' : ''}${vnos}<p class="msg ig-msg"></p></div>`;
+      telo = htmlVprasanjaIgre(q);
     } else if (s.stanje === 'rezultat') {
       telo = s.odgovoril || s.dobil ? `<div class="ig-sredisce ${s.pravilno ? 'ig-dobro' : 'ig-slabo'}"><div class="ig-velik">${s.pravilno ? '🎯' : '😬'}</div>
         <h1>${s.pravilno ? 'Pravilno!' : 'Napačno'}</h1>${s.pravilno ? `<p class="ig-plus">+${s.dobil}</p>` : '<p>Naslednjič bo bolje!</p>'}
@@ -4669,39 +4865,7 @@ async function igraUcenec(id) {
     if (s.stanje === 'konec' && razkrito && s.mesto && s.mesto <= 3) konfeti($ig);
     ura = odstevalnik($ig, s.cas);
     if (s.stanje !== 'vprasanje' || s.odgovoril) return;
-    if (q.t === 'izbira') $ig.querySelectorAll('.ig-plo').forEach(b => b.addEventListener('click', () => { b.classList.add('on'); poslji(b.dataset.v); }));
-    else if (q.t === 'vec') {
-      $ig.querySelectorAll('.ig-plo').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
-      $ig.querySelector('#ig-oddaj').addEventListener('click', () => {
-        const a = [...$ig.querySelectorAll('.ig-plo.on')].map(b => b.dataset.v);
-        if (!a.length) { $ig.querySelector('.ig-msg').textContent = 'Označi vsaj en odgovor.'; return; }
-        poslji(a);
-      });
-    } else {
-      const f = $ig.querySelector('#ig-f');
-      f.querySelectorAll('ol.order').forEach(posodobiPuscice);
-      f.addEventListener('click', e => {
-        const b = e.target.closest('[data-gor],[data-dol]');
-        if (!b) return;
-        const li = b.closest('li'), ol = li.parentElement;
-        animirajVrsto(ol, () => {
-          if (b.hasAttribute('data-gor') && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
-          if (b.hasAttribute('data-dol') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
-        });
-        oznaciPremik(li);
-        posodobiPuscice(ol);
-      });
-      vlecenjeVrste(f, ol => posodobiPuscice(ol));
-      f.addEventListener('submit', e => {
-        e.preventDefault();
-        let a;
-        if (q.t === 'kratek') { a = f.querySelector('input[data-q="0"]').value.trim(); if (!a) { $ig.querySelector('.ig-msg').textContent = 'Vpiši odgovor.'; return; } }
-        else if (q.t === 'povezi') { a = {}; f.querySelectorAll('select[data-q="0"]').forEach(x => { if (x.value) a[q.l[+x.dataset.l]] = x.value; }); }
-        else a = [...f.querySelector('ol[data-q="0"]').children].map(li => li.dataset.v);
-        poslji(a);
-      });
-      f.querySelector('input.short')?.focus();
-    }
+    poveziVnosIgre($ig, q, poslji);
   };
   const osvezi = async () => {
     const r = await rpc('sola_igra_stanje_ucenec', { p_student: ucenec.id, p_igra: id });
