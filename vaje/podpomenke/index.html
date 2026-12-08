@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podpomenke · vaje · Brihta</title>
+<link rel="icon" href="../../favicon-32.png">
+<style>
+  :root { --rdeca:#e11d48; --vijol:#7c3aed; --zel:#16a34a; --siva:#64748b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#fff7ed; color:#1e293b; font-size:20px; line-height:1.45; }
+  header { background: linear-gradient(120deg, var(--rdeca), var(--vijol)); color:#fff; padding:22px 20px; text-align:center; }
+  header h1 { margin:0; font-size:1.9em; letter-spacing:.04em; }
+  header p { margin:.3em 0 0; opacity:.92; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 14px 60px; }
+  .kartica { background:#fff; border-radius:18px; padding:18px 20px; margin:16px 0; box-shadow:0 2px 10px rgba(0,0,0,.07); }
+  .zapomni { border-left: 8px solid #facc15; background:#fefce8; }
+  .zapomni b.velike { color: var(--rdeca); }
+  h2 { margin:.1em 0 .5em; font-size:1.3em; }
+  ol.koraki li { margin: .35em 0; }
+  .zavihki { display:flex; flex-wrap:wrap; gap:8px; margin: 8px 0 4px; }
+  .zavihki button { font: inherit; font-size:.85em; border:2px solid var(--vijol); background:#fff; color:var(--vijol); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .zavihki button.izbran { background:var(--vijol); color:#fff; }
+  .zavihki button .kl { margin-left:4px; }
+  #vprasanje { font-size:1.15em; font-weight:600; margin: 10px 0 14px; min-height: 2.6em; }
+  #odgovori { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  #odgovori button { font: inherit; padding:14px 10px; border-radius:14px; border:2px solid #cbd5e1; background:#f8fafc; cursor:pointer; min-height:60px; }
+  #odgovori button:hover:not(:disabled) { border-color: var(--vijol); }
+  #odgovori button.prav { background:#dcfce7; border-color:var(--zel); }
+  #odgovori button.narobe { background:#fee2e2; border-color:var(--rdeca); }
+  #odgovori button:disabled { cursor: default; }
+  #povratno { min-height: 1.6em; margin: 12px 0 6px; font-weight:600; }
+  .vrstica { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; }
+  .napredek { color: var(--siva); font-size:.85em; }
+  .gumb { font: inherit; background: var(--vijol); color:#fff; border:0; border-radius:12px; padding:10px 18px; cursor:pointer; }
+  .gumb.skrit { visibility:hidden; }
+  .konec { text-align:center; font-size:1.2em; }
+  .zvezdice { font-size: 2em; }
+  @media (max-width: 520px) { #odgovori { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>PODPOMENKE</h1>
+  <p>Slovenščina · 4. razred</p>
+</header>
+<main>
+
+  <section class="kartica">
+    <h2>📒 Najprej v zvezek</h2>
+    <ol class="koraki">
+      <li>Zapiši naslov <b>PODPOMENKE</b> in definicijo (rumeni okvir spodaj).</li>
+      <li>Naredi <b>4. nalogo</b>. Najprej prepiši navodilo: <i>Besedam pripiši podpomenke oz. besede z ožjim pomenom.</i><br>
+        ___, ___ in ___ so reke. · ___, ___ in ___ so prazniki. · ___, ___ in ___ so jeziki.</li>
+      <li>Napiši še <b>3 svoje primere</b> podpomenk.</li>
+      <li>Ko končaš, reši vaje spodaj. 👇</li>
+    </ol>
+  </section>
+
+  <section class="kartica zapomni">
+    <h2>⭐ Zapomnim si</h2>
+    <p>Besede, ki imajo <b>ožji pomen</b>, imenujemo <b class="velike">PODPOMENKE</b>.</p>
+    <p>Primer: <b>sadje</b> (nadpomenka) → <b>jabolko, hruška, banana</b> (podpomenke).</p>
+    <p>Pozor: imena praznikov in jezikov pišemo z <b>malo začetnico</b> (božič, slovenščina).
+      Izjemi sta npr. <b>Prešernov dan</b> in <b>Marijino vnebovzetje</b>.</p>
+    <p style="margin-bottom:0;font-size:.9em;color:#475569">
+      <b>Sopomenke</b> = besede z enakim pomenom (hiter – nagel).<br>
+      <b>Protipomenke</b> = besede z nasprotnim pomenom (vesel – žalosten).<br>
+      <b>Nadpomenka</b> = beseda s širšim pomenom (orodje → kladivo, žaga).</p>
+  </section>
+
+  <section class="kartica" id="vaje">
+    <h2>🎯 Vaje</h2>
+    <div class="zavihki" id="zavihki"></div>
+    <div id="igra">
+      <div id="vprasanje"></div>
+      <div id="odgovori"></div>
+      <div id="povratno"></div>
+      <div class="vrstica">
+        <span class="napredek" id="napredek"></span>
+        <button class="gumb skrit" id="naprej">Naprej ➜</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+/* Vaje za vadbo (ni ocenjevanje): vsako vprašanje ima besedilo, pravilen odgovor (prvi) in napačne. */
+const SKLOPI = {
+  'Podpomenke': [
+    ['Katera beseda je podpomenka besede GLASBILA?', 'kitara', ['pesem', 'koncert', 'pevec']],
+    ['Katera beseda je podpomenka besede ŽIVALI?', 'medved', ['gozd', 'drevo', 'kamen']],
+    ['Kaj od tega je REKA?', 'Savinja', ['Triglav', 'Bled', 'Celje']],
+    ['Kaj od tega je PRAZNIK?', 'božič', ['december', 'nedelja', 'zima']],
+    ['Kaj od tega je JEZIK?', 'angleščina', ['Anglija', 'London', 'Anglež']],
+    ['Katera beseda je podpomenka besede ZELENJAVA?', 'korenje', ['jabolko', 'banana', 'češnja']],
+    ['Katera beseda je podpomenka besede OBLAČILA?', 'hlače', ['omara', 'čevljar', 'blago']],
+    ['Kaj od tega je CELINA?', 'Afrika', ['Slovenija', 'Jadransko morje', 'Ljubljana']],
+    ['Katera beseda je podpomenka besede POHIŠTVO?', 'miza', ['hiša', 'okno', 'vrata']],
+    ['Katera beseda je podpomenka besede ZAČIMBE?', 'cimet', ['juha', 'kruh', 'krožnik']],
+  ],
+  'Nadpomenke': [
+    ['Kranj, Ljubljana, Maribor, Celje so …', 'mesta', ['reke', 'države', 'gore']],
+    ['Poper, sol, klinčki, cimet, origano so …', 'začimbe', ['sladkarije', 'zelenjava', 'pijače']],
+    ['Azija, Afrika, Evropa, Avstralija so …', 'celine', ['države', 'mesta', 'otoki']],
+    ['Kitara, citre in harfa so …', 'glasbila', ['pesmi', 'orodja', 'igrače']],
+    ['Srce, pljuča, želodec, črevo so …', 'notranji organi', ['kosti', 'mišice', 'čutila']],
+    ['Lobanja, medenica, ramenski obroč so …', 'kosti (deli okostja)', ['organi', 'mišice', 'čutila']],
+    ['Jabolko, hruška, sliva so …', 'sadje', ['zelenjava', 'drevesa', 'cvetlice']],
+    ['Kladivo, žaga, klešče so …', 'orodje', ['pohištvo', 'igrače', 'posoda']],
+    ['Ponedeljek, torek, sreda so …', 'dnevi', ['meseci', 'letni časi', 'prazniki']],
+    ['Vrtnica, tulipan, marjetica so …', 'cvetlice', ['drevesa', 'grmi', 'sadje']],
+  ],
+  'Sopomenke': [
+    ['Sopomenka besede HITER je …', 'nagel', ['počasen', 'velik', 'tih']],
+    ['Sopomenka besede LEP je …', 'čeden', ['grd', 'star', 'moker']],
+    ['Sopomenka besede GOVORITI je …', 'praviti', ['molčati', 'teči', 'spati']],
+    ['Sopomenka besede POGUMEN je …', 'hraber', ['plašen', 'len', 'žalosten']],
+    ['Sopomenka besede HIŠA je …', 'dom', ['vrt', 'cesta', 'šola']],
+    ['Sopomenka besede KONČATI je …', 'dokončati', ['začeti', 'pozabiti', 'čakati']],
+    ['Sopomenka besede PAMETEN je …', 'bister', ['neumen', 'visok', 'počasen']],
+    ['Sopomenka besede STRAH je …', 'bojazen', ['pogum', 'veselje', 'smeh']],
+  ],
+  'Protipomenke': [
+    ['Protipomenka besede VESEL je …', 'žalosten', ['srečen', 'nasmejan', 'glasen']],
+    ['Protipomenka besede VISOK je …', 'nizek', ['velik', 'dolg', 'širok']],
+    ['Protipomenka besede DAN je …', 'noč', ['jutro', 'sonce', 'teden']],
+    ['Protipomenka besede ODPRETI je …', 'zapreti', ['odkleniti', 'vstopiti', 'pogledati']],
+    ['Protipomenka besede TOPEL je …', 'hladen', ['vroč', 'mlačen', 'sončen']],
+    ['Protipomenka besede MLAD je …', 'star', ['majhen', 'nov', 'vesel']],
+    ['Protipomenka besede PRIJATELJ je …', 'sovražnik', ['sošolec', 'sosed', 'brat']],
+    ['Protipomenka besede HITRO je …', 'počasi', ['naglo', 'takoj', 'zgodaj']],
+  ],
+  'Mešano': [
+    ['Kaj sta besedi VESEL in ŽALOSTEN?', 'protipomenki', ['sopomenki', 'nadpomenki', 'podpomenki']],
+    ['Kaj sta besedi HITER in NAGEL?', 'sopomenki', ['protipomenki', 'nadpomenki', 'podpomenki']],
+    ['Beseda SADJE je za besedo JABOLKO …', 'nadpomenka', ['podpomenka', 'sopomenka', 'protipomenka']],
+    ['Beseda MAČKA je za besedo ŽIVAL …', 'podpomenka', ['nadpomenka', 'sopomenka', 'protipomenka']],
+    ['Kako pravilno napišemo ime praznika?', 'božič', ['Božič', 'BOŽIČ', 'Bo-žič']],
+    ['Kako pravilno napišemo ime jezika?', 'nemščina', ['Nemščina', 'NEMŠČINA', 'Nemčija']],
+    ['Kateri praznik pišemo z VELIKO začetnico?', 'Prešernov dan', ['novo leto', 'velika noč', 'božič']],
+    ['Besede z OŽJIM pomenom imenujemo …', 'podpomenke', ['nadpomenke', 'sopomenke', 'protipomenke']],
+  ],
+};
+
+const $ = id => document.getElementById(id);
+const premesaj = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const OPRAVLJENO = JSON.parse(localStorage.getItem('podpomenke-opravljeno') || '{}');
+let sklop, vrsta, i, tocke, prvic;
+
+function zavihki() {
+  $('zavihki').innerHTML = Object.keys(SKLOPI).map(s =>
+    `<button data-s="${s}" class="${s === sklop ? 'izbran' : ''}">${s}${OPRAVLJENO[s] ? '<span class="kl">✅</span>' : ''}</button>`).join('');
+  $('zavihki').querySelectorAll('button').forEach(b => b.onclick = () => zacni(b.dataset.s));
+}
+
+function zacni(s) {
+  sklop = s; vrsta = premesaj(SKLOPI[s]); i = 0; tocke = 0;
+  zavihki(); pokazi();
+}
+
+function pokazi() {
+  if (i >= vrsta.length) return konec();
+  const [vpr, prav, napacni] = vrsta[i];
+  prvic = true;
+  $('vprasanje').textContent = vpr;
+  $('povratno').textContent = '';
+  $('naprej').classList.add('skrit');
+  $('napredek').textContent = `${sklop}: ${i + 1} / ${vrsta.length} · točke: ${tocke}`;
+  $('odgovori').innerHTML = '';
+  premesaj([prav, ...napacni]).forEach(o => {
+    const b = document.createElement('button');
+    b.textContent = o;
+    b.onclick = () => {
+      if (o === prav) {
+        b.classList.add('prav');
+        if (prvic) tocke++;
+        $('povratno').textContent = prvic ? '🎉 Bravo, pravilno!' : '👍 Tako je!';
+        $('povratno').style.color = 'var(--zel)';
+        $('odgovori').querySelectorAll('button').forEach(x => x.disabled = true);
+        $('naprej').classList.remove('skrit');
+        $('napredek').textContent = `${sklop}: ${i + 1} / ${vrsta.length} · točke: ${tocke}`;
+      } else {
+        b.classList.add('narobe'); b.disabled = true; prvic = false;
+        $('povratno').textContent = 'Ni še. Poskusi znova!';
+        $('povratno').style.color = 'var(--rdeca)';
+      }
+    };
+    $('odgovori').appendChild(b);
+  });
+}
+
+function konec() {
+  const n = vrsta.length, del = tocke / n;
+  if (del >= 0.7) { OPRAVLJENO[sklop] = true; localStorage.setItem('podpomenke-opravljeno', JSON.stringify(OPRAVLJENO)); }
+  const naslednji = Object.keys(SKLOPI).find(s => !OPRAVLJENO[s]);
+  $('vprasanje').innerHTML = `<div class="konec"><div class="zvezdice">${del >= 0.9 ? '⭐⭐⭐' : del >= 0.7 ? '⭐⭐' : '⭐'}</div>
+    ${sklop}: ${tocke} od ${n} v prvem poskusu.<br>${del >= 0.7 ? 'Odlično!' : 'Poskusi še enkrat, zmoreš!'}</div>`;
+  $('odgovori').innerHTML = '';
+  $('povratno').textContent = '';
+  $('napredek').textContent = '';
+  zavihki();
+  const g = $('naprej');
+  g.classList.remove('skrit');
+  if (del < 0.7) { g.textContent = '↻ Še enkrat'; g.onclick = () => { g.textContent = 'Naprej ➜'; g.onclick = naprej; zacni(sklop); }; }
+  else if (naslednji) { g.textContent = `Naslednji: ${naslednji} ➜`; g.onclick = () => { g.textContent = 'Naprej ➜'; g.onclick = naprej; zacni(naslednji); }; }
+  else { g.textContent = '↻ Začni znova'; g.onclick = () => { g.textContent = 'Naprej ➜'; g.onclick = naprej; zacni('Podpomenke'); }; }
+}
+
+function naprej() { i++; pokazi(); }
+$('naprej').onclick = naprej;
+zacni('Podpomenke');
+</script>
+</body>
+</html>
