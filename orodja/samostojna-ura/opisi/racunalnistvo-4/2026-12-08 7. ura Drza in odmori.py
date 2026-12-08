@@ -94,14 +94,14 @@ stran('5 Tipkalna vaja.html', 'Tipkalna vaja', [
 ], 'Tipkal/a si in naredil/a odmor.')
 
 # ---------------- 6 Pretipkaj zapis ----------------
-# Zapis se namesto v zvezek pretipka v Moja besedila (projekt »Zdravo pri računalniku«, razred 4B);
+# Zapis se namesto v zvezek pretipka v Moja besedila (projekt »Kako ostati zdrav pri delu z računalnikom (prepis)«, razred 4B);
 # učitelj natančnost prepisa preveri v načinu Popravi sam.
-ZAPIS = '''<div class="zapis"><h3>Zdravo pri računalniku</h3>
+ZAPIS = '''<div class="zapis"><h3>Kako ostati zdrav pri delu z računalnikom</h3>
 <p>Sedim vzravnano, stopala so na tleh.</p>
-<p>Zaslon je za dolžino roke stran.</p>
-<p>Po 20 minutah pogledam daleč in štejem do 20.</p>
+<p>Zaslon naj bo za dolžino roke stran od mojih oči.</p>
+<p>Po 20 minutah pogledam čez okno in štejem do 20.</p>
 <p>Večkrat vstanem in se razgibam.</p>
-<p>Pred spanjem zaslon ugasnem.</p></div>'''
+<p>Pred spanjem nisem pred ekrani. Raje berem.</p></div>'''
 stran('6 Pretipkaj zapis.html', 'Pretipkaj zapis', [
     info('Danes zapis pretipkaš', '''
 <p class="big">Danes ne pišeš v zvezek. Zapis <b>pretipkaš</b>. ⌨️</p>
@@ -109,12 +109,12 @@ stran('6 Pretipkaj zapis.html', 'Pretipkaj zapis', [
     info('Kaj boš pretipkal/a', ZAPIS + '''
 <p class="small">Ta zapis boš videl/a tudi v programu Moja besedila, nad okencem za pisanje.</p>'''),
     {'type': 'order', 'title': 'Kako začneš?', 'intro': 'Uredi korake. Nato jih boš naredil/a.',
-     'items': ['Odprem Moja besedila.', 'Prijavim se kot na Brihti.', 'Odprem projekt Zdravo pri računalniku.', 'Naslov napišem v okence Glavni naslov.', 'Vsako poved natipkam v svojo vrstico.'],
+     'items': ['Odprem Moja besedila.', 'Prijavim se kot na Brihti.', 'Odprem projekt Kako ostati zdrav pri delu z računalnikom.', 'Naslov napišem v okence Glavni naslov.', 'Vsako poved natipkam v svojo vrstico.'],
      'hints': ['Brez prijave ne vidiš svojih projektov.', 'Naslov je zgoraj, besedilo pod njim.']},
     {'type': 'check', 'title': 'Zdaj pa zares', 'html': '''
 <div class="box big">1. Klikni: <a href="https://brihta.github.io/sola/pisanje-besedil/" target="_blank"><b>✍️ Moja besedila</b></a> (odpre se nov zavihek)<br>
-2. Prijavi se in odpri <b>Zdravo pri računalniku</b>.<br>
-3. Pretipkaj naslov in 5 povedi.<br>
+2. Prijavi se in odpri <b>Kako ostati zdrav pri delu z računalnikom</b>.<br>
+3. Pretipkaj naslov in vseh 5 vrstic.<br>
 4. Preberi še enkrat: je vse <b>natančno</b> enako?<br>
 5. Zapri zavihek in se vrni sem.</div>
 <p class="small">Novo vrstico narediš s tipko <b>Enter</b>. Veliko začetnico s tipko <b>Shift</b>.</p>''',
