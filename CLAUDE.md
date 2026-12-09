@@ -185,7 +185,9 @@ Igra v živo (od 26. 11. 2026): pri kvizu v predmetu učitelja gumb 🎮 Igraj v
 (čakalnica, vprašanje s časom, pravilni odgovor, lestvica top 10 s premiki, stopničke razkrite po vrsti 3.–2.–bobni–1. s fanfarami;
 naprave učencev mesto pokažejo šele po razkritju). Gumb 🔊 ▾ odpre nastavitve: glasba, teme, »Rezultat takoj, ko odgovorijo vsi« (privzeto vklopljeno). Učenci razredov predmeta dobijo pasico in odgovarjajo
 na napravah; brez PIN-a. Gumb ⏩ Samodejno / ⏸ Čakam tebe (privzeto samodejno, kot želi Nino): pravilni odgovor in lestvica sta na tabli po 5 s, nato gre igra sama naprej. V čakalnici imajo učenci na napravi mini igro (sovica skače čez knjige in svinčnike, tap/preslednica, rekord na napravi; `sovicaTece`). Točke 500–1000 glede na hitrost, ocenjuje strežnik. Stran sprašuje za stanje vsako 1–1,5 s
-(brez Realtime). Glasba na tabli je izvirna, zgenerirana v brskalniku (Web Audio, `GLASBA`; teme Vesela, Retro, Vesolje, Mirna; v čakalnici se izbere posebej za čakalnico in za vprašanja, privzeto Retro + Mirna, kot želi Nino), gumb 🔊/🔇. Baza: `supabase_igra_v_zivo.sql`.
+(brez Realtime). Odstrani igralca (od 9. 12. 2026, Nino: podvojen račun je igro zadrževal pri vsakem vprašanju): v čakalnici klik na ime,
+med igro gumb 👥 ▾ ali klik na krog »od N« (seznam, kdo še ni odgovoril, ✕ Odstrani); `sola_igra_odstrani` izbriše igralca in njegove
+odgovore, tabela `sola_igra_odstranjeni` prepreči ponovno pridružitev, učenec vidi »Učitelj te je odstranil iz igre«. Glasba na tabli je izvirna, zgenerirana v brskalniku (Web Audio, `GLASBA`; teme Vesela, Retro, Vesolje, Mirna; v čakalnici se izbere posebej za čakalnico in za vprašanja, privzeto Retro + Mirna, kot želi Nino), gumb 🔊/🔇. Baza: `supabase_igra_v_zivo.sql`.
 
 ## Ure računalništva: samostojne interaktivne strani (obvezno od 23. 10. 2026)
 

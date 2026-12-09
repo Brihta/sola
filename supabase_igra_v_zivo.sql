@@ -49,6 +49,16 @@ create table if not exists sola_igra_odgovori (
 );
 alter table sola_igra_odgovori enable row level security;
 
+-- Učenci, ki jih je učitelj odstranil iz igre (npr. podvojen račun, ni ga v razredu).
+-- Ne morejo se znova pridružiti, igra jih ne čaka (od 9. 12. 2026).
+create table if not exists sola_igra_odstranjeni (
+  igra_id    uuid not null references sola_igre(id) on delete cascade,
+  student_id uuid not null references students(id) on delete cascade,
+  odstranjen timestamptz not null default now(),
+  primary key (igra_id, student_id)
+);
+alter table sola_igra_odstranjeni enable row level security;
+
 -- ── 2. Pomožne ────────────────────────────────────────────────────────────
 -- Igra tega učitelja (vrne vrstico ali nič).
 create or replace function public._sola_igra_moja(p_seja uuid, p_igra uuid)
@@ -103,6 +113,8 @@ begin
     'preostalo_ms', case when g.stanje = 'vprasanje'
                          then greatest(0, (extract(epoch from (g.zacetek + make_interval(secs => g.cas) - now())) * 1000)::int) end,
     'odgovorov', odg,
+    'odgovorili', (select coalesce(jsonb_agg(o.student_id), '[]'::jsonb) from sola_igra_odgovori o
+                    where o.igra_id = g.id and o.vprasanje = g.vprasanje),
     'igralci', public._sola_igra_lestvica(g.id));
   if g.vprasanje >= 0 and g.vprasanje < vseh then
     izid := izid || jsonb_build_object('q', k.vprasanja -> g.vprasanje);
@@ -148,6 +160,21 @@ begin
   return found;
 end; $$;
 
+-- Odstrani igralca iz igre (učitelj). Izbriše njegove točke in odgovore v tej igri;
+-- znova se ne more pridružiti. Vrne true, če je bil odstranjen.
+create or replace function public.sola_igra_odstrani(p_seja uuid, p_igra uuid, p_student uuid)
+returns boolean
+language plpgsql security definer set search_path = public as $$
+declare g sola_igre;
+begin
+  g := public._sola_igra_moja(p_seja, p_igra);
+  if g.id is null or p_student is null then return false; end if;
+  insert into sola_igra_odstranjeni (igra_id, student_id) values (g.id, p_student) on conflict do nothing;
+  delete from sola_igra_odgovori where igra_id = g.id and student_id = p_student;
+  delete from sola_igra_igralci where igra_id = g.id and student_id = p_student;
+  return true;
+end; $$;
+
 -- ── 4. Učenec ─────────────────────────────────────────────────────────────
 -- Igra v živo za razred tega učenca (začeta v zadnjih 3 urah, še ne končana).
 create or replace function public.sola_igra_zame(p_student uuid)
@@ -157,6 +184,7 @@ language sql stable security definer set search_path = public as $$
          exists (select 1 from sola_igra_igralci i where i.igra_id = g.id and i.student_id = p_student)
     from sola_igre g join sola_kvizi k on k.id = g.kviz_id, students s
    where s.id = p_student and g.stanje <> 'konec' and g.ustvarjeno > now() - interval '3 hours'
+     and not exists (select 1 from sola_igra_odstranjeni o where o.igra_id = g.id and o.student_id = p_student)
      and public.razred_na_dan(s.letnik, s.oddelek, current_date) = any (g.razredi)
    order by g.ustvarjeno desc limit 1;
 $$;
@@ -168,6 +196,9 @@ begin
   if not exists (select 1 from sola_igre g, students s
                   where g.id = p_igra and s.id = p_student and g.stanje <> 'konec'
                     and public.razred_na_dan(s.letnik, s.oddelek, current_date) = any (g.razredi)) then
+    return false;
+  end if;
+  if exists (select 1 from sola_igra_odstranjeni where igra_id = p_igra and student_id = p_student) then
     return false;
   end if;
   insert into sola_igra_igralci (igra_id, student_id) values (p_igra, p_student) on conflict do nothing;
@@ -183,7 +214,10 @@ begin
   select * into g from sola_igre where id = p_igra;
   if not found then return null; end if;
   select * into jaz from sola_igra_igralci where igra_id = g.id and student_id = p_student;
-  if not found then return jsonb_build_object('stanje', g.stanje, 'igralec', false); end if;
+  if not found then
+    return jsonb_build_object('stanje', g.stanje, 'igralec', false,
+      'odstranjen', exists (select 1 from sola_igra_odstranjeni where igra_id = g.id and student_id = p_student));
+  end if;
   select naslov, vprasanja into k from sola_kvizi where id = g.kviz_id;
   select * into moj from sola_igra_odgovori where igra_id = g.id and student_id = p_student and vprasanje = g.vprasanje;
   lest := public._sola_igra_lestvica(g.id);
@@ -232,6 +266,7 @@ grant execute on function public.sola_igra_zacni(uuid, text, int) to anon, authe
 grant execute on function public.sola_igra_stanje_ucitelj(uuid, uuid) to anon, authenticated;
 grant execute on function public.sola_igra_naprej(uuid, uuid, int) to anon, authenticated;
 grant execute on function public.sola_igra_koncaj(uuid, uuid) to anon, authenticated;
+grant execute on function public.sola_igra_odstrani(uuid, uuid, uuid) to anon, authenticated;
 grant execute on function public.sola_igra_zame(uuid) to anon, authenticated;
 grant execute on function public.sola_igra_pridruzi(uuid, uuid) to anon, authenticated;
 grant execute on function public.sola_igra_stanje_ucenec(uuid, uuid) to anon, authenticated;

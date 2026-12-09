@@ -467,6 +467,20 @@
     .ig-nast .cip { font-size: .9rem; padding: 5px 12px; }
     .ig-vrst { display: flex; align-items: center; gap: 8px; font: inherit; font-weight: 800; background: #f5f1ff; border: 0; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: left; color: var(--ink); }
     .ig-vrst input { width: 20px; height: 20px; }
+    button.ig-igralec { border: 0; font-family: inherit; cursor: pointer; }
+    button.ig-igralec:hover, button.ig-igralec:focus-visible { outline: 3px solid var(--bad); }
+    button.ig-igralec .ig-x { opacity: .35; font-size: .9rem; margin-left: 2px; }
+    button.ig-igralec:hover .ig-x { opacity: 1; color: var(--bad); }
+    .ig-nast.ig-pan { max-height: 70vh; overflow: auto; }
+    .ig-pan h3 { margin: 0; font-size: 1rem; }
+    .ig-pan .ig-siv { margin: 0; color: var(--muted); font-size: .9rem; }
+    .ig-pan-v { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; background: #f5f1ff; }
+    .ig-pan-v.caka { background: #fff3cd; }
+    .ig-pan-v .ig-av { width: 32px; height: 32px; font-size: 1.2rem; }
+    .ig-pan-ime { flex: 1; text-align: left; }
+    .ig-pan-v small { color: var(--muted); font-weight: 700; }
+    .ig-pan-v .btn { font-size: .85rem; padding: 4px 10px; }
+    button.ig-krog { border: 0; font: inherit; color: inherit; cursor: pointer; }
     .ig-lest-velika { max-width: 820px; margin: 0 auto; }
     .ig-lest-velika li { font-size: clamp(1.1rem, 2vw, 1.5rem); padding: 8px 18px; animation: igvrsta .5s ease backwards; }
     .ig-lest-velika li:nth-child(1) { background: #ffd24d; } .ig-lest-velika li:nth-child(2) { background: #eef0f6; } .ig-lest-velika li:nth-child(3) { background: #f6d2b5; }
@@ -4908,7 +4922,7 @@ async function zaslonIgre(id) {
   $main.innerHTML = '<div class="ig"><p class="ig-nal">Nalagam igro …</p></div>';
   const $ig = $main.querySelector('.ig');
   let s = null, kljucIzrisa = '', kljucZvoka = '', slike = {}, poslanNaprej = -2, ura, zadnjaSek = 0;
-  let pogled = 'odgovor', nastOdprt = false, samodejno = preberi(KLJUC_SAMODEJNO) !== '0';
+  let pogled = 'odgovor', nastOdprt = false, panOdprt = false, samodejno = preberi(KLJUC_SAMODEJNO) !== '0';
   /* Samodejno naprej: pravilni odgovor in lestvica sta na zaslonu po AVTO_MS, nato gre igra sama naprej. */
   let avto = preberi('sola_igra_avto') !== '0', avtoUra = null;
   const AVTO_MS = 5000;
@@ -4928,26 +4942,61 @@ async function zaslonIgre(id) {
         `<button type="button" class="cip${x.id === GLASBA.tema(d) ? ' on' : ''}" data-tema="${x.id}" data-del="${d}">${x.ime}</button>`).join('')}</div></div>`).join('')}
       <label class="ig-vrst"><input type="checkbox" id="ig-samodejno"${samodejno ? ' checked' : ''}> ⏩ Rezultat takoj, ko odgovorijo vsi</label>
     </div>`;
+  /* Seznam igralcev z gumbom Odstrani; med vprašanjem so na vrhu tisti, ki še niso odgovorili. */
+  const htmlIgralcev = () => {
+    const igr = s.igralci || [], odg = new Set(s.odgovorili || []), vpr = s.stanje === 'vprasanje';
+    const caka = x => vpr && !odg.has(x.id);
+    const vrsta = [...igr].sort((a, b) => caka(b) - caka(a) || a.ime.localeCompare(b.ime, 'sl'));
+    const st = igr.filter(caka).length;
+    return `<h3>👥 Igralci (${igr.length})</h3>
+      <p class="ig-siv">${vpr ? (st ? `⏳ Še ni odgovorilo: <b>${st}</b>. ` : '✅ Odgovorili so vsi. ') : ''}Igralca, ki ga ni v razredu ali je v igri dvakrat, odstrani, da igra ne čaka nanj.</p>
+      ${vrsta.map(x => `<div class="ig-pan-v${caka(x) ? ' caka' : ''}">${avatar(x)}<span class="ig-pan-ime">${esc(x.ime)}</span>${caka(x) ? '<small>⏳ še ni odgovoril</small>' : vpr ? '<small>✓</small>' : ''}
+        <button type="button" class="btn" data-odstrani="${esc(x.id)}">✕ Odstrani</button></div>`).join('') || '<p class="ig-siv">Ni še igralcev.</p>'}`;
+  };
+  const osveziPanel = () => {
+    const $p = $ig.querySelector('.ig-pan');
+    if (!$p || !panOdprt) return;
+    const h = htmlIgralcev();
+    if ($p.dataset.h !== h) { $p.dataset.h = h; $p.innerHTML = h; }
+  };
+  const odpriPanel = odprt => {
+    panOdprt = odprt; if (odprt) nastOdprt = false;
+    const $p = $ig.querySelector('.ig-pan'); if ($p) $p.hidden = !panOdprt;
+    const $n = $ig.querySelector('.ig-nast:not(.ig-pan)'); if ($n) $n.hidden = !nastOdprt;
+    $ig.querySelector('#ig-pan')?.setAttribute('aria-expanded', panOdprt);
+    osveziPanel();
+  };
+  const odstrani = async sid => {
+    const x = (s.igralci || []).find(i => i.id === sid);
+    if (!x || !confirm(`Odstranim ${x.ime} iz igre?\n\nTočke in odgovori v tej igri se izbrišejo, znova se ne more pridružiti. Igra ne bo več čakala nanj.`)) return;
+    const ok = await rpc('sola_igra_odstrani', { p_seja: ucitelj.seja, p_igra: id, p_student: sid });
+    if (ok !== true) { alert(ok === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Igralca ni bilo mogoče odstraniti.'); return; }
+    osvezi();
+  };
+  $ig.addEventListener('click', e => {
+    const b = e.target.closest('[data-odstrani]'); if (b) { odstrani(b.dataset.odstrani); return; }
+    if (e.target.closest('#ig-odg-krog')) odpriPanel(true);
+  });
   const kljuc = () => [s.stanje, s.vprasanje, s.stanje === 'cakanje' ? JSON.stringify(s.igralci.map(x => x.id)) : '', s.stanje === 'rezultat' ? pogled : ''].join('|');
   const izrisi = () => {
     const igr = s.igralci || [], q = s.q ? { ...s.q, slika: slike[s.q.b] } : null;
     const glava = `<div class="ig-glava"><span class="ig-naslov">${esc(s.naslov)}</span>
       ${s.vprasanje >= 0 && s.stanje !== 'konec' ? `<span class="ig-st">${s.vprasanje + 1} / ${s.vseh}</span>` : ''}
-      <span class="ig-gumbi">${s.stanje !== 'konec' ? `<button class="btn ig-avto${avto ? ' on' : ''}" type="button" id="ig-avto" title="Po vsakem vprašanju pokaži rezultat in lestvico za ${AVTO_MS / 1000} s in pojdi sam naprej">${avto ? '⏩ Samodejno' : '⏸ Čakam tebe'}</button>` : ''}<button class="btn" type="button" id="ig-zvok" title="Glasba in nastavitve" aria-expanded="${nastOdprt}">${GLASBA.tiho ? '🔇' : '🔊'} ▾</button><button class="btn" type="button" id="ig-cel" title="Cel zaslon">⛶</button>
-      <button class="btn" type="button" id="ig-konec">${s.stanje === 'konec' ? 'Zapri' : 'Končaj igro'}</button></span>${htmlNastavitev()}</div>`;
+      <span class="ig-gumbi">${s.stanje !== 'konec' ? `<button class="btn ig-avto${avto ? ' on' : ''}" type="button" id="ig-avto" title="Po vsakem vprašanju pokaži rezultat in lestvico za ${AVTO_MS / 1000} s in pojdi sam naprej">${avto ? '⏩ Samodejno' : '⏸ Čakam tebe'}</button>` : ''}${s.stanje !== 'konec' ? `<button class="btn" type="button" id="ig-pan" title="Igralci: kdo še ni odgovoril, odstrani igralca" aria-expanded="${panOdprt}">👥 ▾</button>` : ''}<button class="btn" type="button" id="ig-zvok" title="Glasba in nastavitve" aria-expanded="${nastOdprt}">${GLASBA.tiho ? '🔇' : '🔊'} ▾</button><button class="btn" type="button" id="ig-cel" title="Cel zaslon">⛶</button>
+      <button class="btn" type="button" id="ig-konec">${s.stanje === 'konec' ? 'Zapri' : 'Končaj igro'}</button></span>${htmlNastavitev()}<div class="ig-nast ig-pan"${panOdprt && s.stanje !== 'konec' ? '' : ' hidden'}></div></div>`;
     let telo = '';
     if (s.stanje === 'cakanje') {
       telo = `<div class="ig-cak"><h1>🎮 ${esc(s.naslov)}</h1>
         <p class="ig-nav">Učenci: odprite <b>Brihto</b> in se prijavite. Igra se vam pokaže sama. 👉 <b>Pridruži se!</b></p>
         <p class="ig-st-igr"><b>${igr.length}</b> ${igr.length === 1 ? 'igralec' : igr.length === 2 ? 'igralca' : igr.length < 5 ? 'igralci' : 'igralcev'}</p>
-        <div class="ig-igr">${igr.map(x => `<span class="ig-igralec">${avatar(x)}${esc(x.ime)}</span>`).join('')}</div>
+        <div class="ig-igr">${igr.map(x => `<button type="button" class="ig-igralec" data-odstrani="${esc(x.id)}" title="Klikni, da odstraniš ${esc(x.ime)} iz igre">${avatar(x)}${esc(x.ime)}<span class="ig-x">✕</span></button>`).join('')}</div>
         <button class="btn btn-go btn-big ig-naprej" type="button" id="ig-naprej"${igr.length ? '' : ' disabled'}>Začni igro ▶</button></div>`;
     } else if (s.stanje === 'vprasanje') {
       telo = `<div class="ig-vpr"><div class="ig-casbar"><i data-casbar></i></div>
         <h1 class="ig-b">${esc(q.b)}</h1>
         <div class="ig-sredina"><div class="ig-krog"><b data-cas></b><small>s</small></div>
           ${q.slika ? `<img class="ig-slika" src="${esc(q.slika)}" alt="">` : '<div class="ig-slika ig-brez">🤔</div>'}
-          <div class="ig-krog ig-odg"><b id="ig-odg">${s.odgovorov}</b><small>od ${igr.length}</small></div></div>
+          <button type="button" class="ig-krog ig-odg" id="ig-odg-krog" title="Kdo še ni odgovoril? (lahko odstraniš igralca)"><b id="ig-odg">${s.odgovorov}</b><small id="ig-od">od ${igr.length}</small></button></div>
         ${q.t === 'izbira' || q.t === 'vec' ? htmlPloscic(q) : `<p class="ig-tip">${{ kratek: q.n ? '🔢 Vpiši število na svoji napravi.' : '✏️ Vpiši odgovor na svoji napravi.', povezi: '🔗 Poveži pare na svoji napravi.', vrstni: '↕️ Razvrsti na svoji napravi.' }[q.t] || ''}</p>`}
         ${q.t === 'vec' ? '<p class="ig-tip">Več pravilnih odgovorov!</p>' : ''}
         <button class="btn ig-naprej" type="button" id="ig-naprej">Pokaži rezultat ▶</button></div>`;
@@ -4986,6 +5035,7 @@ async function zaslonIgre(id) {
     }
     $ig.innerHTML = glava + telo;
     poveziGumbe();
+    osveziPanel();
     zvokiIzrisa(igr);
     nastaviAvto();
     ura = odstevalnik($ig, s.cas);
@@ -5033,9 +5083,10 @@ async function zaslonIgre(id) {
       nastaviAvto();
     });
     $ig.querySelector('#ig-zvok').addEventListener('click', e => {
-      nastOdprt = !nastOdprt;
-      $ig.querySelector('.ig-nast').hidden = !nastOdprt; e.currentTarget.setAttribute('aria-expanded', nastOdprt);
+      nastOdprt = !nastOdprt; if (nastOdprt) odpriPanel(false);
+      $ig.querySelector('.ig-nast:not(.ig-pan)').hidden = !nastOdprt; e.currentTarget.setAttribute('aria-expanded', nastOdprt);
     });
+    $ig.querySelector('#ig-pan')?.addEventListener('click', () => odpriPanel(!panOdprt));
     $ig.querySelector('#ig-tiho').addEventListener('click', e => {
       const t = GLASBA.preklopi();
       e.currentTarget.textContent = t ? '🔇 Glasba je izklopljena' : '🔊 Glasba je vklopljena';
@@ -5072,7 +5123,11 @@ async function zaslonIgre(id) {
     if (!prej && s.stanje !== 'cakanje') zapomniLestvico();   // odprto sredi igre
     const k = kljuc();
     if (k !== kljucIzrisa) { kljucIzrisa = k; izrisi(); }
-    else { const o = $ig.querySelector('#ig-odg'); if (o) o.textContent = s.odgovorov; }
+    else {
+      const o = $ig.querySelector('#ig-odg'); if (o) o.textContent = s.odgovorov;
+      const od = $ig.querySelector('#ig-od'); if (od) od.textContent = `od ${(s.igralci || []).length}`;
+    }
+    osveziPanel();
     if (s.stanje === 'vprasanje') {
       ura.nastavi(s.preostalo_ms);
       if (s.preostalo_ms <= 0 || (samodejno && s.igralci.length && s.odgovorov >= s.igralci.length)) naprej();
@@ -5409,6 +5464,17 @@ async function igraUcenec(id) {
   let s = null, kljucIzrisa = '', slike = null, oddano = false, ura, razkrito = false;
   const pridruzen = await rpc('sola_igra_pridruzi', { p_student: ucenec.id, p_igra: id });
   if (gen !== igraGen) return;
+  let izlocen = false;
+  const odstranjen = () => {
+    izlocen = true; clearInterval(igraUra); igraUra = null;
+    $ig.innerHTML = `<div class="empty"><img src="brihta.png" alt=""><strong>Učitelj te je odstranil iz igre</strong>Nič hudega! Če misliš, da je pomota, povej učitelju.
+      <p style="margin:16px 0 0"><a class="btn" href="#/">Nazaj na Brihto</a></p></div>`;
+  };
+  if (pridruzen !== true && pridruzen !== NEDOSEGLJIVO) {
+    const r = await rpc('sola_igra_stanje_ucenec', { p_student: ucenec.id, p_igra: id });
+    if (gen !== igraGen) return;
+    if (r && r.odstranjen) return odstranjen();
+  }
   if (pridruzen !== true) {
     $ig.innerHTML = `<div class="empty"><img src="brihta.png" alt=""><strong>Te igre ni več</strong>${pridruzen === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Igra je končana ali ni za tvoj razred.'}
       <p style="margin:16px 0 0"><a class="btn" href="#/">Nazaj na Brihto</a></p></div>`;
@@ -5461,6 +5527,7 @@ async function igraUcenec(id) {
   const osvezi = async () => {
     const r = await rpc('sola_igra_stanje_ucenec', { p_student: ucenec.id, p_igra: id });
     if (gen !== igraGen || !r || r === NEDOSEGLJIVO) return;
+    if (r.odstranjen) return odstranjen();
     if (slike === null && r.kviz_id) slike = await slikeIgre(r.kviz_id);
     s = r;
     const k = [s.stanje, s.vprasanje, s.odgovoril].join('|');
@@ -5470,7 +5537,7 @@ async function igraUcenec(id) {
     if (s.stanje === 'konec') { clearInterval(igraUra); igraUra = null; }
   };
   await osvezi();
-  if (gen !== igraGen) return;
+  if (gen !== igraGen || izlocen) return;
   igraUra = setInterval(() => { if (gen === igraGen) osvezi(); }, 1500);
   (function tik() { if (gen !== igraGen) return; if (s && s.stanje === 'vprasanje' && ura) ura.risi(); requestAnimationFrame(tik); })();
 }
