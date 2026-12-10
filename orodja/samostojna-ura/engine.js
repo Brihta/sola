@@ -43,7 +43,7 @@
      Po vsakem napačnem poskusu se odklene en namig; »Pokaži rešitev« šele po vseh namigih in še 2 poskusih.
      Velja za naloge, kjer učenec rešuje sam; pri igrah (ugibanje, karte, tipkanje) so namigi strategija in so prosti.
      preveri.py (navigator.webdriver) zaklepa ne upošteva. */
-  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1 };
+  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1 };
   const TEST = navigator.webdriver === true;
   const zaklenjeno = () => !TEST && ZAKLEP[screens[cur].type];
   const PO_NAMIGIH = 2;
@@ -813,6 +813,180 @@
   }
   const rKey = (s) => { const q = (v) => Math.round(v * 2) / 2; const a = q(s[0]) + ',' + q(s[1]), b = q(s[2]) + ',' + q(s[3]); return a < b ? a + '|' + b : b + '|' + a; };
   const rSet = (segs) => { const m = new Map(); segs.forEach((s) => { if (Math.hypot(s[2] - s[0], s[3] - s[1]) > 0.1) m.set(rKey(s), s); }); return m; };
+  /* ---------- igre (Nino, 10. 12. 2026: ura je bila suhoparna, otroci so samo klikali pravilne odgovore) ---------- */
+  // Kratki zvoki (Web Audio), privzeto izklopljeni: v računalnici je 25 učencev. Gumb 🔇/🔊 velja za vse igre na napravi.
+  const ZVOK_K = 'brihta_igre_zvok';
+  let zvokVkl = (() => { try { return localStorage.getItem(ZVOK_K) === '1'; } catch (e) { return false; } })();
+  let actx = null;
+  function pisk(vrsta) {
+    if (!zvokVkl) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = actx.currentTime;
+      const ton = (f, z, d, tip) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = tip || 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + z); g.gain.exponentialRampToValueAtTime(0.18, t + z + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + z + d);
+        o.connect(g); g.connect(actx.destination); o.start(t + z); o.stop(t + z + d + 0.05); };
+      if (vrsta === 'ok') { ton(660, 0, 0.12); ton(880, 0.08, 0.16); }
+      else if (vrsta === 'bad') { ton(200, 0, 0.25, 'sawtooth'); }
+      else if (vrsta === 'win') { [523, 659, 784, 1047].forEach((f, i) => ton(f, i * 0.12, 0.22)); }
+    } catch (e) {}
+  }
+  function gumbZvok() {
+    const b = $(`<button class="btn ghost zvok" type="button" title="Zvok">${zvokVkl ? '🔊' : '🔇'}</button>`);
+    b.onclick = () => { zvokVkl = !zvokVkl; b.textContent = zvokVkl ? '🔊' : '🔇'; try { localStorage.setItem(ZVOK_K, zvokVkl ? '1' : '0'); } catch (e) {} pisk('ok'); };
+    return b;
+  }
+  const rekordK = (s) => 'brihta_igre_rekord:' + UID + ':' + decodeURIComponent(location.pathname) + ':' + (s.id || s.title);
+  const beriRekord = (s) => { try { return parseInt(localStorage.getItem(rekordK(s)) || '0', 10) || 0; } catch (e) { return 0; } };
+  const piRekord = (s, v) => { try { localStorage.setItem(rekordK(s), String(v)); } catch (e) {} };
+  function pokaziTocke(el, txt, cls) {
+    const p = $(`<span class="pop ${cls || ''}">${txt}</span>`); el.appendChild(p); setTimeout(() => p.remove(), 900);
+  }
+
+  /* Poštar: karta (del sporočila) pride na trak, učenec jo klikne v pravi predal (ali tipka 1 do 5) preden poteče čas.
+     s.predali: [{k, t, why}], s.karte: [[besedilo, k, why?]], s.n: koliko kart v igri (naključno izbrane), s.zivljenja, s.cas (s na karto).
+     Napaka: karta gre vseeno v pravi predal (učenec vidi, kam spada) in pove zakaj; izgubi srček. Brez srčkov: igra znova.
+     Točke: 100 + hitrost (do 100), niz 3 pravilnih zapored = ×2. Rekord je samo na napravi. */
+  TYPES.postar = (s, c) => {
+    const ZIV = s.zivljenja || 4, N = Math.min(s.n || s.karte.length, s.karte.length);
+    const w = $(`<div class="postar">
+      <div class="phud"><span class="psrc"></span><span class="ptoc">⭐ <b>0</b></span><span class="pniz"></span><span class="pkolk"></span><span class="sp"></span><span class="prek"></span></div>
+      <div class="ptrak"><div class="pcas"><i></i></div><div class="pkarta"></div></div>
+      <div class="ppredali"></div></div>`);
+    c.appendChild(w);
+    w.querySelector('.phud').appendChild(gumbZvok());
+    const trak = w.querySelector('.ptrak'), karta = w.querySelector('.pkarta'), casEl = w.querySelector('.pcas i'), pred = w.querySelector('.ppredali');
+    const srcEl = w.querySelector('.psrc'), tocEl = w.querySelector('.ptoc b'), nizEl = w.querySelector('.pniz'), kolEl = w.querySelector('.pkolk'), rekEl = w.querySelector('.prek');
+    const P_ = {};
+    s.predali.forEach((p, i) => {
+      const b = $(`<button class="ppred" type="button" data-k="${p.k}"><span class="pst">${i + 1}</span><span class="pime">${p.t}</span><span class="pnum">0</span></button>`);
+      b.onclick = () => izberi(p.k); pred.appendChild(b); P_[p.k] = b;
+    });
+    let kup = [], i = 0, ziv = ZIV, toc = 0, niz = 0, zac = 0, cas = 0, tim = null, igra = false, napak = 0, igre = 0;
+    const rekord = () => { const r = beriRekord(s); rekEl.innerHTML = r ? `🏆 Rekord: <b>${r}</b>` : ''; };
+    function hud() {
+      srcEl.textContent = '❤️'.repeat(ziv) + '🤍'.repeat(ZIV - ziv);
+      tocEl.textContent = toc; kolEl.textContent = `📨 ${Math.min(i + (igra ? 1 : 0), N)} / ${N}`;
+      nizEl.innerHTML = niz >= 3 ? `🔥 <b>${niz}</b> zapored ×2` : niz ? `🔥 ${niz}` : '';
+    }
+    function zacetek() {
+      karta.className = 'pkarta zac';
+      karta.innerHTML = `<div>Pošta prihaja! Vsak del sporočila klikni v pravi predal, preden poteče čas.<br><span class="small">Lahko tudi s tipkami ${s.predali.map((_, k) => k + 1).join(', ')}. Hitreje = več točk. 3 pravilni zapored = dvojne točke 🔥</span></div><button class="btn go pstart" type="button">▶ Začni igro</button>`;
+      karta.querySelector('.pstart').onclick = igraj;
+    }
+    function igraj() {
+      igre++;
+      kup = shuffle(s.karte).slice(0, N); i = 0; ziv = ZIV; toc = 0; niz = 0; napak = 0;
+      Object.values(P_).forEach((b) => { b.querySelector('.pnum').textContent = '0'; b.classList.remove('svet', 'narobe'); });
+      igra = true; nova();
+    }
+    function nova() {
+      if (!document.body.contains(w)) return;
+      const [t] = kup[i];
+      karta.className = 'pkarta pride'; karta.innerHTML = `<span class="ptxt">${t}</span>`;
+      void karta.offsetWidth; karta.classList.add('tu');
+      cas = Math.max(6, (s.cas || 14) - Math.floor(i / 3)); zac = performance.now();
+      clearInterval(tim); tim = setInterval(tik, 100); tik(); hud();
+    }
+    function tik() {
+      if (!document.body.contains(w)) { clearInterval(tim); return; }
+      const ost = cas - (performance.now() - zac) / 1000;
+      casEl.style.width = Math.max(0, ost / cas * 100) + '%';
+      casEl.classList.toggle('malo', ost < 3);
+      if (ost <= 0) izberi(null);
+    }
+    function izberi(k) {
+      if (!igra) return;
+      clearInterval(tim);
+      const [t, prav, why] = kup[i], p = s.predali.find((x) => x.k === prav);
+      const b = P_[prav];
+      if (k === prav) {
+        niz++; poskusi++;
+        const ost = Math.max(0, cas - (performance.now() - zac) / 1000);
+        const dob = Math.round((100 + 100 * ost / cas) * (niz >= 3 ? 2 : 1));
+        toc += dob; pisk('ok');
+        b.classList.add('svet'); setTimeout(() => b.classList.remove('svet'), 400);
+        pokaziTocke(b, '+' + dob, niz >= 3 ? 'x2' : '');
+        feedback(`✅ <b>${t}</b> → ${p.t}`, 'ok');
+      } else {
+        niz = 0; ziv--; napak++; poskusi++; pisk('bad');
+        if (k) { P_[k].classList.add('narobe'); setTimeout(() => P_[k].classList.remove('narobe'), 600); }
+        b.classList.add('svet'); setTimeout(() => b.classList.remove('svet'), 900);
+        feedback(`${k ? '❌' : '⏰ Čas je potekel.'} <b>${t}</b> spada v predal <b>${p.t}</b>. ${why || p.why || ''}`, 'bad');
+      }
+      b.querySelector('.pnum').textContent = +b.querySelector('.pnum').textContent + 1;
+      i++; hud();
+      karta.classList.add(k === prav ? 'proc' : 'tres');
+      if (ziv <= 0) { igra = false; setTimeout(konec, 700); return; }
+      if (i >= N) { igra = false; setTimeout(konec, 500); return; }
+      igra = false; setTimeout(() => { igra = true; nova(); }, k === prav ? 450 : 1600);
+    }
+    function konec() {
+      clearInterval(tim);
+      const zmaga = ziv > 0, r = beriRekord(s), nov = zmaga && toc > r;
+      if (nov) piRekord(s, toc);
+      karta.className = 'pkarta zac';
+      karta.innerHTML = zmaga
+        ? `<div class="pkon">🎉 Vsa pošta je razvrščena!<br>⭐ <b>${toc}</b> točk ${nov ? '· 🏆 <b>NOV REKORD!</b>' : r ? `· rekord ${r}` : ''}<br><span class="small">Zmoreš več? Igraj znova in podri rekord. Ali pa klikni Naslednja naloga.</span></div><button class="btn go2 pstart" type="button">🔁 Igraj znova</button>`
+        : `<div class="pkon">💔 Zmanjkalo je srčkov.<br><span class="small">Preberi, zakaj je bilo narobe, in poskusi znova. Karte so vsakič druge.</span></div><button class="btn go pstart" type="button">🔁 Poskusi znova</button>`;
+      karta.querySelector('.pstart').onclick = igraj;
+      rekord(); hud();
+      if (zmaga) { pisk('win'); done(s.win ? '✅ ' + s.win : `✅ Bravo! ${toc} točk.`); }
+    }
+    const tipke = (e) => {
+      if (!document.body.contains(w)) { document.removeEventListener('keydown', tipke); clearInterval(tim); return; }
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= s.predali.length && igra) { e.preventDefault(); izberi(s.predali[n - 1].k); }
+    };
+    document.addEventListener('keydown', tipke);
+    rekord(); hud(); zacetek();
+    return { solve: TEST ? () => { igra = false; clearInterval(tim); } : null,
+      podatki: () => ({ tocke: toc, napake: napak, iger: igre }) };
+  };
+
+  /* Bonton detektiv: v sporočilu poišči napake (klikni jih). Najdena napaka se popravi pred tvojimi očmi.
+     s.deli: [ ['dobro besedilo'] | ['slabo', 'popravljeno', 'zakaj'] | '\n' | ['Za:', null, null, 'oznaka'] ]
+     Klik na pravilni del: lupa manj (ni konec igre), in pove, zakaj je ta del v redu. Zvezdice glede na zgrešene klike. */
+  TYPES.lovec = (s, c) => {
+    const vsi = s.deli.filter((d) => Array.isArray(d) && d[1]).length;
+    const w = $(`<div class="lovec">
+      <div class="phud"><span class="lnaj">🔍 Najdenih: <b>0</b> / ${vsi}</span><span class="lzgr"></span><span class="sp"></span></div>
+      <div class="mail lmail"><div class="mbar">✉️ Sporočilo, ki ga NE smemo poslati</div><div class="ltxt"></div></div></div>`);
+    c.appendChild(w);
+    w.querySelector('.phud').appendChild(gumbZvok());
+    const txt = w.querySelector('.ltxt'), najEl = w.querySelector('.lnaj b'), zgrEl = w.querySelector('.lzgr');
+    let naj = 0, zgr = 0;
+    const deli = s.deli.map((d) => {
+      if (d === '\n') { txt.appendChild(document.createElement('br')); return null; }
+      if (d[3] === 'oznaka') { txt.appendChild($(`<b class="loz">${d[0]}</b>`)); return null; }
+      const sp = $(`<span class="ldel" tabindex="0" role="button">${d[0]}</span>`);
+      txt.appendChild(sp); txt.appendChild(document.createTextNode(' '));
+      const klik = () => {
+        if (sp.classList.contains('popr') || sp.classList.contains('dobr')) return;
+        poskusi++;
+        if (d[1]) {
+          naj++; najEl.textContent = naj; pisk('ok');
+          sp.classList.add('ujet');
+          setTimeout(() => { sp.innerHTML = d[1]; sp.classList.remove('ujet'); sp.classList.add('popr'); }, 450);
+          pokaziTocke(sp, '✔');
+          if (naj === vsi) {
+            const zv = zgr === 0 ? '⭐⭐⭐' : zgr <= 2 ? '⭐⭐' : '⭐';
+            setTimeout(() => { pisk('win'); done(`✅ Vse napake so ujete in popravljene! ${zv}<br>${s.win || 'Zdaj je sporočilo jasno in vljudno.'}`); }, 500);
+          } else feedback(`🔍 Ujeto! ${d[2] || ''} Popravljeno v: <b>${d[1]}</b>`, 'ok');
+        } else {
+          zgr++; napake++; pisk('bad');
+          zgrEl.textContent = '❌ zgrešeno: ' + zgr;
+          sp.classList.add('dobr');
+          feedback(`🙂 <b>${d[0]}</b> je v redu. ${d[2] || 'Ta del lahko ostane. Išči naprej.'}`, 'bad');
+        }
+      };
+      sp.onclick = klik; sp.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klik(); } };
+      return { sp, d };
+    }).filter(Boolean);
+    return { solve: () => { deli.forEach(({ sp, d }) => { if (d[1]) { sp.innerHTML = d[1]; sp.classList.add('popr'); } }); },
+      podatki: () => ({ najdenih: naj, zgresenih: zgr }) };
+  };
+
   TYPES.risar = (s, c) => {
     const tools = s.tools || ['F100', 'T90'];
     const loops = s.loops || [];

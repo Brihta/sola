@@ -148,3 +148,22 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .mbody{width:100%;box-sizing:border-box;border:0;outline:0;padding:10px 14px;font-size:17px;line-height:1.5;resize:vertical;font-family:inherit}.mbody.wrong{background:var(--badbg)}
 .mail .row{padding:8px 12px;border-top:1px solid #e3e9f0}
 .mchk{list-style:none;margin:0;padding:10px 14px;min-width:230px;border:2px solid #e3e9f0;border-radius:12px;font-size:16px;line-height:1.8}.mchk .mh{font-weight:700}.mchk .ne{color:var(--bad)}.mchk .da{color:#15803d}
+/* igre: postar (razvrščanje pošte) in lovec (bonton detektiv) */
+.phud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:19px;background:var(--sky);border-radius:12px;padding:6px 12px;margin-bottom:10px}.phud .zvok{padding:2px 10px;font-size:18px}.prek{color:#7a5600}
+.pniz b{color:#d35400}
+.ptrak{position:relative;background:linear-gradient(180deg,#fdf6e3,#f6e7bf);border:3px dashed var(--sunb);border-radius:16px;min-height:150px;display:flex;align-items:center;justify-content:center;padding:26px 14px 14px;overflow:hidden}
+.pcas{position:absolute;top:8px;left:14px;right:14px;height:10px;background:#fff;border-radius:6px;overflow:hidden}.pcas i{display:block;height:100%;width:100%;background:var(--ok);transition:width .1s linear}.pcas i.malo{background:var(--bad)}
+.pkarta{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:14px 22px;font-size:23px;font-weight:600;max-width:640px;text-align:center;box-shadow:0 6px 0 #c9d6e3;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+.pkarta::before{content:"✉️ ";}.pkarta.zac::before{content:""}.pkarta.zac{font-weight:400;font-size:20px;display:flex;flex-direction:column;gap:12px;align-items:center;border-style:dashed}
+.pkarta.pride{transform:translateX(-120%) rotate(-8deg);opacity:0}.pkarta.pride.tu{transform:none;opacity:1}
+.pkarta.proc{transform:translateY(140%) scale(.4);opacity:0}.pkarta.tres{animation:sh .35s 2}
+.pkon{font-size:22px;line-height:1.6}
+.ppredali{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.ppred{position:relative;font:inherit;font-size:19px;font-weight:700;border:3px solid var(--blue);background:#fff;border-radius:14px;padding:16px 10px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.ppred:hover{background:var(--sky);transform:translateY(-3px)}.ppred .pst{position:absolute;top:4px;left:8px;font-size:13px;color:var(--mut)}.ppred .pnum{font-size:14px;color:var(--mut);font-weight:400}
+.ppred.svet{background:var(--okbg);border-color:var(--ok);transform:scale(1.06)}.ppred.narobe{background:var(--badbg);border-color:var(--bad);animation:sh .35s}
+.pop{position:absolute;top:-6px;right:8px;font-weight:800;color:var(--ok);font-size:20px;animation:pop .9s ease-out forwards;pointer-events:none}.pop.x2{color:#d35400;font-size:24px}
+@keyframes pop{to{transform:translateY(-34px);opacity:0}}
+.lmail{max-width:760px}.ltxt{padding:14px 18px;font-size:21px;line-height:2.1}.loz{color:var(--mut);margin-right:6px}
+.ldel{position:relative;cursor:pointer;border-radius:8px;padding:2px 4px;transition:background .2s}.ldel:hover{background:var(--sun);outline:2px dashed var(--sunb)}
+.ldel.ujet{background:var(--bad);color:#fff;animation:sh .35s}.ldel.popr{background:var(--okbg);color:#145c33;outline:2px solid var(--ok);cursor:default}.ldel.dobr{background:#eef1f4;cursor:default}

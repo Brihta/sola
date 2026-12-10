@@ -102,6 +102,13 @@ info(naslov, html)                       # razlaga; razredi: big, box, warn, sma
                   # preverja MNOŽICO črt (vrstni red in smer risanja nista pomembna); manjkajoče oranžno, odvečne rdeče
                   # prosto = brez cilja, ustvarjanje (daj ga z 'optional': True, ker ga preveri.py ne zna rešiti)
                   # razreda ne poimenuj 'end' (preveri.py išče .end kot konec strani)
+{'type':'postar', 'id', 'title', 'intro', 'predali':[{'k':'zad','t':'📌 Zadeva','why':'...'}, ...], 'karte':[['besedilo','zad','zakaj?'], ...],
+                  'n':12, 'zivljenja':4, 'cas':14, 'win', 'hints'}
+                  # IGRA: karta pride na trak, učenec jo klikne v pravi predal (ali tipka 1 do 5) pred iztekom časa (čas se krajša);
+                  # točke za hitrost, 3 zapored ×2, srčki, rekord na napravi, zvok 🔇/🔊 (privzeto izklopljen). Napaka pove zakaj
+                  # (why karte ali predala). Brez srčkov igra znova (n naključnih kart). Učenec nima »Pokaži rešitev« (samo preveri.py).
+{'type':'lovec',  'id', 'title', 'intro', 'deli':[['Za:',None,None,'oznaka'], ['dober del',None,'zakaj je v redu'], ['slab del','popravek','zakaj'], '\n', ...], 'win', 'hints'}
+                  # IGRA Bonton detektiv: klikni napake v besedilu, vsaka se popravi pred očmi; zvezdice glede na zgrešene klike
 ```
 
 Vsak zaslon lahko ima še `stars` in `optional`.
@@ -183,3 +190,8 @@ ker so učenci le klikali sloge na tujem besedilu (dvakrat v brskalniku, nato is
 ponovitev bližnjic, primer (prve vrstice so že urejene, naprej nadaljuje učenec), detektivski nalogi z znakom ¶,
 učenec SAM napiše svoje poglavje (vrsta `pisi`) in ga natipka v Word, zapis v zvezek z vrzelmi (priklic iz glave,
 gumb »Preveri svoje besede«). Isto besedilo naj se v brskalniku in v Wordu ne ponavlja.
+
+**5. r, 7. ura Zgradba sporočila (5. B, 3. 12. 2026), predelano 10. 12. 2026 za 5. A:** Nino: ura je bila suhoparna,
+otroci so samo klikali pravilne odgovore. Povezovanje in tri izbire so zamenjale igre `postar` (razvrsti pošto v predale
+Zadeva, Nagovor, Namen, Pozdrav; nato Pošlji ali V koš) in `lovec` (Bonton detektiv). Pri podobnih urah (razvrščanje pojmov)
+raje vzemi igro kot `match`.
