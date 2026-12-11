@@ -43,7 +43,7 @@
      Po vsakem napačnem poskusu se odklene en namig; »Pokaži rešitev« šele po vseh namigih in še 2 poskusih.
      Velja za naloge, kjer učenec rešuje sam; pri igrah (ugibanje, karte, tipkanje) so namigi strategija in so prosti.
      preveri.py (navigator.webdriver) zaklepa ne upošteva. */
-  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1 };
+  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1, slikar: 1 };
   const TEST = navigator.webdriver === true;
   const zaklenjeno = () => !TEST && ZAKLEP[screens[cur].type];
   const PO_NAMIGIH = 2;
@@ -871,7 +871,7 @@
     }
     function zacetek() {
       karta.className = 'pkarta zac';
-      karta.innerHTML = `<div>Pošta prihaja! Vsak del sporočila klikni v pravi predal, preden poteče čas.<br><span class="small">Lahko tudi s tipkami ${s.predali.map((_, k) => k + 1).join(', ')}. Hitreje = več točk. 3 pravilni zapored = dvojne točke 🔥</span></div><button class="btn go pstart" type="button">▶ Začni igro</button>`;
+      karta.innerHTML = `<div>${s.navodilo || 'Pošta prihaja! Vsak del sporočila klikni v pravi predal, preden poteče čas.'}<br><span class="small">Lahko tudi s tipkami ${s.predali.map((_, k) => k + 1).join(', ')}. Hitreje = več točk. 3 pravilni zapored = dvojne točke 🔥</span></div><button class="btn go pstart" type="button">▶ Začni igro</button>`;
       karta.querySelector('.pstart').onclick = igraj;
     }
     function igraj() {
@@ -951,7 +951,7 @@
     const vsi = s.deli.filter((d) => Array.isArray(d) && d[1]).length;
     const w = $(`<div class="lovec">
       <div class="phud"><span class="lnaj">🔍 Najdenih: <b>0</b> / ${vsi}</span><span class="lzgr"></span><span class="sp"></span></div>
-      <div class="mail lmail"><div class="mbar">✉️ Sporočilo, ki ga NE smemo poslati</div><div class="ltxt"></div></div></div>`);
+      <div class="mail lmail"><div class="mbar">${s.glava || '✉️ Sporočilo, ki ga NE smemo poslati'}</div><div class="ltxt"></div></div></div>`);
     c.appendChild(w);
     w.querySelector('.phud').appendChild(gumbZvok());
     const txt = w.querySelector('.ltxt'), najEl = w.querySelector('.lnaj b'), zgrEl = w.querySelector('.lzgr');
@@ -985,6 +985,141 @@
     }).filter(Boolean);
     return { solve: () => { deli.forEach(({ sp, d }) => { if (d[1]) { sp.innerHTML = d[1]; sp.classList.add('popr'); } }); },
       podatki: () => ({ najdenih: naj, zgresenih: zgr }) };
+  };
+
+  /* Slikar: mini Word (6. r, 7. ura Slika in PDF, 11. 12. 2026; Nino: ura je bila suhoparna, naj bo bolj igriva in intuitivna).
+     Tri faze na enem zaslonu: 1) sliko iz odložišča povleci (ali klikni sliko, nato črto) k pravemu odstavku,
+     2) pomanjšaj jo s krogcem: krogec v kotu ohrani obliko, krogec na stranici jo raztegne (Razveljavi / Ctrl + Z),
+     dobra širina je zelena na ravnilu, 3) pod sliko natipkaj vir.
+     s.dok: [[besedilo, 'naslov'|'n1'|'n2'|'p'], ...]; s.slika: data URI; s.razmerje: širina/višina slike;
+     s.mesto: indeks odstavka, ZA katerim je slika prav; s.zakaj: {indeks: 'zakaj tam ne'};
+     s.sirina: [min, max] v px (stran je široka 440 px); s.zacetna: začetna širina (večja od strani);
+     s.vir: [[del, ...], ...] skupine malih črk (iz vsake skupine mora biti v viru vsaj en del); s.virImena: ime skupine za odziv;
+     s.virResitev: zgled vira; s.podatki: html s podatki ob sliki (levo pod odložiščem). */
+  TYPES.slikar = (s, c) => {
+    const SW = 440, MIN = (s.sirina || [150, 230])[0], MAX = (s.sirina || [150, 230])[1], R = s.razmerje || 1.2;
+    const w = $(`<div class="slikar">
+      <div class="sl-faze"><span class="on">1 📍 Mesto</span><span>2 ↘️ Velikost</span><span>3 ✍️ Vir</span></div>
+      <div class="sl-trak"><b>W</b><span>Datoteka</span><span>Osnovno</span><span class="on">Vstavljanje</span><span>Postavitev</span><span>Pogled</span></div>
+      <div class="sl-del">
+        <div class="sl-levo"><div class="sl-odl"><div class="sl-ozn">📋 Odložišče</div><img class="sl-mini" draggable="true" alt="kopirana slika" src="${s.slika}">
+          <div class="sl-pomoc">Povleci sliko v dokument, na črto <b>＋</b>.<br><span class="small">Ali: klikni sliko, nato črto.</span></div></div>
+          <div class="sl-pod">${s.podatki || ''}</div></div>
+        <div class="sl-ovoj"><div class="sl-ravnilo" title="Ravnilo: zeleno = dobra širina slike"><i class="sl-zel"></i><i class="sl-ozn2"></i></div><div class="sl-stran"></div></div>
+      </div></div>`);
+    c.appendChild(w);
+    // odziv je tik nad oknom Worda, da ga učenec vidi tudi, ko je slika velika (feedback() vzame prvi .fb)
+    w.insertBefore($('<div class="fb hint">👉 Povleci sliko iz odložišča (levo) na črto <b>＋</b> pod pravim odstavkom.</div>'), w.querySelector('.sl-trak'));
+    const stran = w.querySelector('.sl-stran'), mini = w.querySelector('.sl-mini'), odl = w.querySelector('.sl-odl');
+    const fazeEl = [...w.querySelectorAll('.sl-faze span')], ravn = w.querySelector('.sl-ravnilo'), oznR = w.querySelector('.sl-ozn2');
+    const zel = w.querySelector('.sl-zel'); zel.style.left = (MIN / SW * 100) + '%'; zel.style.width = ((MAX - MIN) / SW * 100) + '%';
+    let faza = 0, izbrana = false, fig = null, sl = null, vir = null, sw = s.zacetna || 560, sh = sw / R, dobro = { w: sw, h: sh }, undo = null;
+    const nastaviFazo = (f) => { faza = f; fazeEl.forEach((e, i) => { e.classList.toggle('on', i === f); e.classList.toggle('ok', i < f); }); stran.classList.toggle('cone', f === 0); };
+    const cone = [];
+    const dodajCono = (i) => {
+      const z = $(`<div class="sl-cona" data-i="${i}"><span>＋ sem</span></div>`);
+      z.ondragover = (e) => { if (faza === 0) { e.preventDefault(); z.classList.add('nad'); } };
+      z.ondragleave = () => z.classList.remove('nad');
+      z.ondrop = (e) => { e.preventDefault(); z.classList.remove('nad'); spusti(i, z); };
+      z.onclick = () => { if (faza !== 0) return; if (!izbrana) { feedback('Najprej klikni sliko v odložišču (levo), nato črto.', 'hint'); return; } spusti(i, z); };
+      stran.appendChild(z); cone.push(z);
+    };
+    const TAG = { naslov: 'sl-nas', n1: 'sl-n1', n2: 'sl-n2', p: 'sl-p' };
+    dodajCono(-1);
+    s.dok.forEach(([t, k], i) => { stran.appendChild($(`<div class="${TAG[k] || 'sl-p'}">${t}</div>`)); dodajCono(i); });
+    nastaviFazo(0);
+    mini.onclick = () => { if (faza !== 0) return; izbrana = !izbrana; mini.classList.toggle('izb', izbrana); if (izbrana) feedback('Zdaj klikni črto <b>＋</b> v dokumentu, kamor naj gre slika.', 'hint'); };
+    mini.ondragstart = (e) => { if (faza !== 0) { e.preventDefault(); return; } try { e.dataTransfer.setData('text/plain', 'slika'); } catch (x) {} stran.classList.add('vleci'); };
+    mini.ondragend = () => stran.classList.remove('vleci');
+
+    function spusti(i, z) {
+      izbrana = false; mini.classList.remove('izb'); poskusi++;
+      if (i !== s.mesto) {
+        z.classList.add('narobe'); setTimeout(() => z.classList.remove('narobe'), 700); pisk('bad');
+        feedback('❌ ' + ((s.zakaj || {})[i] || 'Poglej, o čem govori besedilo tik nad črto. Ali slika kaže prav to?'), 'bad');
+        return;
+      }
+      pisk('ok');
+      fig = $(`<div class="sl-fig"><div class="sl-okvir"><img alt="slika" src="${s.slika}">
+        ${['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map((h) => `<span class="sl-h ${h}${h.length === 2 ? ' kot' : ''}" data-h="${h}"></span>`).join('')}
+        <span class="sl-cez">⚠️ sega čez rob strani</span></div>
+        <div class="sl-virvr"><input class="sl-vir" type="text" placeholder="Natipkaj vir: kdo, kje, licenca" autocomplete="off" spellcheck="false"><button class="btn go2 sl-pv" type="button">Preveri vir</button></div>
+        <div class="sl-orodja"><button class="btn ghost sl-undo" type="button" hidden>↶ Razveljavi (Ctrl + Z)</button></div></div>`);
+      z.after(fig); odl.classList.add('prazno');
+      sl = fig.querySelector('.sl-okvir'); vir = fig.querySelector('.sl-vir'); undo = fig.querySelector('.sl-undo');
+      fig.querySelectorAll('.sl-h').forEach((h) => { h.onpointerdown = (e) => zgrabi(e, h.dataset.h); });
+      undo.onclick = razveljavi;
+      fig.querySelector('.sl-pv').onclick = preveriVir;
+      vir.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); preveriVir(); } };
+      nastaviFazo(1); risi();
+      feedback('✅ Prav mesto! Slika je pri odstavku, ki ga pojasni.<br>Ampak je <b>prevelika</b>. Povleci enega od krogcev ob sliki, da bo oznaka na ravnilu v <b>zelenem</b>.', 'ok');
+    }
+    function risi() {
+      if (!sl) return;
+      const img = sl.querySelector('img'); img.style.width = sw + 'px'; img.style.height = sh + 'px';
+      sl.classList.toggle('cez', sw > SW);
+      oznR.style.left = Math.min(100, sw / SW * 100) + '%';
+      oznR.className = 'sl-ozn2 ' + (sw >= MIN && sw <= MAX ? 'v' : 'iz');
+    }
+    const raztegnjena = () => Math.abs((sw / sh) / R - 1) > 0.06;
+    function zgrabi(e, h) {
+      if (faza !== 1) return;
+      e.preventDefault(); sl.classList.add('akt');
+      const x0 = e.clientX, y0 = e.clientY, w0 = sw, h0 = sh;
+      if (!raztegnjena()) dobro = { w: sw, h: sh };
+      const kot = h.length === 2, levo = h.includes('w'), gor = h.includes('n');
+      const mv = (ev) => {
+        const dx = (ev.clientX - x0) * (levo ? -1 : 1), dy = (ev.clientY - y0) * (gor ? -1 : 1);
+        if (kot) { sw = Math.max(40, Math.min(720, w0 + dx)); sh = sw / R; }
+        else if (h === 'e' || h === 'w') sw = Math.max(40, Math.min(720, w0 + dx));
+        else sh = Math.max(30, Math.min(620, h0 + dy));
+        risi();
+      };
+      const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); if (Math.abs(sw - w0) + Math.abs(sh - h0) > 3) oceni(kot); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+    }
+    function oceni(kot) {
+      poskusi++;
+      if (raztegnjena()) {
+        undo.hidden = false; pisk('bad');
+        feedback('❌ Hmelj je zdaj <b>raztegnjen</b>, ni več prave oblike. Vlekel/a si krogec na <b>sredini stranice</b>: ta spremeni samo širino ali samo višino.<br>Klikni <b>↶ Razveljavi</b> in vleci krogec v <b>kotu</b>.', 'bad');
+        return;
+      }
+      undo.hidden = true;
+      if (sw > MAX) { feedback(`👍 Oblika je prava. Slika je še ${sw > SW ? 'širša od strani' : 'malo prevelika'}: povleci kot še bolj noter, da pride oznaka na ravnilu v <b>zeleno</b>.`, 'hint'); return; }
+      if (sw < MIN) { pisk('bad'); feedback('❌ Zdaj je premajhna: hmelja skoraj ne vidiš. Povleci kot malo nazaj ven, v <b>zeleno</b>.', 'bad'); return; }
+      pisk('ok'); nastaviFazo(2); sl.classList.remove('akt'); sl.classList.add('gotovo');
+      fig.querySelector('.sl-virvr').classList.add('vidi'); vir.focus();
+      feedback('✅ Prava velikost in prava oblika! Zadnja stvar: pod sliko natipkaj <b>vir</b>. Podatke najdeš levo.', 'ok');
+    }
+    function razveljavi() { if (faza !== 1) return; sw = dobro.w; sh = dobro.h; risi(); undo.hidden = true; feedback('↶ Razveljavljeno. Zdaj primi krogec v <b>kotu</b>.', 'hint'); }
+    const tipke = (e) => {
+      if (!document.body.contains(w)) { document.removeEventListener('keydown', tipke); return; }
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z') && faza === 1) { e.preventDefault(); razveljavi(); }
+    };
+    document.addEventListener('keydown', tipke);
+    function preveriVir() {
+      if (faza !== 2) return;
+      const v = vir.value.toLowerCase().trim(); poskusi++;
+      if (!v) { feedback('Pod sliko še ni nič. Natipkaj vir.', 'hint'); return; }
+      const manj = (s.vir || []).map((g, i) => (g.some((d) => v.includes(d)) ? null : (s.virImena || [])[i] || 'del vira')).filter(Boolean);
+      if (manj.length) {
+        pisk('bad');
+        const sam = /internet|google|splet\b/.test(v) ? 'Internet in Google nista avtorja. ' : '';
+        feedback(`❌ ${sam}V viru manjka: <b>${manj.join(', ')}</b>. Poglej podatke levo.`, 'bad'); return;
+      }
+      vir.readOnly = true; vir.classList.add('ok'); fig.querySelector('.sl-pv').hidden = true; nastaviFazo(3);
+      pisk('win'); done('✅ ' + (s.win || 'Slika je na pravem mestu, prave velikosti in z virom. Tako to narediš v Wordu!'));
+    }
+    return {
+      solve: () => {
+        if (faza === 0) { izbrana = true; spusti(s.mesto, cone[s.mesto + 1]); }
+        sw = Math.round((MIN + MAX) / 2); sh = sw / R; risi(); undo.hidden = true;
+        nastaviFazo(2); fig.querySelector('.sl-virvr').classList.add('vidi');
+        vir.value = s.virResitev || ''; vir.readOnly = true; vir.classList.add('ok'); fig.querySelector('.sl-pv').hidden = true; nastaviFazo(3);
+      },
+      podatki: () => ({ faza, sirina: Math.round(sw) }),
+    };
   };
 
   /* Arkada: igra iz funkcij (6. do 9. r, 13. ura, 11. 12. 2026). Učenec sestavi glavni program iz klicev funkcij

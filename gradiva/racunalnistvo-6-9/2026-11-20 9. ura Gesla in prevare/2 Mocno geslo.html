@@ -148,6 +148,59 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .mbody{width:100%;box-sizing:border-box;border:0;outline:0;padding:10px 14px;font-size:17px;line-height:1.5;resize:vertical;font-family:inherit}.mbody.wrong{background:var(--badbg)}
 .mail .row{padding:8px 12px;border-top:1px solid #e3e9f0}
 .mchk{list-style:none;margin:0;padding:10px 14px;min-width:230px;border:2px solid #e3e9f0;border-radius:12px;font-size:16px;line-height:1.8}.mchk .mh{font-weight:700}.mchk .ne{color:var(--bad)}.mchk .da{color:#15803d}
+/* igre: postar (razvrščanje pošte) in lovec (bonton detektiv) */
+.phud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:19px;background:var(--sky);border-radius:12px;padding:6px 12px;margin-bottom:10px}.phud .zvok{padding:2px 10px;font-size:18px}.prek{color:#7a5600}
+.pniz b{color:#d35400}
+.ptrak{position:relative;background:linear-gradient(180deg,#fdf6e3,#f6e7bf);border:3px dashed var(--sunb);border-radius:16px;min-height:150px;display:flex;align-items:center;justify-content:center;padding:26px 14px 14px;overflow:hidden}
+.pcas{position:absolute;top:8px;left:14px;right:14px;height:10px;background:#fff;border-radius:6px;overflow:hidden}.pcas i{display:block;height:100%;width:100%;background:var(--ok);transition:width .1s linear}.pcas i.malo{background:var(--bad)}
+.pkarta{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:14px 22px;font-size:23px;font-weight:600;max-width:640px;text-align:center;box-shadow:0 6px 0 #c9d6e3;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+.pkarta::before{content:"✉️ ";}.pkarta.zac::before{content:""}.pkarta.zac{font-weight:400;font-size:20px;display:flex;flex-direction:column;gap:12px;align-items:center;border-style:dashed}
+.pkarta.pride{transform:translateX(-120%) rotate(-8deg);opacity:0}.pkarta.pride.tu{transform:none;opacity:1}
+.pkarta.proc{transform:translateY(140%) scale(.4);opacity:0}.pkarta.tres{animation:sh .35s 2}
+.pkon{font-size:22px;line-height:1.6}
+.ppredali{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.ppred{position:relative;font:inherit;font-size:19px;font-weight:700;border:3px solid var(--blue);background:#fff;border-radius:14px;padding:16px 10px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.ppred:hover{background:var(--sky);transform:translateY(-3px)}.ppred .pst{position:absolute;top:4px;left:8px;font-size:13px;color:var(--mut)}.ppred .pnum{font-size:14px;color:var(--mut);font-weight:400}
+.ppred.svet{background:var(--okbg);border-color:var(--ok);transform:scale(1.06)}.ppred.narobe{background:var(--badbg);border-color:var(--bad);animation:sh .35s}
+.pop{position:absolute;top:-6px;right:8px;font-weight:800;color:var(--ok);font-size:20px;animation:pop .9s ease-out forwards;pointer-events:none}.pop.x2{color:#d35400;font-size:24px}
+@keyframes pop{to{transform:translateY(-34px);opacity:0}}
+.lmail{max-width:760px}.ltxt{padding:14px 18px;font-size:21px;line-height:2.1}.loz{color:var(--mut);margin-right:6px}
+.ldel{position:relative;cursor:pointer;border-radius:8px;padding:2px 4px;transition:background .2s}.ldel:hover{background:var(--sun);outline:2px dashed var(--sunb)}
+.ldel.ujet{background:var(--bad);color:#fff;animation:sh .35s}.ldel.popr{background:var(--okbg);color:#145c33;outline:2px solid var(--ok);cursor:default}.ldel.dobr{background:#eef1f4;cursor:default}
+/* arkada: igra iz funkcij */
+.arkada .arow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.aigra{flex:0 1 480px;max-width:100%}
+.arkada canvas{display:block;width:100%;max-width:480px;border:3px solid #4C97FF;border-radius:12px;background:#dff1ff}
+.actrl{display:flex;gap:8px;align-items:center;margin:8px 0 4px}.actrl .sp{flex:1}.akey{font-size:20px;padding:6px 18px;touch-action:none;user-select:none}
+.akod{flex:1 1 230px;background:#f7f9fc;border:2px solid #d5dee8;border-radius:12px;padding:10px}
+.aslot{min-height:36px;margin:4px 0 4px 22px;padding:5px;border:2px dashed #c9d4e0;border-radius:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;cursor:pointer}
+.aslot.izbran{border-color:#FF3355;background:#fff0f3}.aslot .sb{cursor:pointer}.aprazno{color:#9aa8b6;font-size:14px;padding:4px}
+.apal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aizb{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;background:var(--sky);border-radius:12px;padding:8px 12px}
+.airow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.airow b{min-width:90px}
+.aem{font-size:26px;background:#fff;border:2px solid #d5dee8;border-radius:10px;padding:2px 8px;cursor:pointer}.aem.on{border-color:var(--ok);box-shadow:0 0 0 3px #bfe8cf}
+.adef{margin-top:10px}.adef summary{cursor:pointer;font-weight:600;color:var(--blue)}.adefs{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.adf .sb{font-size:14px;margin:2px 0}
+/* slikar: mini Word (6. r, 7. ura Slika in PDF) */
+.slikar{margin-top:6px}.sl-faze{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sl-faze span{padding:4px 12px;border-radius:20px;background:#eef1f4;color:var(--mut);font-weight:600;font-size:15px}.sl-faze span.on{background:var(--blue);color:#fff}.sl-faze span.ok{background:var(--okbg);color:#145c33}
+.sl-trak{display:flex;gap:16px;align-items:center;background:#2B579A;color:#dbe6f5;padding:6px 12px;border-radius:10px 10px 0 0;font-size:14px}.sl-trak b{background:#fff;color:#2B579A;border-radius:4px;padding:0 6px}.sl-trak .on{color:#fff;border-bottom:2px solid #fff}
+.sl-del{display:flex;gap:14px;flex-wrap:wrap;background:#e9ecef;padding:12px;border-radius:0 0 10px 10px}
+.sl-levo{flex:0 0 220px;display:flex;flex-direction:column;gap:10px}.sl-odl{background:#fff;border:2px dashed #9fb3c8;border-radius:10px;padding:8px;text-align:center}.sl-ozn{font-weight:700;color:var(--blue);margin-bottom:6px}
+.sl-mini{width:150px;cursor:grab;border:3px solid transparent;border-radius:6px;transition:transform .15s}.sl-mini:hover{transform:scale(1.04)}.sl-mini.izb{border-color:var(--sunb);box-shadow:0 0 0 4px var(--sun)}
+.sl-odl.prazno .sl-mini,.sl-odl.prazno .sl-pomoc{display:none}.sl-odl.prazno::after{content:'✔ slika je v dokumentu';color:var(--ok);font-size:14px}
+.sl-pomoc{font-size:14px;line-height:1.35;margin-top:4px}.sl-pod{background:#fff;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.45}
+.sl-ovoj{flex:0 0 auto;width:470px;max-width:100%}.sl-ravnilo{position:relative;height:14px;width:440px;margin:0 15px 4px;background:repeating-linear-gradient(90deg,#c9d1da 0 1px,#fff 1px 22px);border:1px solid #b9c6d3}
+.sl-zel{position:absolute;top:0;bottom:0;background:rgba(31,138,76,.35)}.sl-ozn2{position:absolute;top:-6px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--bad);margin-left:-7px;transition:left .05s}.sl-ozn2.v{border-top-color:var(--ok)}
+.sl-stran{width:440px;min-height:420px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:22px 15px;font:15px/1.45 Calibri,Arial,sans-serif;color:#222;overflow:visible}
+.sl-nas{font-size:26px;color:#1f3864;margin-bottom:4px}.sl-n1{font-size:19px;color:#2f5496;margin-top:8px}.sl-n2{font-size:16px;color:#2f5496;font-weight:600}.sl-p{margin-bottom:2px}
+.sl-cona{height:0;overflow:hidden;transition:height .15s}.sl-stran.cone .sl-cona{height:20px;margin:2px 0;border:2px dashed #9fc3e6;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#5a8dbf;font-size:12px;cursor:pointer}
+.sl-stran.cone .sl-cona:hover,.sl-cona.nad{background:var(--sky2);border-color:var(--blue)!important}.sl-cona.narobe{background:var(--badbg)!important;border-color:var(--bad)!important;animation:sh .35s}
+.slikar .fb{margin:0 0 8px}.sl-fig{margin:4px 0}.sl-okvir{position:relative;display:inline-block;line-height:0}.sl-okvir img{display:block;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.sl-h{position:absolute;width:14px;height:14px;background:#fff;border:2px solid #2B579A;border-radius:50%;z-index:2;touch-action:none}.sl-okvir{outline:2px solid #2B579A}.sl-okvir.gotovo{outline:none}.sl-okvir.gotovo .sl-h{display:none}
+.sl-h.kot{width:18px;height:18px;background:#ffe9a8;border-color:#b07a00}
+.sl-h.nw{left:-9px;top:-9px;cursor:nwse-resize}.sl-h.ne{right:-9px;top:-9px;cursor:nesw-resize}.sl-h.se{right:-9px;bottom:-9px;cursor:nwse-resize}.sl-h.sw{left:-9px;bottom:-9px;cursor:nesw-resize}
+.sl-h.n{left:calc(50% - 7px);top:-8px;cursor:ns-resize}.sl-h.s{left:calc(50% - 7px);bottom:-8px;cursor:ns-resize}.sl-h.e{right:-8px;top:calc(50% - 7px);cursor:ew-resize}.sl-h.w{left:-8px;top:calc(50% - 7px);cursor:ew-resize}
+.sl-cez{display:none;position:absolute;left:4px;top:4px;line-height:1.3;background:var(--bad);color:#fff;font-size:13px;border-radius:6px;padding:2px 8px}.sl-okvir.cez .sl-cez{display:block}
+.sl-virvr{display:none;gap:6px;align-items:center;margin-top:4px}.sl-virvr.vidi{display:flex}.sl-vir{flex:1;font:italic 13px Calibri,Arial,sans-serif;padding:5px 8px;border:2px solid var(--sunb);border-radius:6px;background:var(--sun)}.sl-vir.ok{border-color:transparent;background:transparent;color:#444}
+.sl-virvr .btn{font-size:14px;padding:4px 10px}.sl-orodja .btn{font-size:14px;padding:4px 10px;margin-top:6px}
 </style></head><body><div id="app"></div><script>window.PAGE={"title": "Močno geslo", "screens": [{"type": "info", "title": "Geslo je ključ", "html": "\n<p class=\"big\">Tvoj račun je kot stanovanje, geslo pa je <b>ključ</b> 🔑. Kdor ima ključ, pride noter.</p>\n<div class=\"box\">Klikni odgovor. Če je narobe, ti stran pove zakaj. Če ne veš, kako začeti, klikni <b>Namig</b>.</div>"}, {"type": "choose", "title": "Katero geslo je najmočnejše?", "intro": "Vsa gesla so izmišljena. Katero bi računalnik najtežje uganil?", "options": [{"t": "123456", "ok": false, "why": "To je eno najpogostejših gesel na svetu. Programi ga uganejo v trenutku."}, {"t": "Luka2013", "ok": false, "why": "Ime in letnica rojstva. Kdor te pozna (ali tvoj profil), ga hitro ugane."}, {"t": "geslo", "ok": false, "why": "Beseda iz slovarja. Programi najprej preizkusijo prav take besede."}, {"t": "ModriSlon!plešeTango7", "ok": true, "why": "Tako je. Dolgo je, ima več besed, veliko črko, znak in številko."}], "hints": ["Računalnik ugiba zelo hitro. Kaj mu vzame največ časa?", "Daljše geslo je veliko težje uganiti kot kratko."]}, {"type": "info", "title": "Recept za močno geslo", "html": "\n<div class=\"box big\">🧩 Sestavi <b>3 ali 4 naključne besede</b>, ki nimajo zveze s teboj.<br>➕ Dodaj številko in znak.</div>\n<p>Primer recepta (ne uporabi ga!): <b>kava + oblak + kolo</b> → <b>KavaOblak!kolo42</b></p>\n<p class=\"warn\">Brez imen, rojstnih dni, imena psa ali kluba. To ljudje o tebi vedo ali najdejo na spletu.</p>"}, {"type": "choose", "title": "Kaj je narobe?", "intro": "Maja ima geslo <b>Maja2013</b>. Pravi: »Saj ima veliko črko in številke!« Kaj je narobe?", "options": [{"t": "Nič, geslo je dobro.", "ok": false, "why": "Velika črka in številke same ne pomagajo, če je vsebina lahko uganljiva."}, {"t": "Vsebuje njeno ime in letnico, ki ju drugi poznajo.", "ok": true, "why": "Da. Kdor jo pozna, najprej preizkusi prav ime in letnico."}, {"t": "Je predolgo.", "ok": false, "why": "Ni predolgo, prej prekratko. Daljše je boljše."}], "hints": ["Pomisli, kaj o Maji vedo sošolci."]}, {"type": "choose", "title": "Isto geslo povsod?", "intro": "Jan ima zelo močno geslo in ga uporablja za šolo, igrice in e-pošto. Je to v redu?", "options": [{"t": "Da, saj je geslo močno.", "ok": false, "why": "Če ena igrica izgubi gesla (to se dogaja), ima napadalec ključ do vseh Janovih računov."}, {"t": "Ne. Če kdo ukrade geslo z ene strani, odpre vse račune.", "ok": true, "why": "Tako je. Za vsak pomemben račun drugo geslo."}, {"t": "Ne, ker se geslo obrabi.", "ok": false, "why": "Geslo se ne obrabi. Težava je, da en ukraden ključ odpre vsa vrata."}], "hints": ["Kaj se zgodi, če spletno stran z igrico nekdo vdre?"]}, {"type": "match", "title": "Poveži", "intro": "Poveži pojem z razlago.", "pairs": [["Geslo", "skrivnost, ki jo veš samo ti"], ["Dvostopenjska prijava", "poleg gesla še koda na telefonu"], ["Upravitelj gesel", "program, ki varno hrani vsa tvoja gesla"], ["Deljenje gesla", "tega ne narediš niti s prijateljem"]], "hints": ["Dvostopenjska = dva koraka: najprej geslo, nato še nekaj."]}], "endText": "Znaš sestaviti močno geslo in veš, zakaj ne isto geslo povsod."};</script><script>/* Brihta samostojna ura: zasloni z nalogami, ki se preverijo sami. */
 (function () {
   const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
@@ -193,7 +246,7 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
      Po vsakem napačnem poskusu se odklene en namig; »Pokaži rešitev« šele po vseh namigih in še 2 poskusih.
      Velja za naloge, kjer učenec rešuje sam; pri igrah (ugibanje, karte, tipkanje) so namigi strategija in so prosti.
      preveri.py (navigator.webdriver) zaklepa ne upošteva. */
-  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1 };
+  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1, slikar: 1 };
   const TEST = navigator.webdriver === true;
   const zaklenjeno = () => !TEST && ZAKLEP[screens[cur].type];
   const PO_NAMIGIH = 2;
@@ -963,6 +1016,496 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
   }
   const rKey = (s) => { const q = (v) => Math.round(v * 2) / 2; const a = q(s[0]) + ',' + q(s[1]), b = q(s[2]) + ',' + q(s[3]); return a < b ? a + '|' + b : b + '|' + a; };
   const rSet = (segs) => { const m = new Map(); segs.forEach((s) => { if (Math.hypot(s[2] - s[0], s[3] - s[1]) > 0.1) m.set(rKey(s), s); }); return m; };
+  /* ---------- igre (Nino, 10. 12. 2026: ura je bila suhoparna, otroci so samo klikali pravilne odgovore) ---------- */
+  // Kratki zvoki (Web Audio), privzeto izklopljeni: v računalnici je 25 učencev. Gumb 🔇/🔊 velja za vse igre na napravi.
+  const ZVOK_K = 'brihta_igre_zvok';
+  let zvokVkl = (() => { try { return localStorage.getItem(ZVOK_K) === '1'; } catch (e) { return false; } })();
+  let actx = null;
+  function pisk(vrsta) {
+    if (!zvokVkl) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = actx.currentTime;
+      const ton = (f, z, d, tip) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = tip || 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + z); g.gain.exponentialRampToValueAtTime(0.18, t + z + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + z + d);
+        o.connect(g); g.connect(actx.destination); o.start(t + z); o.stop(t + z + d + 0.05); };
+      if (vrsta === 'ok') { ton(660, 0, 0.12); ton(880, 0.08, 0.16); }
+      else if (vrsta === 'bad') { ton(200, 0, 0.25, 'sawtooth'); }
+      else if (vrsta === 'win') { [523, 659, 784, 1047].forEach((f, i) => ton(f, i * 0.12, 0.22)); }
+    } catch (e) {}
+  }
+  function gumbZvok() {
+    const b = $(`<button class="btn ghost zvok" type="button" title="Zvok">${zvokVkl ? '🔊' : '🔇'}</button>`);
+    b.onclick = () => { zvokVkl = !zvokVkl; b.textContent = zvokVkl ? '🔊' : '🔇'; try { localStorage.setItem(ZVOK_K, zvokVkl ? '1' : '0'); } catch (e) {} pisk('ok'); };
+    return b;
+  }
+  const rekordK = (s) => 'brihta_igre_rekord:' + UID + ':' + decodeURIComponent(location.pathname) + ':' + (s.id || s.title);
+  const beriRekord = (s) => { try { return parseInt(localStorage.getItem(rekordK(s)) || '0', 10) || 0; } catch (e) { return 0; } };
+  const piRekord = (s, v) => { try { localStorage.setItem(rekordK(s), String(v)); } catch (e) {} };
+  function pokaziTocke(el, txt, cls) {
+    const p = $(`<span class="pop ${cls || ''}">${txt}</span>`); el.appendChild(p); setTimeout(() => p.remove(), 900);
+  }
+
+  /* Poštar: karta (del sporočila) pride na trak, učenec jo klikne v pravi predal (ali tipka 1 do 5) preden poteče čas.
+     s.predali: [{k, t, why}], s.karte: [[besedilo, k, why?]], s.n: koliko kart v igri (naključno izbrane), s.zivljenja, s.cas (s na karto).
+     Napaka: karta gre vseeno v pravi predal (učenec vidi, kam spada) in pove zakaj; izgubi srček. Brez srčkov: igra znova.
+     Točke: 100 + hitrost (do 100), niz 3 pravilnih zapored = ×2. Rekord je samo na napravi. */
+  TYPES.postar = (s, c) => {
+    const ZIV = s.zivljenja || 4, N = Math.min(s.n || s.karte.length, s.karte.length);
+    const w = $(`<div class="postar">
+      <div class="phud"><span class="psrc"></span><span class="ptoc">⭐ <b>0</b></span><span class="pniz"></span><span class="pkolk"></span><span class="sp"></span><span class="prek"></span></div>
+      <div class="ptrak"><div class="pcas"><i></i></div><div class="pkarta"></div></div>
+      <div class="ppredali"></div></div>`);
+    c.appendChild(w);
+    w.querySelector('.phud').appendChild(gumbZvok());
+    const trak = w.querySelector('.ptrak'), karta = w.querySelector('.pkarta'), casEl = w.querySelector('.pcas i'), pred = w.querySelector('.ppredali');
+    const srcEl = w.querySelector('.psrc'), tocEl = w.querySelector('.ptoc b'), nizEl = w.querySelector('.pniz'), kolEl = w.querySelector('.pkolk'), rekEl = w.querySelector('.prek');
+    const P_ = {};
+    s.predali.forEach((p, i) => {
+      const b = $(`<button class="ppred" type="button" data-k="${p.k}"><span class="pst">${i + 1}</span><span class="pime">${p.t}</span><span class="pnum">0</span></button>`);
+      b.onclick = () => izberi(p.k); pred.appendChild(b); P_[p.k] = b;
+    });
+    let kup = [], i = 0, ziv = ZIV, toc = 0, niz = 0, zac = 0, cas = 0, tim = null, igra = false, napak = 0, igre = 0;
+    const rekord = () => { const r = beriRekord(s); rekEl.innerHTML = r ? `🏆 Rekord: <b>${r}</b>` : ''; };
+    function hud() {
+      srcEl.textContent = '❤️'.repeat(ziv) + '🤍'.repeat(ZIV - ziv);
+      tocEl.textContent = toc; kolEl.textContent = `📨 ${Math.min(i + (igra ? 1 : 0), N)} / ${N}`;
+      nizEl.innerHTML = niz >= 3 ? `🔥 <b>${niz}</b> zapored ×2` : niz ? `🔥 ${niz}` : '';
+    }
+    function zacetek() {
+      karta.className = 'pkarta zac';
+      karta.innerHTML = `<div>${s.navodilo || 'Pošta prihaja! Vsak del sporočila klikni v pravi predal, preden poteče čas.'}<br><span class="small">Lahko tudi s tipkami ${s.predali.map((_, k) => k + 1).join(', ')}. Hitreje = več točk. 3 pravilni zapored = dvojne točke 🔥</span></div><button class="btn go pstart" type="button">▶ Začni igro</button>`;
+      karta.querySelector('.pstart').onclick = igraj;
+    }
+    function igraj() {
+      igre++;
+      kup = shuffle(s.karte).slice(0, N); i = 0; ziv = ZIV; toc = 0; niz = 0; napak = 0;
+      Object.values(P_).forEach((b) => { b.querySelector('.pnum').textContent = '0'; b.classList.remove('svet', 'narobe'); });
+      igra = true; nova();
+    }
+    function nova() {
+      if (!document.body.contains(w)) return;
+      const [t] = kup[i];
+      karta.className = 'pkarta pride'; karta.innerHTML = `<span class="ptxt">${t}</span>`;
+      void karta.offsetWidth; karta.classList.add('tu');
+      cas = Math.max(6, (s.cas || 14) - Math.floor(i / 3)); zac = performance.now();
+      clearInterval(tim); tim = setInterval(tik, 100); tik(); hud();
+    }
+    function tik() {
+      if (!document.body.contains(w)) { clearInterval(tim); return; }
+      const ost = cas - (performance.now() - zac) / 1000;
+      casEl.style.width = Math.max(0, ost / cas * 100) + '%';
+      casEl.classList.toggle('malo', ost < 3);
+      if (ost <= 0) izberi(null);
+    }
+    function izberi(k) {
+      if (!igra) return;
+      clearInterval(tim);
+      const [t, prav, why] = kup[i], p = s.predali.find((x) => x.k === prav);
+      const b = P_[prav];
+      if (k === prav) {
+        niz++; poskusi++;
+        const ost = Math.max(0, cas - (performance.now() - zac) / 1000);
+        const dob = Math.round((100 + 100 * ost / cas) * (niz >= 3 ? 2 : 1));
+        toc += dob; pisk('ok');
+        b.classList.add('svet'); setTimeout(() => b.classList.remove('svet'), 400);
+        pokaziTocke(b, '+' + dob, niz >= 3 ? 'x2' : '');
+        feedback(`✅ <b>${t}</b> → ${p.t}`, 'ok');
+      } else {
+        niz = 0; ziv--; napak++; poskusi++; pisk('bad');
+        if (k) { P_[k].classList.add('narobe'); setTimeout(() => P_[k].classList.remove('narobe'), 600); }
+        b.classList.add('svet'); setTimeout(() => b.classList.remove('svet'), 900);
+        feedback(`${k ? '❌' : '⏰ Čas je potekel.'} <b>${t}</b> spada v predal <b>${p.t}</b>. ${why || p.why || ''}`, 'bad');
+      }
+      b.querySelector('.pnum').textContent = +b.querySelector('.pnum').textContent + 1;
+      i++; hud();
+      karta.classList.add(k === prav ? 'proc' : 'tres');
+      if (ziv <= 0) { igra = false; setTimeout(konec, 700); return; }
+      if (i >= N) { igra = false; setTimeout(konec, 500); return; }
+      igra = false; setTimeout(() => { igra = true; nova(); }, k === prav ? 450 : 1600);
+    }
+    function konec() {
+      clearInterval(tim);
+      const zmaga = ziv > 0, r = beriRekord(s), nov = zmaga && toc > r;
+      if (nov) piRekord(s, toc);
+      karta.className = 'pkarta zac';
+      karta.innerHTML = zmaga
+        ? `<div class="pkon">🎉 Vsa pošta je razvrščena!<br>⭐ <b>${toc}</b> točk ${nov ? '· 🏆 <b>NOV REKORD!</b>' : r ? `· rekord ${r}` : ''}<br><span class="small">Zmoreš več? Igraj znova in podri rekord. Ali pa klikni Naslednja naloga.</span></div><button class="btn go2 pstart" type="button">🔁 Igraj znova</button>`
+        : `<div class="pkon">💔 Zmanjkalo je srčkov.<br><span class="small">Preberi, zakaj je bilo narobe, in poskusi znova. Karte so vsakič druge.</span></div><button class="btn go pstart" type="button">🔁 Poskusi znova</button>`;
+      karta.querySelector('.pstart').onclick = igraj;
+      rekord(); hud();
+      if (zmaga) { pisk('win'); done(s.win ? '✅ ' + s.win : `✅ Bravo! ${toc} točk.`); }
+    }
+    const tipke = (e) => {
+      if (!document.body.contains(w)) { document.removeEventListener('keydown', tipke); clearInterval(tim); return; }
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= s.predali.length && igra) { e.preventDefault(); izberi(s.predali[n - 1].k); }
+    };
+    document.addEventListener('keydown', tipke);
+    rekord(); hud(); zacetek();
+    return { solve: TEST ? () => { igra = false; clearInterval(tim); } : null,
+      podatki: () => ({ tocke: toc, napake: napak, iger: igre }) };
+  };
+
+  /* Bonton detektiv: v sporočilu poišči napake (klikni jih). Najdena napaka se popravi pred tvojimi očmi.
+     s.deli: [ ['dobro besedilo'] | ['slabo', 'popravljeno', 'zakaj'] | '\n' | ['Za:', null, null, 'oznaka'] ]
+     Klik na pravilni del: lupa manj (ni konec igre), in pove, zakaj je ta del v redu. Zvezdice glede na zgrešene klike. */
+  TYPES.lovec = (s, c) => {
+    const vsi = s.deli.filter((d) => Array.isArray(d) && d[1]).length;
+    const w = $(`<div class="lovec">
+      <div class="phud"><span class="lnaj">🔍 Najdenih: <b>0</b> / ${vsi}</span><span class="lzgr"></span><span class="sp"></span></div>
+      <div class="mail lmail"><div class="mbar">${s.glava || '✉️ Sporočilo, ki ga NE smemo poslati'}</div><div class="ltxt"></div></div></div>`);
+    c.appendChild(w);
+    w.querySelector('.phud').appendChild(gumbZvok());
+    const txt = w.querySelector('.ltxt'), najEl = w.querySelector('.lnaj b'), zgrEl = w.querySelector('.lzgr');
+    let naj = 0, zgr = 0;
+    const deli = s.deli.map((d) => {
+      if (d === '\n') { txt.appendChild(document.createElement('br')); return null; }
+      if (d[3] === 'oznaka') { txt.appendChild($(`<b class="loz">${d[0]}</b>`)); return null; }
+      const sp = $(`<span class="ldel" tabindex="0" role="button">${d[0]}</span>`);
+      txt.appendChild(sp); txt.appendChild(document.createTextNode(' '));
+      const klik = () => {
+        if (sp.classList.contains('popr') || sp.classList.contains('dobr')) return;
+        poskusi++;
+        if (d[1]) {
+          naj++; najEl.textContent = naj; pisk('ok');
+          sp.classList.add('ujet');
+          setTimeout(() => { sp.innerHTML = d[1]; sp.classList.remove('ujet'); sp.classList.add('popr'); }, 450);
+          pokaziTocke(sp, '✔');
+          if (naj === vsi) {
+            const zv = zgr === 0 ? '⭐⭐⭐' : zgr <= 2 ? '⭐⭐' : '⭐';
+            setTimeout(() => { pisk('win'); done(`✅ Vse napake so ujete in popravljene! ${zv}<br>${s.win || 'Zdaj je sporočilo jasno in vljudno.'}`); }, 500);
+          } else feedback(`🔍 Ujeto! ${d[2] || ''} Popravljeno v: <b>${d[1]}</b>`, 'ok');
+        } else {
+          zgr++; napake++; pisk('bad');
+          zgrEl.textContent = '❌ zgrešeno: ' + zgr;
+          sp.classList.add('dobr');
+          feedback(`🙂 <b>${d[0]}</b> je v redu. ${d[2] || 'Ta del lahko ostane. Išči naprej.'}`, 'bad');
+        }
+      };
+      sp.onclick = klik; sp.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klik(); } };
+      return { sp, d };
+    }).filter(Boolean);
+    return { solve: () => { deli.forEach(({ sp, d }) => { if (d[1]) { sp.innerHTML = d[1]; sp.classList.add('popr'); } }); },
+      podatki: () => ({ najdenih: naj, zgresenih: zgr }) };
+  };
+
+  /* Slikar: mini Word (6. r, 7. ura Slika in PDF, 11. 12. 2026; Nino: ura je bila suhoparna, naj bo bolj igriva in intuitivna).
+     Tri faze na enem zaslonu: 1) sliko iz odložišča povleci (ali klikni sliko, nato črto) k pravemu odstavku,
+     2) pomanjšaj jo s krogcem: krogec v kotu ohrani obliko, krogec na stranici jo raztegne (Razveljavi / Ctrl + Z),
+     dobra širina je zelena na ravnilu, 3) pod sliko natipkaj vir.
+     s.dok: [[besedilo, 'naslov'|'n1'|'n2'|'p'], ...]; s.slika: data URI; s.razmerje: širina/višina slike;
+     s.mesto: indeks odstavka, ZA katerim je slika prav; s.zakaj: {indeks: 'zakaj tam ne'};
+     s.sirina: [min, max] v px (stran je široka 440 px); s.zacetna: začetna širina (večja od strani);
+     s.vir: [[del, ...], ...] skupine malih črk (iz vsake skupine mora biti v viru vsaj en del); s.virImena: ime skupine za odziv;
+     s.virResitev: zgled vira; s.podatki: html s podatki ob sliki (levo pod odložiščem). */
+  TYPES.slikar = (s, c) => {
+    const SW = 440, MIN = (s.sirina || [150, 230])[0], MAX = (s.sirina || [150, 230])[1], R = s.razmerje || 1.2;
+    const w = $(`<div class="slikar">
+      <div class="sl-faze"><span class="on">1 📍 Mesto</span><span>2 ↘️ Velikost</span><span>3 ✍️ Vir</span></div>
+      <div class="sl-trak"><b>W</b><span>Datoteka</span><span>Osnovno</span><span class="on">Vstavljanje</span><span>Postavitev</span><span>Pogled</span></div>
+      <div class="sl-del">
+        <div class="sl-levo"><div class="sl-odl"><div class="sl-ozn">📋 Odložišče</div><img class="sl-mini" draggable="true" alt="kopirana slika" src="${s.slika}">
+          <div class="sl-pomoc">Povleci sliko v dokument, na črto <b>＋</b>.<br><span class="small">Ali: klikni sliko, nato črto.</span></div></div>
+          <div class="sl-pod">${s.podatki || ''}</div></div>
+        <div class="sl-ovoj"><div class="sl-ravnilo" title="Ravnilo: zeleno = dobra širina slike"><i class="sl-zel"></i><i class="sl-ozn2"></i></div><div class="sl-stran"></div></div>
+      </div></div>`);
+    c.appendChild(w);
+    // odziv je tik nad oknom Worda, da ga učenec vidi tudi, ko je slika velika (feedback() vzame prvi .fb)
+    w.insertBefore($('<div class="fb hint">👉 Povleci sliko iz odložišča (levo) na črto <b>＋</b> pod pravim odstavkom.</div>'), w.querySelector('.sl-trak'));
+    const stran = w.querySelector('.sl-stran'), mini = w.querySelector('.sl-mini'), odl = w.querySelector('.sl-odl');
+    const fazeEl = [...w.querySelectorAll('.sl-faze span')], ravn = w.querySelector('.sl-ravnilo'), oznR = w.querySelector('.sl-ozn2');
+    const zel = w.querySelector('.sl-zel'); zel.style.left = (MIN / SW * 100) + '%'; zel.style.width = ((MAX - MIN) / SW * 100) + '%';
+    let faza = 0, izbrana = false, fig = null, sl = null, vir = null, sw = s.zacetna || 560, sh = sw / R, dobro = { w: sw, h: sh }, undo = null;
+    const nastaviFazo = (f) => { faza = f; fazeEl.forEach((e, i) => { e.classList.toggle('on', i === f); e.classList.toggle('ok', i < f); }); stran.classList.toggle('cone', f === 0); };
+    const cone = [];
+    const dodajCono = (i) => {
+      const z = $(`<div class="sl-cona" data-i="${i}"><span>＋ sem</span></div>`);
+      z.ondragover = (e) => { if (faza === 0) { e.preventDefault(); z.classList.add('nad'); } };
+      z.ondragleave = () => z.classList.remove('nad');
+      z.ondrop = (e) => { e.preventDefault(); z.classList.remove('nad'); spusti(i, z); };
+      z.onclick = () => { if (faza !== 0) return; if (!izbrana) { feedback('Najprej klikni sliko v odložišču (levo), nato črto.', 'hint'); return; } spusti(i, z); };
+      stran.appendChild(z); cone.push(z);
+    };
+    const TAG = { naslov: 'sl-nas', n1: 'sl-n1', n2: 'sl-n2', p: 'sl-p' };
+    dodajCono(-1);
+    s.dok.forEach(([t, k], i) => { stran.appendChild($(`<div class="${TAG[k] || 'sl-p'}">${t}</div>`)); dodajCono(i); });
+    nastaviFazo(0);
+    mini.onclick = () => { if (faza !== 0) return; izbrana = !izbrana; mini.classList.toggle('izb', izbrana); if (izbrana) feedback('Zdaj klikni črto <b>＋</b> v dokumentu, kamor naj gre slika.', 'hint'); };
+    mini.ondragstart = (e) => { if (faza !== 0) { e.preventDefault(); return; } try { e.dataTransfer.setData('text/plain', 'slika'); } catch (x) {} stran.classList.add('vleci'); };
+    mini.ondragend = () => stran.classList.remove('vleci');
+
+    function spusti(i, z) {
+      izbrana = false; mini.classList.remove('izb'); poskusi++;
+      if (i !== s.mesto) {
+        z.classList.add('narobe'); setTimeout(() => z.classList.remove('narobe'), 700); pisk('bad');
+        feedback('❌ ' + ((s.zakaj || {})[i] || 'Poglej, o čem govori besedilo tik nad črto. Ali slika kaže prav to?'), 'bad');
+        return;
+      }
+      pisk('ok');
+      fig = $(`<div class="sl-fig"><div class="sl-okvir"><img alt="slika" src="${s.slika}">
+        ${['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map((h) => `<span class="sl-h ${h}${h.length === 2 ? ' kot' : ''}" data-h="${h}"></span>`).join('')}
+        <span class="sl-cez">⚠️ sega čez rob strani</span></div>
+        <div class="sl-virvr"><input class="sl-vir" type="text" placeholder="Natipkaj vir: kdo, kje, licenca" autocomplete="off" spellcheck="false"><button class="btn go2 sl-pv" type="button">Preveri vir</button></div>
+        <div class="sl-orodja"><button class="btn ghost sl-undo" type="button" hidden>↶ Razveljavi (Ctrl + Z)</button></div></div>`);
+      z.after(fig); odl.classList.add('prazno');
+      sl = fig.querySelector('.sl-okvir'); vir = fig.querySelector('.sl-vir'); undo = fig.querySelector('.sl-undo');
+      fig.querySelectorAll('.sl-h').forEach((h) => { h.onpointerdown = (e) => zgrabi(e, h.dataset.h); });
+      undo.onclick = razveljavi;
+      fig.querySelector('.sl-pv').onclick = preveriVir;
+      vir.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); preveriVir(); } };
+      nastaviFazo(1); risi();
+      feedback('✅ Prav mesto! Slika je pri odstavku, ki ga pojasni.<br>Ampak je <b>prevelika</b>. Povleci enega od krogcev ob sliki, da bo oznaka na ravnilu v <b>zelenem</b>.', 'ok');
+    }
+    function risi() {
+      if (!sl) return;
+      const img = sl.querySelector('img'); img.style.width = sw + 'px'; img.style.height = sh + 'px';
+      sl.classList.toggle('cez', sw > SW);
+      oznR.style.left = Math.min(100, sw / SW * 100) + '%';
+      oznR.className = 'sl-ozn2 ' + (sw >= MIN && sw <= MAX ? 'v' : 'iz');
+    }
+    const raztegnjena = () => Math.abs((sw / sh) / R - 1) > 0.06;
+    function zgrabi(e, h) {
+      if (faza !== 1) return;
+      e.preventDefault(); sl.classList.add('akt');
+      const x0 = e.clientX, y0 = e.clientY, w0 = sw, h0 = sh;
+      if (!raztegnjena()) dobro = { w: sw, h: sh };
+      const kot = h.length === 2, levo = h.includes('w'), gor = h.includes('n');
+      const mv = (ev) => {
+        const dx = (ev.clientX - x0) * (levo ? -1 : 1), dy = (ev.clientY - y0) * (gor ? -1 : 1);
+        if (kot) { sw = Math.max(40, Math.min(720, w0 + dx)); sh = sw / R; }
+        else if (h === 'e' || h === 'w') sw = Math.max(40, Math.min(720, w0 + dx));
+        else sh = Math.max(30, Math.min(620, h0 + dy));
+        risi();
+      };
+      const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); if (Math.abs(sw - w0) + Math.abs(sh - h0) > 3) oceni(kot); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+    }
+    function oceni(kot) {
+      poskusi++;
+      if (raztegnjena()) {
+        undo.hidden = false; pisk('bad');
+        feedback('❌ Hmelj je zdaj <b>raztegnjen</b>, ni več prave oblike. Vlekel/a si krogec na <b>sredini stranice</b>: ta spremeni samo širino ali samo višino.<br>Klikni <b>↶ Razveljavi</b> in vleci krogec v <b>kotu</b>.', 'bad');
+        return;
+      }
+      undo.hidden = true;
+      if (sw > MAX) { feedback(`👍 Oblika je prava. Slika je še ${sw > SW ? 'širša od strani' : 'malo prevelika'}: povleci kot še bolj noter, da pride oznaka na ravnilu v <b>zeleno</b>.`, 'hint'); return; }
+      if (sw < MIN) { pisk('bad'); feedback('❌ Zdaj je premajhna: hmelja skoraj ne vidiš. Povleci kot malo nazaj ven, v <b>zeleno</b>.', 'bad'); return; }
+      pisk('ok'); nastaviFazo(2); sl.classList.remove('akt'); sl.classList.add('gotovo');
+      fig.querySelector('.sl-virvr').classList.add('vidi'); vir.focus();
+      feedback('✅ Prava velikost in prava oblika! Zadnja stvar: pod sliko natipkaj <b>vir</b>. Podatke najdeš levo.', 'ok');
+    }
+    function razveljavi() { if (faza !== 1) return; sw = dobro.w; sh = dobro.h; risi(); undo.hidden = true; feedback('↶ Razveljavljeno. Zdaj primi krogec v <b>kotu</b>.', 'hint'); }
+    const tipke = (e) => {
+      if (!document.body.contains(w)) { document.removeEventListener('keydown', tipke); return; }
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z') && faza === 1) { e.preventDefault(); razveljavi(); }
+    };
+    document.addEventListener('keydown', tipke);
+    function preveriVir() {
+      if (faza !== 2) return;
+      const v = vir.value.toLowerCase().trim(); poskusi++;
+      if (!v) { feedback('Pod sliko še ni nič. Natipkaj vir.', 'hint'); return; }
+      const manj = (s.vir || []).map((g, i) => (g.some((d) => v.includes(d)) ? null : (s.virImena || [])[i] || 'del vira')).filter(Boolean);
+      if (manj.length) {
+        pisk('bad');
+        const sam = /internet|google|splet\b/.test(v) ? 'Internet in Google nista avtorja. ' : '';
+        feedback(`❌ ${sam}V viru manjka: <b>${manj.join(', ')}</b>. Poglej podatke levo.`, 'bad'); return;
+      }
+      vir.readOnly = true; vir.classList.add('ok'); fig.querySelector('.sl-pv').hidden = true; nastaviFazo(3);
+      pisk('win'); done('✅ ' + (s.win || 'Slika je na pravem mestu, prave velikosti in z virom. Tako to narediš v Wordu!'));
+    }
+    return {
+      solve: () => {
+        if (faza === 0) { izbrana = true; spusti(s.mesto, cone[s.mesto + 1]); }
+        sw = Math.round((MIN + MAX) / 2); sh = sw / R; risi(); undo.hidden = true;
+        nastaviFazo(2); fig.querySelector('.sl-virvr').classList.add('vidi');
+        vir.value = s.virResitev || ''; vir.readOnly = true; vir.classList.add('ok'); fig.querySelector('.sl-pv').hidden = true; nastaviFazo(3);
+      },
+      podatki: () => ({ faza, sirina: Math.round(sw) }),
+    };
+  };
+
+  /* Arkada: igra iz funkcij (6. do 9. r, 13. ura, 11. 12. 2026). Učenec sestavi glavni program iz klicev funkcij
+     (lastnih blokov) in igro takoj igra s puščicama. Program se izvaja dobesedno: bloki pred zanko enkrat, bloki v
+     zanki ponavljaj vsako sličico. Zato so napake prave napake programa (pripravi v zanki: točke so ves čas 0;
+     padaj pred zanko: predmet se premakne samo enkrat). Po 4 s teka stran pove simptom (ne rešitve).
+     s.zacetek, s.zanka: začetni program; s.tools: funkcije v paleti; s.resitev: {zacetek, zanka}; s.cilj: točke za zmago;
+     s.potrebne: funkcije, ki morajo biti v programu; s.max: največ blokov; s.locked: program se ne da spreminjati;
+     s.izberi: učenec izbere junaka, predmet in nevarnost; s.junak, s.predmet, s.nevarnost: emoji; s.cas: sekund igre. */
+  const ARK = {
+    pripravi: { ime: 'pripravi', def: [['var', 'nastavi <span class="vpill">točke</span> na <b>0</b>'], ['var', 'nastavi <span class="vpill">življenja</span> na <b>3</b>'], ['mot', 'junak: pojdi na sredino'], ['mot', 'predmet: pojdi na vrh']] },
+    junak: { ime: 'premikaj junaka', def: [['ctl', 'če tipka <b>←</b> pritisnjena potem'], ['mot', 'spremeni x za <b>−8</b>', 1], ['ctl', 'če tipka <b>→</b> pritisnjena potem'], ['mot', 'spremeni x za <b>8</b>', 1]] },
+    padaj: { ime: 'padaj', def: [['mot', 'predmet: spremeni y za <b>−4</b>'], ['ctl', 'če predmet na dnu potem'], ['mot', 'pojdi na vrh', 1]] },
+    ulov: { ime: 'preveri ulov', def: [['ctl', 'če se predmet dotika junaka potem'], ['var', 'spremeni <span class="vpill">točke</span> za <b>1</b>', 1], ['mot', 'predmet: pojdi na vrh', 1]] },
+    nevarnost: { ime: 'nevarnost', def: [['mot', 'nevarnost: spremeni y za <b>−5</b>'], ['ctl', 'če se nevarnost dotika junaka potem'], ['var', 'spremeni <span class="vpill">življenja</span> za <b>−1</b>', 1], ['mot', 'nevarnost: pojdi na vrh', 1]] },
+    vrti: { ime: 'zavrti junaka', def: [['mot', 'junak: obrni se ↻ <b>15</b>°']] },
+    mijav: { ime: 'reci mijav', def: [['pen', 'junak: reci <b>Mijav!</b>']] },
+  };
+  TYPES.arkada = (s, c) => {
+    const W = 480, H = 300, CIL = s.cilj || 5, CAS = s.cas || 40, MAX = s.max || 9;
+    const prog = { zacetek: (s.zacetek || []).slice(), zanka: (s.zanka || []).slice() };
+    let cilj = 'zanka';
+    const skin = { junak: s.junak || '🐱', predmet: s.predmet || '🍎', nevarnost: s.nevarnost || '💣' };
+    const IZB = { junak: ['🐱', '🐶', '🦊', '🐸', '🚀', '🧺'], predmet: ['🍎', '⭐', '🍕', '💎', '🍩', '⚽'], nevarnost: ['💣', '👻', '🌵', '⚡', '🦠', '🧊'] };
+    const w = $(`<div class="arkada">
+      ${s.izberi ? '<div class="aizb"></div>' : ''}
+      <div class="arow">
+        <div class="aigra"><div class="phud ahud"><span class="atoc">⭐ <b>❓</b> / ${CIL}</span><span class="aziv"></span><span class="acas">⏱ ${CAS}</span><span class="sp"></span></div>
+          <canvas width="${W}" height="${H}"></canvas>
+          <div class="actrl"><button class="btn go arun" type="button">▶ Zaženi</button><button class="btn ghost astop" type="button" disabled>■ Ustavi</button>
+          <span class="sp"></span><button class="btn ghost akey" data-k="L" type="button">◀</button><button class="btn ghost akey" data-k="R" type="button">▶</button></div>
+          <div class="small">Junaka premikaš s puščicama <b>←</b> <b>→</b> na tipkovnici (ali z gumboma ◀ ▶).</div></div>
+        <div class="akod">
+          <span class="sb hat">ko kliknem 🏁</span>
+          <div class="aslot" data-s="zacetek"></div>
+          <span class="sb ctl">ponavljaj</span>
+          <div class="aslot zanka" data-s="zanka"></div>
+          <span class="sb ctl kon">konec ponavljaj</span>
+          ${s.locked ? '' : `<div class="small">Klikni okvir (pred zanko ali v zanko), nato funkcijo spodaj. Klik na blok v programu ga odstrani. Največ <b>${MAX}</b> blokov.</div><div class="apal"></div>`}
+        </div>
+      </div>
+      <details class="adef"${s.def_odprto ? ' open' : ''}><summary>📖 Kaj naredi vsaka funkcija? (definicije)</summary><div class="adefs"></div></details></div>`);
+    c.appendChild(w);
+    w.querySelector('.ahud').appendChild(gumbZvok());
+    const cv = w.querySelector('canvas'), g = cv.getContext('2d');
+    const tocEl = w.querySelector('.atoc b'), zivEl = w.querySelector('.aziv'), casEl = w.querySelector('.acas');
+    const bRun = w.querySelector('.arun'), bStop = w.querySelector('.astop');
+    const vsi = () => prog.zacetek.concat(prog.zanka);
+    const blok = (f) => `<span class="sb moj" data-f="${f}">${ARK[f].ime}</span>`;
+    function risiKod() {
+      ['zacetek', 'zanka'].forEach((k) => {
+        const sl = w.querySelector(`.aslot[data-s="${k}"]`);
+        sl.classList.toggle('izbran', !s.locked && cilj === k);
+        sl.innerHTML = prog[k].map((f, i) => blok(f).replace('<span ', `<span data-i="${i}" title="Klikni, da odstraniš" `)).join('') || '<span class="aprazno">prazno</span>';
+        if (!s.locked) sl.querySelectorAll('.sb').forEach((b) => {
+          b.onclick = (e) => { e.stopPropagation(); if (tek) return; prog[k].splice(+b.dataset.i, 1); risiKod(); };
+        });
+        sl.onclick = () => { if (s.locked) return; cilj = k; risiKod(); };
+      });
+      const imena = [...new Set((s.tools || []).concat(vsi()))];
+      w.querySelector('.adefs').innerHTML = imena.map((f) => `<div class="adf"><span class="sb moj hat">definiraj <span class="mime">${ARK[f].ime}</span></span><br>` +
+        ARK[f].def.map(([k, t, z]) => `<span class="sb ${k}"${z ? ' style="margin-left:26px"' : ''}>${t}</span>`).join('<br>') + '</div>').join('');
+    }
+    if (!s.locked) {
+      const pal = w.querySelector('.apal');
+      (s.tools || []).forEach((f) => {
+        const b = $(`<button class="tool sb moj" type="button">${ARK[f].ime}</button>`);
+        b.onclick = () => {
+          if (tek) { feedback('Najprej ustavi igro (■ Ustavi), nato spreminjaj program.', 'hint'); return; }
+          if (vsi().length >= MAX) { feedback(`Največ ${MAX} blokov. Klikni blok v programu, da ga odstraniš.`, 'hint'); return; }
+          prog[cilj].push(f); risiKod();
+        };
+        pal.appendChild(b);
+      });
+    }
+    if (s.izberi) {
+      const iz = w.querySelector('.aizb');
+      [['junak', 'Junak'], ['predmet', 'Lovi'], ['nevarnost', 'Nevarnost']].forEach(([k, t]) => {
+        const r = $(`<div class="airow"><b>${t}:</b> </div>`);
+        IZB[k].forEach((e) => { const b = $(`<button type="button" class="aem${skin[k] === e ? ' on' : ''}">${e}</button>`);
+          b.onclick = () => { skin[k] = e; r.querySelectorAll('.aem').forEach((x) => x.classList.toggle('on', x === b)); risi(); }; r.appendChild(b); });
+        iz.appendChild(r);
+      });
+    }
+    // ---- stanje igre ----
+    const rx = () => 30 + Math.random() * (W - 60);
+    let st, tek = false, tim = null, t0 = 0, zadnji = '', diagT = null, sporoceno = false, zmag = false;
+    const keys = { L: false, R: false };
+    function novo() { st = { tocke: null, ziv: null, hx: W / 2, ix: rx(), iy: 24, nx: rx(), ny: -40, rot: 0, bub: 0, brez: false }; }
+    const dotik = (x, y) => Math.abs(x - st.hx) < 36 && Math.abs(y - (H - 34)) < 30;
+    const FN = {
+      pripravi: () => { st.tocke = 0; st.ziv = 3; st.hx = W / 2; st.iy = 24; st.ix = rx(); st.ny = -40; },
+      junak: () => { if (keys.L) st.hx -= 8; if (keys.R) st.hx += 8; st.hx = Math.max(20, Math.min(W - 20, st.hx)); },
+      padaj: () => { st.iy += 4 * (s.hitrost || 1); if (st.iy > H - 8) { st.iy = 24; st.ix = rx(); } },
+      ulov: () => { if (dotik(st.ix, st.iy)) { if (st.tocke === null) st.brez = true; else { st.tocke++; pisk('ok'); } st.iy = 24; st.ix = rx(); } },
+      nevarnost: () => { st.ny += 5; if (st.ny > H - 8) { st.ny = -20; st.nx = rx(); }
+        if (dotik(st.nx, st.ny)) { if (st.ziv !== null) { st.ziv--; pisk('bad'); } st.ny = -20; st.nx = rx(); } },
+      vrti: () => { st.rot += 15; },
+      mijav: () => { st.bub = 25; },
+    };
+    function risi() {
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#cfeaff'); gr.addColorStop(1, '#f2fbff');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#7ccf6a'; g.fillRect(0, H - 12, W, 12);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      g.fillText(skin.predmet, st.ix, st.iy);
+      if (vsi().includes('nevarnost') && st.ny > -30) g.fillText(skin.nevarnost, st.nx, st.ny);
+      g.save(); g.translate(st.hx, H - 34); g.rotate(st.rot * Math.PI / 180); g.font = '40px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.fillText(skin.junak, 0, 0); g.restore();
+      if (st.bub > 0) { g.fillStyle = '#fff'; g.strokeStyle = '#555'; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(st.hx + 18, H - 92, 80, 30, 10) : g.rect(st.hx + 18, H - 92, 80, 30); g.fill(); g.stroke();
+        g.fillStyle = '#333'; g.font = 'bold 16px sans-serif'; g.fillText('Mijav!', st.hx + 58, H - 77); }
+    }
+    function hud() {
+      tocEl.textContent = st.tocke === null ? '❓' : st.tocke;
+      zivEl.textContent = st.ziv === null ? (vsi().includes('nevarnost') ? '❤️ ❓' : '') : st.ziv > 0 ? '❤️'.repeat(st.ziv) : '💔';
+      casEl.textContent = '⏱ ' + Math.max(0, Math.ceil(CAS - (tek ? (performance.now() - t0) / 1000 : 0)));
+    }
+    function diag() {
+      const Z = prog.zacetek, L = prog.zanka;
+      if (L.includes('pripravi')) return 'Točke ostajajo <b>0</b>, čeprav loviš. Kolikokrat se izvede blok, ki je v zanki ponavljaj?';
+      if (!Z.includes('pripravi')) return 'Točke kažejo <b>❓</b>: nihče jim ni dal začetne vrednosti. Katera funkcija pripravi igro, preden se začne?';
+      if (Z.includes('padaj') && !L.includes('padaj')) return 'Predmet se je premaknil samo enkrat in obvisel. Bloki pred zanko se izvedejo samo enkrat.';
+      if (!L.includes('padaj')) return 'Predmet visi na vrhu in ne pada. Katera funkcija ga premika navzdol?';
+      if (!L.includes('junak')) return Z.includes('junak') ? 'Junak tipke prebere samo enkrat, na začetku. Kje mora biti, da jih bere ves čas?' : 'Junak se ne premakne, ko pritisneš puščico. Katera funkcija bere tipke?';
+      if (!L.includes('ulov')) return 'Predmet pade skozi junaka in točk ni. Kdo preverja, ali se dotikata?';
+      if ((s.potrebne || []).includes('nevarnost') && !L.includes('nevarnost')) return 'Igra deluje, a nevarnosti ni nikjer. Tvoja igra mora imeti tudi nevarnost.';
+      return '';
+    }
+    function zazeni() {
+      if (tek) return;
+      novo(); zmag = false;
+      const kljuc = JSON.stringify(prog); const nov = kljuc !== zadnji; zadnji = kljuc; sporoceno = !nov;
+      prog.zacetek.forEach((f) => FN[f]());
+      tek = true; bRun.disabled = true; bStop.disabled = false; t0 = performance.now();
+      feedback('▶ Igra teče. Lovi ' + skin.predmet + ' s puščicama ← →' + (vsi().includes('nevarnost') ? ', izogibaj se ' + skin.nevarnost : '') + '.', 'hint');
+      clearTimeout(diagT);
+      diagT = setTimeout(() => { const d = diag(); if (d && tek && !sporoceno) { sporoceno = true; poskusi++; feedback('🐞 ' + d, 'bad'); } }, 4000);
+      clearInterval(tim); tim = setInterval(korak, 33);
+      try { cv.focus(); } catch (e) {}
+    }
+    function ustavi(razlog) {
+      tek = false; clearInterval(tim); clearTimeout(diagT); bRun.disabled = false; bStop.disabled = true; keys.L = keys.R = false; hud();
+      if (zmag) return;
+      const d = diag();
+      if (d) { if (!sporoceno) { sporoceno = true; poskusi++; feedback('🐞 ' + d, 'bad'); } else feedback('🐞 ' + d + '<br>Popravi program in zaženi znova.', 'bad'); return; }
+      if (st.brez) { feedback('🐞 Točke niso imele začetne vrednosti.', 'bad'); return; }
+      feedback(razlog === 'ziv' ? '💔 Zmanjkalo je življenj. Program je v redu, poskusi znova!' : razlog === 'cas' ? `⏱ Čas je potekel. Program je v redu, ujeti moraš ${CIL}. Poskusi znova!` : 'Igra je ustavljena. Klikni ▶ Zaženi.', 'hint');
+    }
+    function korak() {
+      if (!document.body.contains(w)) { clearInterval(tim); clearTimeout(diagT); return; }
+      prog.zanka.forEach((f) => FN[f]());
+      if (st.bub > 0) st.bub--;
+      risi(); hud();
+      if (st.tocke !== null && st.tocke >= CIL) {
+        const manjka = (s.potrebne || []).filter((f) => !vsi().includes(f));
+        zmag = !manjka.length && !diag();
+        ustavi('zmaga');
+        if (zmag) { pisk('win'); done('✅ ' + (s.win || `Ujel/a si ${CIL}! Igra iz funkcij deluje.`)); }
+        else { poskusi++; feedback('🐞 ' + (diag() || 'V programu manjka funkcija, ki jo igra potrebuje.'), 'bad'); }
+        return;
+      }
+      if (st.ziv !== null && st.ziv <= 0) { ustavi('ziv'); return; }
+      if ((performance.now() - t0) / 1000 >= CAS) ustavi('cas');
+    }
+    bRun.onclick = zazeni; bStop.onclick = () => ustavi('stop');
+    w.querySelectorAll('.akey').forEach((b) => {
+      const k = b.dataset.k;
+      b.onpointerdown = (e) => { e.preventDefault(); keys[k] = true; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { keys[k] = false; };
+    });
+    const tipke = (e) => {
+      if (!document.body.contains(w)) { document.removeEventListener('keydown', tipke); document.removeEventListener('keyup', tipke); return; }
+      const k = e.key === 'ArrowLeft' ? 'L' : e.key === 'ArrowRight' ? 'R' : null;
+      if (!k) return;
+      if (tek) e.preventDefault();
+      keys[k] = e.type === 'keydown';
+    };
+    document.addEventListener('keydown', tipke); document.addEventListener('keyup', tipke);
+    novo(); risiKod(); risi(); hud();
+    return {
+      solve: () => { if (tek) ustavi('stop'); zmag = true; if (s.resitev) { prog.zacetek = s.resitev.zacetek.slice(); prog.zanka = s.resitev.zanka.slice(); } risiKod(); novo(); risi(); },
+      podatki: () => ({ tocke: st.tocke, program: JSON.stringify(prog) }),
+    };
+  };
+
   TYPES.risar = (s, c) => {
     const tools = s.tools || ['F100', 'T90'];
     const loops = s.loops || [];

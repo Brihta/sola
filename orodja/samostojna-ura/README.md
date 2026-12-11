@@ -107,8 +107,16 @@ info(naslov, html)                       # razlaga; razredi: big, box, warn, sma
                   # IGRA: karta pride na trak, učenec jo klikne v pravi predal (ali tipka 1 do 5) pred iztekom časa (čas se krajša);
                   # točke za hitrost, 3 zapored ×2, srčki, rekord na napravi, zvok 🔇/🔊 (privzeto izklopljen). Napaka pove zakaj
                   # (why karte ali predala). Brez srčkov igra znova (n naključnih kart). Učenec nima »Pokaži rešitev« (samo preveri.py).
+                  # 'navodilo': besedilo na začetni karti, kadar karte niso deli sporočila (npr. »Za vsako situacijo izberi PDF ali Word.«)
+{'type':'slikar', 'id', 'title', 'intro', 'dok':[['Naslov','naslov'],['Poglavje','n1'],['Del','n2'],['Odstavek','p'], ...], 'slika':HMELJ, 'razmerje':640/548,
+                  'mesto':7, 'zakaj':{-1:'...', 0:'...'}, 'sirina':[150,230], 'zacetna':560, 'vir':[['avtor','del'],['stran'],['cc']],
+                  'virImena':['avtor','stran','licenca'], 'virResitev':'...', 'podatki':'<b>Ob sliki piše:</b> ...', 'win', 'hints'}
+                  # MINI WORD v treh fazah: 1) sliko iz odložišča povleci (ali klikni sliko, nato črto ＋) ZA odstavek 'mesto'
+                  # (napačna črta pove 'zakaj'), 2) pomanjšaj s krogcem: kot ohrani obliko, stranica raztegne (odziv + ↶ Razveljavi / Ctrl + Z),
+                  # dobra širina je zelena na ravnilu (stran je široka 440 px), 3) pod sliko natipkaj vir (vsaka skupina 'vir' mora biti v njem)
 {'type':'lovec',  'id', 'title', 'intro', 'deli':[['Za:',None,None,'oznaka'], ['dober del',None,'zakaj je v redu'], ['slab del','popravek','zakaj'], '\n', ...], 'win', 'hints'}
                   # IGRA Bonton detektiv: klikni napake v besedilu, vsaka se popravi pred očmi; zvezdice glede na zgrešene klike
+                  # 'glava': napis nad besedilom (privzeto »Sporočilo, ki ga NE smemo poslati«); deli smejo biti HTML, tudi <img> (napačna slika → prava)
 {'type':'arkada', 'id', 'title', 'intro', 'zacetek':[...], 'zanka':[...], 'tools':[...], 'resitev':{'zacetek':[...],'zanka':[...]},
                   'cilj':5, 'potrebne':[...], 'max':4, 'cas':40, 'locked':True, 'izberi':True, 'def_odprto':True, 'win', 'hints'}
                   # IGRA iz funkcij: učenec sestavi glavni program (ko kliknem 🏁, pred zanko + ponavljaj) iz klicev funkcij in igro takoj
@@ -153,6 +161,11 @@ pomeni, da je korak REŠEN (🎉 Končano!), ne le odprt, zato se kljukice in
 zaklep vedno ujemajo. Pri spremembah `index.html` tega ne pokvari.
 
 ## Naučeno iz prakse
+
+**6. r, 7. ura Slika in izvoz v PDF (6. B, 27. 11. 2026), predelano 11. 12. 2026 za 6. A:** Nino: ura bi lahko bila boljša,
+suhoparna. Izbire, povezovanje in »uredi korake« so zamenjali: Slikovni detektiv (`lovec` s slikami, `glava`), igra `postar`
+Dober ali slab vir, nova vrsta `slikar` (mini Word: postavi, pomanjšaj brez raztega, vir), v PDF delu igra PDF ali Word in
+odkritje »poskusi popraviti PDF«. Zapis z vrzelmi kot pri 6. uri. Postopki v Wordu ostanejo kot `check`, a šele PO vaji v mini Wordu.
 
 **6. do 9. r, 13. ura Program z več funkcijami (11. 12. 2026):** Nino želi igrive, razgibane ure, ne nalogo za nalogo.
 Nova vrsta `arkada` (sestavi igro iz funkcij in jo igraj), igra `postar` za razvrščanje blokov v funkcije, gibalni odmor
