@@ -1108,6 +1108,54 @@
   ],
   "racunalnistvo-6-9": [
    {
+    "ime": "13. ura Program z več funkcijami",
+    "vrsta": "ura",
+    "datum": "2026-12-11T08:00:00+02:00",
+    "pot": "gradiva/racunalnistvo-6-9/2026-12-11 13. ura Program z več funkcijami",
+    "koraki": [
+     {
+      "ime": "Navodila",
+      "vrsta": "besedilo",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-11 13. ura Program z več funkcijami/1 Navodila.md",
+      "velikost": 931,
+      "besedilo": "## 🎯 Cilj ure\n\nIgro sestaviš iz **več funkcij** (lastnih blokov), vsaka opravi eno nalogo. Igro igraš, v njej loviš hrošče in zasnuješ **svojo igro** z novo funkcijo.\n\n## ✅ Uspešen sem, če …\n\n- razložim, katero nalogo opravi posamezna funkcija v igri,\n- vem, kaj gre pred zanko (enkrat) in kaj v zanko ponavljaj (ves čas),\n- najdem in popravim hrošča v programu iz funkcij,\n- sam sestavim igro iz funkcij,\n- igri dodam novo funkcijo nevarnost.\n\n## 🗺️ Kako delaš\n\n1. Vsak korak je ena stran. Beri in klikaj **na strani**.\n2. Ko rešiš nalogo, se odklene zeleni gumb **Naslednja naloga**.\n3. Ko piše **🎉 Končano!**, se odklene velik gumb **Naprej** spodaj desno. Z njim greš na naslednji korak.\n4. Če se zatakneš, klikni **💡 Namig**. Po namigih lahko pogledaš rešitev.\n\nKo končaš kviz, reši še ★★ izziv: začni svojo igro v pravem Scratchu. Prihodnjo uro jo dokončaš in predstaviš.\n"
+     },
+     {
+      "ime": "Igra iz funkcij",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-11 13. ura Program z več funkcijami/2 Igra iz funkcij.html",
+      "velikost": 140814,
+      "interaktivno": true
+     },
+     {
+      "ime": "Moja igra",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-11 13. ura Program z več funkcijami/3 Moja igra.html",
+      "velikost": 135455,
+      "interaktivno": true
+     },
+     {
+      "ime": "Zapis v zvezek",
+      "vrsta": "html",
+      "pot": "gradiva/racunalnistvo-6-9/2026-12-11 13. ura Program z več funkcijami/4 Zapis v zvezek.html",
+      "velikost": 133647,
+      "interaktivno": true
+     },
+     {
+      "ime": "Kviz",
+      "vrsta": "kviz",
+      "kviz": "Program z več funkcijami"
+     },
+     {
+      "ime": "Izziv v Scratchu",
+      "vrsta": "povezava",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "opis": "Začni svojo igro v pravem Scratchu: dodaj junaka in predmet, naredi spremenljivko točke in v Moji bloki prvi blok pripravi. Brez prijave se nič ne shrani, prihodnjič nadaljuješ.",
+      "emoji": "🎮"
+     }
+    ]
+   },
+   {
     "ime": "12. ura Razdelitev programa na dele",
     "vrsta": "ura",
     "datum": "2026-12-04T08:00:00+02:00",
@@ -1525,5 +1573,5 @@
    }
   ]
  },
- "posodobljeno": "2026-12-10T09:26:17+01:00"
+ "posodobljeno": "2026-12-11T06:00:14+00:00"
 }
