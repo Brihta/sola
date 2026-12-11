@@ -167,3 +167,15 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .lmail{max-width:760px}.ltxt{padding:14px 18px;font-size:21px;line-height:2.1}.loz{color:var(--mut);margin-right:6px}
 .ldel{position:relative;cursor:pointer;border-radius:8px;padding:2px 4px;transition:background .2s}.ldel:hover{background:var(--sun);outline:2px dashed var(--sunb)}
 .ldel.ujet{background:var(--bad);color:#fff;animation:sh .35s}.ldel.popr{background:var(--okbg);color:#145c33;outline:2px solid var(--ok);cursor:default}.ldel.dobr{background:#eef1f4;cursor:default}
+/* arkada: igra iz funkcij */
+.arkada .arow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.aigra{flex:0 1 480px;max-width:100%}
+.arkada canvas{display:block;width:100%;max-width:480px;border:3px solid #4C97FF;border-radius:12px;background:#dff1ff}
+.actrl{display:flex;gap:8px;align-items:center;margin:8px 0 4px}.actrl .sp{flex:1}.akey{font-size:20px;padding:6px 18px;touch-action:none;user-select:none}
+.akod{flex:1 1 230px;background:#f7f9fc;border:2px solid #d5dee8;border-radius:12px;padding:10px}
+.aslot{min-height:36px;margin:4px 0 4px 22px;padding:5px;border:2px dashed #c9d4e0;border-radius:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;cursor:pointer}
+.aslot.izbran{border-color:#FF3355;background:#fff0f3}.aslot .sb{cursor:pointer}.aprazno{color:#9aa8b6;font-size:14px;padding:4px}
+.apal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aizb{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;background:var(--sky);border-radius:12px;padding:8px 12px}
+.airow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.airow b{min-width:90px}
+.aem{font-size:26px;background:#fff;border:2px solid #d5dee8;border-radius:10px;padding:2px 8px;cursor:pointer}.aem.on{border-color:var(--ok);box-shadow:0 0 0 3px #bfe8cf}
+.adef{margin-top:10px}.adef summary{cursor:pointer;font-weight:600;color:var(--blue)}.adefs{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.adf .sb{font-size:14px;margin:2px 0}

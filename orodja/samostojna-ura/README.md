@@ -109,6 +109,12 @@ info(naslov, html)                       # razlaga; razredi: big, box, warn, sma
                   # (why karte ali predala). Brez srčkov igra znova (n naključnih kart). Učenec nima »Pokaži rešitev« (samo preveri.py).
 {'type':'lovec',  'id', 'title', 'intro', 'deli':[['Za:',None,None,'oznaka'], ['dober del',None,'zakaj je v redu'], ['slab del','popravek','zakaj'], '\n', ...], 'win', 'hints'}
                   # IGRA Bonton detektiv: klikni napake v besedilu, vsaka se popravi pred očmi; zvezdice glede na zgrešene klike
+{'type':'arkada', 'id', 'title', 'intro', 'zacetek':[...], 'zanka':[...], 'tools':[...], 'resitev':{'zacetek':[...],'zanka':[...]},
+                  'cilj':5, 'potrebne':[...], 'max':4, 'cas':40, 'locked':True, 'izberi':True, 'def_odprto':True, 'win', 'hints'}
+                  # IGRA iz funkcij: učenec sestavi glavni program (ko kliknem 🏁, pred zanko + ponavljaj) iz klicev funkcij in igro takoj
+                  # igra s puščicama (lovi predmet). Funkcije: pripravi, junak, padaj, ulov, nevarnost, vrti, mijav (definicije v ARK, engine.js).
+                  # Program se izvaja dobesedno, zato so napake prave (pripravi v zanki: točke 0; padaj pred zanko: predmet obvisi).
+                  # Po 4 s teka stran pove simptom (ne rešitve) in to šteje kot poskus. izberi = učenec izbere junaka, predmet, nevarnost.
 ```
 
 Vsak zaslon lahko ima še `stars` in `optional`.
@@ -147,6 +153,10 @@ pomeni, da je korak REŠEN (🎉 Končano!), ne le odprt, zato se kljukice in
 zaklep vedno ujemajo. Pri spremembah `index.html` tega ne pokvari.
 
 ## Naučeno iz prakse
+
+**6. do 9. r, 13. ura Program z več funkcijami (11. 12. 2026):** Nino želi igrive, razgibane ure, ne nalogo za nalogo.
+Nova vrsta `arkada` (sestavi igro iz funkcij in jo igraj), igra `postar` za razvrščanje blokov v funkcije, gibalni odmor
+(program za telo s funkcijo ogrevanje) in zasnova lastne igre. Preizkušeno z robotom, ki igra (igra je rešljiva v 20 s).
 
 **6. do 9. r, 26. 11. 2026:** učenci so dvakrat kliknili Namig, dobili celo rešitev, jo
 prepisali in nič znali. Zato zaklep namigov (pravilo 4) in namigi brez rešitev. Ko spremeniš

@@ -43,7 +43,7 @@
      Po vsakem napačnem poskusu se odklene en namig; »Pokaži rešitev« šele po vseh namigih in še 2 poskusih.
      Velja za naloge, kjer učenec rešuje sam; pri igrah (ugibanje, karte, tipkanje) so namigi strategija in so prosti.
      preveri.py (navigator.webdriver) zaklepa ne upošteva. */
-  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1 };
+  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1 };
   const TEST = navigator.webdriver === true;
   const zaklenjeno = () => !TEST && ZAKLEP[screens[cur].type];
   const PO_NAMIGIH = 2;
@@ -985,6 +985,187 @@
     }).filter(Boolean);
     return { solve: () => { deli.forEach(({ sp, d }) => { if (d[1]) { sp.innerHTML = d[1]; sp.classList.add('popr'); } }); },
       podatki: () => ({ najdenih: naj, zgresenih: zgr }) };
+  };
+
+  /* Arkada: igra iz funkcij (6. do 9. r, 13. ura, 11. 12. 2026). Učenec sestavi glavni program iz klicev funkcij
+     (lastnih blokov) in igro takoj igra s puščicama. Program se izvaja dobesedno: bloki pred zanko enkrat, bloki v
+     zanki ponavljaj vsako sličico. Zato so napake prave napake programa (pripravi v zanki: točke so ves čas 0;
+     padaj pred zanko: predmet se premakne samo enkrat). Po 4 s teka stran pove simptom (ne rešitve).
+     s.zacetek, s.zanka: začetni program; s.tools: funkcije v paleti; s.resitev: {zacetek, zanka}; s.cilj: točke za zmago;
+     s.potrebne: funkcije, ki morajo biti v programu; s.max: največ blokov; s.locked: program se ne da spreminjati;
+     s.izberi: učenec izbere junaka, predmet in nevarnost; s.junak, s.predmet, s.nevarnost: emoji; s.cas: sekund igre. */
+  const ARK = {
+    pripravi: { ime: 'pripravi', def: [['var', 'nastavi <span class="vpill">točke</span> na <b>0</b>'], ['var', 'nastavi <span class="vpill">življenja</span> na <b>3</b>'], ['mot', 'junak: pojdi na sredino'], ['mot', 'predmet: pojdi na vrh']] },
+    junak: { ime: 'premikaj junaka', def: [['ctl', 'če tipka <b>←</b> pritisnjena potem'], ['mot', 'spremeni x za <b>−8</b>', 1], ['ctl', 'če tipka <b>→</b> pritisnjena potem'], ['mot', 'spremeni x za <b>8</b>', 1]] },
+    padaj: { ime: 'padaj', def: [['mot', 'predmet: spremeni y za <b>−4</b>'], ['ctl', 'če predmet na dnu potem'], ['mot', 'pojdi na vrh', 1]] },
+    ulov: { ime: 'preveri ulov', def: [['ctl', 'če se predmet dotika junaka potem'], ['var', 'spremeni <span class="vpill">točke</span> za <b>1</b>', 1], ['mot', 'predmet: pojdi na vrh', 1]] },
+    nevarnost: { ime: 'nevarnost', def: [['mot', 'nevarnost: spremeni y za <b>−5</b>'], ['ctl', 'če se nevarnost dotika junaka potem'], ['var', 'spremeni <span class="vpill">življenja</span> za <b>−1</b>', 1], ['mot', 'nevarnost: pojdi na vrh', 1]] },
+    vrti: { ime: 'zavrti junaka', def: [['mot', 'junak: obrni se ↻ <b>15</b>°']] },
+    mijav: { ime: 'reci mijav', def: [['pen', 'junak: reci <b>Mijav!</b>']] },
+  };
+  TYPES.arkada = (s, c) => {
+    const W = 480, H = 300, CIL = s.cilj || 5, CAS = s.cas || 40, MAX = s.max || 9;
+    const prog = { zacetek: (s.zacetek || []).slice(), zanka: (s.zanka || []).slice() };
+    let cilj = 'zanka';
+    const skin = { junak: s.junak || '🐱', predmet: s.predmet || '🍎', nevarnost: s.nevarnost || '💣' };
+    const IZB = { junak: ['🐱', '🐶', '🦊', '🐸', '🚀', '🧺'], predmet: ['🍎', '⭐', '🍕', '💎', '🍩', '⚽'], nevarnost: ['💣', '👻', '🌵', '⚡', '🦠', '🧊'] };
+    const w = $(`<div class="arkada">
+      ${s.izberi ? '<div class="aizb"></div>' : ''}
+      <div class="arow">
+        <div class="aigra"><div class="phud ahud"><span class="atoc">⭐ <b>❓</b> / ${CIL}</span><span class="aziv"></span><span class="acas">⏱ ${CAS}</span><span class="sp"></span></div>
+          <canvas width="${W}" height="${H}"></canvas>
+          <div class="actrl"><button class="btn go arun" type="button">▶ Zaženi</button><button class="btn ghost astop" type="button" disabled>■ Ustavi</button>
+          <span class="sp"></span><button class="btn ghost akey" data-k="L" type="button">◀</button><button class="btn ghost akey" data-k="R" type="button">▶</button></div>
+          <div class="small">Junaka premikaš s puščicama <b>←</b> <b>→</b> na tipkovnici (ali z gumboma ◀ ▶).</div></div>
+        <div class="akod">
+          <span class="sb hat">ko kliknem 🏁</span>
+          <div class="aslot" data-s="zacetek"></div>
+          <span class="sb ctl">ponavljaj</span>
+          <div class="aslot zanka" data-s="zanka"></div>
+          <span class="sb ctl kon">konec ponavljaj</span>
+          ${s.locked ? '' : `<div class="small">Klikni okvir (pred zanko ali v zanko), nato funkcijo spodaj. Klik na blok v programu ga odstrani. Največ <b>${MAX}</b> blokov.</div><div class="apal"></div>`}
+        </div>
+      </div>
+      <details class="adef"${s.def_odprto ? ' open' : ''}><summary>📖 Kaj naredi vsaka funkcija? (definicije)</summary><div class="adefs"></div></details></div>`);
+    c.appendChild(w);
+    w.querySelector('.ahud').appendChild(gumbZvok());
+    const cv = w.querySelector('canvas'), g = cv.getContext('2d');
+    const tocEl = w.querySelector('.atoc b'), zivEl = w.querySelector('.aziv'), casEl = w.querySelector('.acas');
+    const bRun = w.querySelector('.arun'), bStop = w.querySelector('.astop');
+    const vsi = () => prog.zacetek.concat(prog.zanka);
+    const blok = (f) => `<span class="sb moj" data-f="${f}">${ARK[f].ime}</span>`;
+    function risiKod() {
+      ['zacetek', 'zanka'].forEach((k) => {
+        const sl = w.querySelector(`.aslot[data-s="${k}"]`);
+        sl.classList.toggle('izbran', !s.locked && cilj === k);
+        sl.innerHTML = prog[k].map((f, i) => blok(f).replace('<span ', `<span data-i="${i}" title="Klikni, da odstraniš" `)).join('') || '<span class="aprazno">prazno</span>';
+        if (!s.locked) sl.querySelectorAll('.sb').forEach((b) => {
+          b.onclick = (e) => { e.stopPropagation(); if (tek) return; prog[k].splice(+b.dataset.i, 1); risiKod(); };
+        });
+        sl.onclick = () => { if (s.locked) return; cilj = k; risiKod(); };
+      });
+      const imena = [...new Set((s.tools || []).concat(vsi()))];
+      w.querySelector('.adefs').innerHTML = imena.map((f) => `<div class="adf"><span class="sb moj hat">definiraj <span class="mime">${ARK[f].ime}</span></span><br>` +
+        ARK[f].def.map(([k, t, z]) => `<span class="sb ${k}"${z ? ' style="margin-left:26px"' : ''}>${t}</span>`).join('<br>') + '</div>').join('');
+    }
+    if (!s.locked) {
+      const pal = w.querySelector('.apal');
+      (s.tools || []).forEach((f) => {
+        const b = $(`<button class="tool sb moj" type="button">${ARK[f].ime}</button>`);
+        b.onclick = () => {
+          if (tek) { feedback('Najprej ustavi igro (■ Ustavi), nato spreminjaj program.', 'hint'); return; }
+          if (vsi().length >= MAX) { feedback(`Največ ${MAX} blokov. Klikni blok v programu, da ga odstraniš.`, 'hint'); return; }
+          prog[cilj].push(f); risiKod();
+        };
+        pal.appendChild(b);
+      });
+    }
+    if (s.izberi) {
+      const iz = w.querySelector('.aizb');
+      [['junak', 'Junak'], ['predmet', 'Lovi'], ['nevarnost', 'Nevarnost']].forEach(([k, t]) => {
+        const r = $(`<div class="airow"><b>${t}:</b> </div>`);
+        IZB[k].forEach((e) => { const b = $(`<button type="button" class="aem${skin[k] === e ? ' on' : ''}">${e}</button>`);
+          b.onclick = () => { skin[k] = e; r.querySelectorAll('.aem').forEach((x) => x.classList.toggle('on', x === b)); risi(); }; r.appendChild(b); });
+        iz.appendChild(r);
+      });
+    }
+    // ---- stanje igre ----
+    const rx = () => 30 + Math.random() * (W - 60);
+    let st, tek = false, tim = null, t0 = 0, zadnji = '', diagT = null, sporoceno = false, zmag = false;
+    const keys = { L: false, R: false };
+    function novo() { st = { tocke: null, ziv: null, hx: W / 2, ix: rx(), iy: 24, nx: rx(), ny: -40, rot: 0, bub: 0, brez: false }; }
+    const dotik = (x, y) => Math.abs(x - st.hx) < 36 && Math.abs(y - (H - 34)) < 30;
+    const FN = {
+      pripravi: () => { st.tocke = 0; st.ziv = 3; st.hx = W / 2; st.iy = 24; st.ix = rx(); st.ny = -40; },
+      junak: () => { if (keys.L) st.hx -= 8; if (keys.R) st.hx += 8; st.hx = Math.max(20, Math.min(W - 20, st.hx)); },
+      padaj: () => { st.iy += 4 * (s.hitrost || 1); if (st.iy > H - 8) { st.iy = 24; st.ix = rx(); } },
+      ulov: () => { if (dotik(st.ix, st.iy)) { if (st.tocke === null) st.brez = true; else { st.tocke++; pisk('ok'); } st.iy = 24; st.ix = rx(); } },
+      nevarnost: () => { st.ny += 5; if (st.ny > H - 8) { st.ny = -20; st.nx = rx(); }
+        if (dotik(st.nx, st.ny)) { if (st.ziv !== null) { st.ziv--; pisk('bad'); } st.ny = -20; st.nx = rx(); } },
+      vrti: () => { st.rot += 15; },
+      mijav: () => { st.bub = 25; },
+    };
+    function risi() {
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#cfeaff'); gr.addColorStop(1, '#f2fbff');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#7ccf6a'; g.fillRect(0, H - 12, W, 12);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      g.fillText(skin.predmet, st.ix, st.iy);
+      if (vsi().includes('nevarnost') && st.ny > -30) g.fillText(skin.nevarnost, st.nx, st.ny);
+      g.save(); g.translate(st.hx, H - 34); g.rotate(st.rot * Math.PI / 180); g.font = '40px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.fillText(skin.junak, 0, 0); g.restore();
+      if (st.bub > 0) { g.fillStyle = '#fff'; g.strokeStyle = '#555'; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(st.hx + 18, H - 92, 80, 30, 10) : g.rect(st.hx + 18, H - 92, 80, 30); g.fill(); g.stroke();
+        g.fillStyle = '#333'; g.font = 'bold 16px sans-serif'; g.fillText('Mijav!', st.hx + 58, H - 77); }
+    }
+    function hud() {
+      tocEl.textContent = st.tocke === null ? '❓' : st.tocke;
+      zivEl.textContent = st.ziv === null ? (vsi().includes('nevarnost') ? '❤️ ❓' : '') : st.ziv > 0 ? '❤️'.repeat(st.ziv) : '💔';
+      casEl.textContent = '⏱ ' + Math.max(0, Math.ceil(CAS - (tek ? (performance.now() - t0) / 1000 : 0)));
+    }
+    function diag() {
+      const Z = prog.zacetek, L = prog.zanka;
+      if (L.includes('pripravi')) return 'Točke ostajajo <b>0</b>, čeprav loviš. Kolikokrat se izvede blok, ki je v zanki ponavljaj?';
+      if (!Z.includes('pripravi')) return 'Točke kažejo <b>❓</b>: nihče jim ni dal začetne vrednosti. Katera funkcija pripravi igro, preden se začne?';
+      if (Z.includes('padaj') && !L.includes('padaj')) return 'Predmet se je premaknil samo enkrat in obvisel. Bloki pred zanko se izvedejo samo enkrat.';
+      if (!L.includes('padaj')) return 'Predmet visi na vrhu in ne pada. Katera funkcija ga premika navzdol?';
+      if (!L.includes('junak')) return Z.includes('junak') ? 'Junak tipke prebere samo enkrat, na začetku. Kje mora biti, da jih bere ves čas?' : 'Junak se ne premakne, ko pritisneš puščico. Katera funkcija bere tipke?';
+      if (!L.includes('ulov')) return 'Predmet pade skozi junaka in točk ni. Kdo preverja, ali se dotikata?';
+      if ((s.potrebne || []).includes('nevarnost') && !L.includes('nevarnost')) return 'Igra deluje, a nevarnosti ni nikjer. Tvoja igra mora imeti tudi nevarnost.';
+      return '';
+    }
+    function zazeni() {
+      if (tek) return;
+      novo(); zmag = false;
+      const kljuc = JSON.stringify(prog); const nov = kljuc !== zadnji; zadnji = kljuc; sporoceno = !nov;
+      prog.zacetek.forEach((f) => FN[f]());
+      tek = true; bRun.disabled = true; bStop.disabled = false; t0 = performance.now();
+      feedback('▶ Igra teče. Lovi ' + skin.predmet + ' s puščicama ← →' + (vsi().includes('nevarnost') ? ', izogibaj se ' + skin.nevarnost : '') + '.', 'hint');
+      clearTimeout(diagT);
+      diagT = setTimeout(() => { const d = diag(); if (d && tek && !sporoceno) { sporoceno = true; poskusi++; feedback('🐞 ' + d, 'bad'); } }, 4000);
+      clearInterval(tim); tim = setInterval(korak, 33);
+      try { cv.focus(); } catch (e) {}
+    }
+    function ustavi(razlog) {
+      tek = false; clearInterval(tim); clearTimeout(diagT); bRun.disabled = false; bStop.disabled = true; keys.L = keys.R = false; hud();
+      if (zmag) return;
+      const d = diag();
+      if (d) { if (!sporoceno) { sporoceno = true; poskusi++; feedback('🐞 ' + d, 'bad'); } else feedback('🐞 ' + d + '<br>Popravi program in zaženi znova.', 'bad'); return; }
+      if (st.brez) { feedback('🐞 Točke niso imele začetne vrednosti.', 'bad'); return; }
+      feedback(razlog === 'ziv' ? '💔 Zmanjkalo je življenj. Program je v redu, poskusi znova!' : razlog === 'cas' ? `⏱ Čas je potekel. Program je v redu, ujeti moraš ${CIL}. Poskusi znova!` : 'Igra je ustavljena. Klikni ▶ Zaženi.', 'hint');
+    }
+    function korak() {
+      if (!document.body.contains(w)) { clearInterval(tim); clearTimeout(diagT); return; }
+      prog.zanka.forEach((f) => FN[f]());
+      if (st.bub > 0) st.bub--;
+      risi(); hud();
+      if (st.tocke !== null && st.tocke >= CIL) {
+        const manjka = (s.potrebne || []).filter((f) => !vsi().includes(f));
+        zmag = !manjka.length && !diag();
+        ustavi('zmaga');
+        if (zmag) { pisk('win'); done('✅ ' + (s.win || `Ujel/a si ${CIL}! Igra iz funkcij deluje.`)); }
+        else { poskusi++; feedback('🐞 ' + (diag() || 'V programu manjka funkcija, ki jo igra potrebuje.'), 'bad'); }
+        return;
+      }
+      if (st.ziv !== null && st.ziv <= 0) { ustavi('ziv'); return; }
+      if ((performance.now() - t0) / 1000 >= CAS) ustavi('cas');
+    }
+    bRun.onclick = zazeni; bStop.onclick = () => ustavi('stop');
+    w.querySelectorAll('.akey').forEach((b) => {
+      const k = b.dataset.k;
+      b.onpointerdown = (e) => { e.preventDefault(); keys[k] = true; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { keys[k] = false; };
+    });
+    const tipke = (e) => {
+      if (!document.body.contains(w)) { document.removeEventListener('keydown', tipke); document.removeEventListener('keyup', tipke); return; }
+      const k = e.key === 'ArrowLeft' ? 'L' : e.key === 'ArrowRight' ? 'R' : null;
+      if (!k) return;
+      if (tek) e.preventDefault();
+      keys[k] = e.type === 'keydown';
+    };
+    document.addEventListener('keydown', tipke); document.addEventListener('keyup', tipke);
+    novo(); risiKod(); risi(); hud();
+    return {
+      solve: () => { if (tek) ustavi('stop'); zmag = true; if (s.resitev) { prog.zacetek = s.resitev.zacetek.slice(); prog.zanka = s.resitev.zanka.slice(); } risiKod(); novo(); risi(); },
+      podatki: () => ({ tocke: st.tocke, program: JSON.stringify(prog) }),
+    };
   };
 
   TYPES.risar = (s, c) => {
