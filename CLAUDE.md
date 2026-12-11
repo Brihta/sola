@@ -274,7 +274,9 @@ Nino ure gradi po Rosenshineovih načelih. Vsaka ura ima DVE različici z istim 
   `ol` se ne sme prekiniti z `ul` (številčenje se začne znova). Prvi korak je »Lesson plan« (cilji, časi, kaj pripraviti).
 - `gradiva/fleksi-lessons/<ponedeljek> <Naslov>/index.html` (ploščica **Our lessons**, za učence, starše, odsotne):
   ena prijazna stran, sklopi 🔁 Look back, 🧩 Something new, 🤝 Practise together, ✍️ On your own,
-  🏠 Missed the lesson? (s povezavami `target="_top"` na Spelling/Reading). Risbe v SVG in emojiji, brez fotografij,
+  🏠 Missed the lesson? (s povezavami `target="_top"` na Spelling/Reading; od 11. 12. 2026 ima vsaka alineja še
+  neposredno povezavo `<a class="go">` na točno gradivo tedna: `https://brihta.github.io/sola/#/p/<predmet>/<encodeURIComponent(pot)>`,
+  pot iz gradiva.json; skrito gradivo učenca vrne na seznam predmeta). Risbe v SVG in emojiji, brez fotografij,
   brez imen učencev, BREZ rešitev in testnih besed. Vzor: `2026-11-23 Badgers and soft g`.
   Fotografije: z Wikimedia Commons (API `commons.wikimedia.org`, slike `upload.wikimedia.org`, z User-Agent
   `BrihtaSola/1.0 (https://brihta.github.io/sola)`; pri 429 počakaj in poskusi znova) ali Openverse
