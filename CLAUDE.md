@@ -291,6 +291,7 @@ Obe različici sta naloženi vnaprej (skriti). Our lessons se objavi PO uri (pov
   ključ = pot koraka). Ninov Mac jih vsaki 2 minuti izvozi v `~/Brihta-max/kljukice.json`.
 
 ### Max: tedenski agent za Fleksi (načrtovano opravilo »Claudio › Max«)
+**Objava (od 12. 12. 2026, Nino):** Max NE potrebuje push in ga ne poskuša (Cowork ga blokira, add_repo v opravilu ne deluje). Max delo samo **commita v lokalni repozitorij na Macu** (device_bash, mapa `sola`, veja `main`), v sporočilu commita mora biti `(Max)`. Na GitHub ga samodejno objavi orodje na Macu (`Desna-roka/orodja/max_push.py`, launchd `si.claudio.max-push`: sobota 10.00 in 14.00, nedelja 9.00, ponedeljek 6.15), ki objavi samo Maxove commite. V dnevnik napiši »Commit <hash> čaka na samodejno objavo«, ne »push zavrnjen«.
 **Max, OD 30. 11. 2026 (sestanek Claudio in Max; to VELJA PRED koraki 2, 3, 4b in 6 v promptu opravila):**
 - Tempo ni fiksen: učenci potrebujejo več podpore, Nino upočasni, nedokončano gre naprej ali za domačo nalogo.
 - **Položaj razreda** je v Vrtu znanja `fleksi-polozaj.md` (piše Claudio vsak ponedeljek po uri). Beri ga PRVEGA, nato kljukice
