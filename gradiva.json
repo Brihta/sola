@@ -2,6 +2,13 @@
  "predmeti": {
   "fleksi-lessons": [
    {
+    "ime": "Planting Trees",
+    "vrsta": "html",
+    "datum": "2026-12-14T08:00:00+02:00",
+    "pot": "gradiva/fleksi-lessons/2026-12-14 Planting Trees/index.html",
+    "vnaprej": true
+   },
+   {
     "ime": "Soft c and Week 2 test",
     "vrsta": "html",
     "datum": "2026-11-30T08:00:00+02:00",
@@ -203,6 +210,14 @@
     "vnaprej": true
    },
    {
+    "ime": "Week 4 Test",
+    "vrsta": "html",
+    "datum": "2026-12-14T08:00:00+02:00",
+    "pot": "gradiva/fleksi-spelling/2026-12-14 Week 4 Test.html",
+    "velikost": 2640,
+    "vnaprej": true
+   },
+   {
     "ime": "Week 5 Dictation",
     "vrsta": "html",
     "datum": "2026-12-14T08:00:00+02:00",
@@ -306,6 +321,71 @@
    }
   ],
   "fleksi-teaching": [
+   {
+    "ime": "Planting Trees",
+    "vrsta": "ura",
+    "datum": "2026-12-14T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees",
+    "koraki": [
+     {
+      "ime": "Lesson plan",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/1 Lesson plan.md",
+      "velikost": 1397,
+      "besedilo": "## 🎯 Today\n\n- Look back: the hard questions from last week's check (only if you did not go over it)\n- Spelling: new pattern **kn · gn** (Week 4). No test today: Week 3 was tested on 7 December.\n- Reading: check the **Road Safety Week** homework, then start **Planting Trees** (key words, read together, questions)\n\nEVIO: Pregled domače naloge Road Safety Week, nov vzorec črkovanja kn in gn (4. teden). Branje besedila Planting Trees (sajenje dreves): novo besedišče, skupno branje in vprašanja o prebranem.\n\n## ⏱ 45 minutes\n\n1. Look back: 4 min\n2. Spelling kn gn: 6 min\n3. Road Safety Week check: 8 min\n4. Key words: 5 min\n5. Read together: 8 min (🛑 stop point after this step)\n6. Questions: 8 min\n7. Close: 3 min\n\nSpare: about 3 minutes for the slower start after the weekend.\n\n## 🧑‍🏫 Have ready\n\n- **Week 4 kn gn** sheet, printed (1 per pupil)\n- Pupils' **Road Safety Week** sheets with the homework answers\n- **Planting Trees** (Reading), printed: text pages and the Questions page (copies from 30 November, if you still have them)\n- Your notes on which questions in the check were hard\n- Brihta: **Week 4** published (spelling) before the lesson; **Planting Trees** stays hidden until you decide\n- No **Week 4 Test** today. It is ready (hidden) for next Monday.\n- Plan B: if time runs short after Read together, Questions become homework and you check them next Monday.\n"
+     },
+     {
+      "ime": "Look back",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/2 Look back.md",
+      "velikost": 706,
+      "besedilo": "## ⏱ 4 minutes\n\n📐 *Rosenshine: Daily review*\n\n## 🧒 Pupils\n\n1. Think about last week's check before the test.\n2. Which question was the **hardest** for you? Show it with your fingers: 1, 2 or 3.\n3. Listen to the answer. Tell your partner the answer in one sentence.\n\n## 🧑‍🏫 Teacher\n\n- Last week only the Spelling test step was ticked. **The check** and **Finished early** were not ticked.\n- Already went over the check on 7 December? Skip this step and give the 4 minutes to Road Safety Week.\n- If not: pick the 2 or 3 questions most pupils found hard (from your notes or Sandra's feedback). Model one answer, then ask pupils to say the next one.\n- Remind them when the 1st written test is.\n"
+     },
+     {
+      "ime": "Spelling kn gn",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/3 Spelling kn gn.md",
+      "velikost": 960,
+      "besedilo": "## ⏱ 6 minutes\n\n📐 *Rosenshine: Present new material in small steps, provide models*\n\n## 🧒 Pupils\n\n1. Listen: **knee**, **know**, **sign**. Which letter do you **not** hear?\n2. Show **🤫** when you hear a word with a silent letter.\n3. Read the 12 words on the **Week 4** sheet with your teacher.\n4. Find the star word ⭐. Spell it to your partner.\n\n## 🧑‍🏫 Teacher\n\n- Rule: **k** before **n** is silent (*knee, knife, knight*); **g** before **n** is silent (*sign, foreign*). Long ago people said these letters.\n- Write *night* and *knight*, *new* and *knew* on the board: same sound, different meaning.\n- Say a few words with and without a silent letter (knock, nose, know, nest, sign, kneel) for the 🤫 signal.\n- Hand out the **Week 4 kn gn** sheet. Read all 12 words together. Star word: **because**.\n- Homework: Look, Say, Cover, Write, Check every day; tick the box at the bottom of the sheet.\n- Next Monday: Week 4 test and dictation.\n"
+     },
+     {
+      "ime": "Road Safety Week check",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/4 Road Safety Week check.md",
+      "velikost": 1079,
+      "besedilo": "## ⏱ 8 minutes\n\n📐 *Rosenshine: Check for student understanding, provide feedback*\n\n## 🧒 Pupils\n\n1. Take out your **Road Safety Week** sheet.\n2. Use a different colour pen.\n3. Tick ✓ or correct each answer.\n4. Not done at home? Answer with your partner while we check.\n5. Question 6: read your answer to the class if your teacher asks.\n\n## 🧑‍🏫 Teacher: answers\n\n1. 20 miles per hour\n2. 1 Road Safety Week happens every year… · 2 This year's theme gets us to think… · 3 Zebra crossings have white stripes… · 4 The green person will flash on and off…\n3. traffic\n4. where people crossing the road are (and they keep the lights red until everyone is safely across)\n5. dangerous\n6. Open answer with a reason. Good: they could trip or fall in the road; a car might not see them or might not stop in time; they could have an accident.\n\n- Quick show of hands first: who did the homework? Note who did not; they finish it at home.\n- Go fast through 1 to 3; spend the time on 4 and 6.\n- Q4 and Q5: ask where in the text they found the answer (look back skill).\n"
+     },
+     {
+      "ime": "Key words",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/5 Key words.md",
+      "velikost": 653,
+      "besedilo": "## ⏱ 5 minutes\n\n📐 *Rosenshine: Present new material in small steps*\n\n## 🧒 Pupils\n\n1. Look at the words on the board and the pictures.\n2. Say each word after your teacher.\n3. Match the word to the picture: **seed, pot, compost, spade, wire mesh, tree guard, sapling, frost**.\n4. Tell your partner: which of these have you seen in a garden?\n\n## 🧑‍🏫 Teacher\n\n- Draw or show quick pictures. Mime *spade* and *frost* (shiver).\n- **sapling** = a young tree (it is in the glossary). Slovene: sadika.\n- **seed** = seme, **spade** = lopata, **compost** = kompost.\n- Ask: \"What does a tree need to grow?\" Collect 3 or 4 ideas, do not correct yet.\n"
+     },
+     {
+      "ime": "Read together",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/6 Read together.md",
+      "velikost": 845,
+      "besedilo": "## ⏱ 8 minutes\n\n📐 *Rosenshine: Provide models, guide student practice*\n\n## 🧒 Pupils\n\n1. Follow the text with your finger while your teacher reads page 1.\n2. Read page 2 with your partner: one paragraph each.\n3. Soft c hunt: find **two** words with a soft c on page 2.\n4. Find the **Did You Know…?** box. Read it to your partner.\n\n## 🧑‍🏫 Teacher\n\n- Read page 1 aloud. Point at the numbered steps: they are instructions and start with a verb (*Put, Plant, Cover, Check*).\n- Page 2 in pairs. Walk around, listen for *technique*, *sapling*, *Perthshire*.\n- Soft c hunt answers: **space**, **place** (good revision of last week's pattern).\n- Ask: \"Why is the pot outside in a shady corner?\" Quick talk, no writing.\n- 🛑 **Stop point.** Fewer than 10 minutes left? Skip to Close: Questions become homework, check them next Monday.\n"
+     },
+     {
+      "ime": "Questions",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/7 Questions.md",
+      "velikost": 881,
+      "besedilo": "## ⏱ 8 minutes\n\n📐 *Rosenshine: Independent practice*\n\n## 🧒 Pupils\n\n1. Answer **questions 1 to 4** on your own.\n2. Look back in the text for each answer.\n3. Finished? Try **question 5**: draw lines from left to right.\n4. Question 6 needs **a reason**: write *because …*\n\n## 🧑‍🏫 Teacher\n\n- Walk around. Q2 says *copy*: the spelling must be exactly as in the text.\n- Q5: show how to draw a line from the left to the right. Do the first one together.\n- Answers (for you only): 1 food, shelter · 2 an acorn, a hazelnut · 3 Perthshire · 4 slit planting · 5 where you want to plant your tree / but think about how big it will grow over the years / your tree will have plenty of space / size that the tree will grow to · 6 open, with a reason (to stop birds eating the seed)\n- At 2 minutes left, give a warning. What is not finished goes home; check it next Monday.\n"
+     },
+     {
+      "ime": "Close",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/8 Close.md",
+      "velikost": 586,
+      "besedilo": "## ⏱ 3 minutes\n\n📐 *Rosenshine: Weekly and monthly review*\n\n## 🧒 Pupils\n\n- Practise your **kn gn** words at home: **Look, Say, Cover, Write, Check**.\n- Tick a box at the bottom of the sheet every day you practise.\n- Finish the **Planting Trees** questions at home if they are not done.\n- Next week: Week 4 test and dictation.\n\n## 🧑‍🏫 Teacher\n\n- Ask: \"Which letter is silent in *knife*? In *sign*?\" Two or three quick answers.\n- Collect the reading sheets only if you want to check Q6 before next week.\n- Tick the steps you really did: Max plans next week from the ticks.\n"
+     }
+    ],
+    "vnaprej": true
+   },
    {
     "ime": "Check before the test and Week 3 spelling",
     "vrsta": "ura",
@@ -1580,5 +1660,5 @@
    }
   ]
  },
- "posodobljeno": "2026-12-11T10:50:26+00:00"
+ "posodobljeno": "2026-12-12T07:53:50+00:00"
 }
