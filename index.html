@@ -2004,6 +2004,25 @@ function drevoPredmeta(p, seznam) {
   }
   const noviRazd = razd.filter(n => !porabljeno.has(vrstaRazd(n) + ':' + n.id))
     .map(n => vrstaRazd(n) === 'modul' ? { tip: 'modul', n, x: [], v: [] } : { tip: 'naslov', n });
+  /* Novo gradivo, katerega ime se začne s prvo besedo modula (vsaj 4 črke), gre samo na vrh tega modula,
+     npr. Teaching: »Spelling Week 5 …« → modul Spelling, »Reading Planting Trees« → modul Reading comprehension
+     (Nino, 14. 12. 2026: Max vsak teden doda obe uri, razvrščati ju ne želi). */
+  const cist = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+  const moduliVsi = [...noviRazd, ...drevo].filter(e => e.tip === 'modul')
+    .map(e => ({ e, b: cist(imeRazd(e.n)).split(' ')[0] })).filter(m => m.b.length >= 4);
+  if (moduliVsi.length) {
+    const vModul = new Map();
+    for (const k of gradiva.keys()) {
+      if (porabljeno.has(k)) continue;
+      const ime = cist(gradiva.get(k).ime);
+      const m = moduliVsi.find(m => ime === m.b || ime.startsWith(m.b + ' '));
+      if (!m) continue;
+      porabljeno.add(k);
+      if (!vModul.has(m.e)) vModul.set(m.e, []);
+      vModul.get(m.e).push(gradiva.get(k));
+    }
+    for (const [e, gg] of vModul) { e.x = [...gg.map(g => ({ tip: 'g', g })), ...e.x]; e.v = [...gg, ...e.v]; }
+  }
   const novaGradiva = [...gradiva.keys()].filter(k => !porabljeno.has(k)).map(k => ({ tip: 'g', g: gradiva.get(k) }));
   return [...noviRazd, ...novaGradiva, ...drevo];
 }

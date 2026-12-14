@@ -2,11 +2,10 @@
  "predmeti": {
   "fleksi-lessons": [
    {
-    "ime": "Planting Trees",
+    "ime": "Road Safety Week",
     "vrsta": "html",
     "datum": "2026-12-14T08:00:00+02:00",
-    "pot": "gradiva/fleksi-lessons/2026-12-14 Planting Trees/index.html",
-    "vnaprej": true
+    "pot": "gradiva/fleksi-lessons/2026-12-14 Road Safety Week/index.html"
    },
    {
     "ime": "Soft c and Week 2 test",
@@ -1723,5 +1722,5 @@
    }
   ]
  },
- "posodobljeno": "2026-12-14T21:19:07+01:00"
+ "posodobljeno": "2026-12-14T21:20:58+01:00"
 }
