@@ -1,0 +1,112 @@
+{
+  "mapa": "gradiva/fleksi-teaching/2026-12-21 Spelling Week 5 test and Week 6 le",
+  "ura": "Spelling",
+  "besede": {},
+  "koraki": [
+    {
+      "datoteka": "1 Test Week 5",
+      "naslov": "✏️ Spelling test · Week 5 · wr",
+      "minute": 5,
+      "rosenshine": "Daily review",
+      "ucenci": [
+        "Write the date and **Spelling test Week 5**.",
+        "Write the numbers **1 to 12** down the page.",
+        "Listen: word, sentence, word. Write only the **word**."
+      ],
+      "vsebina": [
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "odstavki": [
+            "1 ……… 2 ……… 3 ……… 4 ……… 5 ……… 6 ………",
+            "7 ……… 8 ……… 9 ……… 10 ……… 11 ……… 12 ………"
+          ]
+        },
+        {
+          "tip": "besedilo",
+          "odstavki": [
+            "👂 Listen carefully. Your teacher says each word **twice**."
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Open **Week 5 Test** (Spelling, hidden) on your **phone**, not on the board.",
+        "For each word: say the word, the sentence, the word again.",
+        "The words are in a different order from the sheet on purpose."
+      ]
+    },
+    {
+      "datoteka": "2 Dictation and marking",
+      "naslov": "✍️ Dictation · Week 5",
+      "minute": 4,
+      "rosenshine": "Daily review, feedback",
+      "ucenci": [
+        "Write the sentence your teacher reads.",
+        "Swap books. Check each word with the sheet: ✓ or ✗.",
+        "Score **__ / 12**. Get your book back: write every wrong word **3 times**."
+      ],
+      "vsebina": [
+        {
+          "tip": "odgovor",
+          "besedilo": "Did you find the wrong page to write on?"
+        },
+        {
+          "tip": "besedilo",
+          "odstavki": [
+            "Press **A** to show the sentence for marking."
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Read the sentence once, then slowly in chunks, then once more.",
+        "Then press **A**: the sentence appears for marking.",
+        "Show of hands: 12/12, 10 or more, fewer than 10. Scores later in **Assessment**.",
+        "Later publish **Week 5 Test** so pupils can practise from it."
+      ]
+    },
+    {
+      "datoteka": "3 New words Week 6",
+      "naslov": "🆕 Week 6: -le",
+      "minute": 5,
+      "rosenshine": "Small steps, models",
+      "ucenci": [
+        "Listen and say each word after your teacher.",
+        "Find the pattern in every word.",
+        "Spell the ⭐ word to your partner."
+      ],
+      "vsebina": [
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "odstavki": [
+            "**-le** · The most common spelling of /ul/ at the end of a word is le: table, apple."
+          ]
+        },
+        {
+          "tip": "ploscice",
+          "besede": [
+            "tab{{le}}",
+            "app{{le}}",
+            "litt{{le}}",
+            "bott{{le}}",
+            "midd{{le}}",
+            "pudd{{le}}",
+            "gigg{{le}}",
+            "cand{{le}}",
+            "tremb{{le}}",
+            "crumb{{le}}",
+            "obstac{{le}}",
+            "⭐ kind"
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Hand out the **Week 6 le** sheet.",
+        "Read all 12 words together; ask what is the same.",
+        "Star word **kind**: learn it by heart.",
+        "Homework: Look, Say, Cover, Write, Check every day; tick the box.",
+        "Next Monday: Week 6 test and dictation."
+      ]
+    }
+  ]
+}

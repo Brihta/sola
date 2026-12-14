@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Teaching › Spelling za en ponedeljek: svoja enota, ločena od Reading (Nino, 14. 12. 2026).
+
+Spelling je vsak teden (test prejšnjega tedna + nov vzorec), Reading pa pogosto zamuja. Zato ima Teaching
+za vsak ponedeljek DVE mapi, ki ju Nino skriva in objavlja posebej:
+    <ponedeljek> Spelling Week <T> test and Week <N> <vzorec>/
+    <ponedeljek> Reading <Naslov besedila>/      (zgradi.py + JSON, s »1 Lesson plan.md« in vrstico EVIO)
+
+Uporaba:
+    python3 orodja/teaching/spelling.py <ponedeljek> <T> <N>
+    npr. python3 orodja/teaching/spelling.py 2026-12-21 5 6
+T = teden, ki ga pišejo (0 = brez testa), N = nov teden. Besede, vzorec in pravilo prebere iz lista
+`gradiva/fleksi-spelling/* Week <N> <vzorec>.pdf` (stran Tree), narek iz `* Week <T> Dictation.html`.
+Test z besedami in povedmi (`<ponedeljek> Week <T> Test.html`) mora biti v Spelling (skrit): učitelj ga
+odpre na telefonu, NE na tabli.
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+import pymupdf
+
+KOREN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SP = os.path.join(KOREN, "gradiva", "fleksi-spelling")
+
+
+def list_tedna(n):
+    pdf = [f for f in glob.glob(os.path.join(SP, f"* Week {n} *.pdf"))]
+    if len(pdf) != 1:
+        sys.exit(f"Ne najdem enega lista za Week {n}: {pdf}")
+    t = pymupdf.open(pdf[0])[0].get_text()
+    vrst = [x.strip() for x in t.splitlines() if x.strip()]
+    i = vrst.index("THIS WEEK'S PATTERN")
+    vzorec, pravilo = vrst[i + 1], vrst[i + 2]
+    j = vrst.index("TEST")
+    k = next(x for x in range(j, len(vrst)) if vrst[x].startswith("Star word"))
+    besede = vrst[j + 1:k]
+    if len(besede) != 12:
+        sys.exit(f"Week {n}: pričakujem 12 besed, dobil {len(besede)}: {besede}")
+    return os.path.basename(pdf[0]), vzorec, pravilo, besede
+
+
+def narek(n):
+    f = glob.glob(os.path.join(SP, f"* Week {n} Dictation.html"))
+    if not f:
+        return None
+    t = open(f[0], encoding="utf-8").read()
+    t = t[t.find("<body"):]
+    besedilo = re.sub(r"<[^>]+>", "", t)
+    vrst = [re.sub(r"\s+", " ", x).strip() for x in besedilo.splitlines()]
+    vrst = [x for x in vrst if x and not x.startswith(("Stage", "Dictation", "Spelling words"))]
+    return vrst[0] if vrst else None
+
+
+def oznaci(beseda, vzorec):
+    """Obarvaj del besede z vzorcem (kn, gn, wr, le …)."""
+    for tok in re.findall(r"[a-z]+", vzorec.lower()):
+        if tok in ("soft", "says", "and"):
+            continue
+        i = beseda.rfind(tok) if tok in ("le", "el", "al", "il", "ies", "ied", "ier", "iest") else beseda.find(tok)
+        if i >= 0:
+            return beseda[:i] + "{{" + tok + "}}" + beseda[i + len(tok):]
+    return beseda
+
+
+def main():
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    dan, t, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    pdf_n, vz_n, pr_n, bes_n = list_tedna(n)
+    koraki = []
+    if t:
+        _, vz_t, _, _ = list_tedna(t)
+        st = narek(t)
+        koraki.append({
+            "datoteka": f"1 Test Week {t}", "naslov": f"✏️ Spelling test · Week {t} · {vz_t}", "minute": 5,
+            "rosenshine": "Daily review",
+            "ucenci": [f"Write the date and **Spelling test Week {t}**.", "Write the numbers **1 to 12** down the page.",
+                       "Listen: word, sentence, word. Write only the **word**."],
+            "vsebina": [{"tip": "besedilo", "slog": "box", "odstavki": [
+                "1 ……… 2 ……… 3 ……… 4 ……… 5 ……… 6 ………", "7 ……… 8 ……… 9 ……… 10 ……… 11 ……… 12 ………"]},
+                {"tip": "besedilo", "odstavki": ["👂 Listen carefully. Your teacher says each word **twice**."]}],
+            "ucitelj": [f"Open **Week {t} Test** (Spelling, hidden) on your **phone**, not on the board.",
+                        "For each word: say the word, the sentence, the word again.",
+                        "The words are in a different order from the sheet on purpose."]})
+        koraki.append({
+            "datoteka": "2 Dictation and marking", "naslov": f"✍️ Dictation · Week {t}", "minute": 4,
+            "rosenshine": "Daily review, feedback",
+            "ucenci": ["Write the sentence your teacher reads.", "Swap books. Check each word with the sheet: ✓ or ✗.",
+                       "Score **__ / 12**. Get your book back: write every wrong word **3 times**."],
+            "vsebina": ([{"tip": "odgovor", "besedilo": st}] if st else []) + [
+                {"tip": "besedilo", "odstavki": ["Press **A** to show the sentence for marking."]}],
+            "ucitelj": ["Read the sentence once, then slowly in chunks, then once more.",
+                        "Then press **A**: the sentence appears for marking.",
+                        "Show of hands: 12/12, 10 or more, fewer than 10. Scores later in **Assessment**.",
+                        f"Later publish **Week {t} Test** so pupils can practise from it."]})
+    koraki.append({
+        "datoteka": f"{len(koraki) + 1} New words Week {n}", "naslov": f"🆕 Week {n}: {vz_n}", "minute": 5,
+        "rosenshine": "Small steps, models",
+        "ucenci": ["Listen and say each word after your teacher.", "Find the pattern in every word.",
+                   "Spell the ⭐ word to your partner."],
+        "vsebina": [{"tip": "besedilo", "slog": "box", "odstavki": [f"**{vz_n}** · {pr_n}"]},
+                    {"tip": "ploscice", "besede": [oznaci(b, vz_n) for b in bes_n[:11]] + ["⭐ " + bes_n[11]]}],
+        "ucitelj": [f"Hand out the **{pdf_n[11:-4]}** sheet.", "Read all 12 words together; ask what is the same.",
+                    f"Star word **{bes_n[11]}**: learn it by heart.",
+                    "Homework: Look, Say, Cover, Write, Check every day; tick the box.",
+                    f"Next Monday: Week {n} test and dictation."]})
+    vz_ime = re.sub(r"\s+", " ", vz_n.replace("·", " ").replace("-", " ")).strip()
+    ime = f"{dan} Spelling Week {t} test and Week {n} {vz_ime}" if t else f"{dan} Spelling Week {n} {vz_ime}"
+    spec = {"mapa": f"gradiva/fleksi-teaching/{ime}", "ura": "Spelling", "besede": {}, "koraki": koraki}
+    pot = os.path.join(KOREN, "orodja", "teaching", "ure", ime + ".json")
+    with open(pot, "w", encoding="utf-8") as f:
+        json.dump(spec, f, ensure_ascii=False, indent=2)
+    print("JSON:", os.path.relpath(pot, KOREN))
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "zgradi.py"), pot], check=True)
+
+
+if __name__ == "__main__":
+    main()

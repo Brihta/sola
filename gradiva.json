@@ -194,6 +194,14 @@
     "vnaprej": true
    },
    {
+    "ime": "Week 5 Test",
+    "vrsta": "html",
+    "datum": "2026-12-21T08:00:00+02:00",
+    "pot": "gradiva/fleksi-spelling/2026-12-21 Week 5 Test.html",
+    "velikost": 2680,
+    "vnaprej": true
+   },
+   {
     "ime": "Week 6 Dictation",
     "vrsta": "html",
     "datum": "2026-12-21T08:00:00+02:00",
@@ -322,62 +330,124 @@
   ],
   "fleksi-teaching": [
    {
-    "ime": "Planting Trees",
+    "ime": "Reading Planting Trees",
     "vrsta": "ura",
-    "datum": "2026-12-14T08:00:00+02:00",
-    "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees",
+    "datum": "2026-12-21T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-12-21 Reading Planting Trees",
     "koraki": [
      {
       "ime": "Lesson plan",
       "vrsta": "besedilo",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/1 Lesson plan.md",
-      "velikost": 1852,
-      "besedilo": "## 🎯 Today\n\n- Spelling: new pattern **kn · gn** (Week 4). No test today: Week 3 was tested on 7 December.\n- Reading: check the **Road Safety Week** homework, then start **Planting Trees** (key words, read together, questions)\n\nEVIO: Pregled domače naloge Road Safety Week, nov vzorec črkovanja kn in gn (4. teden). Branje besedila Planting Trees (sajenje dreves): novo besedišče, skupno branje in vprašanja o prebranem.\n\n## ⏱ 45 minutes\n\n1. Spelling kn gn: 6 min\n2. Road Safety Week check: 8 min\n3. Key words: 5 min\n4. Read page 1: 5 min\n5. Read page 2: 6 min (🛑 stop point after this step)\n6. Questions: 10 min (work, then check with ✅ Answers)\n7. Close: 3 min\n\nSpare: about 2 minutes. Look back on last week's check: only if you did not go over it on 7 December (2 or 3 hard questions, at the start).\n\n## 🖥 Full screen\n\nOpen step 2, press **⛶ full screen**. The text, the new words and your notes are all on one screen.\n- **Next ▶** or the arrow keys (or a clicker) go to the next step without leaving full screen.\n- Tap a **yellow word**: picture, meaning and Slovene.\n- **A** or **✅ Answers** shows and hides the answers.\n- When you leave full screen, Brihta jumps to the step you are on: tick ✅ Done in class there.\n\n## 🧑‍🏫 Have ready\n\n- **Week 4 kn gn** sheet, printed (1 per pupil)\n- Pupils' **Road Safety Week** sheets with the homework answers\n- **Planting Trees** (Reading), printed: text pages and the Questions page (copies from 30 November, if you still have them)\n- Your notes on which questions in the check were hard\n- Brihta: **Week 4** published (spelling) before the lesson; **Planting Trees** stays hidden until you decide\n- No **Week 4 Test** today. It is ready (hidden) for next Monday.\n- Plan B: if time runs short after Read together, Questions become homework and you check them next Monday.\n"
-     },
-     {
-      "ime": "Spelling kn gn",
-      "vrsta": "html",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/2 Spelling kn gn.html",
-      "velikost": 11703
-     },
-     {
-      "ime": "Road Safety Week check",
-      "vrsta": "html",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/3 Road Safety Week check.html",
-      "velikost": 10272
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Reading Planting Trees/1 Lesson plan.md",
+      "velikost": 1306,
+      "besedilo": "## 🎯 Today\n\n- Spelling first (its own lesson in Teaching): **Week 5 wr** test and dictation, then the **Week 6 -le** sheet.\n- Reading: **Planting Trees**: key words, read page 1 and page 2 together, questions.\n\nEVIO: Test in narek črkovanja (5. teden, wr), nov vzorec -le (6. teden). Branje besedila Planting Trees (sajenje dreves): novo besedišče, skupno branje in vprašanja o prebranem.\n\n## ⏱ Reading part (about 30 minutes after Spelling)\n\n1. Key words: 5 min\n2. Read page 1: 5 min\n3. Read page 2: 6 min (🛑 stop point after this step)\n4. Questions: 10 min (work, then check with ✅ Answers)\n5. Close: 3 min\n\nIf time runs short: stop after Read page 2. Questions become homework; next Monday this Reading lesson continues (Max makes a part 2).\n\n## 🖥 Full screen\n\nOpen step 2, press **⛶ full screen**. **Next ▶**, arrow keys or a clicker go on without leaving full screen.\nTap a **yellow word** for the picture, meaning and Slovene. **A** shows and hides the answers.\nWhen you leave full screen, Brihta jumps to the step you are on: tick ✅ Done in class there.\n\n## 🧑‍🏫 Have ready\n\n- **Planting Trees** (Reading), printed: text pages and the Questions page (copies from 30 November, if you still have them)\n- Brihta: **Planting Trees** (Reading) stays hidden until you decide\n"
      },
      {
       "ime": "Key words",
       "vrsta": "html",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/4 Key words.html",
-      "velikost": 12730
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Reading Planting Trees/2 Key words.html",
+      "velikost": 12721
      },
      {
       "ime": "Read page 1",
       "vrsta": "html",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/5 Read page 1.html",
-      "velikost": 14697
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Reading Planting Trees/3 Read page 1.html",
+      "velikost": 14813
      },
      {
       "ime": "Read page 2",
       "vrsta": "html",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/6 Read page 2.html",
-      "velikost": 11569
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Reading Planting Trees/4 Read page 2.html",
+      "velikost": 11685
      },
      {
       "ime": "Questions",
       "vrsta": "html",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/7 Questions.html",
-      "velikost": 9906
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Reading Planting Trees/5 Questions.html",
+      "velikost": 10022
      },
      {
       "ime": "Close",
       "vrsta": "html",
-      "pot": "gradiva/fleksi-teaching/2026-12-14 Planting Trees/8 Close.html",
-      "velikost": 7112
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Reading Planting Trees/6 Close.html",
+      "velikost": 7110
      }
     ],
     "vnaprej": true
+   },
+   {
+    "ime": "Spelling Week 5 test and Week 6 le",
+    "vrsta": "ura",
+    "datum": "2026-12-21T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-12-21 Spelling Week 5 test and Week 6 le",
+    "koraki": [
+     {
+      "ime": "Test Week 5",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Spelling Week 5 test and Week 6 le/1 Test Week 5.html",
+      "velikost": 7251
+     },
+     {
+      "ime": "Dictation and marking",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Spelling Week 5 test and Week 6 le/2 Dictation and marking.html",
+      "velikost": 7287
+     },
+     {
+      "ime": "New words Week 6",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-21 Spelling Week 5 test and Week 6 le/3 New words Week 6.html",
+      "velikost": 7744
+     }
+    ],
+    "vnaprej": true
+   },
+   {
+    "ime": "Reading Road Safety Week",
+    "vrsta": "ura",
+    "datum": "2026-12-14T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-12-14 Reading Road Safety Week",
+    "koraki": [
+     {
+      "ime": "Lesson plan",
+      "vrsta": "besedilo",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Reading Road Safety Week/1 Lesson plan.md",
+      "velikost": 611,
+      "besedilo": "## 🎯 Today (what really happened)\n\n- Spelling (its own lesson in Teaching): **Week 4 kn · gn** test and dictation, then the **Week 5 wr** sheet.\n- Reading: checked and finished the **Road Safety Week** homework.\n- Planting Trees was not started: it is next Monday (21 December).\n\nEVIO: Test in narek črkovanja (4. teden, kn in gn), nov vzorec wr (5. teden). Pregled in zaključek besedila Road Safety Week (varnost v prometu).\n\n## ⏱ Reading part\n\n1. Road Safety Week check: the rest of the lesson after Spelling\n\n## 🧑‍🏫 Have ready\n\n- Pupils' **Road Safety Week** sheets with the homework answers\n"
+     },
+     {
+      "ime": "Road Safety Week check",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Reading Road Safety Week/2 Road Safety Week check.html",
+      "velikost": 10349
+     }
+    ]
+   },
+   {
+    "ime": "Spelling Week 4 test and Week 5 wr",
+    "vrsta": "ura",
+    "datum": "2026-12-14T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-12-14 Spelling Week 4 test and Week 5 wr",
+    "koraki": [
+     {
+      "ime": "Test Week 4",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Spelling Week 4 test and Week 5 wr/1 Test Week 4.html",
+      "velikost": 7263
+     },
+     {
+      "ime": "Dictation and marking",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Spelling Week 4 test and Week 5 wr/2 Dictation and marking.html",
+      "velikost": 7306
+     },
+     {
+      "ime": "New words Week 5",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-14 Spelling Week 4 test and Week 5 wr/3 New words Week 5.html",
+      "velikost": 7701
+     }
+    ]
    },
    {
     "ime": "Check before the test and Week 3 spelling",
@@ -1653,5 +1723,5 @@
    }
   ]
  },
- "posodobljeno": "2026-12-14T10:05:52+01:00"
+ "posodobljeno": "2026-12-14T21:19:07+01:00"
 }

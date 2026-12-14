@@ -1,0 +1,95 @@
+{
+  "mapa": "gradiva/fleksi-teaching/2026-12-14 Reading Road Safety Week",
+  "ura": "Road Safety Week",
+  "besede": {
+    "speed limit": [
+      "🚦",
+      "the fastest you are allowed to drive",
+      "omejitev hitrosti"
+    ],
+    "traffic": [
+      "🚗",
+      "all the cars, buses and bikes on the road",
+      "promet"
+    ],
+    "busy": [
+      "🚙",
+      "with a lot of cars",
+      "prometen, poln"
+    ],
+    "crossing": [
+      "🚸",
+      "a safe place to walk across the road",
+      "prehod za pešce"
+    ],
+    "sense": [
+      "👀",
+      "notice, find out",
+      "zaznati"
+    ],
+    "dangerous": [
+      "⚠️",
+      "it can hurt you; it has lots of risks",
+      "nevaren"
+    ]
+  },
+  "koraki": [
+    {
+      "datoteka": "2 Road Safety Week check",
+      "naslov": "🚸 Road Safety Week: check the homework",
+      "minute": 8,
+      "rosenshine": "Check for understanding, feedback",
+      "ucenci": [
+        "Take out your **Road Safety Week** sheet and a different colour pen.",
+        "Tick ✓ or correct each answer.",
+        "Not done at home? Answer with your partner now."
+      ],
+      "vsebina": [
+        {
+          "tip": "vprasanja",
+          "vprasanja": [
+            {
+              "v": "What is the [[speed limit]] of some roads near schools?",
+              "moznosti": [
+                "20 miles per hour",
+                "50 miles per hour",
+                "80 miles per hour"
+              ],
+              "odgovor": "20 miles per hour",
+              "kje": "Some roads near schools have a limit of 20 miles per hour."
+            },
+            {
+              "v": "Number the sentences 1–4 in the order of the text.",
+              "odgovor": "1 Road Safety Week happens every year… · 2 This year's theme… · 3 Zebra crossings have white stripes… · 4 The green person will flash…"
+            },
+            {
+              "v": "Fill in: If the road is [[busy]], let ______ pass.",
+              "odgovor": "[[traffic]]",
+              "kje": "Green Cross Code, 4th point"
+            },
+            {
+              "v": "What can puffin [[crossing|crossing]]s [[sense]]?",
+              "odgovor": "where people crossing the road are",
+              "kje": "…and keep the traffic lights on red until everyone is safely across."
+            },
+            {
+              "v": "Find and copy one word which means 'has lots of risks'.",
+              "odgovor": "[[dangerous]]",
+              "kje": "…because roads can be quite dangerous."
+            },
+            {
+              "v": "What could happen if people run across the road instead of walking?",
+              "odgovor": "Open answer with a reason: they could trip or fall in the road; a car might not stop in time."
+            }
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Hands up: who did the homework? Who did not finishes it at home.",
+        "Fast through 1 to 3. Time on **4** and **6**.",
+        "Q4 and Q5: ask \"Where in the text did you find it?\" Then press **A** to show the answer and the line from the text.",
+        "Q6: 2 or 3 pupils read their answer. Praise answers with *because*."
+      ]
+    }
+  ]
+}

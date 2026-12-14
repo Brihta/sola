@@ -103,6 +103,8 @@ def blok(b, besede, rabljene):
                     + (f'<div class="odg">✅ {v(q["odgovor"])}' + (f'<span class="kje">📖 {v(q["kje"])}</span>' if q.get("kje") else "") + "</div>" if q.get("odgovor") else "")
                     + "</li>")
         return out + "</ol></section>"
+    if tip == "odgovor":  # skrito, dokler učitelj ne pritisne A (npr. narek)
+        return f'<section class="odg velik">{v(b["besedilo"])}</section>'
     if tip == "opomba":
         return f'<section class="opomba">{v(b["besedilo"])}</section>'
     if tip == "html":
@@ -134,7 +136,7 @@ h3{margin:.6em 0 .2em;color:#b91c1c;font-size:1.05em}
 .txt.title h3{font-size:1.5em;color:#15803d;margin-top:0}
 button.w{font:inherit;color:inherit;background:linear-gradient(transparent 62%,#fde047 62%);border:0;padding:0 .05em;cursor:pointer;border-bottom:2px dotted #ca8a04}
 button.w.on{background:#fde047;border-radius:6px}
-.tiha{color:#a78bfa;opacity:.6}
+.tiha{color:#7c3aed;text-decoration:underline 3px #c4b5fd}
 .pop{position:fixed;left:50%;bottom:4.2em;transform:translateX(-50%);background:#fff;border:4px solid #f59e0b;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.25);padding:.6em 1.2em;display:none;align-items:center;gap:.8em;max-width:62vw;font-size:1.9em;z-index:5}
 .pop.on{display:flex}.pop b{display:block}.pop small{display:block;font-size:.62em;color:#334155}.pop i{display:block;font-size:.6em;color:#64748b;font-style:normal}
 .em{font-size:1.5em;line-height:1}.svg svg{width:2.2em;height:2.2em;display:block}
@@ -148,6 +150,7 @@ button.w.on{background:#fde047;border-radius:6px}
 .vpr ol{padding-left:1.3em;margin:0}.vpr>ol>li{margin:0 0 .55em}
 .vpr .moz{list-style:"☐  ";margin:.1em 0;padding-left:1.4em;font-size:.9em}
 .odg{display:none;background:#dcfce7;border-radius:10px;padding:.15em .6em;margin-top:.2em;font-size:.9em}
+.odg.velik{font-size:1.5em;font-weight:800;text-align:center;padding:.5em;margin:.5em 0}
 .odg .kje{display:block;font-size:.8em;color:#166534}
 body.odgovori .odg{display:block}
 .opomba{background:#fee2e2;border:3px solid #ef4444;border-radius:16px;padding:.4em .9em;margin:.6em 0;font-weight:700}
@@ -187,7 +190,7 @@ def stran(ura, k, besede, nazaj, naprej):
     if k.get("ucenci"):
         ucenci = ('<div class="pupils"><b>🧒 Pupils:</b><ol>'
                   + "".join(f"<li>{vrstica(x, besede, rabljene)}</li>" for x in k["ucenci"]) + "</ol></div>")
-    imaodg = any(b["tip"] == "vprasanja" for b in k.get("vsebina", []))
+    imaodg = any(b["tip"] in ("vprasanja", "odgovor") for b in k.get("vsebina", []))
     stranski = ""
     if k.get("ucitelj"):
         stranski += "<h2>🧑‍🏫 Say and do</h2><ul>" + "".join(f"<li>{vrstica(x, besede, [])}</li>" for x in k["ucitelj"]) + "</ul>"

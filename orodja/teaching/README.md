@@ -14,7 +14,17 @@ katerem je vse:
 - **Next ▶** / puščice / klikalnik listajo na naslednji korak brez izhoda iz celega zaslona. Ob izhodu Brihta skoči
   na korak, ki je odprt (`korakIzOkvirja` v index.html), da tam odkljukaš »Done in class«.
 
-## Kako narediš uro
+## Dve enoti na ponedeljek (Nino, 14. 12. 2026)
+
+Spelling in Reading sta **ločeni mapi** v Teaching, da ju Nino skriva in objavlja posebej (spelling se zgodi vedno,
+Reading pogosto zamuja):
+- `<pon> Spelling Week <T> test and Week <N> <vzorec>/`: `python3 orodja/teaching/spelling.py <pon> <T> <N>`
+  (koraki Test, Dictation and marking, New words; besede in pravilo z lista, narek iz Dictation). Pred tem naredi
+  `gradiva/fleksi-spelling/<pon> Week <T> Test.html` (besede v premešanem vrstnem redu s povedmi, vzor Week 5 Test).
+- `<pon> Reading <Naslov>/`: `1 Lesson plan.md` (vrstica EVIO za oba dela) + diapozitivi iz JSON. Samo eno besedilo,
+  brez spellinga. Nedokončano besedilo nadaljuj naslednji ponedeljek v novi mapi (»… part 2«).
+
+## Kako narediš uro (Reading)
 
 1. Napiši `orodja/teaching/ure/<ponedeljek> <Naslov>.json` (vzor: `ure/2026-12-14 Planting Trees.json`).
 2. `python3 orodja/teaching/zgradi.py "orodja/teaching/ure/<…>.json"` zapiše `<N> <Ime>.html` v mapo ure.

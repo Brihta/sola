@@ -273,7 +273,8 @@ Nino ure gradi po Rosenshineovih načelih. Vsaka ura ima DVE različici z istim 
   `1 Lesson plan.md` **HTML diapozitiv** iz `orodja/teaching/zgradi.py` (navodila in oblika: `orodja/teaching/README.md`):
   na enem zaslonu DOBESEDNO besedilo iz Reading PDF (en korak na stran) ali vprašanja, neznane besede rumeno (klik = slika,
   pomen, slovensko; desno seznam), desno »🧑‍🏫 Say and do« (vprašanja ob branju → Question N), zgoraj kratko »🧒 Pupils«,
-  odgovori skriti (tipka A). Next ▶/puščice listajo brez izhoda iz celega zaslona. Ne piši več korakov `.md` s Pupils/Teacher
+  odgovori skriti (tipka A). Next ▶/puščice listajo brez izhoda iz celega zaslona. Spelling in Reading sta od 14. 12. ločeni
+  mapi na ponedeljek (glej Max spodaj). Ne piši več korakov `.md` s Pupils/Teacher
   brez besedila. Prvi korak je »Lesson plan« (.md: cilji, časi, kaj pripraviti, EVIO).
 - `gradiva/fleksi-lessons/<ponedeljek> <Naslov>/index.html` (ploščica **Our lessons**, za učence, starše, odsotne):
   ena prijazna stran, sklopi 🔁 Look back, 🧩 Something new, 🤝 Practise together, ✍️ On your own,
@@ -295,6 +296,12 @@ Obe različici sta naloženi vnaprej (skriti). Our lessons se objavi PO uri (pov
 
 ### Max: tedenski agent za Fleksi (načrtovano opravilo »Claudio › Max«)
 **Objava (od 12. 12. 2026, Nino):** Max NE potrebuje push in ga ne poskuša (Cowork ga blokira, add_repo v opravilu ne deluje). Max delo samo **commita v lokalni repozitorij na Macu** (device_bash, mapa `sola`, veja `main`), v sporočilu commita mora biti `(Max)`. Na GitHub ga samodejno objavi orodje na Macu (`Desna-roka/orodja/max_push.py`, launchd `si.claudio.max-push`: sobota 10.00 in 14.00, nedelja 9.00, ponedeljek 6.15), ki objavi samo Maxove commite. V dnevnik napiši »Commit <hash> čaka na samodejno objavo«, ne »push zavrnjen«.
+**Max, OD 14. 12. 2026 (Nino): Spelling in Reading sta v Teaching DVE LOČENI MAPI** (Nino ju skriva in objavlja posebej;
+spelling se zgodi vedno, Reading pogosto zamuja): `<pon> Spelling Week <T> test and Week <N> <vzorec>` naredi
+`python3 orodja/teaching/spelling.py <pon> <T> <N>` (besede iz lista, narek; prej naredi še `<pon> Week <T> Test.html` v Spelling);
+`<pon> Reading <Naslov>` ima `1 Lesson plan.md` (z vrstico EVIO za oba dela) in diapozitive. Reading NIKOLI ne vsebuje spellinga
+ali drugega besedila; nedokončano besedilo naslednji ponedeljek nadaljuje v svoji mapi (npr. »Reading Planting Trees part 2«).
+Teden T je tisti, ki so ga dobili prejšnji ponedeljek (list z datumom prejšnjega ponedeljka); nikoli ne trdi, da je bil test, brez kljukice ali Ninovih besed.
 **Max, OD 14. 12. 2026 (Nino): korake Teaching delaj kot diapozitive** po `orodja/teaching/README.md`: napiši
 `orodja/teaching/ure/<ponedeljek> <Naslov>.json` (vzor `2026-12-14 Planting Trees.json`) in poženi `zgradi.py`. To VELJA PRED
 delom prompta, ki opisuje korake `.md` (## 🧒 Pupils / ## 🧑‍🏫 Teacher). Besedilo vzemi dobesedno iz Reading PDF (pymupdf).
