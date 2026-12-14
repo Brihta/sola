@@ -1,0 +1,59 @@
+# Teaching: diapozitivi za cel zaslon
+
+Nino (14. 12. 2026): uro vodi v **celozaslonskem načinu** in govori samo to, kar je na zaslonu. Ne more preklapljati
+med besedilom (PDF) in navodili. Zato je vsak korak Teaching (razen `1 Lesson plan.md`) **en HTML diapozitiv**, na
+katerem je vse:
+
+- **pravo besedilo** iz Reading PDF (dobesedno, po straneh: en korak na stran besedila) ali vprašanja s strani Questions;
+- **neznane besede** v besedilu so rumeno podčrtane: klik pokaže sliko/emoji, preprost pomen v angleščini in slovensko;
+  desno so vse naštete (📖 New words);
+- **🧑‍🏫 Say and do** desno: kaj učitelj reče in vpraša ob tem besedilu, po vrsti, kratko (vprašanja ob branju, ki vodijo
+  do vprašanj na listu);
+- **🧒 Pupils** zgoraj: 2 do 3 kratka navodila za tablo;
+- **odgovori** so skriti: tipka **A** ali gumb ✅ Answers, z vrstico iz besedila (📖), kjer je odgovor;
+- **Next ▶** / puščice / klikalnik listajo na naslednji korak brez izhoda iz celega zaslona. Ob izhodu Brihta skoči
+  na korak, ki je odprt (`korakIzOkvirja` v index.html), da tam odkljukaš »Done in class«.
+
+## Kako narediš uro
+
+1. Napiši `orodja/teaching/ure/<ponedeljek> <Naslov>.json` (vzor: `ure/2026-12-14 Planting Trees.json`).
+2. `python3 orodja/teaching/zgradi.py "orodja/teaching/ure/<…>.json"` zapiše `<N> <Ime>.html` v mapo ure.
+3. V mapi ure ostane samo `1 Lesson plan.md` + HTML koraki (stare `.md` korake pobriši).
+4. `python3 scripts/gradiva.py`, poglej vsak diapozitiv v brskalniku (1280×720: besedilo berljivo, nič ne prekriva).
+
+## Oblika JSON
+
+```json
+{
+  "mapa": "gradiva/fleksi-teaching/<ponedeljek> <Naslov>",
+  "ura": "<Naslov>",
+  "besede": { "sapling": ["🌱", "a young tree", "sadika"], "spade": ["svg:spade", "a tool for digging", "lopata"] },
+  "koraki": [
+    { "datoteka": "2 Read page 1", "naslov": "📖 Planting Trees · page 1", "minute": 5, "rosenshine": "Provide models",
+      "ucenci": ["Follow the text with your finger."],
+      "vsebina": [ { "tip": "besedilo", "naslov": "…", "odstavki": ["… a [[sapling]] …"], "seznam": ["…"], "stevilke": true } ],
+      "ucitelj": ["Ask: \"…?\" (answer → Question 2)"] }
+  ]
+}
+```
+
+Bloki v `vsebina`:
+- `besedilo`: `naslov`, `odstavki`, `seznam` (+ `stevilke: true` za 1. 2. 3.), `odstavki_po`; `slog`: `box` (Did You Know),
+  `glos` (Glossary), `title` (velik naslov besedila), `dva` (seznam v dveh stolpcih).
+- `kartice`: `besede` = velike kartice (slika + beseda, pomen ob kliku) za uvod besedišča.
+- `ploscice`: besede za spelling; `{{k}}nee` = tiha/posebna črka obarvana.
+- `vprasanja`: `[{ "v": "…", "moznosti": [...], "odgovor": "…", "kje": "vrstica iz besedila" }]`.
+- `opomba`: rdeč okvir (🛑 točka za ustavitev).
+- `html`: lasten HTML (redko).
+
+V besedilu: `**krepko**`, `*ležeče*`, `[[beseda]]` ali `[[Prikaz|ključ]]` (ključ mora biti v `besede`), `{{x}}`.
+Ikona: emoji ali `svg:` + eno od `spade, mesh, guard, compost, slit, kerb` (dodaj novo risbo v `SVG` v zgradi.py).
+Pomen: preprosta angleščina za 10-letnika (največ ~10 besed), slovensko kratko.
+
+## Pravila vsebine
+
+- Besedilo prepiši **dobesedno** iz Reading PDF (Tree), brez Twinkl noge, brez strani Answers. Rešitve samo v `odgovor`.
+- Neznane so besede, ki jih učenci 5. razreda (stopnja 2) verjetno ne poznajo: 6 do 15 na stran, ne vsaka.
+- `ucitelj`: največ ~7 alinej, vsaka ena vrstica; vprašanja ob branju povežeš z vprašanji na listu (→ Question N).
+- Spelling: vedno svoj korak s 12 besedami tedna (ploščice) in pravilom vzorca; test prejšnjega tedna je svoj korak.
+- Brez imen učencev.

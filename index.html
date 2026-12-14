@@ -2666,8 +2666,21 @@ function stranUra(p, g, korak) {
     </div>`;
   okvirPredmeta(p, 'gradivo', vsebina, null, g.ime);
   if (k.vrsta !== 'kviz' && k.besedilo == null) poveziCelZaslon(naslov(k));
-  trenutniKorak = { g, i };
+  trenutniKorak = { g, i, p };
 }
+/* Diapozitivi Teaching (orodja/teaching) listajo v okvirju in ostanejo v celem zaslonu; ob izhodu
+   stran skoči na korak, ki je v okvirju, da učitelj tam odkljuka »Done in class« (Nino, 14. 12. 2026). */
+function korakIzOkvirja() {
+  if (document.fullscreenElement || document.webkitFullscreenElement || !trenutniKorak) return;
+  const f = document.querySelector('#frame iframe');
+  let pot = '';
+  try { pot = decodeURIComponent(f.contentWindow.location.pathname); } catch (e) { return; }
+  const { g, i, p } = trenutniKorak;
+  const j = g.koraki.findIndex(k => k.pot && pot.endsWith('/' + k.pot));
+  if (j >= 0 && j !== i) location.replace(hrefKoraka(p, g, j));
+}
+document.addEventListener('fullscreenchange', korakIzOkvirja);
+document.addEventListener('webkitfullscreenchange', korakIzOkvirja);
 
 /* Interaktivna stran v koraku ure lahko zaklene gumb »Naprej«, dokler je učenec ne reši:
    pošlje postMessage {tip:'brihta-korak', stanje:'zacetek'} ob nalaganju in {…, stanje:'koncano'} ob koncu.

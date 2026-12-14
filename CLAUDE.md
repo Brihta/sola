@@ -269,9 +269,12 @@ V Supabase je zagnan `supabase_gradiva_skrivnost.sql`; namestitev na Macu: `~/.c
 
 Nino ure gradi po Rosenshineovih načelih. Vsaka ura ima DVE različici z istim datumom in naslovom:
 - `gradiva/fleksi-teaching/<ponedeljek> <Naslov>/` (ploščica **Teaching**, vidi jo SAMO učitelj, `samoUcitelj`):
-  koraki `.md` za učitelja, en zaslon na korak: `## ⏱ N minutes`, vrstica `📐 *Rosenshine: …*`,
-  `## 🧒 Pupils` (kratka navodila za tablo) in `## 🧑‍🏫 Teacher` (kaj reče in naredi, rešitve). Seznam
-  `ol` se ne sme prekiniti z `ul` (številčenje se začne znova). Prvi korak je »Lesson plan« (cilji, časi, kaj pripraviti).
+  od 14. 12. 2026 (Nino: »uro vodim v celem zaslonu in govorim samo to, kar je na zaslonu«) je vsak korak razen
+  `1 Lesson plan.md` **HTML diapozitiv** iz `orodja/teaching/zgradi.py` (navodila in oblika: `orodja/teaching/README.md`):
+  na enem zaslonu DOBESEDNO besedilo iz Reading PDF (en korak na stran) ali vprašanja, neznane besede rumeno (klik = slika,
+  pomen, slovensko; desno seznam), desno »🧑‍🏫 Say and do« (vprašanja ob branju → Question N), zgoraj kratko »🧒 Pupils«,
+  odgovori skriti (tipka A). Next ▶/puščice listajo brez izhoda iz celega zaslona. Ne piši več korakov `.md` s Pupils/Teacher
+  brez besedila. Prvi korak je »Lesson plan« (.md: cilji, časi, kaj pripraviti, EVIO).
 - `gradiva/fleksi-lessons/<ponedeljek> <Naslov>/index.html` (ploščica **Our lessons**, za učence, starše, odsotne):
   ena prijazna stran, sklopi 🔁 Look back, 🧩 Something new, 🤝 Practise together, ✍️ On your own,
   🏠 Missed the lesson? (s povezavami `target="_top"` na Spelling/Reading; od 11. 12. 2026 ima vsaka alineja še
@@ -292,6 +295,9 @@ Obe različici sta naloženi vnaprej (skriti). Our lessons se objavi PO uri (pov
 
 ### Max: tedenski agent za Fleksi (načrtovano opravilo »Claudio › Max«)
 **Objava (od 12. 12. 2026, Nino):** Max NE potrebuje push in ga ne poskuša (Cowork ga blokira, add_repo v opravilu ne deluje). Max delo samo **commita v lokalni repozitorij na Macu** (device_bash, mapa `sola`, veja `main`), v sporočilu commita mora biti `(Max)`. Na GitHub ga samodejno objavi orodje na Macu (`Desna-roka/orodja/max_push.py`, launchd `si.claudio.max-push`: sobota 10.00 in 14.00, nedelja 9.00, ponedeljek 6.15), ki objavi samo Maxove commite. V dnevnik napiši »Commit <hash> čaka na samodejno objavo«, ne »push zavrnjen«.
+**Max, OD 14. 12. 2026 (Nino): korake Teaching delaj kot diapozitive** po `orodja/teaching/README.md`: napiši
+`orodja/teaching/ure/<ponedeljek> <Naslov>.json` (vzor `2026-12-14 Planting Trees.json`) in poženi `zgradi.py`. To VELJA PRED
+delom prompta, ki opisuje korake `.md` (## 🧒 Pupils / ## 🧑‍🏫 Teacher). Besedilo vzemi dobesedno iz Reading PDF (pymupdf).
 **Max, OD 30. 11. 2026 (sestanek Claudio in Max; to VELJA PRED koraki 2, 3, 4b in 6 v promptu opravila):**
 - Tempo ni fiksen: učenci potrebujejo več podpore, Nino upočasni, nedokončano gre naprej ali za domačo nalogo.
 - **Položaj razreda** je v Vrtu znanja `fleksi-polozaj.md` (piše Claudio vsak ponedeljek po uri). Beri ga PRVEGA, nato kljukice
