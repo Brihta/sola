@@ -486,6 +486,32 @@
     "vnaprej": true
    },
    {
+    "ime": "Spelling Week 3 test and Week 4 kn gn",
+    "vrsta": "ura",
+    "datum": "2026-12-07T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-12-07 Spelling Week 3 test and Week 4 kn gn",
+    "koraki": [
+     {
+      "ime": "Test Week 3",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-07 Spelling Week 3 test and Week 4 kn gn/1 Test Week 3.html",
+      "velikost": 7259
+     },
+     {
+      "ime": "Dictation and marking",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-07 Spelling Week 3 test and Week 4 kn gn/2 Dictation and marking.html",
+      "velikost": 7290
+     },
+     {
+      "ime": "New words Week 4",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-12-07 Spelling Week 3 test and Week 4 kn gn/3 New words Week 4.html",
+      "velikost": 7757
+     }
+    ]
+   },
+   {
     "ime": "Planting Trees and soft c",
     "vrsta": "ura",
     "datum": "2026-11-30T08:00:00+02:00",
@@ -558,6 +584,32 @@
     "vnaprej": true
    },
    {
+    "ime": "Spelling Week 2 test and Week 3 soft c",
+    "vrsta": "ura",
+    "datum": "2026-11-30T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-11-30 Spelling Week 2 test and Week 3 soft c",
+    "koraki": [
+     {
+      "ime": "Test Week 2",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-11-30 Spelling Week 2 test and Week 3 soft c/1 Test Week 2.html",
+      "velikost": 7259
+     },
+     {
+      "ime": "Dictation and marking",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-11-30 Spelling Week 2 test and Week 3 soft c/2 Dictation and marking.html",
+      "velikost": 7296
+     },
+     {
+      "ime": "New words Week 3",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-11-30 Spelling Week 2 test and Week 3 soft c/3 New words Week 3.html",
+      "velikost": 7726
+     }
+    ]
+   },
+   {
     "ime": "Badgers and soft g",
     "vrsta": "ura",
     "datum": "2026-11-23T08:00:00+02:00",
@@ -621,6 +673,46 @@
      }
     ],
     "vnaprej": true
+   },
+   {
+    "ime": "Spelling Week 1 test and Week 2 soft g",
+    "vrsta": "ura",
+    "datum": "2026-11-23T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-11-23 Spelling Week 1 test and Week 2 soft g",
+    "koraki": [
+     {
+      "ime": "Test Week 1",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-11-23 Spelling Week 1 test and Week 2 soft g/1 Test Week 1.html",
+      "velikost": 7265
+     },
+     {
+      "ime": "Dictation and marking",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-11-23 Spelling Week 1 test and Week 2 soft g/2 Dictation and marking.html",
+      "velikost": 7298
+     },
+     {
+      "ime": "New words Week 2",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-11-23 Spelling Week 1 test and Week 2 soft g/3 New words Week 2.html",
+      "velikost": 7736
+     }
+    ]
+   },
+   {
+    "ime": "Spelling Week 1 dge ge",
+    "vrsta": "ura",
+    "datum": "2026-11-16T08:00:00+02:00",
+    "pot": "gradiva/fleksi-teaching/2026-11-16 Spelling Week 1 dge ge",
+    "koraki": [
+     {
+      "ime": "New words Week 1",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-teaching/2026-11-16 Spelling Week 1 dge ge/1 New words Week 1.html",
+      "velikost": 7732
+     }
+    ]
    }
   ],
   "racunalnistvo-3": [
@@ -1722,5 +1814,5 @@
    }
   ]
  },
- "posodobljeno": "2026-12-14T21:20:58+01:00"
+ "posodobljeno": "2026-12-14T21:24:33+01:00"
 }

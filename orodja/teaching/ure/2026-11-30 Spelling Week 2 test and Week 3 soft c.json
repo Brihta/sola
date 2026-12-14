@@ -1,0 +1,112 @@
+{
+  "mapa": "gradiva/fleksi-teaching/2026-11-30 Spelling Week 2 test and Week 3 soft c",
+  "ura": "Spelling",
+  "besede": {},
+  "koraki": [
+    {
+      "datoteka": "1 Test Week 2",
+      "naslov": "✏️ Spelling test · Week 2 · soft g",
+      "minute": 5,
+      "rosenshine": "Daily review",
+      "ucenci": [
+        "Write the date and **Spelling test Week 2**.",
+        "Write the numbers **1 to 12** down the page.",
+        "Listen: word, sentence, word. Write only the **word**."
+      ],
+      "vsebina": [
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "odstavki": [
+            "1 ……… 2 ……… 3 ……… 4 ……… 5 ……… 6 ………",
+            "7 ……… 8 ……… 9 ……… 10 ……… 11 ……… 12 ………"
+          ]
+        },
+        {
+          "tip": "besedilo",
+          "odstavki": [
+            "👂 Listen carefully. Your teacher says each word **twice**."
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Open **Week 2 Test** (Spelling, hidden) on your **phone**, not on the board.",
+        "For each word: say the word, the sentence, the word again.",
+        "The words are in a different order from the sheet on purpose."
+      ]
+    },
+    {
+      "datoteka": "2 Dictation and marking",
+      "naslov": "✍️ Dictation · Week 2",
+      "minute": 4,
+      "rosenshine": "Daily review, feedback",
+      "ucenci": [
+        "Write the sentence your teacher reads.",
+        "Swap books. Check each word with the sheet: ✓ or ✗.",
+        "Score **__ / 12**. Get your book back: write every wrong word **3 times**."
+      ],
+      "vsebina": [
+        {
+          "tip": "odgovor",
+          "besedilo": "The giant giraffe did a magic trick on the floor."
+        },
+        {
+          "tip": "besedilo",
+          "odstavki": [
+            "Press **A** to show the sentence for marking."
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Read the sentence once, then slowly in chunks, then once more.",
+        "Then press **A**: the sentence appears for marking.",
+        "Show of hands: 12/12, 10 or more, fewer than 10. Scores later in **Assessment**.",
+        "Later publish **Week 2 Test** so pupils can practise from it."
+      ]
+    },
+    {
+      "datoteka": "3 New words Week 3",
+      "naslov": "🆕 Week 3: soft c",
+      "minute": 5,
+      "rosenshine": "Small steps, models",
+      "ucenci": [
+        "Listen and say each word after your teacher.",
+        "Find the pattern in every word.",
+        "Spell the ⭐ word to your partner."
+      ],
+      "vsebina": [
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "odstavki": [
+            "**soft c** · c says /s/ before e, i or y: city, ice, fancy."
+          ]
+        },
+        {
+          "tip": "ploscice",
+          "besede": [
+            "i{{c}}e",
+            "ra{{c}}e",
+            "{{c}}ity",
+            "pen{{c}}il",
+            "fan{{c}}y",
+            "{{c}}ircle",
+            "jui{{c}}e",
+            "prin{{c}}ess",
+            "bi{{c}}ycle",
+            "{{c}}elebrate",
+            "De{{c}}ember",
+            "⭐ poor"
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Hand out the **Week 3 soft c** sheet.",
+        "Read all 12 words together; ask what is the same.",
+        "Star word **poor**: learn it by heart.",
+        "Homework: Look, Say, Cover, Write, Check every day; tick the box.",
+        "Next Monday: Week 3 test and dictation."
+      ]
+    }
+  ]
+}

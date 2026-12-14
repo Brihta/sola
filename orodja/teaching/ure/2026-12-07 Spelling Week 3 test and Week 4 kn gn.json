@@ -1,0 +1,112 @@
+{
+  "mapa": "gradiva/fleksi-teaching/2026-12-07 Spelling Week 3 test and Week 4 kn gn",
+  "ura": "Spelling",
+  "besede": {},
+  "koraki": [
+    {
+      "datoteka": "1 Test Week 3",
+      "naslov": "✏️ Spelling test · Week 3 · soft c",
+      "minute": 5,
+      "rosenshine": "Daily review",
+      "ucenci": [
+        "Write the date and **Spelling test Week 3**.",
+        "Write the numbers **1 to 12** down the page.",
+        "Listen: word, sentence, word. Write only the **word**."
+      ],
+      "vsebina": [
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "odstavki": [
+            "1 ……… 2 ……… 3 ……… 4 ……… 5 ……… 6 ………",
+            "7 ……… 8 ……… 9 ……… 10 ……… 11 ……… 12 ………"
+          ]
+        },
+        {
+          "tip": "besedilo",
+          "odstavki": [
+            "👂 Listen carefully. Your teacher says each word **twice**."
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Open **Week 3 Test** (Spelling, hidden) on your **phone**, not on the board.",
+        "For each word: say the word, the sentence, the word again.",
+        "The words are in a different order from the sheet on purpose."
+      ]
+    },
+    {
+      "datoteka": "2 Dictation and marking",
+      "naslov": "✍️ Dictation · Week 3",
+      "minute": 4,
+      "rosenshine": "Daily review, feedback",
+      "ucenci": [
+        "Write the sentence your teacher reads.",
+        "Swap books. Check each word with the sheet: ✓ or ✗.",
+        "Score **__ / 12**. Get your book back: write every wrong word **3 times**."
+      ],
+      "vsebina": [
+        {
+          "tip": "odgovor",
+          "besedilo": "The poor city cat had no ice for its juice."
+        },
+        {
+          "tip": "besedilo",
+          "odstavki": [
+            "Press **A** to show the sentence for marking."
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Read the sentence once, then slowly in chunks, then once more.",
+        "Then press **A**: the sentence appears for marking.",
+        "Show of hands: 12/12, 10 or more, fewer than 10. Scores later in **Assessment**.",
+        "Later publish **Week 3 Test** so pupils can practise from it."
+      ]
+    },
+    {
+      "datoteka": "3 New words Week 4",
+      "naslov": "🆕 Week 4: kn · gn",
+      "minute": 5,
+      "rosenshine": "Small steps, models",
+      "ucenci": [
+        "Listen and say each word after your teacher.",
+        "Find the pattern in every word.",
+        "Spell the ⭐ word to your partner."
+      ],
+      "vsebina": [
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "odstavki": [
+            "**kn · gn** · Long ago the k and g in kn and gn were spoken. Now they are silent: knee,"
+          ]
+        },
+        {
+          "tip": "ploscice",
+          "besede": [
+            "{{kn}}ee",
+            "{{kn}}ock",
+            "{{kn}}ow",
+            "{{kn}}ife",
+            "si{{gn}}",
+            "{{kn}}ight",
+            "{{kn}}ew",
+            "{{kn}}eel",
+            "{{kn}}uckle",
+            "forei{{gn}}",
+            "{{kn}}eecap",
+            "⭐ because"
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Hand out the **Week 4 kn gn** sheet.",
+        "Read all 12 words together; ask what is the same.",
+        "Star word **because**: learn it by heart.",
+        "Homework: Look, Say, Cover, Write, Check every day; tick the box.",
+        "Next Monday: Week 4 test and dictation."
+      ]
+    }
+  ]
+}
