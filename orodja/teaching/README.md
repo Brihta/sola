@@ -22,7 +22,16 @@ Reading pogosto zamuja):
   (koraki Test, Dictation and marking, New words; besede in pravilo z lista, narek iz Dictation). Pred tem naredi
   `gradiva/fleksi-spelling/<pon> Week <T> Test.html` (besede v premešanem vrstnem redu s povedmi, vzor Week 5 Test).
 - `<pon> Reading <Naslov>/`: `1 Lesson plan.md` (vrstica EVIO za oba dela) + diapozitivi iz JSON. Samo eno besedilo,
-  brez spellinga. Nedokončano besedilo nadaljuj naslednji ponedeljek v novi mapi (»… part 2«).
+  brez spellinga. Nedokončano besedilo se naslednji ponedeljek nadaljuje v ISTI mapi (ne delaj »part 2«).
+
+## Stalna rutina Reading (Nino, 14. 12. 2026: »da postavim rutino, ki deluje«)
+
+Vsaka Reading lekcija ima ISTE korake v istem vrstnem redu (vzorci: `ure/2026-11-23 Reading All About Badgers.json`,
+`2026-12-14 Reading Road Safety Week.json`, `2026-12-21 Reading Planting Trees.json`):
+1 Lesson plan (.md, z EVIO) · 2 Key words (8 kartic) · 3 Read page 1 · 4 Read page 2 (🛑 stop point) · 5 Questions
+(vsa vprašanja s strani Questions, odgovori + vrstica iz besedila) · 6 Speak and write (govorna vaja in kratko pisanje, ki
+uporabi besede besedila) · 7 Close (hitri kviz, domača naloga). Lekcija lahko traja dva ponedeljka: ne delaj nove mape za
+nadaljevanje, Nino nadaljuje na istih korakih (kljukice povedo, kje je).
 
 ## Kako narediš uro (Reading)
 

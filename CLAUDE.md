@@ -300,7 +300,7 @@ Obe različici sta naloženi vnaprej (skriti). Our lessons se objavi PO uri (pov
 spelling se zgodi vedno, Reading pogosto zamuja): `<pon> Spelling Week <T> test and Week <N> <vzorec>` naredi
 `python3 orodja/teaching/spelling.py <pon> <T> <N>` (besede iz lista, narek; prej naredi še `<pon> Week <T> Test.html` v Spelling);
 `<pon> Reading <Naslov>` ima `1 Lesson plan.md` (z vrstico EVIO za oba dela) in diapozitive. Reading NIKOLI ne vsebuje spellinga
-ali drugega besedila; nedokončano besedilo naslednji ponedeljek nadaljuje v svoji mapi (npr. »Reading Planting Trees part 2«).
+ali drugega besedila; nedokončano besedilo se naslednji ponedeljek nadaljuje v ISTI mapi (brez »part 2«). Reading ima stalno rutino korakov (Key words, Read page 1, Read page 2, Questions, Speak and write, Close; `orodja/teaching/README.md`). Starih mešanih ur (do 7. 12.) ni več; vse je v modulih.
 V Teaching sta modula »Spelling« in »Reading comprehension« (`supabase_teaching_moduli.sql`); nova lekcija, katere ime se začne
 s prvo besedo modula, gre vanj sama (`drevoPredmeta`, velja v vseh predmetih, beseda vsaj 4 črke). Zato imena map VEDNO začni s »Spelling« ali »Reading«.
 Teden T je tisti, ki so ga dobili prejšnji ponedeljek (list z datumom prejšnjega ponedeljka); nikoli ne trdi, da je bil test, brez kljukice ali Ninovih besed.

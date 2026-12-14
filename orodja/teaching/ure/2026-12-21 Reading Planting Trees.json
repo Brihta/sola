@@ -359,9 +359,52 @@
       ]
     },
     {
-      "datoteka": "6 Close",
+      "datoteka": "6 Speak and write",
+      "naslov": "🎤 How to plant a tree",
+      "minute": 8,
+      "rosenshine": "Guided, then independent practice",
+      "ucenci": [
+        "Tell your partner how to grow a seed: use the time words.",
+        "Swap.",
+        "Write the steps in **4 sentences**."
+      ],
+      "vsebina": [
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "naslov": "Time words",
+          "odstavki": [
+            "**First,** … **Then,** … **Next,** … **Finally,** …"
+          ]
+        },
+        {
+          "tip": "besedilo",
+          "naslov": "Use these verbs",
+          "odstavki": [
+            "**Put** · **Plant** · **Cover** · **Check** · **Press** · **Push** · **Add**"
+          ]
+        },
+        {
+          "tip": "besedilo",
+          "naslov": "✍️ How to grow a tree",
+          "seznam": [
+            "*First, put some stones in the pot and fill it with [[compost]].*",
+            "Write the next 3 steps yourself.",
+            "Finished? Draw your tree in 10 years. Is there [[plenty of space]]?"
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Model the first step aloud with the time word and the verb.",
+        "Pairs: one says a step, the other mimes it; swap.",
+        "Writing: 4 sentences. Short on time? Homework.",
+        "Ask 2 pupils to read their steps in order."
+      ]
+    },
+    {
+      "datoteka": "7 Close",
       "naslov": "🏁 Close",
-      "minute": 3,
+      "minute": 2,
       "rosenshine": "Review",
       "vsebina": [
         {

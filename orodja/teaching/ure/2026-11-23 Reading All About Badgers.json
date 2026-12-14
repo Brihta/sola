@@ -1,0 +1,172 @@
+{
+  "mapa": "gradiva/fleksi-teaching/2026-11-23 Reading All About Badgers",
+  "ura": "All About Badgers",
+  "besede": {
+    "badger": ["🦡", "a black and white animal that lives under the ground", "jazbec"],
+    "mammal": ["🐄", "an animal that has live babies and feeds them milk", "sesalec"],
+    "live young": ["👶", "babies that are born alive (not from eggs)", "živi mladiči"],
+    "cub": ["🦡", "a baby badger", "mladič"],
+    "otters": ["🦦", "animals that swim in rivers and eat fish", "vidre"],
+    "ferrets": ["🐾", "small, long animals with soft fur", "beli dihurji"],
+    "species": ["🔢", "one kind of animal", "vrsta"],
+    "stocky": ["💪", "short, strong, solid body", "čokat"],
+    "distinctive": ["👀", "easy to see and know", "prepoznaven, poseben"],
+    "striped": ["🦓", "with long lines of colour", "črtast"],
+    "fluffy": ["☁️", "soft, like a cloud", "puhast"],
+    "fur": ["🧸", "the soft hair on an animal", "krzno"],
+    "nocturnal": ["🌙", "active at night, sleeping in the day", "nočen (dejaven ponoči)"],
+    "woodland": ["🌳", "land with a lot of trees", "gozd"],
+    "countryside": ["🌾", "land with fields, outside towns", "podeželje"],
+    "underground": ["⬇️", "under the ground", "pod zemljo"],
+    "sett": ["🕳️", "a badger's home under the ground", "jazbina"],
+    "tunnels": ["🚇", "long holes under the ground", "rovi"],
+    "chambers": ["🚪", "rooms under the ground", "prostori, sobe"],
+    "powerful": ["💪", "very strong", "močan"],
+    "paws": ["🐾", "an animal's feet", "tačke"],
+    "nests": ["🪺", "soft beds that animals make", "gnezda, ležišča"],
+    "replacing": ["🔄", "taking away and putting a new one", "zamenjati"],
+    "extend": ["↔️", "go far, reach", "segati"],
+    "entrances": ["🚪", "ways to go in", "vhodi"],
+    "generation": ["👪", "animals born at about the same time", "rod, generacija"],
+    "clan": ["👨‍👩‍👧‍👦", "a group of badgers that live together", "skupina, družina"],
+    "predators": ["🐺", "animals that hunt and eat other animals", "plenilci"],
+    "omnivores": ["🍎", "animals that eat plants and meat", "vsejedi"],
+    "diet": ["🍽️", "the food an animal usually eats", "prehrana"],
+    "earthworms": ["🪱", "long, thin animals in the soil", "deževniki"],
+    "grubs": ["🐛", "baby insects that look like small worms", "ličinke"],
+    "slugs": ["🐌", "like snails, but with no shell", "lazarji (polži brez hišice)"],
+    "snails": ["🐌", "small, slow animals with a shell", "polži"],
+    "sense of smell": ["👃", "how well you can smell", "voh"]
+  },
+  "koraki": [
+    {
+      "datoteka": "2 Key words",
+      "naslov": "🦡 All About Badgers: key words",
+      "minute": 5,
+      "rosenshine": "Small steps",
+      "ucenci": ["Look at the picture. Say the word after your teacher.", "Have you ever seen a badger? Tell your partner."],
+      "vsebina": [{"tip": "kartice", "besede": ["badger", "mammal", "cub", "nocturnal", "sett", "clan", "omnivores", "paws"]}],
+      "ucitelj": [
+        "Point at a picture, say the word, they repeat. Tap the card for the meaning and Slovene.",
+        "Badgers live in Slovenia too: **badger = jazbec**, its home **sett = jazbina**.",
+        "Mime *nocturnal*: close your eyes (day), open them wide (night).",
+        "Ask: \"What do you already know about badgers?\" Collect 3 or 4 ideas, do not correct yet."
+      ]
+    },
+    {
+      "datoteka": "3 Read page 1",
+      "naslov": "📖 All About Badgers · page 1",
+      "minute": 6,
+      "rosenshine": "Provide models",
+      "ucenci": ["Follow the text with your finger while your teacher reads.", "Yellow words are new: your teacher will explain them."],
+      "vsebina": [
+        {"tip": "besedilo", "slog": "title", "naslov": "All About Badgers"},
+        {"tip": "besedilo", "naslov": "What Is a Badger?", "odstavki": [
+          "Badgers are [[mammals|mammal]] as they give birth to [[live young]] and feed them milk. A baby badger is called a [[cub]].",
+          "Badgers are part of the same animal family as [[otters]] and [[ferrets]]. There are different [[species]] of badger.",
+          "The species that lives in the United Kingdom is called the European badger.",
+          "European badgers are short, **[[stocky]]** animals that have a very [[distinctive]] black and white [[striped]] face. Their back is covered in [[fluffy]], grey [[fur]] and their legs are black. They have a short, grey, fluffy tail.",
+          "Badgers can grow up to 100cm long."
+        ]},
+        {"tip": "besedilo", "slog": "box", "naslov": "Did You Know…?", "odstavki": ["Badgers are [[nocturnal]] so they are active at night."]}
+      ],
+      "ucitelj": [
+        "Read aloud. On the sheet the **left column** comes first, then the big box by the badger (Question 2 follows this order).",
+        "Ask: \"Why is a badger a mammal?\" (live young, milk) · \"What is a baby badger called?\" (cub)",
+        "Ask: \"What colour is a badger's face?\" (black and white → Question 1)",
+        "Show 100 cm with your hands: about as long as a pupil's arm span.",
+        "Ask: \"When are badgers active?\" (at night: nocturnal → Question 3)"
+      ]
+    },
+    {
+      "datoteka": "4 Read page 2",
+      "naslov": "📖 All About Badgers · page 2",
+      "minute": 6,
+      "rosenshine": "Guided practice",
+      "ucenci": ["Read with your partner: one paragraph each.", "Find: a badger's home, and what badgers eat."],
+      "vsebina": [
+        {"tip": "besedilo", "naslov": "Where Do Badgers Live?", "odstavki": [
+          "Badgers live in many areas of the UK. They usually live in [[woodland]] close to open [[countryside]]. Badgers live in [[underground]] homes called [[setts|sett]]. These are large networks of [[tunnels]] and [[chambers]] that badgers dig out using their [[powerful]] [[paws]].",
+          "Badgers use plant materials to make [[nests]] to sleep on inside the chambers. They keep these clean by regularly [[replacing]] them.",
+          "Some badger setts [[extend]] up to 100 metres underground and have many different [[entrances]].",
+          "Setts are used by the same families of badgers and are passed down from one **[[generation]]** to another. They are added to and changed over time so some badger setts can be up to 100 years old."
+        ]},
+        {"tip": "besedilo", "slog": "box", "naslov": "Did You Know…?", "odstavki": ["A group of badgers that live together in the same sett is called a [[clan]]."]},
+        {"tip": "besedilo", "naslov": "What Do Badgers Eat?", "odstavki": [
+          "Badgers are the largest land [[predators]] in the UK. They are [[omnivores]] as they eat plants and other animals. Their [[diet]] consists of [[earthworms]], [[grubs]], [[slugs]], [[snails]], small mammals, eggs and fruit. They have an excellent [[sense of smell]] to help them to find food."
+        ]},
+        {"tip": "besedilo", "slog": "glos", "odstavki": [
+          "**Glossary** · generation: A group of people or animals that were born within a few years of each other so they are all of a similar age.",
+          "stocky: A short, strong, solid body."
+        ]},
+        {"tip": "opomba", "besedilo": "🛑 Stop point. Fewer than 10 minutes left? Go to Close: the questions are homework."}
+      ],
+      "ucitelj": [
+        "Model the first paragraph, then pairs read the rest. Walk around and listen.",
+        "Ask: \"What is a badger's home called?\" (a sett → Question 4)",
+        "Ask: \"Which word means it eats plants and meat?\" (omnivores → Question 5)",
+        "Ask: \"How old can a sett be?\" (up to 100 years) · \"Why do badgers change their nests?\" (to keep them clean)",
+        "Ask: \"Why would a family keep the same sett?\" Do not tell yet: it is Question 6."
+      ]
+    },
+    {
+      "datoteka": "5 Questions",
+      "naslov": "✍️ All About Badgers: questions",
+      "minute": 10,
+      "rosenshine": "Independent practice, then check",
+      "ucenci": ["Answer on your sheet, on your own. Look back in the text.", "Question 6: write *because …*", "Then check with a different colour pen."],
+      "vsebina": [{"tip": "vprasanja", "vprasanja": [
+        {"v": "What are the missing words? European badgers are short, stocky animals that have a very distinctive ______ striped face.", "moznosti": ["grey and black", "white and grey", "black and white", "brown and grey"],
+         "odgovor": "black and white", "kje": "…a very distinctive black and white striped face. (page 1)"},
+        {"v": "Number the facts 1–4 in the order of the text.",
+         "odgovor": "1 otters and ferrets · 2 the European badger · 3 short, grey, fluffy tail · 4 setts extend up to 100 metres",
+         "kje": "Left column first, then the box. If a pupil read across the columns, accept it and talk about how we read a page with columns."},
+        {"v": "Fill in: Badgers are ______ so they are active at night.", "odgovor": "[[nocturnal]]", "kje": "Did You Know…? (page 1)"},
+        {"v": "What is the name of a badger's underground home?", "odgovor": "a [[sett]]", "kje": "Badgers live in underground homes called setts. (page 2)"},
+        {"v": "Find and copy one word which means 'to eat both plants and meat'.", "odgovor": "[[omnivores]]", "kje": "What Do Badgers Eat? (page 2)"},
+        {"v": "Why do you think different generations of badgers continue to use the same sett year after year?",
+         "odgovor": "Open answer with a reason: digging a sett is a lot of work; it is big and safe; families keep adding to it; badgers live in clans."}
+      ]}],
+      "ucitelj": [
+        "Walk around. Help with Q6: it needs a reason, not a copied sentence.",
+        "Watch Q2: page 1 has two columns.",
+        "2 minutes before the end of work time: warning.",
+        "Check together: press **A** for answers and the line in the text. Fast through 1 to 5, time on 6.",
+        "Not finished? It goes home; check it next Monday."
+      ]
+    },
+    {
+      "datoteka": "6 Speak and write",
+      "naslov": "🎤 Hot seat, then write like a badger",
+      "minute": 10,
+      "rosenshine": "Questioning, independent practice",
+      "ucenci": ["One pupil sits on the **hot seat**: they are a badger! 🦡", "The class asks questions. The badger answers with text words.", "Then write 4 or 5 sentences: *A night in the life of a badger*."],
+      "vsebina": [
+        {"tip": "besedilo", "slog": "box", "naslov": "Ask the badger", "seznam": ["Where do you live?", "What do you eat?", "Why do you sleep in the day?", "Who lives with you?", "How old is your home?"]},
+        {"tip": "besedilo", "naslov": "Use these words", "odstavki": ["[[sett]] · [[nocturnal]] · [[omnivores|omnivores]] · [[clan]] · [[cub]] · [[earthworms]] · [[paws]]"]},
+        {"tip": "besedilo", "naslov": "✍️ A night in the life of a badger", "seznam": ["Use **two** words from the text.", "Start with: *When the sun goes down, I …*", "Finished? Draw a sett and label the tunnels and chambers."]}
+      ],
+      "ucitelj": [
+        "2 or 3 badgers, about 2 minutes each. A point for every text word used correctly.",
+        "Model one answer first: \"I live in a sett with my clan.\"",
+        "Writing: 5 minutes. Short on time? It is homework.",
+        "Ask 1 or 2 pupils to read their best sentence."
+      ]
+    },
+    {
+      "datoteka": "7 Close",
+      "naslov": "🏁 Close",
+      "minute": 2,
+      "rosenshine": "Review",
+      "vsebina": [
+        {"tip": "besedilo", "slog": "box", "naslov": "Quick quiz", "odstavki": ["What is a baby badger called?", "What does **nocturnal** mean?", "What do badgers eat? Name three things."]},
+        {"tip": "besedilo", "naslov": "🏠 At home", "seznam": ["Finish the questions and the writing if they are not done.", "Tell someone at home three facts about badgers."]}
+      ],
+      "ucitelj": [
+        "2 or 3 quick answers per question, hands up.",
+        "Collect the reading sheets only if you want to read Q6.",
+        "After the lesson: tick ✅ Done in class on the steps you really did."
+      ]
+    }
+  ]
+}

@@ -228,6 +228,12 @@ def main():
     besede = {kljuc(k): v for k, v in spec.get("besede", {}).items()}
     koraki = spec["koraki"]
     imena = [k["datoteka"] + ".html" for k in koraki]
+    # Stare diapozitive (z drugim imenom) iz te mape pobriši, da ne ostanejo kot odvečni koraki.
+    for f in os.listdir(mapa):
+        pf = os.path.join(mapa, f)
+        if f.endswith(".html") and f not in imena and 'id="besede"' in open(pf, encoding="utf-8", errors="replace").read():
+            os.remove(pf)
+            print("✗ odstranjen star", f)
     for i, k in enumerate(koraki):
         s = stran(spec["ura"], k, besede, imena[i - 1] if i else None, imena[i + 1] if i + 1 < len(imena) else None)
         with open(os.path.join(mapa, imena[i]), "w", encoding="utf-8") as f:

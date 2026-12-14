@@ -1,19 +1,20 @@
 ## 🎯 Today
 
-- Spelling first (its own lesson in Teaching): **Week 5 wr** test and dictation, then the **Week 6 -le** sheet.
-- Reading: **Planting Trees**: key words, read page 1 and page 2 together, questions.
+- Reading: **Planting Trees**: key words, read page 1 and page 2, questions, how to plant a tree.
+- Spelling is its own lesson in the Spelling module, always first (Week 5 test, Week 6 -le).
 
-EVIO: Test in narek črkovanja (5. teden, wr), nov vzorec -le (6. teden). Branje besedila Planting Trees (sajenje dreves): novo besedišče, skupno branje in vprašanja o prebranem.
+EVIO: Test in narek črkovanja (5. teden, wr), nov vzorec -le (6. teden). Branje besedila Planting Trees (sajenje dreves): novo besedišče, skupno branje, vprašanja in navodila po korakih.
 
-## ⏱ Reading part (about 30 minutes after Spelling)
+## ⏱ Reading (about 35 minutes; it can run over two Mondays)
 
 1. Key words: 5 min
 2. Read page 1: 5 min
 3. Read page 2: 6 min (🛑 stop point after this step)
 4. Questions: 10 min (work, then check with ✅ Answers)
-5. Close: 3 min
+5. Speak and write: 8 min (tell the steps with First, Then, Next, Finally; write 4 sentences)
+6. Close: 2 min
 
-If time runs short: stop after Read page 2. Questions become homework; next Monday this Reading lesson continues (Max makes a part 2).
+Short on time: stop after Read page 2 or after Questions. What is not done goes home or continues next Monday.
 
 ## 🖥 Full screen
 

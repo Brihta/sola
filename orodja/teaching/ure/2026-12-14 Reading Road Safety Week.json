@@ -2,93 +2,156 @@
   "mapa": "gradiva/fleksi-teaching/2026-12-14 Reading Road Safety Week",
   "ura": "Road Safety Week",
   "besede": {
-    "speed limit": [
-      "🚦",
-      "the fastest you are allowed to drive",
-      "omejitev hitrosti"
-    ],
-    "traffic": [
-      "🚗",
-      "all the cars, buses and bikes on the road",
-      "promet"
-    ],
-    "busy": [
-      "🚙",
-      "with a lot of cars",
-      "prometen, poln"
-    ],
-    "crossing": [
-      "🚸",
-      "a safe place to walk across the road",
-      "prehod za pešce"
-    ],
-    "sense": [
-      "👀",
-      "notice, find out",
-      "zaznati"
-    ],
-    "dangerous": [
-      "⚠️",
-      "it can hurt you; it has lots of risks",
-      "nevaren"
-    ]
+    "road safety": ["🚸", "keeping safe on and near roads", "varnost v prometu"],
+    "speed limit": ["🚦", "the fastest you are allowed to drive", "omejitev hitrosti"],
+    "drivers": ["🚘", "people who drive cars", "vozniki"],
+    "miles per hour": ["🏎️", "how fast: 20 miles per hour is about 30 km/h", "milje na uro (20 mph ≈ 30 km/h)"],
+    "charity": ["❤️", "a group that helps people and does not make money", "dobrodelna organizacija"],
+    "theme": ["💡", "the main idea", "tema"],
+    "crash": ["💥", "when cars hit something", "trčenje"],
+    "accident": ["🚑", "something bad that happens by mistake; people can get hurt", "nesreča"],
+    "crossing": ["🚸", "a safe place to walk across the road", "prehod"],
+    "kerb": ["svg:kerb", "the edge of the pavement, next to the road", "rob pločnika"],
+    "traffic": ["🚗", "all the cars, buses and bikes on the road", "promet"],
+    "busy": ["🚙", "with a lot of cars", "prometen, poln"],
+    "pass": ["➡️", "go past you", "peljati mimo"],
+    "straight across": ["⬆️", "the shortest way to the other side", "naravnost čez"],
+    "adult": ["🧑", "a grown-up", "odrasel"],
+    "dangerous": ["⚠️", "it can hurt you; it has lots of risks", "nevaren"],
+    "zebra crossings": ["🦓", "crossings with white stripes on the road", "prehodi za pešce (zebre)"],
+    "stripes": ["🦓", "long lines of colour", "črte"],
+    "flashing": ["✨", "going on and off, on and off", "utripajoč"],
+    "beacons": ["🟡", "lights in a high place, often a warning", "svetilniki, opozorilne luči"],
+    "button": ["🔘", "you press it", "gumb"],
+    "symbols": ["🚶", "small pictures that mean something", "znaki, simboli"],
+    "sense": ["👀", "notice, find out", "zaznati"],
+    "safely": ["✅", "without danger", "varno"]
   },
   "koraki": [
     {
-      "datoteka": "2 Road Safety Week check",
-      "naslov": "🚸 Road Safety Week: check the homework",
-      "minute": 8,
-      "rosenshine": "Check for understanding, feedback",
-      "ucenci": [
-        "Take out your **Road Safety Week** sheet and a different colour pen.",
-        "Tick ✓ or correct each answer.",
-        "Not done at home? Answer with your partner now."
-      ],
+      "datoteka": "2 Key words",
+      "naslov": "🚦 Road Safety Week: key words",
+      "minute": 5,
+      "rosenshine": "Small steps",
+      "ucenci": ["Look at the picture. Say the word after your teacher.", "How do you cross the road on your way to school? Tell your partner."],
+      "vsebina": [{"tip": "kartice", "besede": ["road safety", "speed limit", "traffic", "crossing", "kerb", "beacons", "accident", "dangerous"]}],
+      "ucitelj": [
+        "Point at a picture, say the word, they repeat. Tap the card for the meaning and Slovene.",
+        "Link to home: **zebra crossing = prehod za pešce**, the lollipop person = šolska prometna služba.",
+        "Ask: \"What do you do before you cross a road?\" Collect ideas, do not correct yet."
+      ]
+    },
+    {
+      "datoteka": "3 Read page 1",
+      "naslov": "📖 Road Safety Week · page 1",
+      "minute": 5,
+      "rosenshine": "Provide models",
+      "ucenci": ["Follow the text with your finger while your teacher reads.", "Yellow words are new: your teacher will explain them."],
       "vsebina": [
-        {
-          "tip": "vprasanja",
-          "vprasanja": [
-            {
-              "v": "What is the [[speed limit]] of some roads near schools?",
-              "moznosti": [
-                "20 miles per hour",
-                "50 miles per hour",
-                "80 miles per hour"
-              ],
-              "odgovor": "20 miles per hour",
-              "kje": "Some roads near schools have a limit of 20 miles per hour."
-            },
-            {
-              "v": "Number the sentences 1–4 in the order of the text.",
-              "odgovor": "1 Road Safety Week happens every year… · 2 This year's theme… · 3 Zebra crossings have white stripes… · 4 The green person will flash…"
-            },
-            {
-              "v": "Fill in: If the road is [[busy]], let ______ pass.",
-              "odgovor": "[[traffic]]",
-              "kje": "Green Cross Code, 4th point"
-            },
-            {
-              "v": "What can puffin [[crossing|crossing]]s [[sense]]?",
-              "odgovor": "where people crossing the road are",
-              "kje": "…and keep the traffic lights on red until everyone is safely across."
-            },
-            {
-              "v": "Find and copy one word which means 'has lots of risks'.",
-              "odgovor": "[[dangerous]]",
-              "kje": "…because roads can be quite dangerous."
-            },
-            {
-              "v": "What could happen if people run across the road instead of walking?",
-              "odgovor": "Open answer with a reason: they could trip or fall in the road; a car might not stop in time."
-            }
-          ]
-        }
+        {"tip": "besedilo", "slog": "title", "naslov": "Road Safety Week"},
+        {"tip": "besedilo", "naslov": "What Is the Theme of Road Safety Week 2024?", "odstavki": [
+          "Road Safety Week happens every year and is organised by the [[charity]] 'Brake'. It will take place between Sunday 17th November and Saturday 23rd November. The [[theme]] this year is called 'After the [[Crash|crash]]'."
+        ]},
+        {"tip": "besedilo", "naslov": "Why Do We Need a Road Safety Week?", "odstavki": [
+          "This year's theme gets us to think about how people's lives can change after they have been in an [[accident]] on the road. This includes the lives of their friends and families too."
+        ]},
+        {"tip": "besedilo", "slog": "box", "naslov": "Did You Know…?", "odstavki": [
+          "Every road has a [[speed limit]] and [[drivers]] must not go faster than it. Some roads near schools have a limit of 20 [[miles per hour]]."
+        ]}
       ],
       "ucitelj": [
-        "Hands up: who did the homework? Who did not finishes it at home.",
-        "Fast through 1 to 3. Time on **4** and **6**.",
-        "Q4 and Q5: ask \"Where in the text did you find it?\" Then press **A** to show the answer and the line from the text.",
+        "Read aloud. The order of these sentences matters for Question 2.",
+        "Ask: \"Who organises Road Safety Week?\" (the charity Brake) · \"When is it?\" (November)",
+        "Ask: \"What is the speed limit near some schools?\" (20 miles per hour, about 30 km/h → Question 1)",
+        "Ask: \"Why do roads near schools have a low speed limit?\" (children cross there)"
+      ]
+    },
+    {
+      "datoteka": "4 Read page 2",
+      "naslov": "📖 Road Safety Week · page 2",
+      "minute": 6,
+      "rosenshine": "Guided practice",
+      "ucenci": ["Read with your partner: one paragraph each.", "Find the **5 rules** of the Green Cross Code."],
+      "vsebina": [
+        {"tip": "besedilo", "naslov": "What Is the Green Cross Code?", "odstavki": ["The Green Cross Code helps you to stay safe when crossing roads."], "seznam": [
+          "Find a safe place to cross.",
+          "Stop before you get to the [[kerb]].",
+          "Look and listen for [[traffic]].",
+          "If the road is [[busy]], let traffic [[pass]].",
+          "When it is safe, walk [[straight across]] the road. Do not run."
+        ]},
+        {"tip": "besedilo", "naslov": "How Can I Cross Roads Safely?", "odstavki": [
+          "Many people think that children should not cross the road without an [[adult]] until they are at least 8 years old because roads can be quite [[dangerous]].",
+          "There are lots of different types of road [[crossing|crossing]]s to help keep you safe. [[Zebra crossings|zebra crossings]] have white [[stripes]] painted on the road. They also have [[flashing]] yellow **[[beacons]]** at either end.",
+          "Puffin and pelican crossings have a [[button]] for people to press with red and green person [[symbols]]. Puffin crossings can [[sense]] where people crossing the road are and keep the traffic lights on red until everyone is [[safely]] across.",
+          "The green person will flash on and off at pelican crossings. This shows people crossing that the traffic lights will change soon."
+        ]},
+        {"tip": "besedilo", "slog": "glos", "odstavki": ["**Glossary** · beacons: Lights in a high place that are often used as a warning."]},
+        {"tip": "opomba", "besedilo": "🛑 Stop point. Fewer than 10 minutes left? Go to Close: the questions are homework."}
+      ],
+      "ucitelj": [
+        "Read the Green Cross Code together and mime each rule (stop, look left and right, listen, walk).",
+        "Pairs read the rest. Walk around and listen.",
+        "Ask: \"If the road is busy, what do you do?\" (let traffic pass → Question 3)",
+        "Ask: \"What can puffin crossings sense?\" (where people crossing are → Question 4)",
+        "Ask: \"Which word means 'has lots of risks'?\" (dangerous → Question 5)",
+        "Ask: \"Why should you not run across the road?\" Do not tell yet: it is Question 6."
+      ]
+    },
+    {
+      "datoteka": "5 Questions",
+      "naslov": "✍️ Road Safety Week: questions",
+      "minute": 10,
+      "rosenshine": "Independent practice, then check",
+      "ucenci": ["Answer on your sheet, on your own. Look back in the text.", "Question 6: write *because …*", "Then check with a different colour pen."],
+      "vsebina": [{"tip": "vprasanja", "vprasanja": [
+        {"v": "What is the [[speed limit]] of some roads near schools? Tick one.", "moznosti": ["20 miles per hour", "50 miles per hour", "80 miles per hour"],
+         "odgovor": "20 miles per hour", "kje": "Some roads near schools have a limit of 20 miles per hour. (page 1)"},
+        {"v": "Number the sentences 1–4 in the order of the text.",
+         "odgovor": "1 Road Safety Week happens every year… · 2 This year's theme gets us to think… · 3 Zebra crossings have white stripes… · 4 The green person will flash…"},
+        {"v": "Fill in: If the road is [[busy]], let ______ pass.", "odgovor": "[[traffic]]", "kje": "Green Cross Code, 4th rule (page 2)"},
+        {"v": "What can puffin crossings [[sense]]?", "odgovor": "where people crossing the road are",
+         "kje": "…and keep the traffic lights on red until everyone is safely across. (page 2)"},
+        {"v": "Find and copy one word which means 'has lots of risks'.", "odgovor": "[[dangerous]]", "kje": "…because roads can be quite dangerous. (page 2)"},
+        {"v": "What could happen if people run across the road instead of walking?",
+         "odgovor": "Open answer with a reason: they could trip or fall in the road; a car might not see them or might not stop in time."}
+      ]}],
+      "ucitelj": [
+        "Walk around. Q2: the first one is done on the sheet.",
+        "2 minutes before the end of work time: warning.",
+        "Check together: press **A** for answers and the line in the text. Fast through 1 to 3, time on 4 and 6.",
         "Q6: 2 or 3 pupils read their answer. Praise answers with *because*."
+      ]
+    },
+    {
+      "datoteka": "6 Speak and write",
+      "naslov": "🎤 Cross the road safely",
+      "minute": 8,
+      "rosenshine": "Guided, then independent practice",
+      "ucenci": ["In pairs: one says the Green Cross Code, the other does it.", "Swap.", "Write **3 rules** for crossing the road near our school."],
+      "vsebina": [
+        {"tip": "besedilo", "slog": "box", "naslov": "Say it, do it", "seznam": ["**Find** a safe place to cross.", "**Stop** before the kerb.", "**Look** and **listen** for traffic.", "**Wait** if the road is busy.", "**Walk** straight across. Do not run."]},
+        {"tip": "besedilo", "naslov": "✍️ My road safety rules", "seznam": ["You **must** … (*You must stop before the kerb.*)", "You **should** … (*You should cross at a zebra crossing.*)", "Do **not** … (*Do not run across the road.*)"]}
+      ],
+      "ucitelj": [
+        "Model with one pupil first: you say the rule, they act it.",
+        "Instructions start with a verb: Find, Stop, Look, Wait, Walk.",
+        "Writing: 3 sentences with *must*, *should* and *do not*. Short on time? Homework.",
+        "Ask 2 pupils to read a rule."
+      ]
+    },
+    {
+      "datoteka": "7 Close",
+      "naslov": "🏁 Close",
+      "minute": 2,
+      "rosenshine": "Review",
+      "vsebina": [
+        {"tip": "besedilo", "slog": "box", "naslov": "Quick quiz", "odstavki": ["Say the Green Cross Code: 5 rules.", "What is a **kerb**?", "What do the yellow **beacons** at a zebra crossing do?"]},
+        {"tip": "besedilo", "naslov": "🏠 At home", "seznam": ["Finish the questions if they are not done.", "On your way home, find a zebra crossing. Use the Green Cross Code."]}
+      ],
+      "ucitelj": [
+        "2 or 3 quick answers per question, hands up.",
+        "After the lesson: tick ✅ Done in class on the steps you really did."
       ]
     }
   ]
