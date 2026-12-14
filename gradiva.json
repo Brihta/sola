@@ -1,26 +1,5 @@
 {
  "predmeti": {
-  "fleksi-lessons": [
-   {
-    "ime": "Road Safety Week",
-    "vrsta": "html",
-    "datum": "2026-12-14T08:00:00+02:00",
-    "pot": "gradiva/fleksi-lessons/2026-12-14 Road Safety Week/index.html"
-   },
-   {
-    "ime": "Soft c and Week 2 test",
-    "vrsta": "html",
-    "datum": "2026-11-30T08:00:00+02:00",
-    "pot": "gradiva/fleksi-lessons/2026-11-30 Soft c and Week 2 test/index.html"
-   },
-   {
-    "ime": "Badgers and soft g",
-    "vrsta": "html",
-    "datum": "2026-11-23T08:00:00+02:00",
-    "pot": "gradiva/fleksi-lessons/2026-11-23 Badgers and soft g/index.html",
-    "vnaprej": true
-   }
-  ],
   "fleksi-matematika": [],
   "fleksi-reading": [
    {
@@ -1727,5 +1706,5 @@
    }
   ]
  },
- "posodobljeno": "2026-12-14T21:30:48+01:00"
+ "posodobljeno": "2026-12-14T21:32:35+01:00"
 }

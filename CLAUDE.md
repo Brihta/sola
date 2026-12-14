@@ -31,7 +31,7 @@ Pravila za skripto:
 - Ime datoteke določa kviz: preimenovanje (brez `_`) naredi NOV kviz.
 
 `<predmet>` je eden od: racunalnistvo-3, racunalnistvo-4, racunalnistvo-5, racunalnistvo-6,
-racunalnistvo-6-9, fleksi-matematika, fleksi-spelling, fleksi-reading, fleksi-teaching, fleksi-lessons.
+racunalnistvo-6-9, fleksi-matematika, fleksi-spelling, fleksi-reading, fleksi-teaching.
 
 ### Oblika
 
@@ -265,7 +265,7 @@ odložiš v `$HOME/mnt/brihta-sola/vrsta/<ime>.zahteva` (JSON kot zgoraj) in po 
 `<ime>.rezultat` (to je potrditev). Skrivnosti NIKOLI ne beri. Supabase iz Claudovih okolij ni dosegljiv.
 V Supabase je zagnan `supabase_gradiva_skrivnost.sql`; namestitev na Macu: `~/.config/brihta-sola/namesti_vrsto.sh`.
 
-## Fleksi Angleščina: Teaching in Our lessons (dve različici vsake ure)
+## Fleksi Angleščina: Teaching (učiteljeve ure)
 
 Nino ure gradi po Rosenshineovih načelih. Vsaka ura ima DVE različici z istim datumom in naslovom:
 - `gradiva/fleksi-teaching/<ponedeljek> <Naslov>/` (ploščica **Teaching**, vidi jo SAMO učitelj, `samoUcitelj`):
@@ -276,21 +276,12 @@ Nino ure gradi po Rosenshineovih načelih. Vsaka ura ima DVE različici z istim 
   odgovori skriti (tipka A). Next ▶/puščice listajo brez izhoda iz celega zaslona. Spelling in Reading sta od 14. 12. ločeni
   mapi na ponedeljek (glej Max spodaj). Ne piši več korakov `.md` s Pupils/Teacher
   brez besedila. Prvi korak je »Lesson plan« (.md: cilji, časi, kaj pripraviti, EVIO).
-- `gradiva/fleksi-lessons/<ponedeljek> <Naslov>/index.html` (ploščica **Our lessons**, za učence, starše, odsotne):
-  ena prijazna stran, sklopi 🔁 Look back, 🧩 Something new, 🤝 Practise together, ✍️ On your own,
-  🏠 Missed the lesson? (s povezavami `target="_top"` na Spelling/Reading; od 11. 12. 2026 ima vsaka alineja še
-  neposredno povezavo `<a class="go">` na točno gradivo tedna: `https://brihta.github.io/sola/#/p/<predmet>/<encodeURIComponent(pot)>`,
-  pot iz gradiva.json; skrito gradivo učenca vrne na seznam predmeta). Risbe v SVG in emojiji, brez fotografij,
-  brez imen učencev, BREZ rešitev in testnih besed. Vzor: `2026-11-23 Badgers and soft g`.
-  Fotografije: z Wikimedia Commons (API `commons.wikimedia.org`, slike `upload.wikimedia.org`, z User-Agent
-  `BrihtaSola/1.0 (https://brihta.github.io/sola)`; pri 429 počakaj in poskusi znova) ali Openverse
-  (`api.openverse.org`). Samo prosta licenca (CC0, javna domena, CC BY, CC BY-SA), samo narava, živali, predmeti,
-  NIKOLI ljudje ali liki iz filmov/risank. Sliko VEDNO prenesi v mapo ure (največ 800 px, JPG ~80 %), nikoli ne
-  povezuj na tuj strežnik (GDPR, kot pri pisavah). Na dnu strani navedi avtorja, licenco in povezavo do vira.
+- **Our lessons NI VEČ** (Nino, 14. 12. 2026: podvaja Spelling in Reading). Ploščica in `gradiva/fleksi-lessons` sta izbrisana;
+  ne delaj več povzetkov ure za učence.
 - Besede za test spellinga s povedmi (naključni vrstni red) so posebno gradivo v Spelling:
   `<ponedeljek> Week <N> Test.html` (skrito, dokler ga Nino ne objavi za vajo). Učenci pišejo v zvezek 1 do 12,
   nato si zamenjajo zvezke in popravljajo po listu tedna; narek na tablo (Week N Dictation).
-Obe različici sta naloženi vnaprej (skriti). Our lessons se objavi PO uri (povzetek), Teaching se ne objavlja.
+Teaching je naložen vnaprej (skrit) in se ne objavlja (vidi ga samo učitelj).
 - Kljukice: v Teaching ima učitelj pri vsakem koraku gumb »⬜ Mark as done in class« (Supabase `supabase_kljukice.sql`,
   ključ = pot koraka). Ninov Mac jih vsaki 2 minuti izvozi v `~/Brihta-max/kljukice.json`.
 
@@ -313,14 +304,13 @@ delom prompta, ki opisuje korake `.md` (## 🧒 Pupils / ## 🧑‍🏫 Teacher)
   »Done in class« (samo odkljukano je narejeno; zelena kljukica na zavihku ni dovolj). Če datoteka ni posodobljena po zadnjem
   ponedeljku in kljukic ni, NE predpostavi plana: pripravi samo Spelling in vprašaj Nina, kje je Reading.
 - **Spelling in Reading sta LOČENA.** Spelling gre po koledarju in se nikoli ne spremeni (test in narek Week N-1, nov vzorec Week N);
-  v Teaching je svoj stalen blok, v Our lessons vedno razdelek »✏️ Spelling: every week«, NI v imenu ure.
+  v Teaching je svoja mapa (modul Spelling), NI v imenu Reading ure.
   Reading gre po razredu, NIKOLI po datumu v gradiva.json: naslednje besedilo je prvo za zadnjim res končanim; če je bila domača
   naloga, Reading začni s pregledom. Ura se imenuje po Reading besedilu.
 - Reading načrtuj v majhnih korakih z označeno »točko za ustavitev« in kaj gre domov, če zmanjka časa.
-- Our lessons je OSNUTEK do ponedeljka po uri, ko ga Claudio uskladi s kljukicami. Če je prejšnji Our lessons še napačen, ga popravi.
 - Vrstica za Zoro: »Zora: pon <d. m.> 3. ura Fleksi: Spelling Week <N-1> test, Reading <naslov>; pred uro objavi spelling <N>;
-  po uri Claudio uskladi Our lessons in EVIO«.
-Vsako soboto ob 8.49 pripravi naslednjo ponedeljkovo uro (vse tri dele, SKRITO), nič ne objavi. Iz `~/Brihta-max/kljukice.json`
+  po uri Claudio vpiše EVIO«.
+Vsako soboto ob 8.49 pripravi naslednjo ponedeljkovo uro (Teaching: mapa Spelling in mapa Reading, SKRITO), nič ne objavi. Iz `~/Brihta-max/kljukice.json`
 razbere, kateri koraki zadnje ure so bili narejeni; neodkljukane prenese v naslednjo uro (npr. kot Look back) ali
 jih omeni Ninu. Mape `~/.config/brihta-sola` (skrivnost) Max ne potrebuje in je ne bere.
 V `1 Lesson plan.md` vsake ure je pod »🎯 Today« vrstica `EVIO: …` (1 do 2 povedi v slovenščini, brez imen):
