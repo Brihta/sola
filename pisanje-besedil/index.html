@@ -90,6 +90,7 @@
   .tb { min-height: 40px; min-width: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line-2); background: #fff; cursor: pointer; font-weight: 800; }
   .tb:hover, .ed-bar select:hover { border-color: #93c5fd; }
   .tb.on { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+  .tb:disabled { opacity: .4; cursor: default; }
   .tb.b { font-weight: 900; } .tb.i { font-style: italic; font-family: Georgia, serif; } .tb.u { text-decoration: underline; }
   .ed-bar select { width: auto; min-height: 40px; padding: 0 10px; border-radius: 10px; font-weight: 700; cursor: pointer; }
   .ed-bar select:disabled { cursor: default; background: #f1f5f9; color: #475569; }
@@ -117,6 +118,9 @@
   .ql-editor h1 { font-size: 1.7em; font-weight: 900; margin: .3em 0 .2em; }
   .ql-editor h2 { font-size: 1.45em; font-weight: 800; margin: .3em 0 .2em; color: #075985; }
   .ql-editor p { margin: 0 0 .25em; }
+  .ql-editor ol { padding-left: .3em; margin: 0 0 .25em; }
+  .ql-editor li { padding-left: 1.6em; }
+  .ql-editor li > .ql-ui:before { font-weight: 800; }
   .bere .ql-editor { padding: 6px 2px; min-height: 0; }
   .bere h1.naslov { text-align: center; font-size: 2rem; margin-bottom: 4px; }
 
@@ -133,6 +137,8 @@
   .popravki .p-naslov { text-align: center; font-size: 2rem; font-weight: 900; padding: 14px 20px 6px; }
   .popravki .p-besedilo { padding: 6px 20px 24px; font-size: 18px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
   .popravki .p-besedilo .h1 { font-size: 1.7em; font-weight: 900; line-height: 1.3; margin: .3em 0 .2em; }
+  .popravki .p-besedilo .li { position: relative; padding-left: 1.6em; }
+  .popravki .p-besedilo .li-zn { position: absolute; left: .2em; width: 1.2em; text-align: right; font-weight: 800; }
   .popravki .p-besedilo .h2 { font-size: 1.45em; font-weight: 800; line-height: 1.3; margin: .3em 0 .2em; color: #075985; }
   .popravki del, .popravki ins { border-radius: 4px; padding: 0 1px; }
   .popravki del { color: #be123c; text-decoration: line-through 2px; background: #ffe4e6; }
@@ -324,12 +330,15 @@ Size.whitelist = ['14px', '24px', '32px'];
 Quill.register(Size, true);
 Quill.register(Quill.import('attributors/style/align'), true);
 Quill.register(Quill.import('attributors/style/color'), true);
-const FORMATI = ['header', 'bold', 'italic', 'underline', 'size', 'align', 'color'];
+const FORMATI = ['header', 'bold', 'italic', 'underline', 'size', 'align', 'color', 'list'];
 const BARVE = [['#e11d48', 'rdeča'], ['#ea580c', 'oranžna'], ['#ca8a04', 'rumena'], ['#16a34a', 'zelena'], ['#0d9488', 'turkizna'],
   ['#2563eb', 'modra'], ['#7c3aed', 'vijolična'], ['#db2777', 'roza'], ['#92400e', 'rjava'], ['#6b7280', 'siva']];
 const crte = ys => `<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">${ys.map(([x, w], i) => `<rect x="${x}" y="${4 + i * 4}" width="${w}" height="2.2" rx="1.1" fill="currentColor"/>`).join('')}</svg>`;
 const PORAVNAVE = [['', 'Poravnaj levo', crte([[2, 18], [2, 12], [2, 16], [2, 10]])], ['center', 'Poravnaj na sredino', crte([[2, 18], [5, 12], [3, 16], [6, 10]])],
   ['right', 'Poravnaj desno', crte([[2, 18], [8, 12], [4, 16], [10, 10]])], ['justify', 'Poravnaj obojestransko', crte([[2, 18], [2, 18], [2, 18], [2, 10]])]];
+// Seznama: alineje (pike) in oštevilčen (15. 12. 2026, želja učencev).
+const pike = `<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">${[5, 11, 17].map(y => `<circle cx="4" cy="${y}" r="2" fill="currentColor"/><rect x="9" y="${y - 1.1}" width="11" height="2.2" rx="1.1" fill="currentColor"/>`).join('')}</svg>`;
+const stevilke = `<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="6.5">${[1, 2, 3].map(n => `<text x="1" y="${n * 6 + 1.5}" fill="currentColor">${n}.</text><rect x="9" y="${n * 6 - 1.1}" width="11" height="2.2" rx="1.1" fill="currentColor"/>`).join('')}</svg>`;
 const PRAZNO = { ops: [{ insert: '\n' }] };
 // Oblikovanje naslova (poravnava, barva) je shranjeno v vsebina.naslov = { a, c }.
 const BARVA_OK = c => /^#[0-9a-f]{6}$/i.test(c || '');
@@ -369,6 +378,9 @@ function urejevalnik(el, o) {
       <span class="sep"></span>
       <span class="barva"><button type="button" class="tb a" data-por title="Poravnava" aria-label="Poravnava" aria-expanded="false">${PORAVNAVE[0][2]}</button>
         <div class="paleta vrsta" data-porpal hidden>${PORAVNAVE.map(([v, t, ik]) => `<button type="button" class="tb a" data-a="${v}" title="${t}" aria-label="${t}">${ik}</button>`).join('')}</div></span>
+      <span class="sep"></span>
+      <span class="skupina"><button type="button" class="tb a" data-l="bullet" title="Alineje (pike)" aria-label="Alineje">${pike}</button>
+      <button type="button" class="tb a" data-l="ordered" title="Oštevilčen seznam (1., 2., 3.)" aria-label="Oštevilčen seznam">${stevilke}</button></span>
       <span class="status" data-status></span>
     </div>
     <input type="text" class="ed-title" data-naslov maxlength="200" placeholder="Glavni naslov" aria-label="Glavni naslov">
@@ -481,6 +493,7 @@ function urejevalnik(el, o) {
     if (b === $por) { poravnave($porpal.hidden); return; }
     if (b.dataset.a != null) poravnave(false);
     if (b.dataset.u) { q.focus(); q.history[b.dataset.u](); posodobi(); return; }
+    if (vNaslovu && b.dataset.l) return;
     if (vNaslovu && (b.dataset.a != null || b.dataset.c != null)) {
       if (b.dataset.a != null) nf.a = b.dataset.a === 'center' || b.dataset.a === 'right' ? b.dataset.a : 'left';
       else { nf.c = b.dataset.c || ''; paleta(false); }
@@ -491,6 +504,7 @@ function urejevalnik(el, o) {
     if (b.dataset.c != null) { q.format('color', b.dataset.c || false, 'user'); paleta(false); }
     else if (b.dataset.a != null) q.format('align', b.dataset.a || false, 'user');
     else if (b.dataset.f) { const f = q.getFormat(); q.format(b.dataset.f, !f[b.dataset.f], 'user'); }
+    else if (b.dataset.l) { const f = q.getFormat(); q.format('list', f.list === b.dataset.l ? false : b.dataset.l, 'user'); }
     posodobi();
   });
   $slog.addEventListener('change', () => { if (zaklenjeno) return; q.focus(); q.format('header', $slog.value === '0' ? false : Number($slog.value), 'user'); posodobi(); });
@@ -501,6 +515,7 @@ function urejevalnik(el, o) {
     $slog.disabled = $size.disabled = false;
     $slog.value = String(f.header === 1 || f.header === 2 ? f.header : 0);
     $bar.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', !!f[b.dataset.f]));
+    $bar.querySelectorAll('[data-l]').forEach(b => { b.disabled = false; b.classList.toggle('on', f.list === b.dataset.l); });
     $size.value = typeof f.size === 'string' ? f.size : '';
     const a = typeof f.align === 'string' ? f.align : '';
     $bar.querySelectorAll('[data-a]').forEach(b => b.classList.toggle('on', a === b.dataset.a));
@@ -515,6 +530,7 @@ function urejevalnik(el, o) {
     $bar.querySelectorAll('[data-a]').forEach(b => b.classList.toggle('on', b.dataset.a === a));
     ikonaPoravnave(a);
     $bar.querySelectorAll('[data-f]').forEach(b => b.classList.remove('on'));
+    $bar.querySelectorAll('[data-l]').forEach(b => { b.classList.remove('on'); b.disabled = true; });
     $slog.value = 'n'; $size.value = ''; $slog.disabled = $size.disabled = true;
     $barva.style.color = nf.c || '';
     $paleta.querySelectorAll('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === (nf.c || '')));
@@ -612,7 +628,8 @@ function oblika(vsebina, besedilo) {
   for (const op of vsebina.ops) {
     if (typeof op.insert !== 'string') continue;
     const at = op.attributes || {};
-    const o = { a: ['center', 'right', 'justify'].includes(at.align) ? at.align : '', h: at.header === 1 || at.header === 2 ? at.header : 0 };
+    const o = { a: ['center', 'right', 'justify'].includes(at.align) ? at.align : '', h: at.header === 1 || at.header === 2 ? at.header : 0,
+      l: at.list === 'bullet' || at.list === 'ordered' ? at.list : '' };
     const st = (at.bold ? 'font-weight:800;' : '') + (at.italic ? 'font-style:italic;' : '') + (at.underline ? 'text-decoration:underline;' : '')
       + (BARVA_OK(at.color) ? `color:${at.color};` : '') + (VELIKOSTI.includes(at.size) ? `font-size:${at.size};` : '');
     for (let k = 0; k < op.insert.length; k++) { const ch = op.insert[k]; cel += ch; zn.push(ch === '\n' ? '' : st); if (ch === '\n') vr.push(o); }
@@ -620,7 +637,7 @@ function oblika(vsebina, besedilo) {
   if (cel.trim() !== (besedilo || '')) return null;
   const odrezano = cel.length - cel.trimStart().length;
   const ob = { vr: vr.slice(cel.slice(0, odrezano).split('\n').length - 1), zn: zn.slice(odrezano) };
-  return ob.vr.some(x => x.a || x.h) || ob.zn.some(x => x) ? ob : null;
+  return ob.vr.some(x => x.a || x.h || x.l) || ob.zn.some(x => x) ? ob : null;
 }
 // Izris kosov v vrsticah, z obliko besedila b (ob). Kosi: ['=', s, razred?] in ['+', s, razred?] sta iz b
 // (po vrsti), ['-', s, razred?] je zbrisano (ni v b), ['m', html] je oznaka (✓, ✗).
@@ -653,8 +670,12 @@ function izrisi(kosi, ob) {
     else if (t === '-') vr[vr.length - 1] += zbrisano(s, raz);
     else pisi(s, t === '+', raz);
   }
+  let st = 0; // zaporedna številka v oštevilčenem seznamu
   return vr.map((h, i) => { const o = ob.vr[i] || {};
-    return `<div${o.h ? ` class="h${o.h}"` : ''}${o.a ? ` style="text-align:${o.a}"` : ''}>${h || '<br>'}</div>`; }).join('');
+    st = o.l === 'ordered' ? st + 1 : 0;
+    const raz = [o.h ? `h${o.h}` : '', o.l ? 'li' : ''].filter(Boolean).join(' ');
+    const zn = o.l ? `<span class="li-zn" aria-hidden="true">${o.l === 'ordered' ? st + '.' : '•'}</span>` : '';
+    return `<div${raz ? ` class="${raz}"` : ''}${o.a ? ` style="text-align:${o.a}"` : ''}>${zn}${h || '<br>'}</div>`; }).join('');
 }
 function zbrisano(s, raz) {
   let h = esc(s);

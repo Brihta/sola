@@ -77,6 +77,10 @@ in morajo biti varni: majhni, preverjeni, takoj objavljeni.
   ↶ ↷ | spustni meni vrste besedila (Navadno besedilo / Podnaslov) in velikosti |
   K L P in barva | poravnava (en gumb z ikono trenutne poravnave, odpre okence s štirimi).
   Skupine (`.skupina`) se lomijo samo kot celota.
+- Seznami (15. 12. 2026, želja učencev): za poravnavo skupina z gumboma **Alineje** (pike) in **Oštevilčen seznam**
+  (`data-l`, Quill format `list` = 'bullet'/'ordered', ponovni klik ga odstrani, Enter v prazni alineji konča seznam).
+  Zamikanja (Tab, `indent`) ni. Golo besedilo in štetje besed se ne spremenita. V rdeči/zeleni primerjavi `oblika`
+  da vrsticam `l`, `izrisi` nariše pike in številke (`.li`, `.li-zn`). V glavnem naslovu sta gumba onemogočena.
 - Hierarhija (Ninova odločitev 11. 11. 2026): polje nad urejevalnikom je **Glavni naslov**
   (edini velik naslov, 2rem); znotraj besedila so samo **Podnaslovi** (h2) za sekcije in navadno
   besedilo. Naslov 1 (h1) ni več v meniju; stara besedila s h1 se še prikažejo (1.7em, manjše od
