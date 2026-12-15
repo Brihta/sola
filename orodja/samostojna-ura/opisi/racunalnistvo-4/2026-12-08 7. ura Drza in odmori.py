@@ -3,43 +3,58 @@
 # Nadaljuje 6. uro (domača vrsta). Uporabno tudi za 4. A.
 
 # ---------------- 2 Kako sedim ----------------
+# 15. 12. 2026: bolj igrivo (poskus vreča krompirja / kralj, oko detektiv, živalski odmor).
 stran('2 Kako sedim.html', 'Kako sedim', [
-    info('Telo dela z računalnikom', '''
-<p class="big">Ko tipkaš, ne delajo samo prsti. Dela <b>celo telo</b>. 🧍</p>
-<div class="box big">🪑 hrbet naravnost, na naslonu<br>🦶 stopala na tleh<br>💪 ramena spuščena<br>👀 zaslon malo pod očmi</div>
-<p>Zdaj se usedi tako. Nato klikni Naslednja naloga.</p>'''),
-    {'type': 'choose', 'title': 'Kdo sedi pravilno?', 'intro': '''<div>Trije učenci tipkajo. Kdo sedi pravilno?</div>
+    info('🧪 Poskus!', '''
+<p class="big">Danes boš <b>raziskovalec</b>. 🔬</p>
+<div class="box big">Najprej se usedi kot <b>vreča krompirja</b> 🥔:<br>sklonjen/a, z nosom skoraj na zaslonu.</div>
+<p>Tako sklonjen/a natipkaj naslednjo vrstico.</p>'''),
+    {'type': 'type', 'title': '🥔 Vreča krompirja', 'intro': 'Sedi sklonjeno in natipkaj. Pritisni <b>Enter</b>.',
+     'text': 'las sad dal', 'min': 60,
+     'hints': ['Presledek pritisneš s palcem.']},
+    info('👑 Zdaj kot kralj ali kraljica', '''
+<div class="box big">🪑 hrbet naravnost, na naslonu<br>🦶 stopala na tleh<br>💪 ramena spuščena<br>👀 gledaš zaslon, ne tipk</div>
+<p class="big">Usedi se tako, kot sedi kralj na prestolu. 👑</p>'''),
+    {'type': 'type', 'title': '👑 Kralj ali kraljica', 'intro': 'Zdaj sedi vzravnano in natipkaj isto vrstico.',
+     'text': 'las sad dal', 'min': 60,
+     'hints': ['Prsti na domači vrsti: A S D F, J K L Č.']},
+    {'type': 'choose', 'title': 'Kaj si ugotovil/a?', 'intro': '''<div>Kako ti je bilo bolj udobno tipkati?</div>
 <p class="small">Klikni odgovor. Če je narobe, ti stran pove zakaj. Če ne veš, kako začeti, klikni Namig.</p>''',
-     'options': [ch('🧑 Maks: hrbet naravnost, stopala na tleh, gleda zaslon.', True, 'Tako je. Tako se hrbet in vrat ne utrudita. 👍'),
-                 ch('🧑 Tim: sklonjen naprej, nos skoraj na zaslonu.', why='Vrat in hrbet ga bosta bolela, oči se hitro utrudijo.'),
-                 ch('🧑 Ana: noge na stolu, tipkovnica v naročju.', why='Tako sedi zvita. Stopala sodijo na tla, tipkovnica na mizo.')],
+     'options': [ch('Kot kralj: vzravnano, vidim zaslon in ne boli me vrat.', True, 'Tako je! Raziskovalec je ugotovil, da drža pomaga. 🔬👍'),
+                 ch('Kot vreča krompirja, ker sem bližje.', why='Blizu se oči hitro utrudijo, vrat pa začne boleti. Tudi če ti je šlo hitro, telo trpi.'),
+                 ch('Ni razlike.', why='Pomisli na vrat in oči. Pri vreči krompirja delajo veliko več.')],
+     'hints': ['Pomisli na vrat in oči, ne samo na hitrost.']},
+    {'type': 'choose', 'title': 'Kdo sedi pravilno?', 'intro': '<div>Trije učenci tipkajo. Kdo sedi pravilno?</div>',
+     'options': [ch('🧑 Maks: hrbet naravnost, stopala na tleh, gleda zaslon.', True, 'Tako je. Maks sedi kot kralj. 👑'),
+                 ch('🧑 Tim: sklonjen naprej, nos skoraj na zaslonu.', why='Tim je vreča krompirja. 🥔 Vrat in oči se mu utrudijo.'),
+                 ch('🧑 Ana: noge na stolu, tipkovnica v naročju.', why='Stopala sodijo na tla, tipkovnica na mizo.')],
      'hints': ['Poišči tistega, ki ima hrbet naravnost in noge na tleh.']},
-    info('Kako daleč je zaslon?', '''
-<p class="big">Iztegni roko proti zaslonu. ✋</p>
+    info('✋ Test z roko', '''
+<p class="big">Iztegni roko proti zaslonu.</p>
 <div class="box big">S prsti se zaslona <b>skoraj dotakneš</b>?<br>👉 Razdalja je prava.</div>
 <p>Če se ga dotakneš s celo dlanjo, se odmakni. Preveri zdaj.</p>'''),
-    {'type': 'choose', 'title': 'Razdalja', 'intro': '<div>Koliko daleč naj bo zaslon od tvojih oči?</div>',
-     'options': [ch('Približno za dolžino moje roke.', True, 'Tako je. Tako oči ne delajo preveč.'),
-                 ch('Čim bližje, da bolje vidim.', why='Blizu morajo oči zelo napenjati. Hitro se utrudijo.'),
-                 ch('Na drugi strani učilnice.', why='Tako bi moral/a mežikati in se sklanjati naprej.')],
-     'hints': ['Spomni se: iztegnil/a si roko.']},
-    {'type': 'match', 'title': 'Kaj je pravilno?', 'pairs': [
+    {'type': 'match', 'title': 'Kralj ali kraljica sedi tako', 'pairs': [
         ['hrbet', 'naravnost, na naslonu'],
         ['stopala', 'na tleh'],
         ['zaslon', 'za dolžino roke'],
         ['oči', 'gledajo zaslon, ne tipk']],
      'hints': ['Pojdi od spodaj navzgor: najprej noge, nato hrbet.']},
-], 'Znaš pravilno sedeti.')
+], 'Znaš sedeti kot kralj ali kraljica. 👑')
 
 # ---------------- 3 Oči počivajo ----------------
 stran('3 Oci pocivajo.html', 'Oči počivajo', [
     info('Oči se utrudijo', '''
 <p class="big">Ko gledaš zaslon, <b>manj mežikaš</b>. Oči se posušijo. 👀</p>
-<div class="box big">⏱️ Po približno <b>20 minutah</b> dela<br>🌳 poglej <b>daleč</b>, skozi okno<br>🔢 počasi štej do <b>20</b></div>
-<p>To je <b>odmor za oči</b>.</p>'''),
-    {'type': 'check', 'title': 'Poskusi zdaj', 'html': '''
-<div class="box big">1. Poglej skozi okno, čim dlje. 🌳<br>2. Počasi štej do 20.<br>3. Nekajkrat močno pomežikaj. 😉</div>''',
-     'label': 'Naredil/a sem odmor za oči.'},
+<div class="box big">⏱️ Po približno <b>20 minutah</b> dela<br>🌳 poglej <b>daleč</b>, skozi okno<br>🔢 počasi štej do <b>20</b></div>'''),
+    {'type': 'check', 'title': '🕵️ Oko detektiv', 'html': '''
+<p class="big">Poglej skozi okno in poišči:</p>
+<div class="box big">🟢 nekaj zelenega<br>🚗 nekaj, kar se premika<br>🔭 stvar, ki je <b>najdlje</b> od tebe</div>
+<p>Medtem počasi štej do 20.</p>''',
+     'label': 'Našel/a sem vse tri stvari.'},
+    {'type': 'check', 'title': '👀 Oči telovadijo', 'html': '''
+<p>Glava je pri miru. Premikajo se samo <b>oči</b>.</p>
+<div class="box big">⬆️ gor in ⬇️ dol, 3-krat<br>⬅️ levo in ➡️ desno, 3-krat<br>⭕ velik krog<br>😉 5-krat močno pomežikaj</div>''',
+     'label': 'Oči so telovadile.'},
     {'type': 'order', 'title': 'Odmor za oči po vrsti', 'intro': 'Uredi korake od prvega do zadnjega.',
      'items': ['Delam pri računalniku približno 20 minut.', 'Odmaknem pogled od zaslona.', 'Gledam daleč in štejem do 20.', 'Pomežikam in delam naprej.'],
      'hints': ['Najprej moraš nekaj časa delati, šele nato počivaš.']},
@@ -49,31 +64,33 @@ stran('3 Oci pocivajo.html', 'Oči počivajo', [
                  ch('Na tipkovnico.', why='Tipkovnica je blizu. Oči še vedno delajo.')],
      'hints': ['Oči počivajo, ko gledajo nekaj, kar je daleč.']},
     {'type': 'choose', 'title': 'Zvečer', 'intro': '<div>Kaj je najboljše pred spanjem?</div>',
-     'options': [ch('Zaslon ugasnem malo pred spanjem in raje berem knjigo.', True, 'Tako je. Svetloba zaslona te drži budnega.'),
+     'options': [ch('Zaslon ugasnem in raje berem knjigo.', True, 'Tako je. Svetloba zaslona te drži budnega.'),
                  ch('Igram igrico v postelji, dokler ne zaspim.', why='Svetel zaslon te drži budnega. Spiš slabše.'),
                  ch('Gledam posnetke s telefonom pod odejo.', why='Zaslon blizu oči v temi jih zelo utrudi.')],
      'hints': ['Kaj ti pomaga, da hitreje zaspiš?']},
-], 'Veš, kako počivajo oči.')
+], 'Tvoje oči so detektivke. 🕵️')
 
 # ---------------- 4 Razgibaj se ----------------
 stran('4 Razgibaj se.html', 'Razgibaj se', [
-    info('Telo tudi potrebuje odmor', '''
+    info('🐾 Živalski odmor', '''
 <p class="big">Ko dolgo sediš, telo <b>otrpne</b>. 🪵</p>
-<div class="box big">Kratek odmor: <b>vstani</b> in se razgibaj.<br>Traja manj kot minuto. 💪</div>'''),
-    {'type': 'check', 'title': 'Vaja 1: Vrat', 'html': '<div class="box big">🙆 Počasi obrni glavo <b>levo</b>, nato <b>desno</b>. 3-krat.</div>',
-     'label': 'Naredil/a sem.'},
-    {'type': 'check', 'title': 'Vaja 2: Ramena', 'html': '<div class="box big">🔄 Ramena kroži <b>nazaj</b>. 5-krat.</div>',
-     'label': 'Naredil/a sem.'},
-    {'type': 'check', 'title': 'Vaja 3: Prsti', 'html': '<div class="box big">🖐️ Stisni pesti, nato <b>razpri prste</b>. 5-krat.</div>',
-     'label': 'Naredil/a sem.'},
-    {'type': 'check', 'title': 'Vaja 4: Visoko', 'html': '<div class="box big">🙌 Vstani in se <b>pretegni</b> visoko proti stropu. Šteje do 5. Nato se usedi pravilno.</div>',
-     'label': 'Naredil/a sem in sedim pravilno.'},
+<div class="box big">Zdaj boš za minuto postal/a <b>žival</b>. 🦉🦒🦔🦩<br>Vstani ob svojem stolu.</div>'''),
+    {'type': 'check', 'title': '🦉 Sova', 'html': '<div class="box big">Sova obrača glavo. Počasi poglej <b>levo</b>, nato <b>desno</b>. 3-krat.</div>',
+     'label': 'Bil/a sem sova.'},
+    {'type': 'check', 'title': '🌬️ Mlin na veter', 'html': '<div class="box big">Roki sta krili mlina. Ramena kroži <b>nazaj</b>. 5-krat.</div>',
+     'label': 'Bil/a sem mlin na veter.'},
+    {'type': 'check', 'title': '🦔 Ježek in ⭐ zvezda', 'html': '<div class="box big">Ježek: stisni pesti. 🦔<br>Zvezda: razpri prste. ⭐<br>5-krat zapored.</div>',
+     'label': 'Bil/a sem ježek in zvezda.'},
+    {'type': 'check', 'title': '🦩 Flamingo', 'html': '<div class="box big">Stoj na <b>eni nogi</b> in štej do 10. Nato še na drugi.</div>',
+     'label': 'Bil/a sem flamingo.'},
+    {'type': 'check', 'title': '🦒 Žirafa', 'html': '<div class="box big">Pretegni se visoko proti stropu, kot žirafa. Štej do 5.<br>Nato se usedi <b>kot kralj ali kraljica</b>. 👑</div>',
+     'label': 'Bil/a sem žirafa in zdaj sedim pravilno.'},
     {'type': 'choose', 'title': 'Kdaj?', 'intro': '<div>Igraš se že dolgo in te boli vrat. Kaj narediš?</div>',
-     'options': [ch('Vstanem in se razgibam.', True, 'Tako je. Telo ti sporoča, da potrebuje odmor.'),
+     'options': [ch('Vstanem in naredim živalski odmor.', True, 'Tako je. Telo ti sporoča, da potrebuje odmor. 🦒'),
                  ch('Igram naprej, saj bo minilo.', why='Bolečina je znak, da potrebuješ odmor. Ne prezri ga.'),
-                 ch('Se še bolj sklonim k zaslonu.', why='Tako bo vrat bolel še bolj.')],
+                 ch('Se še bolj sklonim k zaslonu.', why='Tako postaneš vreča krompirja 🥔 in vrat bo bolel še bolj.')],
      'hints': ['Kaj ti telo sporoča z bolečino?']},
-], 'Znaš se razgibati.')
+], 'Živalski odmor je opravljen. 🐾')
 
 # ---------------- 5 Tipkalna vaja ----------------
 stran('5 Tipkalna vaja.html', 'Tipkalna vaja', [
