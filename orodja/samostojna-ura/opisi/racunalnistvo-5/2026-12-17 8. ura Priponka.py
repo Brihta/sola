@@ -95,7 +95,8 @@ stran('4 Poslji s priponko.html', 'Pošlji sporočilo s priponko', [
 <div class="warn">Pred pošiljanjem preveri, ali je priponka res pripeta. To je najpogostejša napaka!</div>'''),
     {'type': 'eposta', 'id': 'priponka-risba', 'title': '✉️ Pošlji risbo',
      'intro': f'''<div>Učiteljici pošlji <b>risbo gradu</b>. Napiši sporočilo in pripni pravo datoteko.</div>
-<div class="box">Za: <b>{UCI}</b> &nbsp; (naslov je izmišljen)</div>''',
+<div class="box">Za: <b>{UCI}</b> &nbsp; (naslov je izmišljen)<br>
+🎯 <b>Namen</b> (sredina sporočila): napiši, <b>kaj pošiljaš</b>, npr. »V priponki vam pošiljam svojo risbo gradu za likovno.«</div>''',
      'za': UCI, 'besed': 4,
      'kljucne': [['risb|slik|grad', 'Napiši, kaj pošiljaš: <b>risbo gradu</b>.']],
      'priponka': {'datoteke': [
@@ -107,7 +108,7 @@ stran('4 Poslji s priponko.html', 'Pošlji sporočilo s priponko', [
      'win': 'Bravo! Sporočilo ima pravo priponko in pove, kaj je v njej.',
      'hints': ['Začni z naslovom in zadevo, nato klikni 📎 Pripni datoteko.', 'Iščeš risbo GRADU, ki je slika (.jpg).', 'V sporočilu napiši npr. »V priponki vam pošiljam risbo …«.']},
     {'type': 'eposta', 'id': 'priponka-odgovor', 'title': '↩️ Odgovori: pozabljena priponka',
-     'intro': '<div>Učiteljica ti je odpisala. Preberi in ji <b>odgovori</b>. Tokrat ne pozabi priponke!</div>',
+     'intro': '<div>Učiteljica ti je odpisala. Preberi in ji <b>odgovori</b>. Tokrat ne pozabi priponke!</div><div class="box">🎯 <b>Namen</b>: napiši, <b>kaj zdaj pošiljaš</b> (plakat o Sloveniji). Lahko se opravičiš, ker si priponko pozabil/a.</div>',
      'prejeto': f'<b>Od:</b> {UCI}<br><b>Zadeva:</b> Plakat o Sloveniji<br><br>Pozdravljen/a,<br>hvala za sporočilo. Priponke pa ni bilo. 🙂 Mi lahko plakat o Sloveniji pošlješ še enkrat?<br>Lep pozdrav,<br>učiteljica',
      'za': UCI, 'zakleni_za': True, 'start': {'za': UCI, 'zadeva': 'Re: Plakat o Sloveniji'}, 'besed': 4,
      'kljucne': [['plakat', 'Napiši, da pošiljaš <b>plakat</b>.']],
