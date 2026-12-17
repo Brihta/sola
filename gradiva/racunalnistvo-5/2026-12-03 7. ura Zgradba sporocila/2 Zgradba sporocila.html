@@ -939,8 +939,8 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
       else r.pozdrav = 'Sporočilo konča s <b>pozdravom</b> (npr. Lep pozdrav) in v naslednji vrstici s tvojim <b>imenom</b>.';
       if (!r.pozdrav && !/^[A-ZČŠŽĆĐ]/.test(zad1)) r.pozdrav = 'Ime pod pozdravom napiši z <b>veliko začetnico</b>.';
       const jedro = vr.slice(1, konec).join(' ');
-      const kl = (s.kljucne || []).find((k) => !jedro.toLowerCase().includes(k[0]));
-      if (besede(jedro) < (s.besed || 12)) r.namen = `Osrednji del je prekratek (${besede(jedro)} besed). V vsaj <b>${s.besed || 12} besedah</b> povej, kaj želiš in zakaj.`;
+      const kl = (s.kljucne || []).find((k) => !k[0].split('|').some((x) => jedro.toLowerCase().includes(x)));   // 'risb|slik' = katera koli
+      if (besede(jedro) < (s.besed || 12)) r.namen = `Osrednji del je prekratek (${besede(jedro)} besed). V vsaj <b>${s.besed || 12} besedah</b> ${s.priponka ? 'povej, kaj pošiljaš (npr. »V priponki vam pošiljam …«).' : 'povej, kaj želiš in zakaj.'}`;
       else if (!/\?|prosim|ali bi|ali lahko|bi lahko|rad bi|rada bi|rad\/a bi|želim|zelim|sporočam|sporocam|potrebujem|hvala za|pošiljam|posiljam|v priponki/i.test(jedro)) r.namen = 'Ne vidim, kaj želiš. Napiši jasno prošnjo ali vprašanje, npr. »Ali lahko …?« ali »Prosim, …«.';
       else if (kl) r.namen = kl[1];
       return r;
