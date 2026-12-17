@@ -2657,6 +2657,17 @@ function vsebinaKoraka(p, g, k) {
       <p>${o ? `Kviz si že rešil: <b>${o.tocke}/${o.vseh}</b> ${tock(o.vseh)}.` : `${kv.vprasanj ? kv.vprasanj + ' vprašanj · ' : ''}${esc(kv.opis || 'Reši sam. Imaš en poskus.')}`}</p>
       <a class="btn btn-go btn-big" href="${hrefGradiva(p, kv)}">${o ? 'Poglej rezultat' : 'Reši kviz'} ${SVG.next}</a></div>`;
   }
+  /* Korak »Zabava …« (arkadna igra na koncu ure) se učencu odpre šele, ko so rešeni vsi koraki pred njim in oddan kviz (Nino, 17. 12. 2026). */
+  if (/^zabava/i.test(k.ime || '') && !ucitelj) {
+    const i = g.koraki.indexOf(k);
+    const manjka = g.koraki.slice(0, i).map((x, j) => j).filter(j => {
+      const x = g.koraki[j];
+      if (x.vrsta === 'kviz') { const kv = kvizKoraka(p.id, x.kviz); return !!kv && !MOJE[kv.id]; }
+      return x.interaktivno && !/^izziv/i.test(x.ime || '') && !reseniKoraki(g).includes(j);
+    });
+    if (manjka.length) return `<div class="open-card wide"><h2>🔒 Igra se odpre, ko rešiš vse korake in kviz</h2>
+      <p>Še nisi končal/a:</p><p>${manjka.map(j => `<a class="btn" href="${hrefKoraka(p, g, j)}">${j + 1}. ${esc(g.koraki[j].ime)}</a>`).join(' ')}</p></div>`;
+  }
   const { notri, opomba } = prikaz(k, imePrenosa(g, k));
   return `<div class="frame" id="frame">${notri}</div>${opomba ? `<p class="note">${opomba}</p>` : ''}`;
 }
@@ -2702,6 +2713,7 @@ document.addEventListener('webkitfullscreenchange', korakIzOkvirja);
 
 /* Interaktivna stran v koraku ure lahko zaklene gumb »Naprej«, dokler je učenec ne reši:
    pošlje postMessage {tip:'brihta-korak', stanje:'zacetek'} ob nalaganju in {…, stanje:'koncano'} ob koncu.
+   Na 'koncano' Brihta odgovori {tip:'brihta-naprej', ime} (ime naslednjega koraka); {…, stanje:'naprej'} odpre naslednji korak.
    Strani, ki ničesar ne pošljejo, gumba ne zaklenejo. */
 let trenutniKorak = null;
 const kljucResenih = g => 'sola_ura_reseno:' + (ucenec ? ucenec.id + ':' : '') + g.pot;
@@ -2730,9 +2742,13 @@ window.addEventListener('message', e => {
   const f = document.querySelector('#frame iframe');
   if (!f || e.source !== f.contentWindow) return;
   const { g, i } = trenutniKorak, r = reseniKoraki(g);
-  if (d.stanje === 'koncano') {
+  if (d.stanje === 'koncano' || d.stanje === 'naprej') {
     if (!r.includes(i)) { r.push(i); shrani(kljucResenih(g), JSON.stringify(r)); }
     zakleniNaprej(false);
+    /* Stran dobi ime naslednjega koraka za velik gumb na zaslonu Končano; ob kliku nanj gremo naprej (Nino, 17. 12. 2026). */
+    const potem = g.koraki[i + 1];
+    if (d.stanje === 'koncano') { try { f.contentWindow.postMessage({ tip: 'brihta-naprej', ime: potem ? potem.ime : null }, '*'); } catch (err) {} }
+    else { const b = document.getElementById('ura-naprej'); if (b) location.href = b.getAttribute('href'); }
   } else if (d.stanje === 'zacetek') zakleniNaprej(!r.includes(i));
 });
 

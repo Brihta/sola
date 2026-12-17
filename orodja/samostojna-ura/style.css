@@ -211,3 +211,10 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .pdesno{flex:1 1 300px;display:flex;flex-direction:column;gap:8px}.pime{font-size:19px}.pstaro.novo{color:#15803d;background:#e7f8ed;border-radius:6px;padding:0 6px}
 .pin{font-size:19px;padding:8px 10px;border:2px solid #b9c6d3;border-radius:8px;font-family:inherit}.pin.wrong{border-color:var(--bad);background:var(--badbg)}
 .mrow.mpri>span:first-child{width:80px}.mpri .mchip,.mpri .mchip span{width:auto;color:inherit;font-weight:400}
+.end .naprejbig{font-size:26px;padding:16px 36px;margin:6px 0 4px;border-radius:14px;box-shadow:0 4px 14px rgba(21,128,61,.35);animation:sij 1.6s ease-in-out infinite}@keyframes sij{50%{box-shadow:0 0 0 10px rgba(31,138,76,.25)}}
+.end .arrow[hidden]{display:none}
+.zabava .zpravilo{font-size:22px;font-weight:700;text-align:center;background:#fff7d6;border:2px solid #f2c94c;border-radius:12px;padding:8px;margin:8px 0}
+.zabava .zpravilo.nov{animation:pulse 1s ease-in-out 2}.zabava .zokvir{position:relative;max-width:760px;margin:0 auto}
+.zabava canvas{width:100%;height:auto;display:block;border-radius:14px;touch-action:none}
+.zkarta{position:absolute;inset:0;margin:auto;width:min(440px,90%);height:max-content;background:#fff;border-radius:16px;padding:20px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;align-items:center}
+.zkarta[hidden]{display:none}.zk1{font-size:26px;font-weight:800}.zgumbi{display:flex;justify-content:center;gap:24px;margin-top:10px}.zgumbi .btn{font-size:28px;padding:10px 40px;touch-action:none}

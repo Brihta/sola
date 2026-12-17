@@ -131,6 +131,11 @@ info(naslov, html)                       # razlaga; razredi: big, box, warn, sma
                   'vsebina':['grad','risb','slik'], 'zgled':'Grad-risba-Ana.jpg', 'win', 'hints'}
                   # učenec datoteki da razumljivo ime: končnica ostane (in ni dvojna), ni staro ali splošno ime (dokument1, IMG, nova slika),
                   # vsebuje vsak podniz iz 'opis' in še vsaj eno besedo, ki ni iz 'vsebina' (ime lastnika). Rešitve ni.
+{'type':'zabava', 'id', 'title', 'intro', 'igra':'lovilec', 'junak':'🧺', 'zivljenja':3,
+                  'krogi':[{'pravilo':'Ujemi <b>SLIKE</b>', 'prave':['grad.jpg', ...], 'napacne':[['spis.docx','.docx je besedilo.'], ...]}, ...], 'win', 'hints'}
+                  # ARKADNA IGRA za konec ure: besede padajo, junaka premikaš s ← → (miška, prst, gumba); ujemi prave, napačna stane srček
+                  # in pove zakaj. Vsakih 8 pravih je nov krog (pravilo iz 'krogi', hitreje). Rekord na napravi, Igraj znova.
+                  # Korak se odklene po prvi končani igri. Besede naj bodo kratke (do ~25 znakov), 3 do 4 krogi iz snovi ure.
 ```
 
 Vsak zaslon lahko ima še `stars` in `optional`.
@@ -234,3 +239,12 @@ med podobnimi: zmaj namesto gradu, .pptx namesto .jpg) in odgovor na sporočilo 
 imenom), v njej Word datoteko »Moj zvezek«, na konec napišejo datum in prilepijo zapis, nato shranijo. Korak `check` ima zato
 4 kratke korake, zapis v `<div class="zapis" id="zapis">` in gumb »📋 Kopiraj zapis« (kopira z obliko; glej 5. r, 8. ura Priponka).
 Oznaka: »Zapis sem prilepil/a v Moj zvezek in shranil/a.«
+
+**Velik gumb Naprej na zaslonu Končano (Nino, 17. 12. 2026):** otroci niso našli Brihtinega gumba »Naprej« pod okvirjem.
+Zaslon 🎉 Končano! ima zdaj velik zelen gumb »Naprej: <ime naslednjega koraka>« (Brihta na `koncano` odgovori z
+`{tip:'brihta-naprej', ime}`, klik pošlje `stanje:'naprej'` in Brihta odpre naslednji korak). Vse ure so prezidane.
+
+**Zabava na koncu VSAKE ure (Nino, 17. 12. 2026):** hitri učenci končajo prej in učitelja motijo. Zadnji korak ure je zato
+`<N> Zabava <Ime igre>.html` (za kvizom in izzivom) z vrsto `zabava`: preprosta arkadna igra iz snovi ure, za zadnjih 5 do 7 minut.
+Brihta (`index.html`) korak, katerega ime se začne z »Zabava«, učencu odpre šele, ko so rešeni vsi koraki in oddan kviz
+(izzivov ne zahteva). Učitelj ga vidi vedno. Nove igre (kača, razbijanje kock, letalo, ki strelja) dodaj kot `igra:'…'` v `TYPES.zabava`.

@@ -156,3 +156,20 @@ stran('7 Izziv Detektiv priponk.html', '★★ Izziv: Detektiv priponk', [
      'win': 'Super detektiv! Zdaj je sporočilo vljudno in priponka ima razumljivo ime.',
      'hints': ['Poglej ime priponke: ali pove, kaj je v njej?', 'Išči VELIKE ČRKE in klicaje.', 'Poglej prvo in zadnjo vrstico.']},
 ], 'Najdeš napake v sporočilu s priponko. 🎉')
+
+# ---------------- 8 Zabava: Lovilec (za hitre, odpre se po kvizu) ----------------
+stran('8 Zabava Lovilec.html', '🎮 Zabava: Lovilec priponk', [
+    {'type': 'zabava', 'id': 'lovilec-priponk', 'igra': 'lovilec', 'title': '🎮 Lovilec priponk', 'junak': '🧺', 'zivljenja': 3,
+     'intro': '<div>Bravo, končal/a si! Zdaj pa igra. Ujemi samo besede, ki ustrezajo pravilu. Podri svoj rekord!</div>',
+     'krogi': [
+        {'pravilo': 'Ujemi <b>SLIKE</b> 🖼️', 'prave': ['grad.jpg', 'muca.png', 'izlet.jpg', 'zemljevid.png', 'risba.jpg', 'pes.png'],
+         'napacne': [['spis.docx', '.docx je besedilo.'], ['pesem.mp3', '.mp3 je zvok.'], ['plakat.pptx', '.pptx je predstavitev.'], ['slika.docx', 'Ime pravi slika, končnica .docx pa besedilo.']]},
+        {'pravilo': 'Ujemi <b>RAZUMLJIVA</b> imena 🏷️', 'prave': ['Grad-risba-Ana.jpg', 'Spis-zima-Luka.docx', 'Plakat-Slovenija-Eva.pptx', 'Pesem-sneg-Tim.docx', 'Naloga-ulomki-Maj.docx'],
+         'napacne': [['IMG_4821.jpg', 'Številke ne povedo nič.'], ['dokument1.docx', 'Kaj je v njem in čigav je?'], ['asdf.pptx', 'Naključne črke.'], ['risba.jpg', 'Katera risba in čigava?'], ['Nova slika (3).png', 'Ne pove, kaj je na sliki.']]},
+        {'pravilo': 'Ujemi <b>VLJUDNE</b> dele sporočila 🎩', 'prave': ['Pozdravljeni,', 'Lep pozdrav,', 'Hvala za odgovor.', 'Prosim, sporočite …', 'V priponki vam pošiljam …', 'Spoštovana učiteljica,'],
+         'napacne': [['HEJ!!!', 'Velike črke in !!! so kričanje.'], ['ODPIŠI TAKOJ', 'To je ukazovanje in kričanje.'], ['živjo stara', 'To je za prijatelje.'], ['adijo', 'Odrasli osebi napišemo Lep pozdrav.'], ['Zadeva: hej', 'Hej ni zadeva.']]},
+        {'pravilo': 'Ujemi <b>ZVOK in PREDSTAVITEV</b> 🎵📊', 'prave': ['ptice.mp3', 'bobni.mp3', 'Slovenija.pptx', 'plakat.pptx', 'pesmica.mp3'],
+         'napacne': [['grad.jpg', '.jpg je slika.'], ['spis.docx', '.docx je besedilo.'], ['muca.png', '.png je slika.']]}],
+     'win': 'Super! Igraš lahko še naprej in podreš svoj rekord.',
+     'hints': ['Preberi pravilo zgoraj. Vsakih 8 pravih se pravilo zamenja!']},
+], 'Igra je končana. Lahko jo igraš znova.')

@@ -10,6 +10,11 @@
   const load = () => { try { return parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { return 0; } };
   const save = (v) => { try { localStorage.setItem(KEY, String(v)); } catch (e) {} };
 
+  window.addEventListener('message', (e) => {
+    const d = e.data; if (!d || d.tip !== 'brihta-naprej' || e.source !== window.parent) return;
+    const nb = document.getElementById('naprejB');
+    if (nb) nb.innerHTML = d.ime ? 'Naprej: ' + esc(d.ime) + ' ▶' : 'Konec ure ✓';
+  });
   const tell = (stanje) => { try { if (window.parent !== window) window.parent.postMessage({ tip: 'brihta-korak', stanje }, '*'); } catch (e) {} };
   const P = window.PAGE;
   const screens = P.screens.concat([{ type: 'end' }]);
@@ -150,9 +155,15 @@
   TYPES.end = (s, c) => {
     c.appendChild($(`<div class="end"><div class="big">🎉</div><h2>Končano!</h2>
       <p>${esc(P.endText || 'Ta korak je opravljen.')}</p>
-      <p class="arrow">${window.parent !== window ? 'Zdaj klikni velik gumb <b>»Naprej«</b> spodaj desno, pod tem okvirjem. ⬇' : 'Zapri ta zavihek in se vrni na Brihto. Tam klikni <b>»Naprej«</b>.'}</p>
-      <button class="btn ghost" id="again">Začni ta korak znova</button></div>`));
+      ${window.parent !== window ? '<p><button class="btn go naprejbig" id="naprejB" type="button">Naprej ▶</button></p><p class="arrow" hidden>Klikni velik gumb <b>»Naprej«</b> spodaj desno, pod tem okvirjem. ⬇</p>'
+        : '<p class="arrow">Zapri ta zavihek in se vrni na Brihto. Tam klikni <b>»Naprej«</b>.</p>'}
+      <p><button class="btn ghost" id="again">Začni ta korak znova</button></p></div>`));
     c.querySelector('#again').onclick = () => { best = 0; save(0); show(0); };   // znova = vse naloge se rešijo in shranijo znova
+    /* Velik gumb Naprej kar na zaslonu Končano (Nino, 17. 12. 2026: otroci ne najdejo gumba pod okvirjem).
+       Brihta (index.html) na 'koncano' odgovori z {tip:'brihta-naprej', ime} in na 'naprej' odpre naslednji korak.
+       Če Brihta ne odgovori (stara stran), se pokaže puščica na gumb pod okvirjem. */
+    const nb = c.querySelector('#naprejB');
+    if (nb) nb.onclick = () => { tell('naprej'); setTimeout(() => { if (document.body.contains(nb)) { const a = c.querySelector('.arrow'); if (a) a.hidden = false; } }, 1200); };
     tell('koncano');
   };
   TYPES.check = (s, c) => {
@@ -755,6 +766,114 @@
   const IKONE = { jpg: '🖼️', jpeg: '🖼️', png: '🖼️', gif: '🖼️', docx: '📝', doc: '📝', pdf: '📕', pptx: '📊', ppt: '📊', xlsx: '📗', mp3: '🎵', wav: '🎵', mp4: '🎬', sb3: '🐱', txt: '📄' };
   const koncnica = (ime) => { const m = /\.([a-z0-9]{2,4})$/i.exec(ime || ''); return m ? m[1].toLowerCase() : ''; };
   const ikonaDat = (ime) => IKONE[koncnica(ime)] || '📄';
+
+  /* ---------- zabava: arkadna igra za konec ure (Nino, 17. 12. 2026: hitri učenci zadnjih 5 do 7 minut igrajo, učitelj pomaga drugim) ----------
+     {type:'zabava', id, title, intro, igra:'lovilec', krogi:[{pravilo:'Ujemi SLIKE', prave:['grad.jpg', ...], napacne:[['spis.docx','To je besedilo.'], ...]}, ...],
+      zivljenja:3, junak:'🧺', win, hints}
+     Lovilec: besede padajo z neba, s puščicama ← → (ali miško, prstom) premikaš junaka. Ujemi prave (točke, niz), napačna stane srček
+     in pove zakaj. Vsakih 8 pravih je nov krog (novo pravilo, hitreje). Brez srčkov: konec igre, rekord, Igraj znova.
+     Korak se odklene po prvi končani igri; Brihta odpre korak »Zabava …« šele, ko so rešeni vsi koraki in kviz. */
+  TYPES.zabava = (s, c) => {
+    const W = 760, H = 430, PAS = 8;
+    const w = $(`<div class="zabava">
+      <div class="phud"><span class="zsrca"></span><span>⭐ <b class="ztoc">0</b></span><span class="zkrog"></span><span class="sp"></span><span class="small">🏆 rekord: <b class="zrek">0</b></span></div>
+      <div class="zpravilo"></div>
+      <div class="zokvir"><canvas width="${W}" height="${H}"></canvas>
+        <div class="zkarta"><div class="zk1">🎮 ${esc(s.title || 'Igra')}</div><div class="small">Premikaj se s puščicama <b>← →</b> ali z miško. Ujemi samo PRAVE besede!</div>
+        <button class="btn go zstart" type="button">▶ Igraj</button></div></div>
+      <div class="zgumbi"><button class="btn zl" type="button">◀</button><button class="btn zd" type="button">▶</button></div></div>`);
+    c.appendChild(w);
+    w.querySelector('.phud').appendChild(gumbZvok());
+    const cv = w.querySelector('canvas'), g = cv.getContext('2d'), karta = w.querySelector('.zkarta');
+    const elT = w.querySelector('.ztoc'), elK = w.querySelector('.zkrog'), elS = w.querySelector('.zsrca'), elP = w.querySelector('.zpravilo'), elR = w.querySelector('.zrek');
+    let rek = beriRekord(s); elR.textContent = rek;
+    const ZIV = s.zivljenja || 3, junak = s.junak || '🧺';
+    let st = null, raf = 0, zadnji = 0, tipke = {}, odigrano = false;
+    function nova() {
+      st = { x: W / 2, toc: 0, niz: 0, ziv: ZIV, krog: 0, ujetih: 0, padajo: [], napis: null, cas: 0, naslednja: 0, konec: false };
+      pravilo();
+    }
+    const krog = () => s.krogi[st.krog % s.krogi.length];
+    function pravilo() {
+      const k = krog();
+      elP.innerHTML = `🎯 ${k.pravilo}`; elK.textContent = `Krog ${st.krog + 1}`;
+      elP.classList.remove('nov'); void elP.offsetWidth; elP.classList.add('nov');
+      st.napis = { t: `Krog ${st.krog + 1}: ${k.pravilo.replace(/<[^>]*>/g, '')}`, d: 2.2 };
+    }
+    function hud() { elT.textContent = st.toc; elS.textContent = '❤️'.repeat(st.ziv) + '🤍'.repeat(Math.max(0, ZIV - st.ziv)); }
+    function spusti() {
+      const k = krog(), prava = Math.random() < 0.5;
+      const t = prava ? k.prave[Math.floor(Math.random() * k.prave.length)] : k.napacne[Math.floor(Math.random() * k.napacne.length)];
+      const besedilo = Array.isArray(t) ? t[0] : t;
+      g.font = 'bold 18px system-ui,sans-serif';
+      const sir = g.measureText(besedilo).width + 26;
+      st.padajo.push({ t: besedilo, why: Array.isArray(t) ? t[1] : '', ok: prava, w: sir, x: 10 + Math.random() * (W - sir - 20), y: -30, v: 55 + st.krog * 14 + Math.random() * 20 });
+    }
+    function pill(x, y, wd, txt, barva) {
+      g.fillStyle = barva; g.beginPath(); g.roundRect(x, y, wd, 34, 17); g.fill();
+      g.fillStyle = '#fff'; g.font = 'bold 18px system-ui,sans-serif'; g.textBaseline = 'middle'; g.fillText(txt, x + 13, y + 18);
+    }
+    function risi() {
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1e3a8a'); gr.addColorStop(1, '#0f766e');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 30; i++) g.fillRect((i * 97) % W, (i * 53 + st.cas * 8 * (1 + i % 3)) % H, 2, 2);
+      st.padajo.forEach((p) => pill(p.x, p.y, p.w, p.t, p.zadet ? (p.ok ? '#16a34a' : '#dc2626') : '#7c3aed'));
+      g.font = '54px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(junak, st.x, H - 14); g.textAlign = 'left';
+      if (st.napis) { g.globalAlpha = Math.min(1, st.napis.d); g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, H / 2 - 34, W, 60); g.fillStyle = '#fff';
+        g.font = 'bold 24px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(st.napis.t, W / 2, H / 2 - 4, W - 30); g.textAlign = 'left'; g.globalAlpha = 1; }
+    }
+    function korak(t) {
+      const dt = Math.min(0.05, (t - zadnji) / 1000 || 0); zadnji = t;
+      st.cas += dt;
+      const hitrost = 420;
+      if (tipke.l) st.x -= hitrost * dt; if (tipke.d) st.x += hitrost * dt;
+      st.x = Math.max(30, Math.min(W - 30, st.x));
+      if (st.napis) { st.napis.d -= dt; if (st.napis.d <= 0) st.napis = null; }
+      st.naslednja -= dt;
+      if (st.naslednja <= 0 && !st.napis) { spusti(); st.naslednja = Math.max(0.7, 1.6 - st.krog * 0.15); }
+      for (const p of st.padajo) {
+        p.y += p.v * dt;
+        if (!p.zadet && p.y + 34 >= H - 62 && p.y < H - 20 && st.x > p.x - 22 && st.x < p.x + p.w + 22) {
+          p.zadet = true; p.odstrani = st.cas + 0.25;
+          if (p.ok) {
+            st.niz++; st.ujetih++; const dob = 10 * (st.niz >= 3 ? 2 : 1); st.toc += dob; pisk('ok');
+            feedback(`✅ ${esc(p.t)} ${st.niz >= 3 ? '🔥 ×2' : ''}`, 'ok');
+            if (st.ujetih % PAS === 0) { st.krog++; pravilo(); pisk('win'); }
+          } else {
+            st.niz = 0; st.ziv--; pisk('bad');
+            feedback(`❌ <b>${esc(p.t)}</b>: ${p.why || 'Ta ne spada k pravilu.'}`, 'bad');
+          }
+          hud();
+        }
+      }
+      st.padajo = st.padajo.filter((p) => p.y < H + 10 && !(p.odstrani && st.cas > p.odstrani));
+      risi();
+      if (st.ziv <= 0) return konec();
+      raf = requestAnimationFrame(korak);
+    }
+    function konec() {
+      st.konec = true; cancelAnimationFrame(raf);
+      const novRek = st.toc > rek; if (novRek) { rek = st.toc; piRekord(s, rek); elR.textContent = rek; }
+      karta.innerHTML = `<div class="zk1">${novRek ? '🏆 Nov rekord!' : '🎮 Konec igre'}</div><div>Točke: <b>${st.toc}</b> · prišel/la si do kroga <b>${st.krog + 1}</b></div>
+        <button class="btn go zstart" type="button">🔁 Igraj znova</button>`;
+      karta.hidden = false; karta.querySelector('.zstart').onclick = zacni;
+      if (!odigrano) { odigrano = true; done('🎉 ' + (s.win || 'Bravo! Igraš lahko še naprej in podreš svoj rekord.')); }
+    }
+    function zacni() { nova(); hud(); karta.hidden = true; zadnji = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(korak); }
+    w.querySelector('.zstart').onclick = zacni;
+    const kl = (e) => { if (!document.body.contains(w)) { document.removeEventListener('keydown', kl); document.removeEventListener('keyup', kl); cancelAnimationFrame(raf); return; }
+      const v = e.type === 'keydown';
+      if (e.key === 'ArrowLeft' || e.key === 'a') { tipke.l = v; e.preventDefault(); }
+      if (e.key === 'ArrowRight' || e.key === 'd') { tipke.d = v; e.preventDefault(); } };
+    document.addEventListener('keydown', kl); document.addEventListener('keyup', kl);
+    const mis = (e) => { if (!st || st.konec) return; const r = cv.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; st.x = x * W / r.width; };
+    cv.addEventListener('mousemove', mis); cv.addEventListener('touchmove', (e) => { mis(e); e.preventDefault(); }, { passive: false });
+    const drzi = (el, k) => { const on = (v) => (e) => { tipke[k] = v; e.preventDefault(); };
+      el.addEventListener('pointerdown', on(true)); ['pointerup', 'pointerleave', 'pointercancel'].forEach((x) => el.addEventListener(x, on(false))); };
+    drzi(w.querySelector('.zl'), 'l'); drzi(w.querySelector('.zd'), 'd');
+    nova(); risi();
+    return { solve: TEST ? () => { odigrano = true; done('🎉 ' + (s.win || 'Bravo!')); } : null };
+  };
 
   /* ---------- preimenuj: učenec datoteki da razumljivo ime (KAJ je v njej + ČIGAVA je), končnica ostane ----------
      {type:'preimenuj', id, title, intro, ime:'IMG_4821.jpg', slika:'🏰' (velik predogled, emoji ali HTML),
