@@ -43,7 +43,7 @@
      Po vsakem napačnem poskusu se odklene en namig; »Pokaži rešitev« šele po vseh namigih in še 2 poskusih.
      Velja za naloge, kjer učenec rešuje sam; pri igrah (ugibanje, karte, tipkanje) so namigi strategija in so prosti.
      preveri.py (navigator.webdriver) zaklepa ne upošteva. */
-  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1, slikar: 1 };
+  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1, slikar: 1, preimenuj: 1 };
   const TEST = navigator.webdriver === true;
   const zaklenjeno = () => !TEST && ZAKLEP[screens[cur].type];
   const PO_NAMIGIH = 2;
@@ -665,6 +665,8 @@
       <div class="mwrap"><div class="mail"><div class="mbar">✉️ ${s.prejeto ? 'Odgovor' : 'Novo sporočilo'}</div>
         <label class="mrow"><span>Za:</span><input class="mza" type="text" autocomplete="off" spellcheck="false"></label>
         <label class="mrow"><span>Zadeva:</span><input class="mzad" type="text" maxlength="90" autocomplete="off"></label>
+        ${s.priponka ? `<div class="mrow mpri"><span>Priponka:</span><span class="mchip"></span><button class="btn ghost mpin" type="button">📎 Pripni datoteko</button></div>
+        <div class="mdat" hidden><div class="mbar">📁 Moje datoteke: klikni datoteko, ki jo želiš pripeti</div><div class="mdlist"></div></div>` : ''}
         <textarea class="mbody" rows="9" placeholder="Tukaj napiši sporočilo. Vsak del v svojo vrstico (Enter)."></textarea>
         <div class="row"><button class="btn go2">📨 Preveri sporočilo</button></div></div>
       <ul class="mchk"></ul></div></div>`);
@@ -672,7 +674,26 @@
     const fZa = w.querySelector('.mza'), fZad = w.querySelector('.mzad'), fB = w.querySelector('.mbody'), chk = w.querySelector('.mchk');
     fZa.value = st.za || ''; fZad.value = st.zadeva || ''; fB.value = st.besedilo || '';
     if (s.zakleni_za) fZa.readOnly = true;
-    const KRIT = [['za', 'Pravi naslov prejemnika'], ['zadeva', 'Zadeva pove, o čem pišem'], ['nagovor', 'Vljuden nagovor'], ['namen', 'Jasen namen'], ['bonton', 'Brez kričanja'], ['pozdrav', 'Pozdrav in moje ime']];
+    const KRIT = [['za', 'Pravi naslov prejemnika'], ['zadeva', 'Zadeva pove, o čem pišem']].concat(s.priponka ? [['priponka', 'Prava priponka']] : [],
+      [['nagovor', 'Vljuden nagovor'], ['namen', 'Jasen namen'], ['bonton', 'Brez kričanja'], ['pozdrav', 'Pozdrav in moje ime']]);
+    /* priponka: {datoteke: [['Plakat-Slovenija-Ana.pdf', True], ['Plakat-Avstrija-Ana.pdf', False, 'zakaj ne'], ...]} */
+    let pripeta = null;
+    const bPin = w.querySelector('.mpin'), mDat = w.querySelector('.mdat'), mChip = w.querySelector('.mchip');
+    function narisiChip() {
+      if (!mChip) return;
+      mChip.innerHTML = pripeta ? `<span class="chip">${ikonaDat(pripeta[0])} ${esc(pripeta[0])} <button type="button" class="chx" title="Odstrani">✖</button></span>` : '<span class="small">(ni priponke)</span>';
+      const x = mChip.querySelector('.chx'); if (x) x.onclick = () => { pripeta = null; narisiChip(); };
+    }
+    if (s.priponka) {
+      const lst = w.querySelector('.mdlist');
+      shuffle(s.priponka.datoteke).forEach((d) => {
+        const b = $(`<button type="button" class="dtile"><span class="dico">${ikonaDat(d[0])}</span><span class="dime">${esc(d[0])}</span></button>`);
+        b.onclick = () => { pripeta = d; mDat.hidden = true; narisiChip(); };
+        lst.appendChild(b);
+      });
+      bPin.onclick = () => { mDat.hidden = !mDat.hidden; };
+      narisiChip();
+    }
     const besede = (t) => t.split(/\s+/).filter(Boolean).length;
     const VEL = /(^|[^A-Za-zČŠŽĆĐčšžćđ])([A-ZČŠŽĆĐ]{4,})(?=$|[^A-Za-zČŠŽĆĐčšžćđ])/;
     const POZ = /(lep pozdrav|lepo pozdravljen|lp\b|hvala|s spoštovanjem)/i;
@@ -689,6 +710,10 @@
       const vse = zad + '\n' + vr.join('\n'), m = vse.match(VEL);
       if (m) r.bonton = `Beseda <b>${esc(m[2])}</b> je napisana z VELIKIMI črkami. To pomeni kričanje. Napiši jo z malimi.`;
       else if (/!!|\?\?/.test(vse)) r.bonton = 'Več klicajev ali vprašajev zapored deluje nestrpno. En je dovolj.';
+      if (s.priponka) {
+        if (!pripeta) r.priponka = 'Pozabil/a si <b>priponko</b>! Klikni <b>📎 Pripni datoteko</b> in izberi pravo datoteko.';
+        else if (!pripeta[1]) r.priponka = '📎 ' + esc(pripeta[0]) + ': ' + (pripeta[2] || 'To ni prava datoteka. Preberi ime datoteke še enkrat.') + ' Klikni ✖ in pripni pravo.';
+      }
       const prva = vr[0] || '';
       if (!vr.length) r.nagovor = 'Sporočilo je prazno. Začni z nagovorom, npr. »Pozdravljeni,«.';
       else if (/^(hej|hejla|heja|živjo|zivjo|živijo|ej|čau|cau|ojla|halo|hello|hi)\b/i.test(prva)) r.nagovor = `»${esc(prva.split(/[\s,!]/)[0])}« je pozdrav za prijatelje. Odrasli osebi napiši <b>Pozdravljeni</b>, <b>Spoštovani</b> ali <b>Dober dan</b>.`;
@@ -703,7 +728,7 @@
       const jedro = vr.slice(1, konec).join(' ');
       const kl = (s.kljucne || []).find((k) => !jedro.toLowerCase().includes(k[0]));
       if (besede(jedro) < (s.besed || 12)) r.namen = `Osrednji del je prekratek (${besede(jedro)} besed). V vsaj <b>${s.besed || 12} besedah</b> povej, kaj želiš in zakaj.`;
-      else if (!/\?|prosim|ali bi|ali lahko|bi lahko|rad bi|rada bi|rad\/a bi|želim|zelim|sporočam|sporocam|potrebujem|hvala za/i.test(jedro)) r.namen = 'Ne vidim, kaj želiš. Napiši jasno prošnjo ali vprašanje, npr. »Ali lahko …?« ali »Prosim, …«.';
+      else if (!/\?|prosim|ali bi|ali lahko|bi lahko|rad bi|rada bi|rad\/a bi|želim|zelim|sporočam|sporocam|potrebujem|hvala za|pošiljam|posiljam|v priponki/i.test(jedro)) r.namen = 'Ne vidim, kaj želiš. Napiši jasno prošnjo ali vprašanje, npr. »Ali lahko …?« ali »Prosim, …«.';
       else if (kl) r.namen = kl[1];
       return r;
     }
@@ -717,12 +742,68 @@
       const r = ocena(); pokazi(r, false);
       [fZa, fZad, fB].forEach((x) => x.classList.remove('wrong'));
       const prva = KRIT.map((k) => k[0]).find((k) => r[k]);
-      if (prva) { const el = prva === 'za' ? fZa : prva === 'zadeva' ? fZad : fB; el.classList.add('wrong'); el.focus(); feedback('❌ ' + r[prva], 'bad'); return; }
+      if (prva) { const el = prva === 'za' ? fZa : prva === 'zadeva' ? fZad : prva === 'priponka' ? bPin : fB; el.classList.add('wrong'); el.focus(); feedback('❌ ' + r[prva], 'bad'); return; }
       [fZa, fZad, fB].forEach((x) => (x.readOnly = true));
+      if (bPin) { bPin.disabled = true; const x = mChip.querySelector('.chx'); if (x) x.remove(); }
       done('✅ ' + (s.win || 'Sporočilo je pripravljeno za pošiljanje: naslov, zadeva, nagovor, namen, pozdrav in ime.'));
     };
-    return { podatki: () => ({ za: fZa.value, zadeva: fZad.value, besedilo: fB.value }),
-      solve: TEST && s.zgled ? () => { fZa.value = s.zgled.za || s.za || ''; fZad.value = s.zgled.zadeva || ''; fB.value = s.zgled.besedilo || ''; w.querySelector('.go2').click(); } : null };
+    return { podatki: () => ({ za: fZa.value, zadeva: fZad.value, besedilo: fB.value, priponka: pripeta ? pripeta[0] : '' }),
+      solve: TEST && s.zgled ? () => { if (s.priponka) { pripeta = s.priponka.datoteke.find((d) => d[1]); narisiChip(); } fZa.value = s.zgled.za || s.za || ''; fZad.value = s.zgled.zadeva || ''; fB.value = s.zgled.besedilo || ''; w.querySelector('.go2').click(); } : null };
+  };
+
+  /* Ikona datoteke po končnici (priponka, preimenuj). */
+  const IKONE = { jpg: '🖼️', jpeg: '🖼️', png: '🖼️', gif: '🖼️', docx: '📝', doc: '📝', pdf: '📕', pptx: '📊', ppt: '📊', xlsx: '📗', mp3: '🎵', wav: '🎵', mp4: '🎬', sb3: '🐱', txt: '📄' };
+  const koncnica = (ime) => { const m = /\.([a-z0-9]{2,4})$/i.exec(ime || ''); return m ? m[1].toLowerCase() : ''; };
+  const ikonaDat = (ime) => IKONE[koncnica(ime)] || '📄';
+
+  /* ---------- preimenuj: učenec datoteki da razumljivo ime (KAJ je v njej + ČIGAVA je), končnica ostane ----------
+     {type:'preimenuj', id, title, intro, ime:'IMG_4821.jpg', slika:'🏰' (velik predogled, emoji ali HTML),
+      opis:[['grad','Napiši, KAJ je na sliki (grad).'], ...]  (vsaka skupina: podniz, ki mora biti v imenu, in sporočilo),
+      vsebina:['grad','risb','slik'] (besede, ki opisujejo vsebino; ostalo šteje za ime), zgled:'Grad-risba-Ana.jpg', win, hints}
+     Preveri: ni prazno, brez prepovedanih znakov, končnica ostane, ni staro ali splošno ime, opis vsebine, še ime (lastnik). */
+  TYPES.preimenuj = (s, c) => {
+    const kon = koncnica(s.ime), staro = s.ime.slice(0, s.ime.length - kon.length - 1);
+    const w = $(`<div class="preim"><div class="mail"><div class="mbar">📁 Moje datoteke</div>
+      <div class="pwrap"><div class="pprev">${s.slika || ikonaDat(s.ime)}</div>
+      <div class="pdesno"><div class="pime">${ikonaDat(s.ime)} <b class="pstaro">${esc(s.ime)}</b></div>
+      <label class="small">Novo ime datoteke:</label><input class="pin" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+      <div class="row"><button class="btn go2" type="button">✏️ Preimenuj</button></div></div></div></div></div>`);
+    c.appendChild(w);
+    const inp = w.querySelector('.pin'); inp.value = s.ime;
+    let prviFokus = true;   // kot v Windows: ob prvem kliku je označeno ime brez končnice
+    inp.onfocus = () => { if (!prviFokus) return; prviFokus = false; setTimeout(() => { try { inp.setSelectionRange(0, Math.max(0, inp.value.lastIndexOf('.'))); } catch (e) {} }, 0); };
+    inp.oninput = () => inp.classList.remove('wrong');
+    inp.onkeydown = (e) => { if (e.key === 'Enter') w.querySelector('.go2').click(); };
+    const SPLOSNO = /^(img|dsc|dokument|document|nova|novi|new|slika|posnetek|untitled|brez ?naslova|datoteka|file|asdf|aaa+|xxx+|test|naloga|risba|moje?|moja)?[\s_\-.\d()]*$/i;
+    function napaka(v) {
+      if (!v) return 'Ime je prazno. Napiši novo ime datoteke.';
+      const zn = /[\\/:*?"<>|]/.exec(v);
+      if (zn) return `Znak <b>${esc(zn[0])}</b> v imenu datoteke ni dovoljen. Uporabi črke, številke in vezaj -.`;
+      if (koncnica(v) !== kon || v.length <= kon.length + 1) return `Končnica <b>.${esc(kon)}</b> mora ostati na koncu! Po njej računalnik ve, s katerim programom datoteko odpre.`;
+      const osn = v.slice(0, v.length - kon.length - 1).trim();
+      if (!osn) return 'Pred piko napiši ime.';
+      if (koncnica(osn)) return `Končnica je v imenu dvakrat (<b>${esc(osn.slice(osn.lastIndexOf('.')))}.${esc(kon)}</b>). Na koncu naj bo samo ena: <b>.${esc(kon)}</b>`;
+      if (osn.toLowerCase() === staro.toLowerCase()) return 'To je še vedno staro ime. Iz njega nihče ne ve, kaj je v datoteki.';
+      if (SPLOSNO.test(osn)) return `»${esc(osn)}« ne pove dovolj. Iz imena se mora videti, <b>KAJ</b> je v datoteki in <b>ČIGAVA</b> je.`;
+      if (osn.length > 40) return 'Ime je predolgo. Dovolj so 2 do 4 besede, ločene z vezajem -.';
+      const mal = osn.toLowerCase();
+      const ma = (s.opis || []).find((o) => !mal.includes(o[0]));
+      if (ma) return ma[1];
+      const vs = s.vsebina || (s.opis || []).map((o) => o[0]);
+      const deli = osn.split(/[\s_\-.]+/).filter(Boolean);
+      const ime = deli.filter((d) => /[a-zčšžćđ]{2,}/i.test(d) && !vs.some((x) => d.toLowerCase().includes(x)) && !SPLOSNO.test(d));
+      if (!ime.length) return 'Dodaj še svoje <b>ime</b>, da prejemnik ve, čigava je datoteka (npr. <b>-Ana</b> na koncu).';
+      return '';
+    }
+    w.querySelector('.go2').onclick = () => {
+      const v = inp.value.trim(); poskusi++;
+      const m = napaka(v);
+      if (m) { inp.classList.add('wrong'); inp.focus(); feedback('❌ ' + m, 'bad'); return; }
+      inp.readOnly = true; w.querySelector('.go2').disabled = true;
+      const st = w.querySelector('.pstaro'); st.textContent = v; st.classList.add('novo');
+      done('✅ ' + (s.win || 'Odlično! Iz imena takoj vidiš, kaj je v datoteki in čigava je.'));
+    };
+    return { podatki: () => ({ ime: inp.value }), solve: TEST && s.zgled ? () => { inp.value = s.zgled; w.querySelector('.go2').click(); } : null };
   };
 
   /* <div data-pisi="ime"></div> v html zaslona pokaže besedilo, ki ga je učenec napisal na zaslonu pisi s shrani:'ime'. */

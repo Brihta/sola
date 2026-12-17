@@ -123,6 +123,14 @@ info(naslov, html)                       # razlaga; razredi: big, box, warn, sma
                   # igra s puščicama (lovi predmet). Funkcije: pripravi, junak, padaj, ulov, nevarnost, vrti, mijav (definicije v ARK, engine.js).
                   # Program se izvaja dobesedno, zato so napake prave (pripravi v zanki: točke 0; padaj pred zanko: predmet obvisi).
                   # Po 4 s teka stran pove simptom (ne rešitve) in to šteje kot poskus. izberi = učenec izbere junaka, predmet, nevarnost.
+{'type':'eposta', 'id', 'title', 'intro', 'za', 'start':{...}, 'zakleni_za':True, 'prejeto':'<html>', 'kljucne':[['knjig','sporočilo'], ...], 'besed':12,
+                  'priponka':{'datoteke':[['Grad-risba-Ana.jpg', True], ['Zmaj-risba-Ana.jpg', False, 'zakaj ne'], ...]}, 'zgled':{...}, 'win', 'hints'}
+                  # učenec napiše e-pošto; stran preveri naslov, zadevo, nagovor, namen, bonton, pozdrav in ime (rešitve ni)
+                  # priponka = gumb 📎 Pripni datoteko odpre »Moje datoteke«; preveri, ali je pripeta in ali je prava (odziv iz 'zakaj ne')
+{'type':'preimenuj', 'id', 'title', 'intro', 'ime':'IMG_4821.jpg', 'slika':'🏰', 'opis':[['grad','Napiši, KAJ je na sliki.']],
+                  'vsebina':['grad','risb','slik'], 'zgled':'Grad-risba-Ana.jpg', 'win', 'hints'}
+                  # učenec datoteki da razumljivo ime: končnica ostane (in ni dvojna), ni staro ali splošno ime (dokument1, IMG, nova slika),
+                  # vsebuje vsak podniz iz 'opis' in še vsaj eno besedo, ki ni iz 'vsebina' (ime lastnika). Rešitve ni.
 ```
 
 Vsak zaslon lahko ima še `stars` in `optional`.
@@ -218,3 +226,7 @@ gumb »Preveri svoje besede«). Isto besedilo naj se v brskalniku in v Wordu ne 
 otroci so samo klikali pravilne odgovore. Povezovanje in tri izbire so zamenjale igre `postar` (razvrsti pošto v predale
 Zadeva, Nagovor, Namen, Pozdrav; nato Pošlji ali V koš) in `lovec` (Bonton detektiv). Pri podobnih urah (razvrščanje pojmov)
 raje vzemi igro kot `match`.
+
+**5. r, 8. ura Priponka (5. B, 17. 12. 2026):** v celoti v brskalniku, brez prave Arnes pošte (prijava v pošto bi zahtevala
+preveč pomoči). Igri `postar` (končnice, razumljivo ime), nova vrsta `preimenuj`, priponka v `eposta` (pravo datoteko izbereš
+med podobnimi: zmaj namesto gradu, .pptx namesto .jpg) in odgovor na sporočilo »priponke ni bilo«. Izziv: `lovec`.

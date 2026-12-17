@@ -201,6 +201,16 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .sl-cez{display:none;position:absolute;left:4px;top:4px;line-height:1.3;background:var(--bad);color:#fff;font-size:13px;border-radius:6px;padding:2px 8px}.sl-okvir.cez .sl-cez{display:block}
 .sl-virvr{display:none;gap:6px;align-items:center;margin-top:4px}.sl-virvr.vidi{display:flex}.sl-vir{flex:1;font:italic 13px Calibri,Arial,sans-serif;padding:5px 8px;border:2px solid var(--sunb);border-radius:6px;background:var(--sun)}.sl-vir.ok{border-color:transparent;background:transparent;color:#444}
 .sl-virvr .btn{font-size:14px;padding:4px 10px}.sl-orodja .btn{font-size:14px;padding:4px 10px;margin-top:6px}
+/* priponka v e-pošti in preimenuj */
+.mpri .mchip{flex:1}.chip{display:inline-flex;align-items:center;gap:6px;background:#eef6ff;border:1px solid #9cc3ea;border-radius:16px;padding:3px 10px;font-size:16px}
+.chx{border:0;background:none;cursor:pointer;color:var(--bad);font-size:14px}.mpin.wrong{outline:3px solid var(--bad)}
+.mdat{border-bottom:1px solid #e3e9f0;background:#f7fafc}.mdlist{display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px}
+.dtile{display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;padding:10px 6px;border:2px solid #d5dee8;border-radius:10px;background:#fff;cursor:pointer;font-size:14px;word-break:break-all}
+.dtile:hover{border-color:#3b82f6;background:#eef6ff}.dico{font-size:34px}
+.preim .pwrap{display:flex;gap:20px;padding:14px;align-items:center;flex-wrap:wrap}.pprev{font-size:90px;line-height:1;background:#f4f7fb;border-radius:12px;padding:14px 22px}
+.pdesno{flex:1 1 300px;display:flex;flex-direction:column;gap:8px}.pime{font-size:19px}.pstaro.novo{color:#15803d;background:#e7f8ed;border-radius:6px;padding:0 6px}
+.pin{font-size:19px;padding:8px 10px;border:2px solid #b9c6d3;border-radius:8px;font-family:inherit}.pin.wrong{border-color:var(--bad);background:var(--badbg)}
+.mrow.mpri>span:first-child{width:80px}.mpri .mchip,.mpri .mchip span{width:auto;color:inherit;font-weight:400}
 </style></head><body><div id="app"></div><script>window.PAGE={"title": "Zgradba sporočila", "screens": [{"type": "info", "title": "E-pošta ima 5 delov ✉️", "html": "\n<p class=\"big\">Dobro sporočilo ima vedno istih <b>5 delov</b>. Poglej primer.</p>\n<div class=\"box\" style=\"font-size:18px;line-height:1.6\">\n<b>1 Za:</b> knjiznica@os-primer.si<br>\n<b>2 Zadeva:</b> Vrnitev knjige v ponedeljek<br>\n<b>3 Nagovor:</b> Pozdravljeni,<br>\n<b>4 Namen:</b> ali lahko knjigo Pika Nogavička vrnem v ponedeljek? Ta teden sem bil bolan.<br>\n<b>5 Pozdrav in ime:</b> Lep pozdrav,<br>Tim</div>\n<p class=\"small\">Ime in knjiga sta izmišljena.</p>"}, {"type": "postar", "id": "postar-deli", "title": "📮 Poštar: razvrsti pošto!", "intro": "<div>Pošta je pomešana. Vsak košček sporočila klikni v pravi predal. Imaš 4 srčke.</div>", "n": 12, "zivljenja": 4, "cas": 14, "predali": [{"k": "zad", "t": "📌 Zadeva", "why": "Zadeva v nekaj besedah pove, O ČEM pišem. Nima nagovora in ne vprašanja."}, {"k": "nag", "t": "👋 Nagovor", "why": "Nagovor je prva vrstica: koga pozdravim (Pozdravljeni, Spoštovana …)."}, {"k": "nam", "t": "🎯 Namen", "why": "Namen je sredina sporočila: kaj želim ali sprašujem in zakaj."}, {"k": "poz", "t": "✍️ Pozdrav in ime", "why": "Na koncu se poslovim in podpišem."}], "karte": [["Vrnitev knjige v ponedeljek", "zad"], ["Pozabljen zvezek v računalnici", "zad"], ["Vprašanje o izletu", "zad"], ["Prijava na likovni krožek", "zad"], ["Pozdravljeni,", "nag"], ["Spoštovana učiteljica,", "nag"], ["Dober dan,", "nag"], ["Spoštovani gospod ravnatelj,", "nag"], ["Ali lahko knjigo vrnem v ponedeljek, ker sem bil bolan?", "nam"], ["Prosim, pošljite mi seznam stvari za izlet.", "nam"], ["Rada bi se prijavila na likovni krožek. Kje dobim prijavnico?", "nam"], ["Ali lahko zvezek poiščem jutri pred poukom?", "nam"], ["Lep pozdrav, Tim", "poz"], ["Hvala in lep pozdrav, Ana", "poz"], ["S spoštovanjem, Eva", "poz"], ["Lep pozdrav, Luka", "poz"]], "win": "Vsa pošta je v pravih predalih. Zdaj poznaš dele sporočila!", "hints": ["Vprašaj se: je to začetek (nagovor), sredina (kaj želim) ali konec (pozdrav)?", "Zadeva je kratka, brez vejice na koncu, in pove, o čem pišeš.", "Ne mudi se preveč: napaka stane srček, počasnost samo nekaj točk."]}, {"type": "choose", "title": "Kateri naslov je pravi?", "intro": "<div>E-poštni naslov ima obliko <b>ime@domena</b>. Znak @ preberemo »afna«.</div>\n<p>Klikni odgovor. Če je narobe, ti stran pove zakaj. Če ne veš, kako začeti, klikni <b>Namig</b>.</p>", "options": [{"t": "knjiznica@os-primer.si", "ok": true, "why": "Tako je: ime, afna @, nato domena s piko. Brez presledkov."}, {"t": "knjiznica os-primer.si", "ok": false, "why": "Manjka afna @. Brez nje računalnik ne ve, kje se ime konča in kje se začne domena."}, {"t": "knjiznica@os primer.si", "ok": false, "why": "V naslovu ni nikoli presledka."}, {"t": "knjižnica", "ok": false, "why": "To je samo ime. Manjka afna @ in domena."}], "hints": ["Poišči naslov z znakom @ in brez presledkov."]}, {"type": "choose", "title": "Najboljša zadeva", "intro": "<div>Pozabil/a si zvezek za računalništvo v učilnici. Pišeš učiteljici. Katera zadeva je najboljša?</div>", "options": [{"t": "Pozabljen zvezek v računalnici", "ok": true, "why": "Da. Kratko in jasno: že iz zadeve ve, za kaj gre."}, {"t": "(prazno)", "ok": false, "why": "Brez zadeve prejemnik ne ve, o čem pišeš. Sporočila brez zadeve pogosto končajo med neželeno pošto."}, {"t": "ZVEZEK!!!", "ok": false, "why": "Velike črke in klicaji pomenijo kričanje. Pa še ne pove, kaj je z zvezkom."}, {"t": "hej", "ok": false, "why": "»Hej« ni zadeva, ampak pozdrav. Zadeva pove, O ČEM pišeš."}], "hints": ["Zadeva v nekaj besedah pove, o čem je sporočilo."]}, {"type": "order", "title": "Sestavi sporočilo", "intro": "<div>Razvrsti dele sporočila v pravi vrstni red.</div>", "items": ["Zadeva: Pozabljen zvezek v računalnici", "Pozdravljeni,", "v četrtek sem v računalnici pozabil/a moder zvezek.", "Ali ga lahko poiščem jutri pred poukom?", "Lep pozdrav,", "Ana"], "hints": ["Na začetku je zadeva, na koncu ime.", "Najprej povej, kaj se je zgodilo, nato vprašaj."]}], "endText": "Poznaš 5 delov e-poštnega sporočila."};</script><script>/* Brihta samostojna ura: zasloni z nalogami, ki se preverijo sami. */
 (function () {
   const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
@@ -246,7 +256,7 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
      Po vsakem napačnem poskusu se odklene en namig; »Pokaži rešitev« šele po vseh namigih in še 2 poskusih.
      Velja za naloge, kjer učenec rešuje sam; pri igrah (ugibanje, karte, tipkanje) so namigi strategija in so prosti.
      preveri.py (navigator.webdriver) zaklepa ne upošteva. */
-  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1, slikar: 1 };
+  const ZAKLEP = { choose: 1, order: 1, match: 1, grid: 1, risar: 1, trace: 1, zrcali: 1, slogi: 1, lovec: 1, arkada: 1, slikar: 1, preimenuj: 1 };
   const TEST = navigator.webdriver === true;
   const zaklenjeno = () => !TEST && ZAKLEP[screens[cur].type];
   const PO_NAMIGIH = 2;
@@ -868,6 +878,8 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
       <div class="mwrap"><div class="mail"><div class="mbar">✉️ ${s.prejeto ? 'Odgovor' : 'Novo sporočilo'}</div>
         <label class="mrow"><span>Za:</span><input class="mza" type="text" autocomplete="off" spellcheck="false"></label>
         <label class="mrow"><span>Zadeva:</span><input class="mzad" type="text" maxlength="90" autocomplete="off"></label>
+        ${s.priponka ? `<div class="mrow mpri"><span>Priponka:</span><span class="mchip"></span><button class="btn ghost mpin" type="button">📎 Pripni datoteko</button></div>
+        <div class="mdat" hidden><div class="mbar">📁 Moje datoteke: klikni datoteko, ki jo želiš pripeti</div><div class="mdlist"></div></div>` : ''}
         <textarea class="mbody" rows="9" placeholder="Tukaj napiši sporočilo. Vsak del v svojo vrstico (Enter)."></textarea>
         <div class="row"><button class="btn go2">📨 Preveri sporočilo</button></div></div>
       <ul class="mchk"></ul></div></div>`);
@@ -875,7 +887,26 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
     const fZa = w.querySelector('.mza'), fZad = w.querySelector('.mzad'), fB = w.querySelector('.mbody'), chk = w.querySelector('.mchk');
     fZa.value = st.za || ''; fZad.value = st.zadeva || ''; fB.value = st.besedilo || '';
     if (s.zakleni_za) fZa.readOnly = true;
-    const KRIT = [['za', 'Pravi naslov prejemnika'], ['zadeva', 'Zadeva pove, o čem pišem'], ['nagovor', 'Vljuden nagovor'], ['namen', 'Jasen namen'], ['bonton', 'Brez kričanja'], ['pozdrav', 'Pozdrav in moje ime']];
+    const KRIT = [['za', 'Pravi naslov prejemnika'], ['zadeva', 'Zadeva pove, o čem pišem']].concat(s.priponka ? [['priponka', 'Prava priponka']] : [],
+      [['nagovor', 'Vljuden nagovor'], ['namen', 'Jasen namen'], ['bonton', 'Brez kričanja'], ['pozdrav', 'Pozdrav in moje ime']]);
+    /* priponka: {datoteke: [['Plakat-Slovenija-Ana.pdf', True], ['Plakat-Avstrija-Ana.pdf', False, 'zakaj ne'], ...]} */
+    let pripeta = null;
+    const bPin = w.querySelector('.mpin'), mDat = w.querySelector('.mdat'), mChip = w.querySelector('.mchip');
+    function narisiChip() {
+      if (!mChip) return;
+      mChip.innerHTML = pripeta ? `<span class="chip">${ikonaDat(pripeta[0])} ${esc(pripeta[0])} <button type="button" class="chx" title="Odstrani">✖</button></span>` : '<span class="small">(ni priponke)</span>';
+      const x = mChip.querySelector('.chx'); if (x) x.onclick = () => { pripeta = null; narisiChip(); };
+    }
+    if (s.priponka) {
+      const lst = w.querySelector('.mdlist');
+      shuffle(s.priponka.datoteke).forEach((d) => {
+        const b = $(`<button type="button" class="dtile"><span class="dico">${ikonaDat(d[0])}</span><span class="dime">${esc(d[0])}</span></button>`);
+        b.onclick = () => { pripeta = d; mDat.hidden = true; narisiChip(); };
+        lst.appendChild(b);
+      });
+      bPin.onclick = () => { mDat.hidden = !mDat.hidden; };
+      narisiChip();
+    }
     const besede = (t) => t.split(/\s+/).filter(Boolean).length;
     const VEL = /(^|[^A-Za-zČŠŽĆĐčšžćđ])([A-ZČŠŽĆĐ]{4,})(?=$|[^A-Za-zČŠŽĆĐčšžćđ])/;
     const POZ = /(lep pozdrav|lepo pozdravljen|lp\b|hvala|s spoštovanjem)/i;
@@ -892,6 +923,10 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
       const vse = zad + '\n' + vr.join('\n'), m = vse.match(VEL);
       if (m) r.bonton = `Beseda <b>${esc(m[2])}</b> je napisana z VELIKIMI črkami. To pomeni kričanje. Napiši jo z malimi.`;
       else if (/!!|\?\?/.test(vse)) r.bonton = 'Več klicajev ali vprašajev zapored deluje nestrpno. En je dovolj.';
+      if (s.priponka) {
+        if (!pripeta) r.priponka = 'Pozabil/a si <b>priponko</b>! Klikni <b>📎 Pripni datoteko</b> in izberi pravo datoteko.';
+        else if (!pripeta[1]) r.priponka = '📎 ' + esc(pripeta[0]) + ': ' + (pripeta[2] || 'To ni prava datoteka. Preberi ime datoteke še enkrat.') + ' Klikni ✖ in pripni pravo.';
+      }
       const prva = vr[0] || '';
       if (!vr.length) r.nagovor = 'Sporočilo je prazno. Začni z nagovorom, npr. »Pozdravljeni,«.';
       else if (/^(hej|hejla|heja|živjo|zivjo|živijo|ej|čau|cau|ojla|halo|hello|hi)\b/i.test(prva)) r.nagovor = `»${esc(prva.split(/[\s,!]/)[0])}« je pozdrav za prijatelje. Odrasli osebi napiši <b>Pozdravljeni</b>, <b>Spoštovani</b> ali <b>Dober dan</b>.`;
@@ -906,7 +941,7 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
       const jedro = vr.slice(1, konec).join(' ');
       const kl = (s.kljucne || []).find((k) => !jedro.toLowerCase().includes(k[0]));
       if (besede(jedro) < (s.besed || 12)) r.namen = `Osrednji del je prekratek (${besede(jedro)} besed). V vsaj <b>${s.besed || 12} besedah</b> povej, kaj želiš in zakaj.`;
-      else if (!/\?|prosim|ali bi|ali lahko|bi lahko|rad bi|rada bi|rad\/a bi|želim|zelim|sporočam|sporocam|potrebujem|hvala za/i.test(jedro)) r.namen = 'Ne vidim, kaj želiš. Napiši jasno prošnjo ali vprašanje, npr. »Ali lahko …?« ali »Prosim, …«.';
+      else if (!/\?|prosim|ali bi|ali lahko|bi lahko|rad bi|rada bi|rad\/a bi|želim|zelim|sporočam|sporocam|potrebujem|hvala za|pošiljam|posiljam|v priponki/i.test(jedro)) r.namen = 'Ne vidim, kaj želiš. Napiši jasno prošnjo ali vprašanje, npr. »Ali lahko …?« ali »Prosim, …«.';
       else if (kl) r.namen = kl[1];
       return r;
     }
@@ -920,12 +955,68 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
       const r = ocena(); pokazi(r, false);
       [fZa, fZad, fB].forEach((x) => x.classList.remove('wrong'));
       const prva = KRIT.map((k) => k[0]).find((k) => r[k]);
-      if (prva) { const el = prva === 'za' ? fZa : prva === 'zadeva' ? fZad : fB; el.classList.add('wrong'); el.focus(); feedback('❌ ' + r[prva], 'bad'); return; }
+      if (prva) { const el = prva === 'za' ? fZa : prva === 'zadeva' ? fZad : prva === 'priponka' ? bPin : fB; el.classList.add('wrong'); el.focus(); feedback('❌ ' + r[prva], 'bad'); return; }
       [fZa, fZad, fB].forEach((x) => (x.readOnly = true));
+      if (bPin) { bPin.disabled = true; const x = mChip.querySelector('.chx'); if (x) x.remove(); }
       done('✅ ' + (s.win || 'Sporočilo je pripravljeno za pošiljanje: naslov, zadeva, nagovor, namen, pozdrav in ime.'));
     };
-    return { podatki: () => ({ za: fZa.value, zadeva: fZad.value, besedilo: fB.value }),
-      solve: TEST && s.zgled ? () => { fZa.value = s.zgled.za || s.za || ''; fZad.value = s.zgled.zadeva || ''; fB.value = s.zgled.besedilo || ''; w.querySelector('.go2').click(); } : null };
+    return { podatki: () => ({ za: fZa.value, zadeva: fZad.value, besedilo: fB.value, priponka: pripeta ? pripeta[0] : '' }),
+      solve: TEST && s.zgled ? () => { if (s.priponka) { pripeta = s.priponka.datoteke.find((d) => d[1]); narisiChip(); } fZa.value = s.zgled.za || s.za || ''; fZad.value = s.zgled.zadeva || ''; fB.value = s.zgled.besedilo || ''; w.querySelector('.go2').click(); } : null };
+  };
+
+  /* Ikona datoteke po končnici (priponka, preimenuj). */
+  const IKONE = { jpg: '🖼️', jpeg: '🖼️', png: '🖼️', gif: '🖼️', docx: '📝', doc: '📝', pdf: '📕', pptx: '📊', ppt: '📊', xlsx: '📗', mp3: '🎵', wav: '🎵', mp4: '🎬', sb3: '🐱', txt: '📄' };
+  const koncnica = (ime) => { const m = /\.([a-z0-9]{2,4})$/i.exec(ime || ''); return m ? m[1].toLowerCase() : ''; };
+  const ikonaDat = (ime) => IKONE[koncnica(ime)] || '📄';
+
+  /* ---------- preimenuj: učenec datoteki da razumljivo ime (KAJ je v njej + ČIGAVA je), končnica ostane ----------
+     {type:'preimenuj', id, title, intro, ime:'IMG_4821.jpg', slika:'🏰' (velik predogled, emoji ali HTML),
+      opis:[['grad','Napiši, KAJ je na sliki (grad).'], ...]  (vsaka skupina: podniz, ki mora biti v imenu, in sporočilo),
+      vsebina:['grad','risb','slik'] (besede, ki opisujejo vsebino; ostalo šteje za ime), zgled:'Grad-risba-Ana.jpg', win, hints}
+     Preveri: ni prazno, brez prepovedanih znakov, končnica ostane, ni staro ali splošno ime, opis vsebine, še ime (lastnik). */
+  TYPES.preimenuj = (s, c) => {
+    const kon = koncnica(s.ime), staro = s.ime.slice(0, s.ime.length - kon.length - 1);
+    const w = $(`<div class="preim"><div class="mail"><div class="mbar">📁 Moje datoteke</div>
+      <div class="pwrap"><div class="pprev">${s.slika || ikonaDat(s.ime)}</div>
+      <div class="pdesno"><div class="pime">${ikonaDat(s.ime)} <b class="pstaro">${esc(s.ime)}</b></div>
+      <label class="small">Novo ime datoteke:</label><input class="pin" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+      <div class="row"><button class="btn go2" type="button">✏️ Preimenuj</button></div></div></div></div></div>`);
+    c.appendChild(w);
+    const inp = w.querySelector('.pin'); inp.value = s.ime;
+    let prviFokus = true;   // kot v Windows: ob prvem kliku je označeno ime brez končnice
+    inp.onfocus = () => { if (!prviFokus) return; prviFokus = false; setTimeout(() => { try { inp.setSelectionRange(0, Math.max(0, inp.value.lastIndexOf('.'))); } catch (e) {} }, 0); };
+    inp.oninput = () => inp.classList.remove('wrong');
+    inp.onkeydown = (e) => { if (e.key === 'Enter') w.querySelector('.go2').click(); };
+    const SPLOSNO = /^(img|dsc|dokument|document|nova|novi|new|slika|posnetek|untitled|brez ?naslova|datoteka|file|asdf|aaa+|xxx+|test|naloga|risba|moje?|moja)?[\s_\-.\d()]*$/i;
+    function napaka(v) {
+      if (!v) return 'Ime je prazno. Napiši novo ime datoteke.';
+      const zn = /[\\/:*?"<>|]/.exec(v);
+      if (zn) return `Znak <b>${esc(zn[0])}</b> v imenu datoteke ni dovoljen. Uporabi črke, številke in vezaj -.`;
+      if (koncnica(v) !== kon || v.length <= kon.length + 1) return `Končnica <b>.${esc(kon)}</b> mora ostati na koncu! Po njej računalnik ve, s katerim programom datoteko odpre.`;
+      const osn = v.slice(0, v.length - kon.length - 1).trim();
+      if (!osn) return 'Pred piko napiši ime.';
+      if (koncnica(osn)) return `Končnica je v imenu dvakrat (<b>${esc(osn.slice(osn.lastIndexOf('.')))}.${esc(kon)}</b>). Na koncu naj bo samo ena: <b>.${esc(kon)}</b>`;
+      if (osn.toLowerCase() === staro.toLowerCase()) return 'To je še vedno staro ime. Iz njega nihče ne ve, kaj je v datoteki.';
+      if (SPLOSNO.test(osn)) return `»${esc(osn)}« ne pove dovolj. Iz imena se mora videti, <b>KAJ</b> je v datoteki in <b>ČIGAVA</b> je.`;
+      if (osn.length > 40) return 'Ime je predolgo. Dovolj so 2 do 4 besede, ločene z vezajem -.';
+      const mal = osn.toLowerCase();
+      const ma = (s.opis || []).find((o) => !mal.includes(o[0]));
+      if (ma) return ma[1];
+      const vs = s.vsebina || (s.opis || []).map((o) => o[0]);
+      const deli = osn.split(/[\s_\-.]+/).filter(Boolean);
+      const ime = deli.filter((d) => /[a-zčšžćđ]{2,}/i.test(d) && !vs.some((x) => d.toLowerCase().includes(x)) && !SPLOSNO.test(d));
+      if (!ime.length) return 'Dodaj še svoje <b>ime</b>, da prejemnik ve, čigava je datoteka (npr. <b>-Ana</b> na koncu).';
+      return '';
+    }
+    w.querySelector('.go2').onclick = () => {
+      const v = inp.value.trim(); poskusi++;
+      const m = napaka(v);
+      if (m) { inp.classList.add('wrong'); inp.focus(); feedback('❌ ' + m, 'bad'); return; }
+      inp.readOnly = true; w.querySelector('.go2').disabled = true;
+      const st = w.querySelector('.pstaro'); st.textContent = v; st.classList.add('novo');
+      done('✅ ' + (s.win || 'Odlično! Iz imena takoj vidiš, kaj je v datoteki in čigava je.'));
+    };
+    return { podatki: () => ({ ime: inp.value }), solve: TEST && s.zgled ? () => { inp.value = s.zgled; w.querySelector('.go2').click(); } : null };
   };
 
   /* <div data-pisi="ime"></div> v html zaslona pokaže besedilo, ki ga je učenec napisal na zaslonu pisi s shrani:'ime'. */

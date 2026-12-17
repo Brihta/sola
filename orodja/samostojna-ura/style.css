@@ -201,3 +201,13 @@ footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:3px so
 .sl-cez{display:none;position:absolute;left:4px;top:4px;line-height:1.3;background:var(--bad);color:#fff;font-size:13px;border-radius:6px;padding:2px 8px}.sl-okvir.cez .sl-cez{display:block}
 .sl-virvr{display:none;gap:6px;align-items:center;margin-top:4px}.sl-virvr.vidi{display:flex}.sl-vir{flex:1;font:italic 13px Calibri,Arial,sans-serif;padding:5px 8px;border:2px solid var(--sunb);border-radius:6px;background:var(--sun)}.sl-vir.ok{border-color:transparent;background:transparent;color:#444}
 .sl-virvr .btn{font-size:14px;padding:4px 10px}.sl-orodja .btn{font-size:14px;padding:4px 10px;margin-top:6px}
+/* priponka v e-pošti in preimenuj */
+.mpri .mchip{flex:1}.chip{display:inline-flex;align-items:center;gap:6px;background:#eef6ff;border:1px solid #9cc3ea;border-radius:16px;padding:3px 10px;font-size:16px}
+.chx{border:0;background:none;cursor:pointer;color:var(--bad);font-size:14px}.mpin.wrong{outline:3px solid var(--bad)}
+.mdat{border-bottom:1px solid #e3e9f0;background:#f7fafc}.mdlist{display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px}
+.dtile{display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;padding:10px 6px;border:2px solid #d5dee8;border-radius:10px;background:#fff;cursor:pointer;font-size:14px;word-break:break-all}
+.dtile:hover{border-color:#3b82f6;background:#eef6ff}.dico{font-size:34px}
+.preim .pwrap{display:flex;gap:20px;padding:14px;align-items:center;flex-wrap:wrap}.pprev{font-size:90px;line-height:1;background:#f4f7fb;border-radius:12px;padding:14px 22px}
+.pdesno{flex:1 1 300px;display:flex;flex-direction:column;gap:8px}.pime{font-size:19px}.pstaro.novo{color:#15803d;background:#e7f8ed;border-radius:6px;padding:0 6px}
+.pin{font-size:19px;padding:8px 10px;border:2px solid #b9c6d3;border-radius:8px;font-family:inherit}.pin.wrong{border-color:var(--bad);background:var(--badbg)}
+.mrow.mpri>span:first-child{width:80px}.mpri .mchip,.mpri .mchip span{width:auto;color:inherit;font-weight:400}
