@@ -123,14 +123,22 @@ stran('4 Poslji s priponko.html', 'Pošlji sporočilo s priponko', [
 ], 'Znaš poslati sporočilo s priponko in odgovoriti.')
 
 # ---------------- 5 Zapis v zvezek ----------------
+# Nino (17. 12. 2026): zapis ne prepisujejo na papir, ampak ga kopirajo v svoj Word »Moj zvezek« (v mapi z njihovim imenom).
+KOPIRAJ_ZAPIS = """<button class="btn go2" type="button" onclick="var z=document.getElementById('zapis'),r=document.createRange(),s=window.getSelection();r.selectNodeContents(z);s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)s.removeAllRanges();this.textContent=ok?'✅ Kopirano! Zdaj ga prilepi v Moj zvezek.':'Zapis je označen: pritisni Ctrl + C'">📋 Kopiraj zapis</button>"""
 stran('5 Zapis v zvezek.html', 'Zapis v zvezek', [
-    {'type': 'check', 'title': 'Prepiši v zvezek', 'label': 'Zapis sem prepisal/a v zvezek.', 'html': '''
-<div class="zapis"><h3>PRIPONKA</h3>
+    {'type': 'check', 'title': 'Zapis v Moj zvezek 📒', 'label': 'Zapis sem prilepil/a v Moj zvezek in shranil/a.', 'html': '''
+<div class="box" style="font-size:18px;line-height:1.8">
+1. Klikni <b>📋 Kopiraj zapis</b> (spodaj).<br>
+2. Odpri <b>svojo mapo</b> (s tvojim imenom) in v njej Word datoteko <b>Moj zvezek</b>.<br>
+3. Pojdi na konec, napiši <b>današnji datum</b> in prilepi s <b>Ctrl + V</b>.<br>
+4. Shrani s <b>Ctrl + S</b>.</div>
+<div class="zapis" id="zapis"><h3>PRIPONKA</h3>
 <p><b>Priponka</b> 📎 je datoteka, ki jo pripnem k sporočilu.</p>
 <p><b>Razumljivo ime</b> pove, KAJ je v datoteki in ČIGAVA je.<br>Primer: Grad-risba-Ana.jpg</p>
 <p><b>Končnica</b> (za piko) pove, kaj je datoteka:<br>.jpg slika, .docx besedilo, .pptx predstavitev, .mp3 zvok</p>
-<p>V sporočilu napišem, kaj je v priponki. Pred pošiljanjem preverim, ali je pripeta.</p></div>'''},
-], 'Zapis je v zvezku.')
+<p>V sporočilu napišem, kaj je v priponki. Pred pošiljanjem preverim, ali je pripeta.</p></div>
+<p>''' + KOPIRAJ_ZAPIS + '''</p>'''},
+], 'Zapis je v tvojem zvezku.')
 
 # ---------------- 7 Izziv: Detektiv priponk ----------------
 stran('7 Izziv Detektiv priponk.html', '★★ Izziv: Detektiv priponk', [

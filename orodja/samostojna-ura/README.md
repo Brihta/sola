@@ -230,3 +230,7 @@ raje vzemi igro kot `match`.
 **5. r, 8. ura Priponka (5. B, 17. 12. 2026):** v celoti v brskalniku, brez prave Arnes pošte (prijava v pošto bi zahtevala
 preveč pomoči). Igri `postar` (končnice, razumljivo ime), nova vrsta `preimenuj`, priponka v `eposta` (pravo datoteko izbereš
 med podobnimi: zmaj namesto gradu, .pptx namesto .jpg) in odgovor na sporočilo »priponke ni bilo«. Izziv: `lovec`.
+**Zapis v zvezek = Word »Moj zvezek« (Nino, 17. 12. 2026):** učenci zapisa ne prepisujejo na papir. Odprejo svojo mapo (s svojim
+imenom), v njej Word datoteko »Moj zvezek«, na konec napišejo datum in prilepijo zapis, nato shranijo. Korak `check` ima zato
+4 kratke korake, zapis v `<div class="zapis" id="zapis">` in gumb »📋 Kopiraj zapis« (kopira z obliko; glej 5. r, 8. ura Priponka).
+Oznaka: »Zapis sem prilepil/a v Moj zvezek in shranil/a.«
