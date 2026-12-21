@@ -370,6 +370,12 @@ Obiskovalec brez prijave ima v oblačku sove »Izberi igro in začni!«. Gumb »
 ki ga obiskovalec po »👥 Kdo vidi« sme videti (`smemVideti`).
 Nove slike iger nariše ChatGPT (od 21. 12. 2026, Nino: posnetki zaslona niso bili lepi): skill `slike-iger`, orodje
 `scripts/slike_iger.py` (`--navodila` v odložišče za ChatGPT na spletu, `--narisi` prek OpenAI API, `--namesti <slika> <igra>`).
+**Videz domače strani »Slikanica«** (od 21. 12. 2026, Nino: »well crafted website with a clear design idea«): krem papir, ročno risana
+rdeča sova (Gemini, isti slog povsod), debeli barvni okvirji s spodnjo »pritisni« senco v temnejši barvi, valovita rdeča črta pod
+naslovi `.sec-h h2`. Pozdrav je krem pasica z rdečim okvirjem in sovo `slike/sova-pozdrav.webp` (izrezana, prosojno ozadje).
+Ploščica igre ima svojo barvo (`barva` v igri, privzeto `BARVE_IGER`, skrbnik jo spremeni v ✎), kartica predmeta okvir v `c1`,
+članek v `--k`. Kartica predmeta pokaže sliko, če ima `slika` (`slike/predmeti/*.webp`, zdaj Računalništvo). CSS je blok
+»Slikanica« na koncu sloga. Nove slike delaj v Geminiju v istem klepetu (sova manjša, ob strani, svoj prizor, natanko dve krili).
 
 ## Programi in igre (kartica na domači strani, od 2. 12. 2026)
 

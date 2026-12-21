@@ -194,12 +194,20 @@
     .igre-mreza { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .igra-w { position: relative; display: flex; }
     .igra {
-      flex: 1; display: flex; flex-direction: column; border-radius: var(--r-lg); overflow: hidden; text-decoration: none; color: var(--ink);
-      background: var(--surface); box-shadow: var(--shadow); border: 2px solid transparent; transition: transform .15s, border-color .15s, box-shadow .15s;
+      --b: #6c5ce7;
+      flex: 1; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--ink);
+      background: color-mix(in srgb, var(--b) 10%, #fff); border: 3px solid var(--b);
+      box-shadow: 0 6px 0 color-mix(in srgb, var(--b) 75%, #000), 0 10px 24px color-mix(in srgb, var(--b) 25%, transparent);
+      transition: transform .15s, box-shadow .15s;
     }
-    .igra:hover, .igra:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-up); }
+    .igra:hover, .igra:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 0 color-mix(in srgb, var(--b) 75%, #000), 0 18px 32px color-mix(in srgb, var(--b) 35%, transparent); }
+    .igra:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--b) 75%, #000); }
+    .igre .igra .sl { padding: 10px; background: var(--b); aspect-ratio: auto; }
+    .igre .igra .sl img { height: auto; border-radius: 14px; outline: 3px solid #fff; }
+    .igre .igra .sl .em { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; width: 100%; background: #fff; border-radius: 14px; }
+    .igra .tx { border-top: 3px solid var(--b); }
     .igra .sl, .ig-slika .sl { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #f3eee4; overflow: hidden; }
-    .igra .sl img, .ig-slika .sl img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .igra .sl img, .ig-slika .sl img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
     .igra .em, .ig-slika .em { font-size: 4rem; line-height: 1; }
     .igra .tx { padding: 12px 16px 16px; }
     .igra b { display: block; font-weight: 900; font-size: 1.2rem; line-height: 1.2; }
@@ -213,6 +221,9 @@
     @media (max-width: 700px) {
       .igre-mreza { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .igra .tx { padding: 8px 10px 11px; }
+      .igra { border-radius: 18px; }
+      .igre .igra .sl { padding: 6px; }
+      .igre .igra .sl img, .igre .igra .sl .em { border-radius: 11px; outline-width: 2px; }
       .igra b { font-size: 1rem; }
       .igra small { font-size: .8rem; }
       .igra .em { font-size: 2.6rem; }
@@ -955,6 +966,53 @@
       .progress { top: 62px; }
       .sheet { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-width: 100%; max-height: 88vh; border-radius: var(--r-xl) var(--r-xl) 0 0; transform: translateY(30px); transform-origin: bottom center; }
     }
+    /* ─── Slikanica: enoten videz domače strani (od 21. 12. 2026) ───
+       Ena ideja: slikanica. Krem papir, ročno risana rdeča sova (Gemini, slike/igre, slike/predmeti, slike/sova-pozdrav),
+       debeli barvni okvirji, ki se »pritisnejo« (spodnja senca v temnejši barvi), valovita črta pod naslovi.
+       Barva okvirja: --b (igre), --c1 (kartice predmetov), --k (članki). */
+    .hello {
+      background: #fff6e2; color: var(--ink); border: 3px solid #e0483a;
+      box-shadow: 0 6px 0 #b3352a, 0 14px 30px -12px rgba(179,53,42,.35); padding: 26px 30px;
+    }
+    .hello::before { width: 300px; height: 300px; right: -40px; top: -120px; background: radial-gradient(circle, rgba(255,176,32,.28), transparent 70%); }
+    .hello::after { display: none; }
+    .hello .date { color: #b3352a; opacity: 1; }
+    .hello p { opacity: 1; color: #4a4e6a; font-weight: 600; }
+    .hello .resume { background: #fff; border: 2.5px solid #e0483a; color: var(--ink); box-shadow: 0 4px 0 #b3352a; }
+    .hello .resume:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 6px 0 #b3352a; }
+    .hello .resume span { background: #e0483a; color: #fff; }
+    .hello .owl img { width: 215px; height: 215px; filter: drop-shadow(0 6px 0 rgba(179,53,42,.12)); margin: -10px -6px -16px 0; }
+    .hello .bubble { border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); margin-bottom: 140px; margin-right: -30px; }
+    .sec-h h2 {
+      padding-bottom: 9px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cpath d='M2 6 Q 12 1 22 6 T 42 6 T 62 6 T 82 6 T 102 6 T 118 6' fill='none' stroke='%23e0483a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 120px 10px no-repeat;
+    }
+    .card {
+      border: 3px solid var(--c1); border-radius: 22px; background: color-mix(in srgb, var(--c1) 8%, #fff);
+      box-shadow: 0 6px 0 color-mix(in srgb, var(--c1) 70%, #000), 0 12px 26px -10px color-mix(in srgb, var(--c1) 35%, transparent);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 0 color-mix(in srgb, var(--c1) 70%, #000), 0 18px 32px -10px color-mix(in srgb, var(--c1) 45%, transparent); }
+    .card .art { border-bottom: 3px solid var(--c1); }
+    .card .art-sl { height: auto; padding: 10px; background: var(--c1); }
+    .card .art-sl::before, .card .art-sl::after { display: none; }
+    .card .art-sl img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; outline: 3px solid #fff; }
+    .card.wide .art-sl img { aspect-ratio: 16 / 7; }
+    .card-body .go { background: #fff; border: 2.5px solid var(--c1); color: var(--c1); }
+    .chip { border-width: 2px; }
+    .beri-okno { background: transparent; box-shadow: none; padding: 6px 0 18px; }
+    .beri-trak a {
+      border: 3px solid var(--k); border-radius: 18px; background: color-mix(in srgb, var(--k) 7%, #fff);
+      box-shadow: 0 5px 0 color-mix(in srgb, var(--k) 70%, #000);
+    }
+    .beri-trak a:hover, .beri-trak a:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 0 color-mix(in srgb, var(--k) 70%, #000); }
+    .beri-trak .sl { border-bottom: 3px solid var(--k); }
+    @media (max-width: 700px) {
+      .hello { padding: 20px 18px; }
+      .hello .owl img { width: 120px; height: 120px; margin: -6px -6px -14px 0; }
+      .hello .bubble { margin-bottom: 70px; margin-right: -16px; }
+      .card .art-sl { padding: 6px; }
+      .card .art-sl img { border-radius: 11px; outline-width: 2px; }
+    }
   </style>
 </head>
 <body>
@@ -989,7 +1047,7 @@
    id = ime mape v gradiva/ (in kvizi/). c1/c2 = barvi preliva. */
 const PREDMETI = [
   /* »Uporabne povezave« niso več v kodi (od 7. 12. 2026): učitelj jih doda na strani (＋ Dodaj › Povezava, Nov naslov). */
-  { id: 'racunalnistvo', ime: 'Računalništvo', koda: 'RAČ', c1: '#6366f1', c2: '#a855f7', emoji: '💻',
+  { id: 'racunalnistvo', ime: 'Računalništvo', koda: 'RAČ', c1: '#6366f1', c2: '#a855f7', emoji: '💻', slika: 'slike/predmeti/racunalnistvo.webp',
     otroci: [
       { id: 'racunalnistvo-3',   ime: 'Računalništvo 3',   kratko: '3. razred',    koda: 'RAČ 3',   c1: '#eab308', c2: '#22c55e', emoji: '🐝', opis: '3. razred' },
       { id: 'racunalnistvo-4',   ime: 'Računalništvo 4',   kratko: '4. razred',    koda: 'RAČ 4',   c1: '#0ea5e9', c2: '#6366f1', emoji: '🖱️', opis: '4. razred' },
@@ -1030,17 +1088,17 @@ const ORODJA = [
    (＋ Dodaj igro, ✎, 🗑, ◀ ▶); seznam je v DOMOV.igre, brez njega veljajo te privzete. Slike: slike/igre/ (repozitorij)
    ali naložene v shrambo pod igre/<uuid>.jpg (slikaPot, supabase_igre_slike.sql). */
 const IGRE_PRIVZETE = [
-  { id: 'g-matematika', ime: 'Brihta matematika', url: 'https://brihta.github.io/matematika/', emoji: '🔢', slika: 'slike/igre/matematika.webp',
+  { id: 'g-matematika', barva: '#2E9E5B', ime: 'Brihta matematika', url: 'https://brihta.github.io/matematika/', emoji: '🔢', slika: 'slike/igre/matematika.webp',
     opis: 'Računaj, vadi poštevanko in tekmuj s prijatelji.' },
-  { id: 'g-anglescina', ime: 'Angleščina', url: 'https://brihta.github.io/anglescina/', emoji: '🇬🇧', slika: 'slike/igre/anglescina.webp',
+  { id: 'g-anglescina', barva: '#2F80ED', ime: 'Angleščina', url: 'https://brihta.github.io/anglescina/', emoji: '🇬🇧', slika: 'slike/igre/anglescina.webp',
     opis: 'Vsak dan se nauči nekaj novih angleških besed.' },
-  { id: 'g-ladjice', ime: 'Potapljanje ladjic', url: 'https://brihta.github.io/potapljanje-ladjic/', emoji: '🚢', slika: 'slike/igre/potapljanje-ladjic.webp',
+  { id: 'g-ladjice', barva: '#137A99', ime: 'Potapljanje ladjic', url: 'https://brihta.github.io/potapljanje-ladjic/', emoji: '🚢', slika: 'slike/igre/potapljanje-ladjic.webp',
     opis: 'Ugibaj polja in potopi vse ladje.' },
-  { id: 'g-lego', ime: 'Svet Lego junakov', url: 'https://brihta.github.io/lego/', emoji: '🧱', slika: 'slike/igre/lego.webp',
+  { id: 'g-lego', barva: '#E9A800', ime: 'Svet Lego junakov', url: 'https://brihta.github.io/lego/', emoji: '🧱', slika: 'slike/igre/lego.webp',
     opis: 'Spoznaj figurice in poišči ideje za gradnjo.' },
-  { id: 'g-zastave', ime: 'Zastave sveta', url: 'https://brihta.github.io/svetovni-popotniki/vadba.html', emoji: '🌍', slika: 'slike/igre/zastave-sveta.webp',
+  { id: 'g-zastave', barva: '#F07C1E', ime: 'Zastave sveta', url: 'https://brihta.github.io/svetovni-popotniki/vadba.html', emoji: '🌍', slika: 'slike/igre/zastave-sveta.webp',
     opis: 'Ugani, kateri državi pripada zastava.' },
-  { id: 'g-zemljevid', ime: 'Zemljevid sveta', url: 'https://brihta.github.io/svetovni-popotniki/zemljevid-igra.html', emoji: '🗺️', slika: 'slike/igre/zemljevid-sveta.webp',
+  { id: 'g-zemljevid', barva: '#8B5CF6', ime: 'Zemljevid sveta', url: 'https://brihta.github.io/svetovni-popotniki/zemljevid-igra.html', emoji: '🗺️', slika: 'slike/igre/zemljevid-sveta.webp',
     opis: 'Poišči države na zemljevidu in potuj po svetu.' },
 ];
 /* VSI = predmeti z gradivi (listi), SKUPINE = predmeti z otroki (lahko gnezdeni). */
@@ -1603,7 +1661,10 @@ const PUSCICA = `<span class="go">${SVG.next}</span>`;
 
 function kartica(p) {
   const n = nova(p);
-  const art = `<div class="art"><span class="emoji" aria-hidden="true">${p.emoji}</span>${n ? `<span class="new">✨ Novo danes</span>` : ''}</div>`;
+  const novo = n ? `<span class="new">✨ Novo danes</span>` : '';
+  const art = p.slika && /^slike\/[\w\/-]+\.(webp|jpg|png)$/.test(p.slika)
+    ? `<div class="art art-sl"><img src="${esc(p.slika)}" alt="" loading="lazy" width="600" height="375">${novo}</div>`
+    : `<div class="art"><span class="emoji" aria-hidden="true">${p.emoji}</span>${novo}</div>`;
   if (p.otroci) {
     return `<div class="card wide" style="${barve(p)}">
       <a href="#/${p.id}">${art}
@@ -1644,7 +1705,7 @@ function stranNadzorna() {
         <p>${gost ? 'Igraj, vadi in raziskuj. Spodaj so igre in zanimivi članki.' : 'Izberi predmet in poišči gradivo za današnjo uro.'}</p>
         ${zadnji ? `<a class="resume" href="#/p/${zadnji.id}">${zadnji.emoji} Nadaljuj: ${esc(zadnji.ime)} <span>Odpri →</span></a>` : ''}
       </div>
-      <div class="owl" aria-hidden="true"><div class="bubble">${esc(sporocilo)}</div><img src="brihta.png" alt=""></div>
+      <div class="owl" aria-hidden="true"><div class="bubble">${esc(sporocilo)}</div><img src="slike/sova-pozdrav.webp" alt="" width="220" height="220" onerror="this.src='brihta.png'"></div>
     </section>
     ${htmlIger()}
     <div class="sec-h"><h2>Tvoji predmeti</h2>${SKRBNIK ? `<div class="dom-gumbi">${UREJAM_DOMOV
@@ -1887,7 +1948,8 @@ function htmlIger() {
     const url = varenUrl(g.url), src = slikaIgre(g);
     const em = `<span class="em" aria-hidden="true">${esc(g.emoji || '🎮')}</span>`;
     const slika = src ? `<img src="${esc(src)}" alt="" loading="lazy" width="600" height="375" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'em',textContent:${esc(JSON.stringify(g.emoji || '🎮'))}}))">` : em;
-    return `<div class="igra-w"><a class="igra" href="${esc(url)}"${atrCilja(url)}>
+    const barva = /^#[0-9a-f]{6}$/i.test(g.barva || '') ? g.barva : BARVE_IGER[i % BARVE_IGER.length];
+    return `<div class="igra-w"><a class="igra" style="--b:${barva}" href="${esc(url)}"${atrCilja(url)}>
       <span class="sl">${slika}</span>
       <span class="tx"><b>${esc(g.ime)}</b>${g.opis ? `<small>${esc(g.opis)}</small>` : ''}</span></a>${SKRBNIK ? `<div class="igra-orodja">
         <button type="button" data-igra-premik="-1" data-i="${i}" title="Premakni levo"${i ? '' : ' disabled'}>◀</button><button type="button" data-igra-premik="1" data-i="${i}" title="Premakni desno"${i < igre.length - 1 ? '' : ' disabled'}>▶</button><button type="button" data-igra-uredi="${i}" title="Uredi">✎</button><button type="button" data-igra-izbrisi="${i}" title="Odstrani">🗑</button></div>` : ''}</div>`;
@@ -1898,6 +1960,7 @@ function htmlIger() {
   </section>`;
 }
 /* Skrbnik: ob prvi spremembi se privzete igre prepišejo v DOMOV.igre (od takrat velja samo ta seznam). */
+const BARVE_IGER = ['#2E9E5B', '#2F80ED', '#137A99', '#E9A800', '#F07C1E', '#8B5CF6'];
 const kopijaIger = () => igreDomov().map(g => ({ ...g }));
 async function shraniIgre(igre, zaBrisanje = []) {
   const prej = DOMOV.igre;
@@ -1965,6 +2028,7 @@ function urediIgro(i) {
     <div class="field"><label>Slika <small class="note">— posnetek zaslona igre (široka slika je najlepša)</small></label>
       <div class="ig-slika"><span class="sl" id="ig-pred">${slikaIgre(g) ? `<img src="${esc(slikaIgre(g))}" alt="">` : `<span class="em">${esc(g.emoji || '🎮')}</span>`}</span>
       <label class="btn" for="ig-dat">🖼 Izberi sliko</label><input type="file" id="ig-dat" accept="image/*" hidden></div></div>
+    <div class="field"><label for="ig-barva">Barva okvirja</label><input type="color" id="ig-barva" value="${esc(/^#[0-9a-f]{6}$/i.test(g.barva || '') ? g.barva : BARVE_IGER[(i < 0 ? igreDomov().length : i) % BARVE_IGER.length])}" style="width:80px;height:40px;padding:2px"></div>
     <div class="field"><label for="ig-emoji">Ikona <small class="note">— pokaže se, če slike ni</small></label><input type="text" id="ig-emoji" maxlength="16" value="${esc(g.emoji || '🎮')}" style="width:80px"></div>
     <p class="note" id="ig-napaka" role="alert" style="color:#b91c1c"></p>
     <div class="upl-gumbi" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" type="button" data-x="preklici">Prekliči</button><button class="btn btn-go" type="button" data-x="shrani">Shrani</button></div></div>`;
@@ -1987,7 +2051,7 @@ function urediIgro(i) {
     if (!ime) { $('ig-ime').focus(); return; }
     if (!url || url === 'https://' || varenUrl(url) !== url) { napaka.textContent = 'Povezava ni veljavna. Začeti se mora s https://.'; $('ig-url').focus(); return; }
     o.querySelectorAll('button').forEach(b => { b.disabled = true; });
-    const z = { ...g, ime, url, opis: $('ig-opis').value.trim(), emoji: $('ig-emoji').value.trim() || '🎮' };
+    const z = { ...g, ime, url, opis: $('ig-opis').value.trim(), emoji: $('ig-emoji').value.trim() || '🎮', barva: $('ig-barva').value };
     const zaBrisanje = [];
     if (novaSlika) {
       napaka.textContent = 'Nalagam sliko …';
