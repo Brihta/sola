@@ -29,6 +29,14 @@ Nino jih prilepi v ChatGPT (po eno igro v sporočilo) in slike prenese. Če Nino
 lahko z njegovim dovoljenjem uporabiš Claude in Chrome na chatgpt.com (Nino mora biti prijavljen sam); za vsak prenos
 datoteke ga vprašaj.
 
+**Kako je šlo 21. 12. 2026 (Nino je bil zadovoljen):** ChatGPT (brezplačen, v Ninovem Chromu) je narisal 5 slik, nato
+je zmanjkalo (»You're out of images«). Nino je želel, da so manj »AI«: v Geminiju (isti klepet, po ena slika na sporočilo)
+»Redraw … hand-made children's book illustration, flat colours, hand-drawn ink outlines, paper/crayon texture, no glossy
+highlights … keep the same composition and the same red owl«; 6. sliko (Zemljevid) je Gemini narisal na novo v istem slogu.
+Gemini je samo ena slika na sporočilo. **Preveri krila sove**: dvakrat je imela dve leva krila oziroma tri krila (Zastave);
+Geminiju natančno povej, katero krilo odstrani. Rep ob torbi (Zemljevid) ni krilo, Nino ga je hotel obdržati.
+Shranjevanje iz Chroma: slika je `blob:`; nariši jo na platno in prenesi s klikom na povezavo (več prenosov zapored Chrome zadrži).
+
 ## 2. Preglej in izberi
 
 - API: skripta izpiše `pregled.html` (predlogi v okvirju 16 : 10 ob trenutni sliki). Pošlji ga Ninu (SendUserFile, render).
