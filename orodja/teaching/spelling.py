@@ -11,8 +11,9 @@ Uporaba:
     npr. python3 orodja/teaching/spelling.py 2026-12-21 5 6
 T = teden, ki ga pišejo (0 = brez testa), N = nov teden. Besede, vzorec in pravilo prebere iz lista
 `gradiva/fleksi-spelling/* Week <N> <vzorec>.pdf` (stran Tree), narek iz `* Week <T> Dictation.html`.
-Test z besedami in povedmi (`<ponedeljek> Week <T> Test.html`) mora biti v Spelling (skrit): učitelj ga
-odpre na telefonu, NE na tabli.
+Test z besedami in povedmi (`<ponedeljek> Week <T> Test.html`) mora obstajati v Spelling: iz njega je zadnji korak
+ure »Test words« (samo učitelj, na telefonu, NE na tabli; Nino, 21. 12. 2026), korak 2 pa po tipki A pokaže
+narek in 12 besed v vrstnem redu testa, da učenci popravljajo po tabli.
 """
 import glob
 import json
@@ -55,6 +56,19 @@ def narek(n):
     return vrst[0] if vrst else None
 
 
+def test_tedna(t):
+    """Besede in povedi iz `* Week <T> Test.html` (vrstni red testa). Brez njega ure ni: učitelj nima besed."""
+    f = glob.glob(os.path.join(SP, f"* Week {t} Test.html"))
+    if len(f) != 1:
+        sys.exit(f"Ne najdem enega `Week {t} Test.html` v gradiva/fleksi-spelling: {f}. Najprej ga naredi.")
+    t_html = open(f[0], encoding="utf-8").read()
+    pari = re.findall(r"<li><b>(.*?)</b>(.*?)</li>", t_html, flags=re.S)
+    pari = [(re.sub(r"<[^>]+>", "", b).strip(), re.sub(r"<[^>]+>", "", s).strip()) for b, s in pari]
+    if len(pari) != 12:
+        sys.exit(f"Week {t} Test: pričakujem 12 besed s povedmi, dobil {len(pari)}.")
+    return pari
+
+
 def oznaci(beseda, vzorec):
     """Obarvaj del besede z vzorcem (kn, gn, wr, le …)."""
     for tok in re.findall(r"[a-z]+", vzorec.lower()):
@@ -75,6 +89,7 @@ def main():
     if t:
         _, vz_t, _, _ = list_tedna(t)
         st = narek(t)
+        test = test_tedna(t)
         koraki.append({
             "datoteka": f"1 Test Week {t}", "naslov": f"✏️ Spelling test · Week {t} · {vz_t}", "minute": 5,
             "rosenshine": "Daily review",
@@ -83,18 +98,20 @@ def main():
             "vsebina": [{"tip": "besedilo", "slog": "box", "odstavki": [
                 "1 ……… 2 ……… 3 ……… 4 ……… 5 ……… 6 ………", "7 ……… 8 ……… 9 ……… 10 ……… 11 ……… 12 ………"]},
                 {"tip": "besedilo", "odstavki": ["👂 Listen carefully. Your teacher says each word **twice**."]}],
-            "ucitelj": [f"Open **Week {t} Test** (Spelling, hidden) on your **phone**, not on the board.",
+            "ucitelj": ["📱 Test words: open the **last step** of this lesson (**Test words**) on your **phone**, not on the board.",
                         "For each word: say the word, the sentence, the word again.",
                         "The words are in a different order from the sheet on purpose."]})
         koraki.append({
             "datoteka": "2 Dictation and marking", "naslov": f"✍️ Dictation · Week {t}", "minute": 4,
             "rosenshine": "Daily review, feedback",
-            "ucenci": ["Write the sentence your teacher reads.", "Swap books. Check each word with the sheet: ✓ or ✗.",
+            "ucenci": ["Write the sentence your teacher reads.", "Swap books. Check each word with the **board**: ✓ or ✗.",
                        "Score **__ / 12**. Get your book back: write every wrong word **3 times**."],
             "vsebina": ([{"tip": "odgovor", "besedilo": st}] if st else []) + [
-                {"tip": "besedilo", "odstavki": ["Press **A** to show the sentence for marking."]}],
+                {"tip": "html", "html": '<section class="odg"><ol class="testbes">'
+                 + "".join(f"<li>{b}</li>" for b, _ in test) + "</ol></section>"},
+                {"tip": "besedilo", "odstavki": ["Press **A** to show the sentence and the 12 words for marking."]}],
             "ucitelj": ["Read the sentence once, then slowly in chunks, then once more.",
-                        "Then press **A**: the sentence appears for marking.",
+                        "Then press **A**: the sentence and the 12 words (in test order) appear for marking.",
                         "Show of hands: 12/12, 10 or more, fewer than 10. Scores later in **Assessment**.",
                         f"Later publish **Week {t} Test** so pupils can practise from it."]})
     koraki.append({
@@ -108,6 +125,15 @@ def main():
                     f"Star word **{bes_n[11]}**: learn it by heart.",
                     "Homework: Look, Say, Cover, Write, Check every day; tick the box.",
                     f"Next Monday: Week {n} test and dictation."]})
+    if t:
+        koraki.append({
+            "datoteka": f"{len(koraki) + 1} Test words", "naslov": f"📱 Test words · Week {t}",
+            "minute": 0, "rosenshine": "Daily review",
+            "ucenci": ["**Teacher only.** Open this on your phone, not on the board."],
+            "vsebina": [{"tip": "html", "html": '<ol class="testbes povedi">'
+                         + "".join(f"<li><b>{b}</b> {p}</li>" for b, p in test) + "</ol>"}]
+                       + ([{"tip": "besedilo", "slog": "box", "odstavki": [f"✍️ Dictation: {st}"]}] if st else []),
+            "ucitelj": ["Say the word, the sentence, the word again.", "Then the dictation sentence (step 2)."]})
     vz_ime = re.sub(r"\s+", " ", vz_n.replace("·", " ").replace("-", " ")).strip()
     ime = f"{dan} Spelling Week {t} test and Week {n} {vz_ime}" if t else f"{dan} Spelling Week {n} {vz_ime}"
     spec = {"mapa": f"gradiva/fleksi-teaching/{ime}", "ura": "Spelling", "besede": {}, "koraki": koraki}

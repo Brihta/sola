@@ -30,7 +30,7 @@
         }
       ],
       "ucitelj": [
-        "Open **Week 5 Test** (Spelling, hidden) on your **phone**, not on the board.",
+        "📱 Test words: open the **last step** of this lesson (**Test words**) on your **phone**, not on the board.",
         "For each word: say the word, the sentence, the word again.",
         "The words are in a different order from the sheet on purpose."
       ]
@@ -42,7 +42,7 @@
       "rosenshine": "Daily review, feedback",
       "ucenci": [
         "Write the sentence your teacher reads.",
-        "Swap books. Check each word with the sheet: ✓ or ✗.",
+        "Swap books. Check each word with the **board**: ✓ or ✗.",
         "Score **__ / 12**. Get your book back: write every wrong word **3 times**."
       ],
       "vsebina": [
@@ -51,15 +51,19 @@
           "besedilo": "Did you find the wrong page to write on?"
         },
         {
+          "tip": "html",
+          "html": "<section class=\"odg\"><ol class=\"testbes\"><li>wrist</li><li>find</li><li>wrap</li><li>wreath</li><li>wrote</li><li>wriggle</li><li>typewriter</li><li>wrong</li><li>wreck</li><li>write</li><li>wrestle</li><li>written</li></ol></section>"
+        },
+        {
           "tip": "besedilo",
           "odstavki": [
-            "Press **A** to show the sentence for marking."
+            "Press **A** to show the sentence and the 12 words for marking."
           ]
         }
       ],
       "ucitelj": [
         "Read the sentence once, then slowly in chunks, then once more.",
-        "Then press **A**: the sentence appears for marking.",
+        "Then press **A**: the sentence and the 12 words (in test order) appear for marking.",
         "Show of hands: 12/12, 10 or more, fewer than 10. Scores later in **Assessment**.",
         "Later publish **Week 5 Test** so pupils can practise from it."
       ]
@@ -106,6 +110,32 @@
         "Star word **kind**: learn it by heart.",
         "Homework: Look, Say, Cover, Write, Check every day; tick the box.",
         "Next Monday: Week 6 test and dictation."
+      ]
+    },
+    {
+      "datoteka": "4 Test words",
+      "naslov": "📱 Test words · Week 5",
+      "minute": 0,
+      "rosenshine": "Daily review",
+      "ucenci": [
+        "**Teacher only.** Open this on your phone, not on the board."
+      ],
+      "vsebina": [
+        {
+          "tip": "html",
+          "html": "<ol class=\"testbes povedi\"><li><b>wrist</b> I wear a watch on my wrist.</li><li><b>find</b> I can't find my pencil.</li><li><b>wrap</b> Let's wrap the present in red paper.</li><li><b>wreath</b> There is a wreath on the front door.</li><li><b>wrote</b> She wrote a letter to her grandma.</li><li><b>wriggle</b> The worm can wriggle in the mud.</li><li><b>typewriter</b> My grandad has an old typewriter.</li><li><b>wrong</b> That answer is wrong.</li><li><b>wreck</b> The ship is a wreck at the bottom of the sea.</li><li><b>write</b> Please write your name here.</li><li><b>wrestle</b> The two puppies wrestle on the grass.</li><li><b>written</b> I have written three pages.</li></ol>"
+        },
+        {
+          "tip": "besedilo",
+          "slog": "box",
+          "odstavki": [
+            "✍️ Dictation: Did you find the wrong page to write on?"
+          ]
+        }
+      ],
+      "ucitelj": [
+        "Say the word, the sentence, the word again.",
+        "Then the dictation sentence (step 2)."
       ]
     }
   ]

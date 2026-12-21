@@ -278,9 +278,11 @@ Nino ure gradi po Rosenshineovih načelih. Vsaka ura ima DVE različici z istim 
   brez besedila. Prvi korak je »Lesson plan« (.md: cilji, časi, kaj pripraviti, EVIO).
 - **Our lessons NI VEČ** (Nino, 14. 12. 2026: podvaja Spelling in Reading). Ploščica in `gradiva/fleksi-lessons` sta izbrisana;
   ne delaj več povzetkov ure za učence.
-- Besede za test spellinga s povedmi (naključni vrstni red) so posebno gradivo v Spelling:
-  `<ponedeljek> Week <N> Test.html` (skrito, dokler ga Nino ne objavi za vajo). Učenci pišejo v zvezek 1 do 12,
-  nato si zamenjajo zvezke in popravljajo po listu tedna; narek na tablo (Week N Dictation).
+- Besede za test spellinga s povedmi (naključni vrstni red) so vir v Spelling: `<ponedeljek> Week <N> Test.html`
+  (skrito, dokler ga Nino ne objavi za vajo). `spelling.py` iz njega naredi v Teaching › Spelling zadnji korak
+  **»Test words«** (učitelj ga odpre na telefonu; Nino, 21. 12. 2026: »tam, kjer jih rabim, ko učim«), korak
+  »Dictation and marking« pa po tipki A pokaže narek in 12 besed v vrstnem redu testa. Učenci pišejo 1 do 12,
+  zamenjajo zvezke in popravljajo **po tabli** (ne več po listu, ki ga morda nimajo s sabo).
 Teaching je naložen vnaprej (skrit) in se ne objavlja (vidi ga samo učitelj).
 - Kljukice: v Teaching ima učitelj pri vsakem koraku gumb »⬜ Mark as done in class« (Supabase `supabase_kljukice.sql`,
   ključ = pot koraka). Ninov Mac jih vsaki 2 minuti izvozi v `~/Brihta-max/kljukice.json`.
@@ -308,8 +310,8 @@ delom prompta, ki opisuje korake `.md` (## 🧒 Pupils / ## 🧑‍🏫 Teacher)
   Reading gre po razredu, NIKOLI po datumu v gradiva.json: naslednje besedilo je prvo za zadnjim res končanim; če je bila domača
   naloga, Reading začni s pregledom. Ura se imenuje po Reading besedilu.
 - Reading načrtuj v majhnih korakih z označeno »točko za ustavitev« in kaj gre domov, če zmanjka časa.
-- Vrstica za Zoro: »Zora: pon <d. m.> 3. ura Fleksi: Spelling Week <N-1> test, Reading <naslov>; besede za test: Spelling › Week <N-1> Test
-  (skrito, odpri na telefonu kot učitelj); pred uro objavi spelling <N>; po uri Claudio vpiše EVIO«.
+- Vrstica za Zoro: »Zora: pon <d. m.> 3. ura Fleksi: Spelling Week <N-1> test, Reading <naslov>; besede za test: Teaching › Spelling,
+  zadnji korak »Test words« (na telefonu); pred uro objavi spelling <N>; po uri Claudio vpiše EVIO«.
   (Nino, 21. 12. 2026: test je bil 21. 12. brez besed, ker planer ni povedal, kje so. Del »besede za test« je OBVEZEN.)
   Max to vrstico napiše VSAKO soboto, tudi ko je ura že pripravljena in ne gradi ničesar. Prej preveri, da
   `gradiva/fleksi-spelling/<pon> Week <N-1> Test.html` obstaja in ima 12 besed s povedmi. Če ga ni ali je nepopoln,

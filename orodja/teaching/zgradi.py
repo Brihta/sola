@@ -153,6 +153,11 @@ button.w.on{background:#fde047;border-radius:6px}
 .odg.velik{font-size:1.5em;font-weight:800;text-align:center;padding:.5em;margin:.5em 0}
 .odg .kje{display:block;font-size:.8em;color:#166534}
 body.odgovori .odg{display:block}
+.testbes{columns:2;font-size:1.35em;font-weight:800;margin:.3em 0;padding-left:1.6em}
+.testbes li{margin:.15em 0}
+.testbes.povedi{columns:1;font-size:1.05em;font-weight:400}
+.testbes.povedi li{margin:.5em 0}
+.testbes.povedi b{display:block;font-size:1.25em}
 .opomba{background:#fee2e2;border:3px solid #ef4444;border-radius:16px;padding:.4em .9em;margin:.6em 0;font-weight:700}
 nav{position:fixed;right:.8em;bottom:.7em;display:flex;gap:.4em;z-index:6}
 nav button,nav a{font:inherit;font-size:.95em;border:0;border-radius:99px;padding:.45em .95em;background:#1e293b;color:#fff;cursor:pointer;text-decoration:none;opacity:.88}
@@ -190,7 +195,7 @@ def stran(ura, k, besede, nazaj, naprej):
     if k.get("ucenci"):
         ucenci = ('<div class="pupils"><b>🧒 Pupils:</b><ol>'
                   + "".join(f"<li>{vrstica(x, besede, rabljene)}</li>" for x in k["ucenci"]) + "</ol></div>")
-    imaodg = any(b["tip"] in ("vprasanja", "odgovor") for b in k.get("vsebina", []))
+    imaodg = any(b["tip"] in ("vprasanja", "odgovor") or 'class="odg' in b.get("html", "") for b in k.get("vsebina", []))
     stranski = ""
     if k.get("ucitelj"):
         stranski += "<h2>🧑‍🏫 Say and do</h2><ul>" + "".join(f"<li>{vrstica(x, besede, [])}</li>" for x in k["ucitelj"]) + "</ul>"
@@ -207,7 +212,7 @@ def stran(ura, k, besede, nazaj, naprej):
 <link rel="stylesheet" href="../../../pisave/nunito.css">
 <style>{CSS}</style></head>
 <body>
-<header><h1>{html.escape(k['naslov'])}</h1><span class="ros">📐 Rosenshine: {html.escape(k.get('rosenshine', ''))}</span><span class="min">⏱ {html.escape(str(k.get('minute', '')))} min</span></header>
+<header><h1>{html.escape(k['naslov'])}</h1><span class="ros">📐 Rosenshine: {html.escape(k.get('rosenshine', ''))}</span>{f'<span class="min">⏱ {html.escape(str(k["minute"]))} min</span>' if k.get('minute') else ''}</header>
 <main>{ucenci}{glavno}</main>
 <aside>{stranski}</aside>
 <div class="pop" id="pop" role="status"></div>

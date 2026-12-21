@@ -43,6 +43,11 @@ button.w.on{background:#fde047;border-radius:6px}
 .odg.velik{font-size:1.5em;font-weight:800;text-align:center;padding:.5em;margin:.5em 0}
 .odg .kje{display:block;font-size:.8em;color:#166534}
 body.odgovori .odg{display:block}
+.testbes{columns:2;font-size:1.35em;font-weight:800;margin:.3em 0;padding-left:1.6em}
+.testbes li{margin:.15em 0}
+.testbes.povedi{columns:1;font-size:1.05em;font-weight:400}
+.testbes.povedi li{margin:.5em 0}
+.testbes.povedi b{display:block;font-size:1.25em}
 .opomba{background:#fee2e2;border:3px solid #ef4444;border-radius:16px;padding:.4em .9em;margin:.6em 0;font-weight:700}
 nav{position:fixed;right:.8em;bottom:.7em;display:flex;gap:.4em;z-index:6}
 nav button,nav a{font:inherit;font-size:.95em;border:0;border-radius:99px;padding:.45em .95em;background:#1e293b;color:#fff;cursor:pointer;text-decoration:none;opacity:.88}
@@ -52,8 +57,8 @@ nav a.off{visibility:hidden}
 </style></head>
 <body>
 <header><h1>✍️ Dictation · Week 5</h1><span class="ros">📐 Rosenshine: Daily review, feedback</span><span class="min">⏱ 4 min</span></header>
-<main><div class="pupils"><b>🧒 Pupils:</b><ol><li>Write the sentence your teacher reads.</li><li>Swap books. Check each word with the sheet: ✓ or ✗.</li><li>Score <b>__ / 12</b>. Get your book back: write every wrong word <b>3 times</b>.</li></ol></div><section class="odg velik">Did you find the wrong page to write on?</section><section class="txt"><p>Press <b>A</b> to show the sentence for marking.</p></section></main>
-<aside><h2>🧑‍🏫 Say and do</h2><ul><li>Read the sentence once, then slowly in chunks, then once more.</li><li>Then press <b>A</b>: the sentence appears for marking.</li><li>Show of hands: 12/12, 10 or more, fewer than 10. Scores later in <b>Assessment</b>.</li><li>Later publish <b>Week 5 Test</b> so pupils can practise from it.</li></ul></aside>
+<main><div class="pupils"><b>🧒 Pupils:</b><ol><li>Write the sentence your teacher reads.</li><li>Swap books. Check each word with the <b>board</b>: ✓ or ✗.</li><li>Score <b>__ / 12</b>. Get your book back: write every wrong word <b>3 times</b>.</li></ol></div><section class="odg velik">Did you find the wrong page to write on?</section><section class="odg"><ol class="testbes"><li>wrist</li><li>find</li><li>wrap</li><li>wreath</li><li>wrote</li><li>wriggle</li><li>typewriter</li><li>wrong</li><li>wreck</li><li>write</li><li>wrestle</li><li>written</li></ol></section><section class="txt"><p>Press <b>A</b> to show the sentence and the 12 words for marking.</p></section></main>
+<aside><h2>🧑‍🏫 Say and do</h2><ul><li>Read the sentence once, then slowly in chunks, then once more.</li><li>Then press <b>A</b>: the sentence and the 12 words (in test order) appear for marking.</li><li>Show of hands: 12/12, 10 or more, fewer than 10. Scores later in <b>Assessment</b>.</li><li>Later publish <b>Week 5 Test</b> so pupils can practise from it.</li></ul></aside>
 <div class="pop" id="pop" role="status"></div>
 <nav><a id="nazaj" class="" href="1%20Test%20Week%205.html">◀</a><button class="odgb" id="odg" type="button">✅ Answers (A)</button><a id="naprej" class="" href="3%20New%20words%20Week%206.html">Next ▶</a></nav>
 <script type="application/json" id="besede">{}</script>
