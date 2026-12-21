@@ -308,8 +308,12 @@ delom prompta, ki opisuje korake `.md` (## 🧒 Pupils / ## 🧑‍🏫 Teacher)
   Reading gre po razredu, NIKOLI po datumu v gradiva.json: naslednje besedilo je prvo za zadnjim res končanim; če je bila domača
   naloga, Reading začni s pregledom. Ura se imenuje po Reading besedilu.
 - Reading načrtuj v majhnih korakih z označeno »točko za ustavitev« in kaj gre domov, če zmanjka časa.
-- Vrstica za Zoro: »Zora: pon <d. m.> 3. ura Fleksi: Spelling Week <N-1> test, Reading <naslov>; pred uro objavi spelling <N>;
-  po uri Claudio vpiše EVIO«.
+- Vrstica za Zoro: »Zora: pon <d. m.> 3. ura Fleksi: Spelling Week <N-1> test, Reading <naslov>; besede za test: Spelling › Week <N-1> Test
+  (skrito, odpri na telefonu kot učitelj); pred uro objavi spelling <N>; po uri Claudio vpiše EVIO«.
+  (Nino, 21. 12. 2026: test je bil 21. 12. brez besed, ker planer ni povedal, kje so. Del »besede za test« je OBVEZEN.)
+  Max to vrstico napiše VSAKO soboto, tudi ko je ura že pripravljena in ne gradi ničesar. Prej preveri, da
+  `gradiva/fleksi-spelling/<pon> Week <N-1> Test.html` obstaja in ima 12 besed s povedmi. Če ga ni ali je nepopoln,
+  to NI tiha napaka: ga naredi, ali (če ne more) Ninu pošlje sporočilo »Za pon <d. m.> ni besed za test spellinga«.
 Vsako soboto ob 8.49 pripravi naslednjo ponedeljkovo uro (Teaching: mapa Spelling in mapa Reading, SKRITO), nič ne objavi. Iz `~/Brihta-max/kljukice.json`
 razbere, kateri koraki zadnje ure so bili narejeni; neodkljukane prenese v naslednjo uro (npr. kot Look back) ali
 jih omeni Ninu. Mape `~/.config/brihta-sola` (skrivnost) Max ne potrebuje in je ne bere.
