@@ -92,218 +92,259 @@
   ],
   "fleksi-spelling": [
    {
-    "ime": "Week 11 Dictation",
-    "vrsta": "html",
-    "datum": "2027-02-01T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-02-01 Week 11 Dictation.html",
-    "velikost": 1604,
-    "vnaprej": true
-   },
-   {
     "ime": "Week 11 ied ier iest",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2027-02-01T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-02-01 Week 11 ied ier iest.pdf",
-    "velikost": 95985,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 10 Dictation",
-    "vrsta": "html",
-    "datum": "2027-01-25T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-25 Week 10 Dictation.html",
-    "velikost": 1591,
+    "pot": "gradiva/fleksi-spelling/2027-02-01 Week 11 ied ier iest",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2027-02-01 Week 11 ied ier iest/1 Spelling sheet.pdf",
+      "velikost": 95985
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2027-02-01 Week 11 ied ier iest/2 Dictation.html",
+      "velikost": 1604
+     }
+    ],
     "vnaprej": true
    },
    {
     "ime": "Week 10 ies",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2027-01-25T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-25 Week 10 ies.pdf",
-    "velikost": 96130,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 9 Dictation",
-    "vrsta": "html",
-    "datum": "2027-01-18T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-18 Week 9 Dictation.html",
-    "velikost": 1597,
+    "pot": "gradiva/fleksi-spelling/2027-01-25 Week 10 ies",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2027-01-25 Week 10 ies/1 Spelling sheet.pdf",
+      "velikost": 96130
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2027-01-25 Week 10 ies/2 Dictation.html",
+      "velikost": 1591
+     }
+    ],
     "vnaprej": true
    },
    {
     "ime": "Week 9 y says igh",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2027-01-18T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-18 Week 9 y says igh.pdf",
-    "velikost": 96387,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 8 Dictation",
-    "vrsta": "html",
-    "datum": "2027-01-11T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-11 Week 8 Dictation.html",
-    "velikost": 1614,
+    "pot": "gradiva/fleksi-spelling/2027-01-18 Week 9 y says igh",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2027-01-18 Week 9 y says igh/1 Spelling sheet.pdf",
+      "velikost": 96387
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2027-01-18 Week 9 y says igh/2 Dictation.html",
+      "velikost": 1597
+     }
+    ],
     "vnaprej": true
    },
    {
     "ime": "Week 8 al il",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2027-01-11T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-11 Week 8 al il.pdf",
-    "velikost": 96009,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 7 Dictation",
-    "vrsta": "html",
-    "datum": "2027-01-04T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-04 Week 7 Dictation.html",
-    "velikost": 1579,
+    "pot": "gradiva/fleksi-spelling/2027-01-11 Week 8 al il",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2027-01-11 Week 8 al il/1 Spelling sheet.pdf",
+      "velikost": 96009
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2027-01-11 Week 8 al il/2 Dictation.html",
+      "velikost": 1614
+     }
+    ],
     "vnaprej": true
    },
    {
     "ime": "Week 7 el",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2027-01-04T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2027-01-04 Week 7 el.pdf",
-    "velikost": 96259,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 5 Test",
-    "vrsta": "html",
-    "datum": "2026-12-21T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-21 Week 5 Test.html",
-    "velikost": 2680,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 6 Dictation",
-    "vrsta": "html",
-    "datum": "2026-12-21T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-21 Week 6 Dictation.html",
-    "velikost": 1597,
+    "pot": "gradiva/fleksi-spelling/2027-01-04 Week 7 el",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2027-01-04 Week 7 el/1 Spelling sheet.pdf",
+      "velikost": 96259
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2027-01-04 Week 7 el/2 Dictation.html",
+      "velikost": 1579
+     }
+    ],
     "vnaprej": true
    },
    {
     "ime": "Week 6 le",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2026-12-21T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-21 Week 6 le.pdf",
-    "velikost": 96079,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 4 Test",
-    "vrsta": "html",
-    "datum": "2026-12-14T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-14 Week 4 Test.html",
-    "velikost": 2640,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 5 Dictation",
-    "vrsta": "html",
-    "datum": "2026-12-14T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-14 Week 5 Dictation.html",
-    "velikost": 1573,
-    "vnaprej": true
+    "pot": "gradiva/fleksi-spelling/2026-12-21 Week 6 le",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2026-12-21 Week 6 le/1 Spelling sheet.pdf",
+      "velikost": 96079
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-12-21 Week 6 le/2 Dictation.html",
+      "velikost": 1597
+     }
+    ]
    },
    {
     "ime": "Week 5 wr",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2026-12-14T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-14 Week 5 wr.pdf",
-    "velikost": 95584,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 3 Test",
-    "vrsta": "html",
-    "datum": "2026-12-07T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-07 Week 3 Test.html",
-    "velikost": 2700,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 4 Dictation",
-    "vrsta": "html",
-    "datum": "2026-12-07T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-07 Week 4 Dictation.html",
-    "velikost": 1600,
-    "vnaprej": true
+    "pot": "gradiva/fleksi-spelling/2026-12-14 Week 5 wr",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2026-12-14 Week 5 wr/1 Spelling sheet.pdf",
+      "velikost": 95584
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-12-14 Week 5 wr/2 Dictation.html",
+      "velikost": 1573
+     },
+     {
+      "ime": "Test",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-12-14 Week 5 wr/3 Test.html",
+      "velikost": 2680
+     }
+    ]
    },
    {
     "ime": "Week 4 kn gn",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2026-12-07T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-12-07 Week 4 kn gn.pdf",
-    "velikost": 95751,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 2 Test",
-    "vrsta": "html",
-    "datum": "2026-11-30T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-30 Week 2 Test.html",
-    "velikost": 2739,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 3 Dictation",
-    "vrsta": "html",
-    "datum": "2026-11-30T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-30 Week 3 Dictation.html",
-    "velikost": 1591,
-    "vnaprej": true
+    "pot": "gradiva/fleksi-spelling/2026-12-07 Week 4 kn gn",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2026-12-07 Week 4 kn gn/1 Spelling sheet.pdf",
+      "velikost": 95751
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-12-07 Week 4 kn gn/2 Dictation.html",
+      "velikost": 1600
+     },
+     {
+      "ime": "Test",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-12-07 Week 4 kn gn/3 Test.html",
+      "velikost": 2640
+     }
+    ]
    },
    {
     "ime": "Week 3 soft c",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2026-11-30T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-30 Week 3 soft c.pdf",
-    "velikost": 95712,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 1 Test",
-    "vrsta": "html",
-    "datum": "2026-11-23T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-23 Week 1 Test.html",
-    "velikost": 2790,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 2 Dictation",
-    "vrsta": "html",
-    "datum": "2026-11-23T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-23 Week 2 Dictation.html",
-    "velikost": 1603,
-    "vnaprej": true
+    "pot": "gradiva/fleksi-spelling/2026-11-30 Week 3 soft c",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2026-11-30 Week 3 soft c/1 Spelling sheet.pdf",
+      "velikost": 95712
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-11-30 Week 3 soft c/2 Dictation.html",
+      "velikost": 1591
+     },
+     {
+      "ime": "Test",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-11-30 Week 3 soft c/3 Test.html",
+      "velikost": 2700
+     }
+    ]
    },
    {
     "ime": "Week 2 soft g",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2026-11-23T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-23 Week 2 soft g.pdf",
-    "velikost": 95322,
-    "vnaprej": true
-   },
-   {
-    "ime": "Week 1 Dictation",
-    "vrsta": "html",
-    "datum": "2026-11-16T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-16 Week 1 Dictation.html",
-    "velikost": 1604
+    "pot": "gradiva/fleksi-spelling/2026-11-23 Week 2 soft g",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2026-11-23 Week 2 soft g/1 Spelling sheet.pdf",
+      "velikost": 95322
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-11-23 Week 2 soft g/2 Dictation.html",
+      "velikost": 1603
+     },
+     {
+      "ime": "Test",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-11-23 Week 2 soft g/3 Test.html",
+      "velikost": 2739
+     }
+    ]
    },
    {
     "ime": "Week 1 dge ge",
-    "vrsta": "pdf",
+    "vrsta": "ura",
     "datum": "2026-11-16T08:00:00+02:00",
-    "pot": "gradiva/fleksi-spelling/2026-11-16 Week 1 dge ge.pdf",
-    "velikost": 106480
+    "pot": "gradiva/fleksi-spelling/2026-11-16 Week 1 dge ge",
+    "koraki": [
+     {
+      "ime": "Spelling sheet",
+      "vrsta": "pdf",
+      "pot": "gradiva/fleksi-spelling/2026-11-16 Week 1 dge ge/1 Spelling sheet.pdf",
+      "velikost": 106480
+     },
+     {
+      "ime": "Dictation",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-11-16 Week 1 dge ge/2 Dictation.html",
+      "velikost": 1604
+     },
+     {
+      "ime": "Test",
+      "vrsta": "html",
+      "pot": "gradiva/fleksi-spelling/2026-11-16 Week 1 dge ge/3 Test.html",
+      "velikost": 2790
+     }
+    ]
    }
   ],
   "fleksi-teaching": [
@@ -375,7 +416,7 @@
       "ime": "Dictation and marking",
       "vrsta": "html",
       "pot": "gradiva/fleksi-teaching/2026-12-21 Spelling Week 5 test and Week 6 le/2 Dictation and marking.html",
-      "velikost": 7835
+      "velikost": 7868
      },
      {
       "ime": "New words Week 6",
@@ -1836,5 +1877,5 @@
    }
   ]
  },
- "posodobljeno": "2026-12-21T10:20:07+00:00"
+ "posodobljeno": "2026-12-21T10:24:25+00:00"
 }

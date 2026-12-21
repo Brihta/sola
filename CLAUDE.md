@@ -231,14 +231,20 @@ Nino reče npr. »Spelling, teden 2«. Takrat:
 2. Vsak PDF ima 3 strani: 1 Kite, 2 Boat, 3 Tree. Vzemi SAMO stran Tree (3. stran) in preveri,
    da je na njej »Tree« in »My test«. Uporabi pypdf ali pymupdf (če ga ni: `pip3 install --user pypdf`).
    Originala na OneDrivu ne spreminjaj.
-3. Shrani v `gradiva/fleksi-spelling/<YYYY-MM-DD> Week <N> <vzorec>.pdf`: datum je ponedeljek, ko je ura
+3. **En teden = ena mapa** (Nino, 21. 12. 2026: list, narek in test tedna morajo biti skupaj):
+   `gradiva/fleksi-spelling/<YYYY-MM-DD> Week <N> <vzorec>/`. Datum je ponedeljek, ko učenci dobijo list
    (če Nino ne reče drugače, najbližji ponedeljek), N brez vodilne ničle, vzorec iz imena vira
-   (npr. `Teden 02 soft g.pdf` → `2026-11-23 Week 2 soft g.pdf`).
-   Poleg lista objavi še narek: stavek za ta teden je v `00 Seznam besed in narek Stopnja <N>.pdf`
-   (v mapi stopnje, stolpec »Narek«). Zapiši ga v `gradiva/fleksi-spelling/<isti datum> Week <N> Dictation.html`
-   po vzoru `2026-11-16 Week 1 Dictation.html` (stavek velik, besede tedna obarvane). Viden je vsem, tudi učencem
+   (npr. `Teden 02 soft g.pdf` → mapa `2026-11-23 Week 2 soft g/`). Na strani je mapa en vnos s koraki:
+   - `1 Spelling sheet.pdf`: stran Tree;
+   - `2 Dictation.html`: narek, stavek je v `00 Seznam besed in narek Stopnja <N>.pdf` (v mapi stopnje, stolpec »Narek«),
+     po vzoru `2026-11-16 Week 1 dge ge/2 Dictation.html` (stavek velik, besede tedna obarvane);
+   - `_Test.html`: test (12 besed v premešanem vrstnem redu s povedmi + narek, vzor `2026-12-14 Week 5 wr/3 Test.html`).
+     Podčrtaj pred imenom: učenci ga NE vidijo, dokler test ni napisan. Iz njega `spelling.py` naredi korak
+     »Test words« v Teaching. Ko `spelling.py` zgradi naslednjo uro, `_Test.html` prejšnjega tedna sam preimenuje v
+     `3 Test.html` (korak za vajo). Ne preimenuj ga sam prej.
+   Ne delaj več posameznih datotek `Week <N> ….pdf` / `Dictation.html` / `Test.html` v korenu Spelling. Viden je vsem, tudi učencem
    (Nino se je tako odločil).
-   Tedni 2 do 11 (do 1. 2. 2027) so že naloženi vnaprej. Vnaprej naloženo gradivo se NIKOLI ne objavi
+   Tedni do 11 (do 1. 2. 2027) so že naloženi vnaprej (mape od 21. 12. 2026; tedni 1 do 6 so bili že razdeljeni). Vnaprej naloženo gradivo se NIKOLI ne objavi
    samo: ostane skrito, dokler ga Nino ne objavi s stikalom 👁/🙈 (prijavljen kot učitelj). Tako se je odločil.
    Ko Nino reče »Spelling, teden N« za že naložen teden, preveri, da sta list in narek tam, in ju objavi
    sam (glej »Objava gradiva brez prijave« spodaj). Če skripta ne teče, mu povej, da ju objavi s stikalom.
@@ -278,8 +284,8 @@ Nino ure gradi po Rosenshineovih načelih. Vsaka ura ima DVE različici z istim 
   brez besedila. Prvi korak je »Lesson plan« (.md: cilji, časi, kaj pripraviti, EVIO).
 - **Our lessons NI VEČ** (Nino, 14. 12. 2026: podvaja Spelling in Reading). Ploščica in `gradiva/fleksi-lessons` sta izbrisana;
   ne delaj več povzetkov ure za učence.
-- Besede za test spellinga s povedmi (naključni vrstni red) so vir v Spelling: `<ponedeljek> Week <N> Test.html`
-  (skrito, dokler ga Nino ne objavi za vajo). `spelling.py` iz njega naredi v Teaching › Spelling zadnji korak
+- Besede za test spellinga s povedmi (naključni vrstni red) so vir v mapi tedna v Spelling: `_Test.html`
+  (učenci ga ne vidijo; po testu postane korak `3 Test.html`). `spelling.py` iz njega naredi v Teaching › Spelling zadnji korak
   **»Test words«** (učitelj ga odpre na telefonu; Nino, 21. 12. 2026: »tam, kjer jih rabim, ko učim«), korak
   »Dictation and marking« pa po tipki A pokaže narek in 12 besed v vrstnem redu testa. Učenci pišejo 1 do 12,
   zamenjajo zvezke in popravljajo **po tabli** (ne več po listu, ki ga morda nimajo s sabo).
@@ -291,7 +297,7 @@ Teaching je naložen vnaprej (skrit) in se ne objavlja (vidi ga samo učitelj).
 **Objava (od 12. 12. 2026, Nino):** Max NE potrebuje push in ga ne poskuša (Cowork ga blokira, add_repo v opravilu ne deluje). Max delo samo **commita v lokalni repozitorij na Macu** (device_bash, mapa `sola`, veja `main`), v sporočilu commita mora biti `(Max)`. Na GitHub ga samodejno objavi orodje na Macu (`Desna-roka/orodja/max_push.py`, launchd `si.claudio.max-push`: sobota 10.00 in 14.00, nedelja 9.00, ponedeljek 6.15), ki objavi samo Maxove commite. V dnevnik napiši »Commit <hash> čaka na samodejno objavo«, ne »push zavrnjen«.
 **Max, OD 14. 12. 2026 (Nino): Spelling in Reading sta v Teaching DVE LOČENI MAPI** (Nino ju skriva in objavlja posebej;
 spelling se zgodi vedno, Reading pogosto zamuja): `<pon> Spelling Week <T> test and Week <N> <vzorec>` naredi
-`python3 orodja/teaching/spelling.py <pon> <T> <N>` (besede iz lista, narek; prej naredi še `<pon> Week <T> Test.html` v Spelling);
+`python3 orodja/teaching/spelling.py <pon> <T> <N>` (besede iz lista, narek; prej naredi še `_Test.html` v mapi tedna T v Spelling, sicer skripta ustavi);
 `<pon> Reading <Naslov>` ima `1 Lesson plan.md` (z vrstico EVIO za oba dela) in diapozitive. Reading NIKOLI ne vsebuje spellinga
 ali drugega besedila; nedokončano besedilo se naslednji ponedeljek nadaljuje v ISTI mapi (brez »part 2«). Reading ima stalno rutino korakov (Key words, Read page 1, Read page 2, Questions, Speak and write, Close; `orodja/teaching/README.md`). Starih mešanih ur (do 7. 12.) ni več; vse je v modulih.
 V Teaching sta modula »Spelling« in »Reading comprehension« (`supabase_teaching_moduli.sql`); nova lekcija, katere ime se začne
@@ -314,7 +320,7 @@ delom prompta, ki opisuje korake `.md` (## 🧒 Pupils / ## 🧑‍🏫 Teacher)
   zadnji korak »Test words« (na telefonu); pred uro objavi spelling <N>; po uri Claudio vpiše EVIO«.
   (Nino, 21. 12. 2026: test je bil 21. 12. brez besed, ker planer ni povedal, kje so. Del »besede za test« je OBVEZEN.)
   Max to vrstico napiše VSAKO soboto, tudi ko je ura že pripravljena in ne gradi ničesar. Prej preveri, da
-  `gradiva/fleksi-spelling/<pon> Week <N-1> Test.html` obstaja in ima 12 besed s povedmi. Če ga ni ali je nepopoln,
+  `gradiva/fleksi-spelling/<datum> Week <N-1> <vzorec>/_Test.html` (ali `3 Test.html`) obstaja in ima 12 besed s povedmi. Če ga ni ali je nepopoln,
   to NI tiha napaka: ga naredi, ali (če ne more) Ninu pošlje sporočilo »Za pon <d. m.> ni besed za test spellinga«.
 Vsako soboto ob 8.49 pripravi naslednjo ponedeljkovo uro (Teaching: mapa Spelling in mapa Reading, SKRITO), nič ne objavi. Iz `~/Brihta-max/kljukice.json`
 razbere, kateri koraki zadnje ure so bili narejeni; neodkljukane prenese v naslednjo uro (npr. kot Look back) ali

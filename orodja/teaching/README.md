@@ -21,7 +21,8 @@ Reading pogosto zamuja):
 - `<pon> Spelling Week <T> test and Week <N> <vzorec>/`: `python3 orodja/teaching/spelling.py <pon> <T> <N>`
   (koraki Test, Dictation and marking z besedami za popravljanje po tabli (tipka A), New words, zadnji Test words
   samo za učitelja na telefonu; besede in pravilo z lista, narek iz Dictation). Pred tem naredi
-  `gradiva/fleksi-spelling/<pon> Week <T> Test.html` (besede v premešanem vrstnem redu s povedmi, vzor Week 5 Test);
+  `gradiva/fleksi-spelling/<datum> Week <T> <vzorec>/_Test.html` (besede v premešanem vrstnem redu s povedmi,
+  vzor `2026-12-14 Week 5 wr/3 Test.html`);
   brez njega `spelling.py` ustavi.
 - `<pon> Reading <Naslov>/`: `1 Lesson plan.md` (vrstica EVIO za oba dela) + diapozitivi iz JSON. Samo eno besedilo,
   brez spellinga. Nedokončano besedilo se naslednji ponedeljek nadaljuje v ISTI mapi (ne delaj »part 2«).

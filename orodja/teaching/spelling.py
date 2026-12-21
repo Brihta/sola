@@ -9,9 +9,9 @@ za vsak ponedeljek DVE mapi, ki ju Nino skriva in objavlja posebej:
 Uporaba:
     python3 orodja/teaching/spelling.py <ponedeljek> <T> <N>
     npr. python3 orodja/teaching/spelling.py 2026-12-21 5 6
-T = teden, ki ga pišejo (0 = brez testa), N = nov teden. Besede, vzorec in pravilo prebere iz lista
-`gradiva/fleksi-spelling/* Week <N> <vzorec>.pdf` (stran Tree), narek iz `* Week <T> Dictation.html`.
-Test z besedami in povedmi (`<ponedeljek> Week <T> Test.html`) mora obstajati v Spelling: iz njega je zadnji korak
+T = teden, ki ga pišejo (0 = brez testa), N = nov teden. Besede, vzorec in pravilo prebere iz mape tedna
+`gradiva/fleksi-spelling/<pon> Week <N> <vzorec>/1 Spelling sheet.pdf` (stran Tree), narek iz `2 Dictation.html`.
+Test z besedami in povedmi (`_Test.html` v mapi tedna T) mora obstajati: iz njega je zadnji korak
 ure »Test words« (samo učitelj, na telefonu, NE na tabli; Nino, 21. 12. 2026), korak 2 pa po tipki A pokaže
 narek in 12 besed v vrstnem redu testa, da učenci popravljajo po tabli.
 """
@@ -28,11 +28,20 @@ KOREN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 SP = os.path.join(KOREN, "gradiva", "fleksi-spelling")
 
 
+def mapa_tedna(n):
+    """Mapa tedna v Spelling: `<ponedeljek> Week <N> <vzorec>/` (Nino, 21. 12. 2026: vse za en teden skupaj)."""
+    m = [d for d in glob.glob(os.path.join(SP, f"* Week {n} *")) if os.path.isdir(d)]
+    if len(m) != 1:
+        sys.exit(f"Ne najdem ene mape za Week {n} v gradiva/fleksi-spelling: {m}")
+    return m[0]
+
+
 def list_tedna(n):
-    pdf = [f for f in glob.glob(os.path.join(SP, f"* Week {n} *.pdf"))]
-    if len(pdf) != 1:
-        sys.exit(f"Ne najdem enega lista za Week {n}: {pdf}")
-    t = pymupdf.open(pdf[0])[0].get_text()
+    mapa = mapa_tedna(n)
+    pdf = os.path.join(mapa, "1 Spelling sheet.pdf")
+    if not os.path.isfile(pdf):
+        sys.exit(f"Week {n}: ni lista {pdf}")
+    t = pymupdf.open(pdf)[0].get_text()
     vrst = [x.strip() for x in t.splitlines() if x.strip()]
     i = vrst.index("THIS WEEK'S PATTERN")
     vzorec, pravilo = vrst[i + 1], vrst[i + 2]
@@ -41,14 +50,14 @@ def list_tedna(n):
     besede = vrst[j + 1:k]
     if len(besede) != 12:
         sys.exit(f"Week {n}: pričakujem 12 besed, dobil {len(besede)}: {besede}")
-    return os.path.basename(pdf[0]), vzorec, pravilo, besede
+    return os.path.basename(mapa), vzorec, pravilo, besede
 
 
 def narek(n):
-    f = glob.glob(os.path.join(SP, f"* Week {n} Dictation.html"))
-    if not f:
+    f = os.path.join(mapa_tedna(n), "2 Dictation.html")
+    if not os.path.isfile(f):
         return None
-    t = open(f[0], encoding="utf-8").read()
+    t = open(f, encoding="utf-8").read()
     t = t[t.find("<body"):]
     besedilo = re.sub(r"<[^>]+>", "", t)
     vrst = [re.sub(r"\s+", " ", x).strip() for x in besedilo.splitlines()]
@@ -56,17 +65,34 @@ def narek(n):
     return vrst[0] if vrst else None
 
 
+def datoteka_testa(t):
+    """`_Test.html` (skrit, dokler test ni napisan) ali `3 Test.html` (po testu, za vajo)."""
+    mapa = mapa_tedna(t)
+    for ime in ("_Test.html", "3 Test.html"):
+        if os.path.isfile(os.path.join(mapa, ime)):
+            return os.path.join(mapa, ime)
+    sys.exit(f"Week {t}: v mapi {os.path.basename(mapa)} ni `_Test.html`. Najprej ga naredi.")
+
+
 def test_tedna(t):
-    """Besede in povedi iz `* Week <T> Test.html` (vrstni red testa). Brez njega ure ni: učitelj nima besed."""
-    f = glob.glob(os.path.join(SP, f"* Week {t} Test.html"))
-    if len(f) != 1:
-        sys.exit(f"Ne najdem enega `Week {t} Test.html` v gradiva/fleksi-spelling: {f}. Najprej ga naredi.")
-    t_html = open(f[0], encoding="utf-8").read()
+    """Besede in povedi testa (vrstni red testa). Brez njih ure ni: učitelj nima besed."""
+    t_html = open(datoteka_testa(t), encoding="utf-8").read()
     pari = re.findall(r"<li><b>(.*?)</b>(.*?)</li>", t_html, flags=re.S)
     pari = [(re.sub(r"<[^>]+>", "", b).strip(), re.sub(r"<[^>]+>", "", s).strip()) for b, s in pari]
     if len(pari) != 12:
         sys.exit(f"Week {t} Test: pričakujem 12 besed s povedmi, dobil {len(pari)}.")
     return pari
+
+
+def objavi_prejsnji_test(t):
+    """Test tedna T-1 je bil napisan prejšnji ponedeljek: `_Test.html` postane korak `3 Test.html` (za vajo)."""
+    if t < 2:
+        return
+    mapa = mapa_tedna(t - 1)
+    a, b = os.path.join(mapa, "_Test.html"), os.path.join(mapa, "3 Test.html")
+    if os.path.isfile(a) and not os.path.exists(b):
+        subprocess.run(["git", "mv", a, b], cwd=KOREN, check=True)
+        print(f"Week {t - 1}: test je zdaj korak 3 Test (učenci ga vidijo, ko je teden objavljen)")
 
 
 def oznaci(beseda, vzorec):
@@ -90,6 +116,7 @@ def main():
         _, vz_t, _, _ = list_tedna(t)
         st = narek(t)
         test = test_tedna(t)
+        objavi_prejsnji_test(t)
         koraki.append({
             "datoteka": f"1 Test Week {t}", "naslov": f"✏️ Spelling test · Week {t} · {vz_t}", "minute": 5,
             "rosenshine": "Daily review",
@@ -113,7 +140,7 @@ def main():
             "ucitelj": ["Read the sentence once, then slowly in chunks, then once more.",
                         "Then press **A**: the sentence and the 12 words (in test order) appear for marking.",
                         "Show of hands: 12/12, 10 or more, fewer than 10. Scores later in **Assessment**.",
-                        f"Later publish **Week {t} Test** so pupils can practise from it."]})
+                        f"Later the test appears as step **Test** in the **Week {t}** folder in Spelling, for practice."]})
     koraki.append({
         "datoteka": f"{len(koraki) + 1} New words Week {n}", "naslov": f"🆕 Week {n}: {vz_n}", "minute": 5,
         "rosenshine": "Small steps, models",
@@ -121,7 +148,7 @@ def main():
                    "Spell the ⭐ word to your partner."],
         "vsebina": [{"tip": "besedilo", "slog": "box", "odstavki": [f"**{vz_n}** · {pr_n}"]},
                     {"tip": "ploscice", "besede": [oznaci(b, vz_n) for b in bes_n[:11]] + ["⭐ " + bes_n[11]]}],
-        "ucitelj": [f"Hand out the **{pdf_n[11:-4]}** sheet.", "Read all 12 words together; ask what is the same.",
+        "ucitelj": [f"Hand out the **{pdf_n[11:]}** sheet.", "Read all 12 words together; ask what is the same.",
                     f"Star word **{bes_n[11]}**: learn it by heart.",
                     "Homework: Look, Say, Cover, Write, Check every day; tick the box.",
                     f"Next Monday: Week {n} test and dictation."]})
