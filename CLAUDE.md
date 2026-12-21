@@ -368,6 +368,8 @@ imenom in eno vrstico opisa (`htmlIger`, 3 v vrsti, na telefonu 2). Nadomesti ka
 Naložene slike gredo v shrambo `igre/<uuid>.jpg` (`slikaPot`); baza: `supabase_igre_slike.sql` (po supabase_domov.sql).
 Obiskovalec brez prijave ima v oblačku sove »Izberi igro in začni!«. Gumb »Nadaljuj« v pozdravu se pokaže samo za predmet,
 ki ga obiskovalec po »👥 Kdo vidi« sme videti (`smemVideti`).
+Nove slike iger nariše ChatGPT (od 21. 12. 2026, Nino: posnetki zaslona niso bili lepi): skill `slike-iger`, orodje
+`scripts/slike_iger.py` (`--navodila` v odložišče za ChatGPT na spletu, `--narisi` prek OpenAI API, `--namesti <slika> <igra>`).
 
 ## Programi in igre (kartica na domači strani, od 2. 12. 2026)
 
