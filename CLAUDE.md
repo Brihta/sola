@@ -347,6 +347,16 @@ samo domene s seznama safe.si »Otroške spletne strani« (`DOVOLJENO` v `script
 Izbor naredi načrtovano opravilo »Brihta › Beri in raziskuj« vsako nedeljo ob 18.30 (Haiku izbere 20 do 25 primernih iz `--kandidati --kratko`, skripta neprimerne teme izloči že prej,
 commit in push). Kartice imajo sliko članka, a slik NE kopiramo k sebi (avtorske pravice; sodba SEU Renckhoff C-161/17): `--slike` zapiše povezavo na izvirno sliko (og:image, pri Časorisu ~570 px, pri RTV `<id>.jpg`), stran jo naloži z izvirnega strežnika z `referrerpolicy="no-referrer"` (Nino se je tako odločil 2. 12. 2026). Dovoljeni strežniki slik: `SLIKE_STREZNIKI` v skripti in index.html. `--pregled` naredi sliko vseh slik za pregled (neprimerna slika → članek ven). Emojiji iz clanki.json gredo v pisavo (`scripts/emoji_pisava.py` bere tudi clanki.json).
 
+## Igraj in vadi (domača stran, od 21. 12. 2026)
+
+Takoj pod pozdravom je za VSE (tudi brez prijave) razdelek »🎮 Igraj in vadi«: velike ploščice s posnetkom zaslona igre,
+imenom in eno vrstico opisa (`htmlIger`, 3 v vrsti, na telefonu 2). Nadomesti kartico »Programi in igre« na domači strani
+(`o-programi` je iz mreže izločen v `karticeDomov`; stran `#/k/o-programi` ostane). Privzete igre so `IGRE_PRIVZETE`
+(slike v `slike/igre/*.webp`, posnetki 600 px); ko skrbnik kaj spremeni (＋ Dodaj igro, ✎, 🗑, ◀ ▶), velja `DOMOV.igre`.
+Naložene slike gredo v shrambo `igre/<uuid>.jpg` (`slikaPot`); baza: `supabase_igre_slike.sql` (po supabase_domov.sql).
+Obiskovalec brez prijave ima v oblačku sove »Izberi igro in začni!«. Gumb »Nadaljuj« v pozdravu se pokaže samo za predmet,
+ki ga obiskovalec po »👥 Kdo vidi« sme videti (`smemVideti`).
+
 ## Programi in igre (kartica na domači strani, od 2. 12. 2026)
 
 Kartica `ORODJA` z `povezave` (čipi na druge Brihtine strani): matematika, angleščina, potapljanje ladjic, Lego,

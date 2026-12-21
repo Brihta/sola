@@ -188,6 +188,36 @@
       .beri-okno .beri-trak { animation: beri-tece calc(var(--beri-cas, 120s) * 1.5) linear infinite !important; }
     }
 
+    /* ─── Igraj in vadi: ploščice s posnetkom zaslona (htmlIger), v slogu kartic Beri in raziskuj ─── */
+    .igre { margin: 0 0 36px; }
+    .igre .sec-h { flex-wrap: wrap; align-items: center; }
+    .igre-mreza { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .igra-w { position: relative; display: flex; }
+    .igra {
+      flex: 1; display: flex; flex-direction: column; border-radius: var(--r-lg); overflow: hidden; text-decoration: none; color: var(--ink);
+      background: var(--surface); box-shadow: var(--shadow); border: 2px solid transparent; transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .igra:hover, .igra:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-up); }
+    .igra .sl, .ig-slika .sl { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #f3eee4; overflow: hidden; }
+    .igra .sl img, .ig-slika .sl img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .igra .em, .ig-slika .em { font-size: 4rem; line-height: 1; }
+    .igra .tx { padding: 12px 16px 16px; }
+    .igra b { display: block; font-weight: 900; font-size: 1.2rem; line-height: 1.2; }
+    .igra small { display: block; margin-top: 3px; color: var(--muted); font-weight: 700; font-size: .95rem; line-height: 1.3; }
+    .igra-orodja { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+    .igra-orodja button { border: 0; border-radius: 999px; min-width: 34px; height: 34px; padding: 0 8px; font: inherit; font-weight: 800; background: #fff; color: var(--ink); box-shadow: var(--shadow); cursor: pointer; }
+    .igra-orodja button:disabled { opacity: .35; cursor: default; }
+    .ig-slika { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .ig-slika .sl { width: 200px; border-radius: var(--r-md); border: 1.5px solid var(--line-2); }
+    .ig-slika .em { font-size: 3rem; }
+    @media (max-width: 700px) {
+      .igre-mreza { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .igra .tx { padding: 8px 10px 11px; }
+      .igra b { font-size: 1rem; }
+      .igra small { font-size: .8rem; }
+      .igra .em { font-size: 2.6rem; }
+    }
+
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
     .card {
       position: relative; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--r-lg);
@@ -995,6 +1025,24 @@ const ORODJA = [
       { ime: 'Zemljevid sveta', url: 'https://brihta.github.io/svetovni-popotniki/zemljevid-igra.html', emoji: '🗺️', c1: '#0f5c63' },
     ] },
 ];
+/* Igraj in vadi (od 21. 12. 2026): velike ploščice s posnetkom zaslona na vrhu domače strani, za vse (tudi brez prijave).
+   Nadomestijo kartico »Programi in igre« na domači strani (stran #/k/o-programi ostane). Skrbnik jih ureja na strani
+   (＋ Dodaj igro, ✎, 🗑, ◀ ▶); seznam je v DOMOV.igre, brez njega veljajo te privzete. Slike: slike/igre/ (repozitorij)
+   ali naložene v shrambo pod igre/<uuid>.jpg (slikaPot, supabase_igre_slike.sql). */
+const IGRE_PRIVZETE = [
+  { id: 'g-matematika', ime: 'Brihta matematika', url: 'https://brihta.github.io/matematika/', emoji: '🔢', slika: 'slike/igre/matematika.webp',
+    opis: 'Računaj, vadi poštevanko in tekmuj s prijatelji.' },
+  { id: 'g-anglescina', ime: 'Angleščina', url: 'https://brihta.github.io/anglescina/', emoji: '🇬🇧', slika: 'slike/igre/anglescina.webp',
+    opis: 'Vsak dan se nauči nekaj novih angleških besed.' },
+  { id: 'g-ladjice', ime: 'Potapljanje ladjic', url: 'https://brihta.github.io/potapljanje-ladjic/', emoji: '🚢', slika: 'slike/igre/potapljanje-ladjic.webp',
+    opis: 'Ugibaj polja in potopi vse ladje.' },
+  { id: 'g-lego', ime: 'Svet Lego junakov', url: 'https://brihta.github.io/lego/', emoji: '🧱', slika: 'slike/igre/lego.webp',
+    opis: 'Spoznaj figurice in poišči ideje za gradnjo.' },
+  { id: 'g-zastave', ime: 'Zastave sveta', url: 'https://brihta.github.io/svetovni-popotniki/vadba.html', emoji: '🌍', slika: 'slike/igre/zastave-sveta.webp',
+    opis: 'Ugani, kateri državi pripada zastava.' },
+  { id: 'g-zemljevid', ime: 'Zemljevid sveta', url: 'https://brihta.github.io/svetovni-popotniki/zemljevid-igra.html', emoji: '🗺️', slika: 'slike/igre/zemljevid-sveta.webp',
+    opis: 'Poišči države na zemljevidu in potuj po svetu.' },
+];
 /* VSI = predmeti z gradivi (listi), SKUPINE = predmeti z otroki (lahko gnezdeni). */
 const VSI = [], SKUPINE = [];
 (function razvij(seznam, stars) {
@@ -1320,6 +1368,14 @@ function vidnostVgrajene(p) {
 }
 const vidimVidnost = v => !!ucitelj || v === 'vsi' || (!!MOJ_RAZRED && v.includes(MOJ_RAZRED));
 const vidiVgrajeno = p => vidimVidnost(vidnostVgrajene(p));
+/* Ali ta obiskovalec sme videti predmet (gumb »Nadaljuj« in »Novo gradivo pri« v pozdravu). Predmet učitelja je na
+   seznamu TP le, če ga je strežnik dal temu obiskovalcu (vidno = false: samo pot do ploščice); vgrajeni po »Kdo vidi«. */
+function smemVideti(p) {
+  if (!p || !vidi(p)) return false;
+  if (p.tp) return p.vidno !== false;
+  for (let t = p; t; t = t.stars) if (!ucitelj && skritaKartica(t.id)) return false;
+  return vidiVgrajeno(p);
+}
 const vidnostKljuca = k => jeTP(k) ? (TP.find(t => t.id === k) ? vidnostTP(TP.find(t => t.id === k)) : []) : vidnostVgrajene(najdi(k) || { id: k });
 const gumbVidnosti = (k, cls = 'btn banner-btn') => `<button class="${cls}" type="button" data-vidnost="${esc(k)}" title="Kdo vidi">👥 ${esc(oznakaVidnosti(vidnostKljuca(k)))}</button>`;
 /* ─── Meni »✏️ Uredi« v pasu predmeta: neopazen gumb, ob kliku kontrasten seznam (Nino, 7. 12. 2026) ───
@@ -1570,23 +1626,27 @@ function pozdrav() {
 
 function stranNadzorna() {
   drobtine([['Domov']]);
-  const zadnji = najdi(preberi('sola_zadnji') || '');
+  /* »Nadaljuj« samo za predmet, ki ga ta obiskovalec po »👥 Kdo vidi« sme videti (localStorage ostane od prej,
+     npr. po odjavi ali na skupnem računalniku). */
+  const zadnji = (p => p && !p.otroci && smemVideti(p) ? p : null)(najdi(preberi('sola_zadnji') || ''));
   const d = new Date();
   const ime = imeZaPozdrav();
-  const danes = VSI.filter(p => vidi(p) && nova(p));
-  const sporocilo = danes.length
-    ? `Novo gradivo pri: ${danes.map(p => p.ime).join(', ')}!`
+  const gost = !ucitelj && !ucenec;
+  const danes = VSI.filter(p => smemVideti(p) && nova(p));
+  const sporocilo = gost ? 'Izberi igro in začni! 🎮'
+    : danes.length ? `Novo gradivo pri: ${danes.map(p => p.ime).join(', ')}!`
     : 'Danes še ni novih gradiv. Pokukaj v prejšnja!';
   $main.innerHTML = `
     <section class="hello">
       <div>
         <div class="date">${DNI[d.getDay()]}, ${d.getDate()}. ${MESECI[d.getMonth()]}</div>
         <h1>${pozdrav()}${ime ? ', ' + esc(ime) : ''}! 👋</h1>
-        <p>Izberi predmet in poišči gradivo za današnjo uro.</p>
-        ${zadnji && !zadnji.otroci ? `<a class="resume" href="#/p/${zadnji.id}">${zadnji.emoji} Nadaljuj: ${esc(zadnji.ime)} <span>Odpri →</span></a>` : ''}
+        <p>${gost ? 'Igraj, vadi in raziskuj. Spodaj so igre in zanimivi članki.' : 'Izberi predmet in poišči gradivo za današnjo uro.'}</p>
+        ${zadnji ? `<a class="resume" href="#/p/${zadnji.id}">${zadnji.emoji} Nadaljuj: ${esc(zadnji.ime)} <span>Odpri →</span></a>` : ''}
       </div>
       <div class="owl" aria-hidden="true"><div class="bubble">${esc(sporocilo)}</div><img src="brihta.png" alt=""></div>
     </section>
+    ${htmlIger()}
     <div class="sec-h"><h2>Tvoji predmeti</h2>${SKRBNIK ? `<div class="dom-gumbi">${UREJAM_DOMOV
       ? '<button class="btn" type="button" id="dom-nova">＋ Kartica s povezavami</button><button class="btn btn-go" type="button" id="dom-konec">✅ Končano</button>'
       : '<button class="btn" type="button" id="dom-uredi">✏️ Uredi domačo stran</button>'}</div>` : ''}</div>
@@ -1597,6 +1657,7 @@ function stranNadzorna() {
     <section class="beri" id="beri" hidden></section>`;
   izrisiClanke();
   urejanjeDomov();
+  urejanjeIger();
 }
 
 /* ─── Domača stran kot platno (supabase_domov.sql) ───────────────────────────
@@ -1648,7 +1709,8 @@ function karticeDomov() {
   const vse = [
     ...PREDMETI.filter(vidiVgrajeno).map(p => ({ k: p.id, html: kartica(p) })),
     ...TP.filter(t => !t.starsId).map(t => ({ k: t.id, tp: true, html: kartica(t) })),
-    ...ORODJA.filter(o => vidi(o) && vidiVgrajeno(o)).map(o => ({ k: o.id, html: orodjeKartica(o) })),
+    /* »Programi in igre« je od 21. 12. 2026 razdelek »Igraj in vadi« nad predmeti (htmlIger). */
+    ...ORODJA.filter(o => o.id !== 'o-programi' && vidi(o) && vidiVgrajeno(o)).map(o => ({ k: o.id, html: orodjeKartica(o) })),
     ...(DOMOV.nove || []).filter(vidiVgrajeno).map(o => ({ k: o.id, nova: true, html: orodjeKartica(novaKartica(o)) })),
   ];
   const red = DOMOV.red || [];
@@ -1812,6 +1874,134 @@ function urediKartico(k, nova) {
   o.querySelectorAll('input[name=dk-emoji]').forEach(r => r.addEventListener('change', () => { $('dk-emoji-svoj').value = ''; }));
   document.body.appendChild(o);
   $('dk-ime').focus();
+}
+
+/* ─── Igraj in vadi (IGRE_PRIVZETE, DOMOV.igre, supabase_igre_slike.sql) ─── */
+const igreDomov = () => Array.isArray(DOMOV.igre) ? DOMOV.igre : IGRE_PRIVZETE;
+const slikaIgre = g => /^igre\/[0-9a-f-]{36}\.jpg$/.test(g.slikaPot || '') ? urlSlike(g.slikaPot)
+  : /^slike\/igre\/[\w-]+\.(webp|jpg|png)$/.test(g.slika || '') ? g.slika : '';
+function htmlIger() {
+  const igre = igreDomov();
+  if (!igre.length && !SKRBNIK) return '';
+  const ploscica = (g, i) => {
+    const url = varenUrl(g.url), src = slikaIgre(g);
+    const em = `<span class="em" aria-hidden="true">${esc(g.emoji || '🎮')}</span>`;
+    const slika = src ? `<img src="${esc(src)}" alt="" loading="lazy" width="600" height="375" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'em',textContent:${esc(JSON.stringify(g.emoji || '🎮'))}}))">` : em;
+    return `<div class="igra-w"><a class="igra" href="${esc(url)}"${atrCilja(url)}>
+      <span class="sl">${slika}</span>
+      <span class="tx"><b>${esc(g.ime)}</b>${g.opis ? `<small>${esc(g.opis)}</small>` : ''}</span></a>${SKRBNIK ? `<div class="igra-orodja">
+        <button type="button" data-igra-premik="-1" data-i="${i}" title="Premakni levo"${i ? '' : ' disabled'}>◀</button><button type="button" data-igra-premik="1" data-i="${i}" title="Premakni desno"${i < igre.length - 1 ? '' : ' disabled'}>▶</button><button type="button" data-igra-uredi="${i}" title="Uredi">✎</button><button type="button" data-igra-izbrisi="${i}" title="Odstrani">🗑</button></div>` : ''}</div>`;
+  };
+  return `<section class="igre" id="igre">
+    <div class="sec-h"><h2>🎮 Igraj in vadi</h2>${SKRBNIK ? '<div class="dom-gumbi"><button class="btn" type="button" id="igra-nova">＋ Dodaj igro</button></div>' : ''}</div>
+    ${igre.length ? `<div class="igre-mreza">${igre.map(ploscica).join('')}</div>` : '<p class="note">Še ni iger. Dodaj prvo z gumbom ＋ Dodaj igro.</p>'}
+  </section>`;
+}
+/* Skrbnik: ob prvi spremembi se privzete igre prepišejo v DOMOV.igre (od takrat velja samo ta seznam). */
+const kopijaIger = () => igreDomov().map(g => ({ ...g }));
+async function shraniIgre(igre, zaBrisanje = []) {
+  const prej = DOMOV.igre;
+  DOMOV.igre = igre;
+  const ok = await shraniDomov();
+  if (!ok) { DOMOV.igre = prej; narisiDomov(); return false; }
+  /* Naloženo sliko, ki je ne uporablja nobena igra več, pobrišemo iz shrambe. */
+  for (const pot of zaBrisanje) {
+    if (!pot || igre.some(g => g.slikaPot === pot)) continue;
+    if (await rpc('sola_igra_slika_izbrisi', { p_seja: ucitelj.seja, p_pot: pot }) === true) izbrisiIzShrambe(pot);
+  }
+  narisiDomov();
+  return true;
+}
+function urejanjeIger() {
+  const $s = document.getElementById('igre');
+  if (!SKRBNIK || !$s) return;
+  document.getElementById('igra-nova')?.addEventListener('click', () => urediIgro(-1));
+  $s.addEventListener('click', async e => {
+    const b = e.target.closest('button[data-igra-premik], button[data-igra-uredi], button[data-igra-izbrisi]');
+    if (!b) return;
+    e.preventDefault();
+    const igre = kopijaIger();
+    if (b.dataset.igraUredi != null) return urediIgro(+b.dataset.igraUredi);
+    if (b.dataset.igraIzbrisi != null) {
+      const i = +b.dataset.igraIzbrisi, g = igre[i];
+      if (!g || !confirm(`Odstranim igro »${g.ime}« z domače strani?`)) return;
+      igre.splice(i, 1);
+      return shraniIgre(igre, [g.slikaPot]);
+    }
+    const i = +b.dataset.i, j = i + +b.dataset.igraPremik;
+    if (j < 0 || j >= igre.length) return;
+    [igre[i], igre[j]] = [igre[j], igre[i]];
+    shraniIgre(igre);
+  });
+}
+/* Naloži sliko igre v shrambo (pomanjšano, JPG); vrne pot ali besedilo napake. */
+async function naloziSlikoIgre(f) {
+  if (!/^image\//.test(f.type)) return { napaka: 'Izberi sliko (JPG, PNG …).' };
+  let blob;
+  try { blob = await pomanjsajSliko(f, 800); } catch (e) { return { napaka: 'Te slike ni mogoče odpreti. Poskusi z JPG ali PNG.' }; }
+  const pot = await rpc('sola_igra_slika_zacni', { p_seja: ucitelj.seja });
+  if (typeof pot !== 'string') return { napaka: pot === NEDOSEGLJIVO ? 'Strežnik ni dosegljiv.' : 'Nalaganje slike ni dovoljeno. (Je v Supabase zagnan supabase_igre_slike.sql?)' };
+  try {
+    const r = await fetch(`${SUPABASE.url}/storage/v1/object/${SHRAMBA}/${potShrambe(pot)}`, { method: 'POST', body: blob,
+      headers: { apikey: SUPABASE.key, Authorization: `Bearer ${SUPABASE.key}`, 'Content-Type': 'image/jpeg', 'x-upsert': 'false', 'cache-control': '31536000' } });
+    if (!r.ok) return { napaka: `Shramba je zavrnila sliko (${r.status}).` };
+  } catch (e) { return { napaka: 'Povezava se je prekinila. Poskusi znova.' }; }
+  return { pot };
+}
+/* Okno za igro: ime, povezava, opis, ikona (če slike ni), slika. i = -1: nova igra (na konec). */
+function urediIgro(i) {
+  const igre = kopijaIger();
+  const nova = i < 0;
+  const g = nova ? { id: 'g-' + Math.random().toString(36).slice(2, 8), ime: '', url: 'https://', opis: '', emoji: '🎮' } : igre[i];
+  if (!g) return;
+  let novaSlika = null;   // izbrana datoteka (naloži se ob Shrani)
+  const o = document.createElement('div');
+  o.className = 'raz-okno';
+  o.innerHTML = `<div class="upl" role="dialog" aria-modal="true" aria-label="${nova ? 'Dodaj igro' : 'Uredi igro'}">
+    <h2>${nova ? '＋ Dodaj igro' : '✎ Uredi igro'}</h2>
+    <div class="field"><label for="ig-ime">Ime</label><input type="text" id="ig-ime" maxlength="40" value="${esc(g.ime)}" placeholder="npr. Brihta matematika"></div>
+    <div class="field"><label for="ig-url">Povezava</label><input type="text" id="ig-url" maxlength="500" value="${esc(g.url)}" placeholder="https://brihta.github.io/…"></div>
+    <div class="field"><label for="ig-opis">Opis <small class="note">— ena kratka vrstica: kaj otrok tam dela</small></label><input type="text" id="ig-opis" maxlength="70" value="${esc(g.opis || '')}" placeholder="npr. Ugani, kateri državi pripada zastava."></div>
+    <div class="field"><label>Slika <small class="note">— posnetek zaslona igre (široka slika je najlepša)</small></label>
+      <div class="ig-slika"><span class="sl" id="ig-pred">${slikaIgre(g) ? `<img src="${esc(slikaIgre(g))}" alt="">` : `<span class="em">${esc(g.emoji || '🎮')}</span>`}</span>
+      <label class="btn" for="ig-dat">🖼 Izberi sliko</label><input type="file" id="ig-dat" accept="image/*" hidden></div></div>
+    <div class="field"><label for="ig-emoji">Ikona <small class="note">— pokaže se, če slike ni</small></label><input type="text" id="ig-emoji" maxlength="16" value="${esc(g.emoji || '🎮')}" style="width:80px"></div>
+    <p class="note" id="ig-napaka" role="alert" style="color:#b91c1c"></p>
+    <div class="upl-gumbi" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" type="button" data-x="preklici">Prekliči</button><button class="btn btn-go" type="button" data-x="shrani">Shrani</button></div></div>`;
+  const $ = id => o.querySelector('#' + id);
+  const zapri = () => { o.remove(); document.removeEventListener('keydown', tipka); };
+  const tipka = e => { if (e.key === 'Escape') zapri(); };
+  document.addEventListener('keydown', tipka);
+  $('ig-dat').addEventListener('change', () => {
+    const f = $('ig-dat').files[0];
+    if (!f) return;
+    novaSlika = f;
+    $('ig-pred').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="">`;
+  });
+  o.addEventListener('click', async e => {
+    if (e.target === o) return zapri();
+    const x = e.target.closest('[data-x]')?.dataset.x;
+    if (x === 'preklici') return zapri();
+    if (x !== 'shrani') return;
+    const ime = $('ig-ime').value.trim(), url = $('ig-url').value.trim(), napaka = $('ig-napaka');
+    if (!ime) { $('ig-ime').focus(); return; }
+    if (!url || url === 'https://' || varenUrl(url) !== url) { napaka.textContent = 'Povezava ni veljavna. Začeti se mora s https://.'; $('ig-url').focus(); return; }
+    o.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    const z = { ...g, ime, url, opis: $('ig-opis').value.trim(), emoji: $('ig-emoji').value.trim() || '🎮' };
+    const zaBrisanje = [];
+    if (novaSlika) {
+      napaka.textContent = 'Nalagam sliko …';
+      const r = await naloziSlikoIgre(novaSlika);
+      if (r.napaka) { napaka.textContent = r.napaka; o.querySelectorAll('button').forEach(b => { b.disabled = false; }); return; }
+      if (g.slikaPot) zaBrisanje.push(g.slikaPot);
+      z.slikaPot = r.pot; delete z.slika;
+    }
+    if (nova) igre.push(z); else igre[i] = z;
+    if (await shraniIgre(igre, zaBrisanje)) zapri();
+    else o.querySelectorAll('button').forEach(b => { b.disabled = false; });
+  });
+  document.body.appendChild(o);
+  $('ig-ime').focus();
 }
 
 /* ─── Beri in raziskuj ───
@@ -2913,9 +3103,9 @@ async function dodajSlike(kvizId, vpr) {
   return vpr;
 }
 /* Pomanjša sliko na največ 1200 px in jo shrani kot JPG (manj podatkov za učence). */
-async function pomanjsajSliko(f) {
+async function pomanjsajSliko(f, najvec = 1200) {
   const bm = await createImageBitmap(f);
-  const k = Math.min(1, 1200 / Math.max(bm.width, bm.height));
+  const k = Math.min(1, najvec / Math.max(bm.width, bm.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
