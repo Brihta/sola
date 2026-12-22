@@ -1322,8 +1322,30 @@ const kvizov = n => n + ' ' + (n % 100 === 1 ? 'kviz' : n % 100 === 2 ? 'kviza' 
 async function naloziMoje() {
   MOJE = {};
   if (!ucenec) return;
-  const r = await rpc('sola_kviz_moje', { p_student: ucenec.id });
+  const [r, n] = await Promise.all([rpc('sola_kviz_moje', { p_student: ucenec.id }), rpc('sola_napredek_moj', { p_student: ucenec.id })]);
   if (Array.isArray(r)) r.forEach(o => { MOJE[o.kviz_id] = o; });
+  /* Napredek ur s strežnika (supabase_ura_napredek.sql) združimo z napredkom v tem brskalniku. */
+  if (Array.isArray(n)) n.forEach(o => {
+    const zdruzi = (k, x) => { let a = []; try { a = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+      const u = [...new Set([...(Array.isArray(a) ? a : []), ...(x || [])])].sort((p, q) => p - q);
+      try { localStorage.setItem(k, JSON.stringify(u)); } catch (e) {} };
+    zdruzi('sola_ura:' + ucenec.id + ':' + o.pot, o.videni);
+    zdruzi('sola_ura_reseno:' + ucenec.id + ':' + o.pot, o.reseni);
+  });
+  /* Napredek, ki je v tem brskalniku (npr. od pred 22. 12. 2026), a ga strežnik še nima, pošljemo gor. */
+  if (Array.isArray(n)) {
+    const na = new Map(n.map(o => [o.pot, o])), poti = new Set();
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || '';
+      for (const pr of ['sola_ura:', 'sola_ura_reseno:']) if (k.startsWith(pr + ucenec.id + ':')) poti.add(k.slice((pr + ucenec.id + ':').length));
+    }
+    poti.forEach(pot => {
+      const beri = k => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+      const v = beri('sola_ura:' + ucenec.id + ':' + pot), r = beri('sola_ura_reseno:' + ucenec.id + ':' + pot), o = na.get(pot);
+      if (!o || v.some(x => !o.videni.includes(x)) || r.some(x => !o.reseni.includes(x)))
+        rpc('sola_napredek_shrani', { p_student: ucenec.id, p_pot: pot, p_videni: v, p_reseni: r });
+    });
+  }
 }
 /* Učna ura (mapa v gradiva/<predmet>/) ima korake; korak »kviz« kaže na kviz po id-ju ali naslovu.
    Kviz, ki je korak ure, se ne pokaže še posebej na seznamu. */
@@ -2872,19 +2894,28 @@ function md(besedilo) {
 }
 
 /* ─── Učna ura: koraki eden za drugim ─── */
-/* Nov začetek ure ob vsaki prijavi in odjavi učenca (Nino, 22. 12. 2026): na skupnem računalniku je naslednji oddelek
-   v isti uri videl odprte korake, kljukice in odklenjen kviz prejšnjega učenca. Ob prijavi in odjavi zato pobrišemo
-   napredek ur v tem brskalniku. Ostanejo: zapisi pisi (po učencu), izhodišča tipkanja in poštevanke, rekordi iger,
-   čakajoči izdelki. Oddani kvizi in izdelki so na strežniku in ostanejo. */
-const NAPREDEK_UR = ['sola_ura:', 'sola_ura_reseno:', 'sola_kviz_odprt:', 'brihta_ura8:'];
+/* Napredek ur (Nino, 22. 12. 2026): ključi so po učencu (sola_ura:<id>:pot, sola_ura_reseno:<id>:pot, brihta_ura8:<id>:pot),
+   zato drug učenec na istem računalniku napredka ne vidi; isti učenec ga ob ponovni prijavi ohrani, s strežnika
+   (sola_napredek_moj) pa ga dobi tudi doma. Ob prijavi in odjavi pobrišemo le napredek BREZ prijave (ključi brez id-ja),
+   ki bi ga sicer podedoval naslednji neprijavljen učenec. */
+const NAPREDEK_UR = ['sola_ura:', 'sola_ura_reseno:', 'brihta_ura8:'];
+const Z_IDJEM = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:/i;
 function pocistiNapredekUr() {
   try {
     const ks = [];
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && NAPREDEK_UR.some(p => k.startsWith(p))) ks.push(k); }
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i), p = k && NAPREDEK_UR.find(x => k.startsWith(x));
+      if (p && !Z_IDJEM.test(k.slice(p.length))) ks.push(k);
+    }
     ks.forEach(k => localStorage.removeItem(k));
   } catch (e) {}
 }
-const kljucUre = g => 'sola_ura:' + g.pot;
+/* Shrani napredek ure k prijavljenemu učencu na strežnik (tiho; brez povezave ostane v brskalniku). */
+function shraniNapredekNaStreznik(g) {
+  if (!ucenec || !g || !g.pot) return;
+  rpc('sola_napredek_shrani', { p_student: ucenec.id, p_pot: g.pot, p_videni: videniKoraki(g), p_reseni: reseniKoraki(g) });
+}
+const kljucUre = g => 'sola_ura:' + (ucenec ? ucenec.id + ':' : '') + g.pot;
 function videniKoraki(g) { try { return JSON.parse(preberi(kljucUre(g)) || '[]'); } catch (e) { return []; } }
 function naslednjiKorak(g) {
   const v = videniKoraki(g);
@@ -2949,7 +2980,7 @@ function stranUra(p, g, korak) {
   if (!(i >= 0 && i < n)) { location.replace(hrefKoraka(p, g, naslednjiKorak(g))); return; }
   const k = g.koraki[i];
   const v = videniKoraki(g);
-  if (!v.includes(i)) { v.push(i); shrani(kljucUre(g), JSON.stringify(v)); }
+  if (!v.includes(i)) { v.push(i); shrani(kljucUre(g), JSON.stringify(v)); shraniNapredekNaStreznik(g); }
   const prej = g.koraki[i - 1], potem = g.koraki[i + 1];
   const vsebina = `<div class="vhead">
       <a class="btn" href="#/p/${p.id}" aria-label="Nazaj">${SVG.prev}</a>
@@ -3015,7 +3046,7 @@ window.addEventListener('message', e => {
   if (!f || e.source !== f.contentWindow) return;
   const { g, i } = trenutniKorak, r = reseniKoraki(g);
   if (d.stanje === 'koncano' || d.stanje === 'naprej') {
-    if (!r.includes(i)) { r.push(i); shrani(kljucResenih(g), JSON.stringify(r)); }
+    if (!r.includes(i)) { r.push(i); shrani(kljucResenih(g), JSON.stringify(r)); shraniNapredekNaStreznik(g); }
     zakleniNaprej(false);
     /* Stran dobi ime naslednjega koraka za velik gumb na zaslonu Končano; ob kliku nanj gremo naprej (Nino, 17. 12. 2026). */
     const potem = g.koraki[i + 1];
