@@ -150,3 +150,21 @@ stran('8 Izziv E in I.html', '★★ Izziv: E in I', [
      'text': 'lisa sede dela ski', 'min': 80,
      'hints': ['E je levi sredinec, I desni sredinec.']},
 ], 'Rešil/a si izziv!')
+
+# ---------------- 9 Zabava: Lovilec (za hitre, odpre se po kvizu) ----------------
+# Nino (22. 12. 2026): Zabava na koncu ure tudi za to uro (4. B).
+stran('9 Zabava Lovilec.html', '🎮 Zabava: Zdravi lovilec', [
+    {'type': 'zabava', 'id': 'lovilec-drza', 'igra': 'lovilec', 'title': '🎮 Zdravi lovilec', 'junak': '👑', 'zivljenja': 3,
+     'intro': '<div>Bravo, končal/a si! Zdaj pa igra. Ujemi samo tisto, kar ustreza pravilu. Podri svoj rekord!</div>',
+     'krogi': [
+        {'pravilo': 'Ujemi, kar je <b>ZDRAVO</b> 👑', 'prave': ['hrbet naravnost', 'stopala na tleh', 'odmor za oči', 'razgibaj se', 'zaslon za roko stran', 'knjiga pred spanjem'],
+         'napacne': [['nos na zaslonu', 'Preblizu! Oči se hitro utrudijo.'], ['noge na stolu', 'Stopala sodijo na tla.'], ['igrica v postelji', 'Zaslon te drži budnega.'], ['tipkovnica v naročju', 'Tipkovnica je na mizi.']]},
+        {'pravilo': 'Ujemi tipke <b>DOMAČE VRSTE</b> 🏠', 'prave': ['A', 'S', 'D', 'F', 'J', 'K', 'L', 'Č'],
+         'napacne': [['Q', 'Q je v zgornji vrsti.'], ['M', 'M je v spodnji vrsti.'], ['P', 'P je v zgornji vrsti.'], ['Y', 'Y je v spodnji vrsti.']]},
+        {'pravilo': 'Ujemi, kar <b>SPOČIJE OČI</b> 👀', 'prave': ['pogled skozi okno', 'drevo v daljavi', 'mežikanje', 'štej do 20', 'odmor po 20 minutah'],
+         'napacne': [['telefon pod odejo', 'Zaslon v temi oči zelo utrudi.'], ['3 ure brez odmora', 'Po 20 minutah naredi odmor.'], ['gledam od blizu', 'Oči počivajo, ko gledajo daleč.'], ['svetel zaslon ponoči', 'Svetloba te drži budnega.']]},
+        {'pravilo': 'Ujemi <b>ŽIVALSKI ODMOR</b> 🐾', 'prave': ['🦉 sova', '🦒 žirafa', '🦩 flamingo', '🦔 ježek', '⭐ zvezda', '🌬️ mlin na veter'],
+         'napacne': [['🥔 vreča krompirja', 'Tako NE sedimo!'], ['🐌 polž pod odejo', 'To ni razgibavanje.'], ['📱 telefon', 'Telefon ni odmor.'], ['🛋️ kavč', 'Pri odmoru vstanemo.']]}],
+     'win': 'Super! Igraš lahko še naprej in podreš svoj rekord.',
+     'hints': ['Preberi pravilo zgoraj. Vsakih 8 pravih se pravilo zamenja!']},
+], 'Igra je opravljena. 🎉')
