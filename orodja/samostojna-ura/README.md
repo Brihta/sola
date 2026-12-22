@@ -249,7 +249,9 @@ Zaslon 🎉 Končano! ima zdaj velik zelen gumb »Naprej: <ime naslednjega korak
 Brihta (`index.html`) korak, katerega ime se začne z »Zabava«, učencu odpre šele, ko so rešeni vsi koraki in oddan kviz
 (izzivov ne zahteva). Učitelj ga vidi vedno. Nove igre (kača, razbijanje kock, letalo, ki strelja) dodaj kot `igra:'…'` v `TYPES.zabava`.
 
-**Nov začetek ob vsaki prijavi (Nino, 22. 12. 2026):** na skupnem računalniku je naslednji oddelek v isti uri vstopil v
-že »opravljeno« uro (odprti koraki, kljukice, odklenjen kviz in Zabava prejšnjega učenca). `index.html` zato ob prijavi,
-registraciji in odjavi učenca pobriše napredek ur v brskalniku (`pocistiNapredekUr`: `sola_ura:`, `sola_ura_reseno:`,
-`sola_kviz_odprt:`, `brihta_ura8:`). Novih ključev za napredek ure ne delaj brez predpone iz `NAPREDEK_UR`, ali pa jo dopolni.
+**Napredek ure je po učencu (Nino, 22. 12. 2026):** na skupnem računalniku je naslednji oddelek vstopil v že »opravljeno«
+uro, doma pa je učenec moral začeti znova. Zdaj so ključi napredka v `index.html` po učencu (`sola_ura:<id>:pot`,
+`sola_ura_reseno:<id>:pot`; pogon že ima `brihta_ura8:<id>:pot`), napredek se shrani na strežnik
+(`supabase_ura_napredek.sql`: `sola_napredek_shrani`, `sola_napredek_moj`) in ob prijavi naloži na katerikoli računalnik.
+Ob prijavi in odjavi `pocistiNapredekUr` pobriše le napredek brez prijave (ključi brez id-ja). Nove ključe napredka
+delaj po učencu in s predpono iz `NAPREDEK_UR`.
