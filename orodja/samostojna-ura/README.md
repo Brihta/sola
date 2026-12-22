@@ -248,3 +248,8 @@ Zaslon 🎉 Končano! ima zdaj velik zelen gumb »Naprej: <ime naslednjega korak
 `<N> Zabava <Ime igre>.html` (za kvizom in izzivom) z vrsto `zabava`: preprosta arkadna igra iz snovi ure, za zadnjih 5 do 7 minut.
 Brihta (`index.html`) korak, katerega ime se začne z »Zabava«, učencu odpre šele, ko so rešeni vsi koraki in oddan kviz
 (izzivov ne zahteva). Učitelj ga vidi vedno. Nove igre (kača, razbijanje kock, letalo, ki strelja) dodaj kot `igra:'…'` v `TYPES.zabava`.
+
+**Nov začetek ob vsaki prijavi (Nino, 22. 12. 2026):** na skupnem računalniku je naslednji oddelek v isti uri vstopil v
+že »opravljeno« uro (odprti koraki, kljukice, odklenjen kviz in Zabava prejšnjega učenca). `index.html` zato ob prijavi,
+registraciji in odjavi učenca pobriše napredek ur v brskalniku (`pocistiNapredekUr`: `sola_ura:`, `sola_ura_reseno:`,
+`sola_kviz_odprt:`, `brihta_ura8:`). Novih ključev za napredek ure ne delaj brez predpone iz `NAPREDEK_UR`, ali pa jo dopolni.
