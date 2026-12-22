@@ -2872,6 +2872,18 @@ function md(besedilo) {
 }
 
 /* ─── Učna ura: koraki eden za drugim ─── */
+/* Nov začetek ure ob vsaki prijavi in odjavi učenca (Nino, 22. 12. 2026): na skupnem računalniku je naslednji oddelek
+   v isti uri videl odprte korake, kljukice in odklenjen kviz prejšnjega učenca. Ob prijavi in odjavi zato pobrišemo
+   napredek ur v tem brskalniku. Ostanejo: zapisi pisi (po učencu), izhodišča tipkanja in poštevanke, rekordi iger,
+   čakajoči izdelki. Oddani kvizi in izdelki so na strežniku in ostanejo. */
+const NAPREDEK_UR = ['sola_ura:', 'sola_ura_reseno:', 'sola_kviz_odprt:', 'brihta_ura8:'];
+function pocistiNapredekUr() {
+  try {
+    const ks = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && NAPREDEK_UR.some(p => k.startsWith(p))) ks.push(k); }
+    ks.forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+}
 const kljucUre = g => 'sola_ura:' + g.pot;
 function videniKoraki(g) { try { return JSON.parse(preberi(kljucUre(g)) || '[]'); } catch (e) { return []; } }
 function naslednjiKorak(g) {
@@ -4821,7 +4833,7 @@ function izrisiRacun(pogled) {
       <p class="note" style="text-align:center">Isti račun velja tudi za Brihta-MAT.</p>`;
     const $ru = document.getElementById('a-racuni');
     if ($ru) $ru.addEventListener('click', () => odpriPredal(null));
-    document.getElementById('a-odjava').addEventListener('click', () => { if (ucitelj) rpc('sola_ucitelj_odjava', { p_seja: ucitelj.seja }); ucenec = null; ucitelj = null; MOJE = {}; poPrijavi(); });
+    document.getElementById('a-odjava').addEventListener('click', () => { if (ucitelj) rpc('sola_ucitelj_odjava', { p_seja: ucitelj.seja }); if (ucenec) pocistiNapredekUr(); ucenec = null; ucitelj = null; MOJE = {}; poPrijavi(); });
     return;
   }
   if (pogled === 'nov') {
@@ -4856,7 +4868,7 @@ function izrisiRacun(pogled) {
         return;
       }
       ucenec = { id: r[0].id, username: r[0].username, emoji: r[0].emoji, display_name: r[0].display_name };
-      ucitelj = null; shraniRacun(); posodobiNav();
+      ucitelj = null; pocistiNapredekUr(); shraniRacun(); posodobiNav();
       $t.textContent = 'Račun je ustvarjen 🎉';
       $b.innerHTML = `<p>Tvoje uporabniško ime je</p><div class="reg-user">${esc(ucenec.username)}</div>
         <div class="help">📌 Dobro si ga zapomni (in svoje 4 živali) — rabil/-a ga boš za prijavo.</div>
@@ -4951,7 +4963,7 @@ function izrisiRacun(pogled) {
         return;
       }
       ucenec = { id: r[0].id, username: r[0].username, emoji: r[0].emoji, display_name: r[0].display_name };
-      ucitelj = null;
+      ucitelj = null; pocistiNapredekUr();
       poPrijavi();
     });
   }
