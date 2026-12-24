@@ -42,9 +42,9 @@
        Safari na iPadih obdrži svoje emojije. */
     @font-face {
       font-family: 'Brihta Emoji';
-      src: url('pisave/brihta-emoji.woff2?v=9733f4bc') format('woff2') tech(color-COLRv1);
+      src: url('pisave/brihta-emoji.woff2?v=ad41e0ff') format('woff2') tech(color-COLRv1);
       font-display: swap;
-      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+23F3, U+26A0-26A1, U+26BD, U+26D4, U+2705, U+270A, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F331, U+1F34E, U+1F355, U+1F384, U+1F389, U+1F3A8, U+1F3AC, U+1F3AE-1F3AF, U+1F3B2, U+1F3B5, U+1F3C1, U+1F3C3, U+1F3C6, U+1F3EB, U+1F408-1F40A, U+1F40C, U+1F410, U+1F412, U+1F414, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F431, U+1F436, U+1F438, U+1F440-1F441, U+1F449, U+1F44B, U+1F44D, U+1F464-1F465, U+1F468-1F469, U+1F47E, U+1F4A1, U+1F4AA, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4, U+1F4CA-1F4CC, U+1F4D0, U+1F4D6, U+1F4DA, U+1F4DD, U+1F4E5, U+1F4F0, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F520, U+1F522, U+1F524, U+1F54A, U+1F590, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F6D1, U+1F914, U+1F916, U+1F91D, U+1F927, U+1F92B, U+1F938, U+1F941, U+1F944, U+1F947-1F949, U+1F963, U+1F96C, U+1F981, U+1F984, U+1F989-1F98C, U+1F992, U+1F996, U+1F9A1, U+1F9AB, U+1F9D1-1F9D2, U+1F9D9, U+1F9E0, U+1F9E9-1F9EA, U+1F9F1;
+      unicode-range: U+200D, U+2195, U+23E9, U+23F0, U+23F3, U+26A0-26A1, U+26BD, U+26D4, U+2705, U+2708, U+270D, U+270F, U+2728, U+2B1C, U+2B50, U+1F1E7, U+1F1EC, U+1F308, U+1F30D, U+1F319, U+1F31F, U+1F331, U+1F34E, U+1F355, U+1F381, U+1F384-1F385, U+1F389, U+1F3A4, U+1F3A8, U+1F3AE-1F3AF, U+1F3B2, U+1F3B5, U+1F3B9, U+1F3C1, U+1F3C6, U+1F3EB, U+1F408-1F40A, U+1F40C, U+1F410, U+1F412, U+1F418-1F419, U+1F41D, U+1F422, U+1F427, U+1F42C, U+1F42F, U+1F431, U+1F436, U+1F438, U+1F440-1F441, U+1F449, U+1F44B, U+1F44D, U+1F451, U+1F464-1F465, U+1F468-1F469, U+1F47E, U+1F4A1, U+1F4AA, U+1F4BB, U+1F4BE, U+1F4C1, U+1F4C4-1F4C5, U+1F4CA-1F4CC, U+1F4CE, U+1F4D0, U+1F4D6, U+1F4DA, U+1F4DD, U+1F4E5, U+1F4F0, U+1F501, U+1F507, U+1F50A, U+1F50E, U+1F511-1F512, U+1F517, U+1F520, U+1F522, U+1F524, U+1F56F, U+1F5A5, U+1F5B1, U+1F5BC, U+1F5D1, U+1F5FA, U+1F604, U+1F62C, U+1F642, U+1F648, U+1F64B, U+1F680, U+1F6A2, U+1F6D1, U+1F914, U+1F916, U+1F938, U+1F941, U+1F947-1F949, U+1F981, U+1F984, U+1F989-1F98C, U+1F992, U+1F996, U+1F9AB, U+1F9D1, U+1F9E0, U+1F9E9-1F9EA, U+1F9F1, U+1FAB4, U+1FABF, U+1FADB;
     }
     /* emoji-pisava:konec */
     html, body { margin: 0; overflow-x: clip; }
@@ -1017,9 +1017,40 @@
       .cards > .card.wide:only-child .card-body h3 { font-size: 1.5rem; }
       .cards > .card.wide:only-child .chips { align-self: start; padding: 6px 26px 24px; }
     }
+    /* Rekordi na karticah iger in Izziv tedna (narisiRekorde, supabase_rekordi_domov.sql) */
+    .igra .sl { position: relative; }
+    .igra .nov-rek { position: absolute; left: 10px; bottom: 10px; background: var(--brand); color: #fff; font-weight: 800; font-size: .8rem; line-height: 1; padding: 6px 11px; border-radius: 999px; }
+    .igra .rek { display: block; margin-top: 10px; padding-top: 9px; border-top: 1.5px solid var(--line); font-size: .95rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+    .igra .rek b { display: inline; font-size: inherit; line-height: inherit; }
+    .igra .rek small { margin-top: 1px; font-size: .84rem; }
+    .igra .rek .moj { color: var(--brand-ink); font-weight: 700; }
+    .izziv {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 34px; align-items: center; margin-top: 22px; padding: 24px 28px;
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-card);
+    }
+    .izziv[hidden] { display: none; }
+    .izziv .iz-kdaj { margin: 0 0 4px; color: var(--brand-ink); font-weight: 800; font-size: .95rem; }
+    .izziv h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .izziv .iz-moj { margin: 8px 0 16px; font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+    .izziv .iz-moj .linkbtn { display: inline; padding: 0; font: inherit; font-weight: 800; color: var(--brand-ink); text-decoration: underline; }
+    .izziv .iz-gumb { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .izziv .iz-gumb:hover { background: var(--brand-ink); }
+    .izziv ol { list-style: none; margin: 0; padding: 0; }
+    .izziv li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .izziv li .m { flex: none; min-width: 1.6em; text-align: center; }
+    .izziv li .i { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .izziv li .c { flex: none; font-weight: 800; }
+    .izziv li.jaz { background: var(--brand-soft); }
     @media (max-width: 700px) {
       .hello { padding: 20px 18px; }
       .igre { margin-bottom: 40px; }
+      .igra .rek { margin-top: 8px; padding-top: 7px; font-size: .86rem; }
+      .igra .rek small { font-size: .78rem; }
+      .igra .nov-rek { left: 7px; bottom: 7px; font-size: .72rem; padding: 5px 9px; }
+      .izziv { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; margin-top: 14px; }
+      .izziv h3 { font-size: 1.35rem; }
+      .izziv .iz-gumb { width: 100%; }
+      .izziv li { padding: 9px 8px; }
     }
   </style>
 </head>
@@ -1749,6 +1780,7 @@ function stranNadzorna() {
   izrisiClanke();
   urejanjeDomov();
   urejanjeIger();
+  narisiRekorde();
 }
 
 /* ─── Domača stran kot platno (supabase_domov.sql) ───────────────────────────
@@ -1978,7 +2010,8 @@ function htmlIger() {
     const url = varenUrl(g.url), src = slikaIgre(g);
     const em = `<span class="em" aria-hidden="true">${esc(g.emoji || '🎮')}</span>`;
     const slika = src ? `<img src="${esc(src)}" alt="" loading="lazy" width="600" height="375" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'em',textContent:${esc(JSON.stringify(g.emoji || '🎮'))}}))">` : em;
-    return `<div class="igra-w"><a class="igra" href="${esc(url)}"${atrCilja(url)}>
+    const rek = kljucIgreRekorda(url);
+    return `<div class="igra-w"${rek ? ` data-rekord="${rek}"` : ''}><a class="igra" href="${esc(url)}"${atrCilja(url)}>
       <span class="sl">${slika}</span>
       <span class="tx"><b>${esc(g.ime)}</b>${g.opis ? `<small>${esc(g.opis)}</small>` : ''}</span></a>${SKRBNIK ? `<div class="igra-orodja">
         <button type="button" data-igra-premik="-1" data-i="${i}" title="Premakni levo"${i ? '' : ' disabled'}>◀</button><button type="button" data-igra-premik="1" data-i="${i}" title="Premakni desno"${i < igre.length - 1 ? '' : ' disabled'}>▶</button><button type="button" data-igra-uredi="${i}" title="Uredi">✎</button><button type="button" data-igra-izbrisi="${i}" title="Odstrani">🗑</button></div>` : ''}</div>`;
@@ -1986,7 +2019,59 @@ function htmlIger() {
   return `<section class="igre" id="igre">
     <div class="sec-h"><h2>🎮 Igraj in vadi</h2><p class="pod">Izberi igro in se nauči nekaj novega.</p>${SKRBNIK ? '<div class="dom-gumbi"><button class="btn" type="button" id="igra-nova">＋ Dodaj igro</button></div>' : ''}</div>
     ${igre.length ? `<div class="igre-mreza">${igre.map(ploscica).join('')}</div>` : '<p class="note">Še ni iger. Dodaj prvo z gumbom ＋ Dodaj igro.</p>'}
+    ${igre.some(g => kljucIgreRekorda(varenUrl(g.url)) === 'zemljevid') ? '<div class="izziv" id="izziv" role="region" aria-label="Izziv tedna" hidden></div>' : ''}
   </section>`;
+}
+/* ─── Rekordi iger in Izziv tedna (od 24. 12. 2026, supabase_rekordi_domov.sql) ───
+   En klic vrne vse; narisiRekorde podatke vpiše v že izrisane kartice, zato stran nanje ne čaka. Brez odgovora
+   (SQL še ni zagnan, ni povezave) kartice ostanejo brez vrstic, izziv ostane skrit.
+   Na zaslonu je samo uporabniško ime, nikoli pravo ime ali razred. */
+let REKORDI = null, rekordiKlic = 0;
+const NASLOV_ZEMLJEVIDA = 'https://brihta.github.io/svetovni-popotniki/zemljevid-igra.html';
+/* Igro prepoznamo po naslovu strani, ker je seznam iger lahko v bazi (DOMOV.igre) z drugimi id-ji. */
+function kljucIgreRekorda(url) {
+  const pot = String(url || '').replace(/^https?:\/\/brihta\.github\.io(?=\/)/i, '').replace(/[?#].*$/, '').replace(/index\.html$/, '');
+  return pot === '/svetovni-popotniki/zemljevid-igra.html' ? 'zemljevid' : /^\/matematika\/?$/.test(pot) ? 'matematika'
+    : /^\/anglescina\/?(glagoli\/?)?$/.test(pot) ? 'glagoli' : '';
+}
+const casTekme = ms => { const t = Math.round(ms / 100), m = Math.floor(t / 600), s = Math.floor(t % 600 / 10), d = t % 10;
+  return m ? `${m}:${String(s).padStart(2, '0')},${d}` : `${s},${d}\u00a0s`; };
+const REKORD_KAJ = { zemljevid: 'Svetovni pokal', matematika: 'Tekmovanje v računanju', glagoli: 'Nepravilni glagoli' };
+async function naloziRekorde() {
+  const klic = ++rekordiKlic;
+  const r = await rpc('sola_rekordi_domov', { p_student: ucenec ? ucenec.id : null });
+  if (klic !== rekordiKlic) return;   // medtem se je prijavil ali odjavil kdo drug
+  REKORDI = r && typeof r === 'object' && !r.nedosegljivo && r.igre ? r : null;
+  narisiRekorde();
+}
+function narisiRekorde() {
+  document.querySelectorAll('[data-rekord]').forEach(w => {
+    w.querySelectorAll('.rek, .nov-rek').forEach(x => x.remove());
+    const k = w.dataset.rekord, x = REKORDI && REKORDI.igre[k];
+    if (!x) return;
+    const vrednost = v => k === 'zemljevid' ? casTekme(v) : `${v} ${tock(v % 100)}`, p = x.prvi;
+    const moj = !ucenec || x.moj == null ? '' : p && p.jaz ? '<small class="moj">Rekord je tvoj! 👑</small>' : `<small class="moj">Tvoj rekord: ${vrednost(x.moj)}</small>`;
+    w.querySelector('.tx').insertAdjacentHTML('beforeend', `<span class="rek">🏆 ${p ? `<b>${esc(p.ime)}</b> · ${vrednost(k === 'zemljevid' ? p.cas_ms : p.tocke)}` : '<b>Bodi prvi!</b>'}<small>${REKORD_KAJ[k]}</small>${moj}</span>`);
+    if (p && p.nov) w.querySelector('.sl').insertAdjacentHTML('beforeend', '<span class="nov-rek">Nov rekord!</span>');
+  });
+  const $i = document.getElementById('izziv'), t = REKORDI && REKORDI.teden;
+  if (!$i) return;
+  $i.hidden = !(t && Array.isArray(t.top) && t.obmocje);
+  if ($i.hidden) { $i.innerHTML = ''; return; }
+  const prvi = t.top[0], jaz = ucenec ? t.jaz : null;
+  const naslov = !prvi ? 'Bodi prvi!' : jaz && jaz.mesto === 1 ? `👑 Vodiš s časom ${casTekme(jaz.cas_ms)}` : `Premagaj ${esc(prvi.ime)}: ${casTekme(prvi.cas_ms)}`;
+  const moj = jaz && jaz.mesto === 1 ? (jaz.prednost_ms == null ? 'Si na 1. mestu. Kdo te bo ujel?' : `Si na 1. mestu. Pred 2. mestom imaš ${casTekme(jaz.prednost_ms)} prednosti.`)
+    : jaz ? `Si na ${jaz.mesto}. mestu. ${jaz.manjka_ms > 0 ? `Do ${jaz.mesto - 1}. mesta ti manjka ${casTekme(jaz.manjka_ms)}.` : `Tvoj čas je enak kot na ${jaz.mesto - 1}. mestu. Še malo hitreje!`}`
+    : ucenec ? (prvi ? 'Ta teden te še ni na lestvici. Poskusi!' : 'Ta teden še ni nihče tekmoval.')
+    : ucitelj ? (prvi ? '' : 'Ta teden še ni nihče tekmoval.')
+    : '<button class="linkbtn" type="button" id="iz-prijava">Prijavi se</button>, da prideš na lestvico.';
+  $i.innerHTML = `<div>
+      <p class="iz-kdaj">Izziv tedna na zemljevidu: ${esc(t.obmocje)}</p>
+      <h3>${naslov}</h3>
+      <p class="iz-moj">${moj || 'Najdi vse države na zemljevidu, čim hitreje.'}</p>
+      <a class="btn iz-gumb" href="${NASLOV_ZEMLJEVIDA}?tekma=${encodeURIComponent(t.obmocje)}">⏱ Tekmuj</a>
+    </div>${prvi ? `<ol>${t.top.map(r => `<li${r.jaz ? ' class="jaz"' : ''}><span class="m">${['🥇', '🥈', '🥉'][r.mesto - 1]}</span><span aria-hidden="true">${esc(r.emoji || '🙂')}</span><span class="i">${esc(r.ime)}</span><span class="c">${casTekme(r.cas_ms)}</span></li>`).join('')}</ol>` : ''}`;
+  document.getElementById('iz-prijava')?.addEventListener('click', () => odpriPredal('racun'));
 }
 /* Skrbnik: ob prvi spremembi se privzete igre prepišejo v DOMOV.igre (od takrat velja samo ta seznam). */
 const kopijaIger = () => igreDomov().map(g => ({ ...g }));
@@ -4846,6 +4931,7 @@ async function poPrijavi() {
   if (NAZAJ && (ucenec || ucitelj)) { location.href = NAZAJ; return; }
   posodobiNav();
   odpriPredal(null);
+  REKORDI = null; naloziRekorde();
   await Promise.all([naloziMoje(), naloziTP(), naloziKvize(), naloziDomov()]);
   usmeri();
 }
@@ -5947,6 +6033,7 @@ document.addEventListener('visibilitychange', async () => {
   /* stars kaže na nadrejeni predmet (ploščice): zapiši samo id, sicer je krog. */
   const stanje = () => JSON.stringify([GRADIVA, KVIZI, MOJE, STANJE, DODANA, RAZPORED, NASLOVI, TP], (k, v) => k === 'stars' ? v && v.id : v);
   const prej = stanje();
+  naloziRekorde();
   await Promise.all([naloziGradiva(), naloziKvize(), naloziMoje(), naloziObjave(), naloziTP()]);
   const ogled = /^#\/p\/[^/]+\/(?!datoteke$)./.test(location.hash);
   if (!ogled && stanje() !== prej) usmeri();
@@ -5959,6 +6046,7 @@ const preveriUcitelja = async () => {
   const r = await rpc('sola_ucitelj_preveri', { p_seja: ucitelj.seja });
   if (r === false || r === null) { ucitelj = null; shraniRacun(); posodobiNav(); }
 };
+naloziRekorde();
 Promise.all([naloziGradiva(), naloziKvize(), naloziMoje(), naloziObjave(), naloziTP(), preveriUcitelja().then(naloziDomov)]).then(usmeri).then(preveriIgro);
 if (new URLSearchParams(location.search).has('prijava')) odpriPredal('racun');
 </script>

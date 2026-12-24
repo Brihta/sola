@@ -334,6 +334,8 @@ Ploščica **Assessment** (Fleksi › Angleščina, `samoUcitelj`, `url: 'ocene/
 testa spellinga (Tree, 0 do 12) po tednih in pregled (povprečja, barve, trend). Deluje samo s prijavo učitelja
 (seja iz localStorage `sola_ucitelj_v2`). Podatki so v Supabase (`supabase_ocene.sql`, tabeli sola_ocene_ucenci in
 sola_ocene_spelling), skupina `fleksi-5-3`.
+**Lestvice kažejo samo uporabniško ime** (npr. ben7), kot v Brihta-MAT: NIKOLI pravega imena (`display_name`) in nikoli razreda ob imenu, v bazi
+(kaj funkcija vrne) in na zaslonu (Nino, 24. 12. 2026). Nino tekmuje kot `pik5` in je na lestvicah iger viden pod tem imenom.
 **Imena učencev in točke NIKOLI ne gredo v repozitorij** (je javen), tudi ne v SQL datoteke ali gradiva.json.
 Učence vpiše Nino na strani (👥 Učenci) ali s SQL, ki ga dobi samo v klepetu. Imena: ime, pri enakih še začetnica priimka.
 
@@ -370,6 +372,13 @@ Obiskovalec brez prijave ima v oblačku sove »Izberi igro in začni!«. Gumb »
 ki ga obiskovalec po »👥 Kdo vidi« sme videti (`smemVideti`).
 Nove slike iger nariše ChatGPT (od 21. 12. 2026, Nino: posnetki zaslona niso bili lepi): skill `slike-iger`, orodje
 `scripts/slike_iger.py` (`--navodila` v odložišče za ChatGPT na spletu, `--narisi` prek OpenAI API, `--namesti <slika> <igra>`).
+**Rekordi in Izziv tedna** (od 24. 12. 2026, Nino: rekordi naj otroke motivirajo): na kartici Matematike, Angleščine in Zemljevida je
+🏆 uporabniško ime prvega z rezultatom, prijavljen učenec vidi še »Tvoj rekord«, dva dni po rekordu oznaka »Nov rekord!«. Pod ploščicami je
+deska »Izziv tedna na zemljevidu« (`#izziv`): »Premagaj <prvi>: <čas>«, prvi trije, otrokovo mesto in koliko mu manjka do naslednjega; vsak
+ponedeljek (Ljubljana) druga celina (vrstni red `v_cel` v SQL; 21. 12. 2026 Evropa), štejejo samo časi tega tedna. Gumb odpre
+`zemljevid-igra.html?tekma=<celina>`. Vse vrne en klic `sola_rekordi_domov` (`naloziRekorde`, `narisiRekorde`); brez njega je stran kot prej.
+Igro prepozna `kljucIgreRekorda` po naslovu strani, ne po id. Izziv je skrit, če igre Zemljevid ni na seznamu. pik5 tu tekmuje kot vsi.
+Baza: `supabase_rekordi_domov.sql` (po supabase_zemljevid_tekmovanje.sql, matematika/supabase_album.sql, anglescina/supabase_glagoli.sql).
 **Videz domače strani: mirni slog** (od 21. 12. 2026; Nino je po pregledu s ChatGPT zavrnil barvne okvirje): »čarobnost je v
 ilustracijah in sovi, vmesnik je miren«. En gradnik kartice povsod (igre, predmeti, članki): bela, tanek nevtralen rob `--line`,
 mehka senca `--shadow-card`, koti `--r-card`; ob miški se dvigne. Ena glavna barva: rdeča sove `--brand` (Šola je rdeča, Matematika
