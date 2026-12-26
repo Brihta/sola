@@ -1140,6 +1140,12 @@ const IGRE_PRIVZETE = [
   { id: 'g-zemljevid', ime: 'Zemljevid sveta', url: 'https://brihta.github.io/svetovni-popotniki/zemljevid-igra.html', emoji: '🗺️', slika: 'slike/igre/zemljevid-sveta.webp',
     opis: 'Poišči države na zemljevidu in potuj po svetu.' },
 ];
+/* Igre, ki jih vidijo samo testni učenci (TESTNI_UCENCI, pik5), tudi učitelji ne. Pokažejo se na koncu razdelka »Igraj in vadi«
+   in niso v DOMOV.igre. Ko je igra za vse: prestavi jo v IGRE_PRIVZETE in z ＋ Dodaj igro na strani (detektiv: še ZA_VSE v detektiv/vstop.js). */
+const IGRE_TESTNE = [
+  { id: 'g-detektiv', ime: 'Brihta detektiv', url: 'https://brihta.github.io/sola/detektiv/', emoji: '🔎', slika: 'slike/igre/detektiv.webp',
+    opis: 'Preberi namige in ugotovi, kdo je krivec.' },
+];
 /* VSI = predmeti z gradivi (listi), SKUPINE = predmeti z otroki (lahko gnezdeni). */
 const VSI = [], SKUPINE = [];
 (function razvij(seznam, stars) {
@@ -2004,7 +2010,8 @@ const igreDomov = () => Array.isArray(DOMOV.igre) ? DOMOV.igre : IGRE_PRIVZETE;
 const slikaIgre = g => /^igre\/[0-9a-f-]{36}\.jpg$/.test(g.slikaPot || '') ? urlSlike(g.slikaPot)
   : /^slike\/igre\/[\w-]+\.(webp|jpg|png)$/.test(g.slika || '') ? g.slika : '';
 function htmlIger() {
-  const igre = igreDomov();
+  const testne = !ucitelj && ucenec && TESTNI_UCENCI.includes(String(ucenec.username).toLowerCase()) ? IGRE_TESTNE : [];
+  const igre = [...igreDomov(), ...testne];
   if (!igre.length && !SKRBNIK) return '';
   const ploscica = (g, i) => {
     const url = varenUrl(g.url), src = slikaIgre(g);

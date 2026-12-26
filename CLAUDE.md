@@ -372,6 +372,9 @@ Obiskovalec brez prijave ima v oblačku sove »Izberi igro in začni!«. Gumb »
 ki ga obiskovalec po »👥 Kdo vidi« sme videti (`smemVideti`).
 Nove slike iger nariše ChatGPT (od 21. 12. 2026, Nino: posnetki zaslona niso bili lepi): skill `slike-iger`, orodje
 `scripts/slike_iger.py` (`--navodila` v odložišče za ChatGPT na spletu, `--narisi` prek OpenAI API, `--namesti <slika> <igra>`).
+**Brihta detektiv** (`detektiv/`, od 27. 12. 2026): logična igra, zaenkrat SAMO za pik5 (ploščica iz `IGRE_TESTNE`, vstop `detektiv/vstop.js`; drugi gredo
+na domačo stran). Izvirnik je v `~/Documents/Desna-roka/brihta-detektiv`: popravi tam, poženi `python3 na-brihto.py`, nato commit in push. Za vse: `ZA_VSE = true`
+v izvirnem `vstop.js`, ploščica med igre. Rešitve in listi za tisk ostanejo v Desna-roka, ne v tem repozitoriju. Napredek je na napravi, za vsak račun posebej.
 **Rekordi in Izziv tedna** (od 24. 12. 2026, Nino: rekordi naj otroke motivirajo): na kartici Matematike, Angleščine in Zemljevida je
 🏆 uporabniško ime prvega z rezultatom, prijavljen učenec vidi še »Tvoj rekord«, dva dni po rekordu oznaka »Nov rekord!«. Pod ploščicami je
 deska »Izziv tedna na zemljevidu« (`#izziv`): »Premagaj <prvi>: <čas>«, prvi trije, otrokovo mesto in koliko mu manjka do naslednjega; vsak
