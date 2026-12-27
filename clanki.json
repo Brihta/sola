@@ -1,69 +1,15 @@
 {
- "posodobljeno": "2026-12-20",
+ "posodobljeno": "2026-12-27",
  "opomba": "Izbor za kotiček Beri in raziskuj (scripts/clanki.py).",
  "clanki": [
   {
-   "naslov": "Božični oglasi, ki poudarjajo pomen človeške ustvarjalnosti",
-   "url": "https://casoris.si/zabava/bozicni-oglasi-ki-poudarjajo-pomen-cloveske-ustvarjalnosti/",
-   "vir": "Časoris",
-   "emoji": "🎄",
-   "vrsta": "zabava",
+   "naslov": "Mačje pasme: Ragdolka",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/macje-pasme-ragdolka/631720",
+   "vir": "Živ žav",
+   "emoji": "🐱",
+   "vrsta": "naravoslovje",
    "jezik": "sl",
-   "slika": "https://casoris.si/wp-content/uploads/2026/12/profimedia-1153458849.jpg"
-  },
-  {
-   "naslov": "Faca novembra: Filip Runjak",
-   "url": "https://casoris.si/sola-se-predstavi/faca-novembra-filip-runjak/",
-   "vir": "Časoris",
-   "emoji": "🎹",
-   "vrsta": "zabava",
-   "jezik": "sl",
-   "slika": "https://casoris.si/wp-content/uploads/2026/11/filip-570x380.jpg"
-  },
-  {
-   "naslov": "S pisanjem pesmi po poteh domišljije",
-   "url": "https://casoris.si/sola-se-predstavi/s-pisanjem-pesmi-po-poteh-domisljije/",
-   "vir": "Časoris",
-   "emoji": "✍️",
-   "vrsta": "slovenscina",
-   "jezik": "sl",
-   "slika": "https://casoris.si/wp-content/uploads/2026/11/adobestock-31075412-570x413.jpeg"
-  },
-  {
-   "naslov": "Evelyn Rendić: Ko sem jezna, si nekaj zapojem, to mi pomaga",
-   "url": "https://casoris.si/sola-se-predstavi/evelyn-rendic-ko-sem-jezna-si-nekaj-zapojem-to-mi-pomaga/",
-   "vir": "Časoris",
-   "emoji": "🎤",
-   "vrsta": "zabava",
-   "jezik": "sl",
-   "slika": "https://casoris.si/wp-content/uploads/2026/12/elelejpg-570x570.webp"
-  },
-  {
-   "naslov": "Zakaj sveta Lucija straši otroke?",
-   "url": "https://casoris.si/novice/ali-sveta-lucija-res-strasi-otroke/",
-   "vir": "Časoris",
-   "emoji": "🕯️",
-   "vrsta": "novice",
-   "jezik": "sl",
-   "slika": "https://casoris.si/wp-content/uploads/2026/12/dreamstime-s-42123985.jpg"
-  },
-  {
-   "naslov": "Harry Potter in magični svet ilustratorke Hane Stupica",
-   "url": "https://casoris.si/zabava/harry-potter-in-magicni-svet-ilustratorke-hane-stupica/",
-   "vir": "Časoris",
-   "emoji": "📚",
-   "vrsta": "slovenscina",
-   "jezik": "sl",
-   "slika": "https://casoris.si/wp-content/uploads/2026/12/harry-potter-5-570x520.jpg"
-  },
-  {
-   "naslov": "Kdo je tisti, ki liže lonce in kuka skozi okno?",
-   "url": "https://casoris.si/zabava/kdo-je-tisti-ki-lize-lonce-in-kuka-skozi-okno/",
-   "vir": "Časoris",
-   "emoji": "🎅",
-   "vrsta": "zabava",
-   "jezik": "sl",
-   "slika": "https://casoris.si/wp-content/uploads/2026/12/trije-dobri-mozje-scaled.jpg"
+   "slika": "https://img.rtvcdn.si/_up/upload/2022/06/21/65998929.jpg"
   },
   {
    "naslov": "Snežna ali gorska koza",
@@ -84,58 +30,40 @@
    "slika": "https://img.rtvcdn.si/_up/upload/2025/02/04/66411218.jpg"
   },
   {
-   "naslov": "Mačje pasme: Devon reks",
-   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/macje-pasme-devon-reks/721408",
+   "naslov": "Polarna lisica",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/polarna-lisica/642133",
    "vir": "Živ žav",
-   "emoji": "🐱",
+   "emoji": "🦊",
    "vrsta": "naravoslovje",
    "jezik": "sl",
-   "slika": "https://img.rtvcdn.si/_up/upload/2024/09/18/66220374.jpg"
+   "slika": "https://img.rtvcdn.si/_up/upload/2022/09/30/66021930.jpg"
   },
   {
-   "naslov": "Mačje pasme: kartuzijka",
-   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/macje-pasme-kartuzijka/740537",
+   "naslov": "Kavka, zelo si podobna vrani!",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/kavka-zelo-si-podobna-vrani/769163",
    "vir": "Živ žav",
-   "emoji": "🐈",
+   "emoji": "🐦",
    "vrsta": "naravoslovje",
    "jezik": "sl",
-   "slika": "https://img.rtvcdn.si/_up/upload/2025/03/25/66540854.jpg"
+   "slika": "https://img.rtvcdn.si/_up/upload/2026/01/07/67008381.jpg"
   },
   {
-   "naslov": "Mala gos, kam pa kam?",
-   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/mala-gos-kam-pa-kam/677452",
+   "naslov": "Razlika med smreko in jelko",
+   "url": "https://ziv-zav.rtvslo.si/clanek/rastline/razlika-med-smreko-in-jelko/767435",
    "vir": "Živ žav",
-   "emoji": "🪿",
+   "emoji": "🌲",
    "vrsta": "naravoslovje",
    "jezik": "sl",
-   "slika": "https://img.rtvcdn.si/_up/upload/2023/10/02/66121046.jpg"
+   "slika": "https://img.rtvcdn.si/_up/upload/2025/12/29/67006637.jpg"
   },
   {
-   "naslov": "Opica saki",
-   "url": "https://ziv-zav.rtvslo.si/clanek/zivali/opica-saki/653371",
+   "naslov": "Zakaj psi tako dobro vohajo?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/zakaj-zato/zakaj-psi-tako-dobro-vohajo/671820",
    "vir": "Živ žav",
-   "emoji": "🐒",
+   "emoji": "🐶",
    "vrsta": "naravoslovje",
    "jezik": "sl",
-   "slika": "https://img.rtvcdn.si/_up/upload/2023/03/22/66068918.jpg"
-  },
-  {
-   "naslov": "Mesojeda rastlina",
-   "url": "https://ziv-zav.rtvslo.si/clanek/rastline/mesojeda-rastlina/653052",
-   "vir": "Živ žav",
-   "emoji": "🪴",
-   "vrsta": "naravoslovje",
-   "jezik": "sl",
-   "slika": "https://img.rtvcdn.si/_up/upload/2023/01/03/66048550.jpg"
-  },
-  {
-   "naslov": "Sorta jabolk: Zlati delišes",
-   "url": "https://ziv-zav.rtvslo.si/clanek/rastline/sorta-jabolk-zlati-delises/700491",
-   "vir": "Živ žav",
-   "emoji": "🍎",
-   "vrsta": "okolje",
-   "jezik": "sl",
-   "slika": "https://img.rtvcdn.si/_up/upload/2024/03/05/66163472.jpg"
+   "slika": "https://img.rtvcdn.si/_up/upload/2022/06/23/65999464.jpg"
   },
   {
    "naslov": "Zakaj je letalo v povprečju osemkrat hitrejše od avta?",
@@ -150,28 +78,118 @@
    "naslov": "Zakaj je grah zdrav?",
    "url": "https://ziv-zav.rtvslo.si/clanek/zakaj-zato/zakaj-je-grah-zdrav/685517",
    "vir": "Živ žav",
-   "emoji": "🫛",
+   "emoji": "🌱",
    "vrsta": "zdravje",
    "jezik": "sl",
    "slika": "https://img.rtvcdn.si/_up/upload/2018/07/09/65513206.jpg"
   },
   {
-   "naslov": "Zakaj decembra ne manjka okrasitev?",
-   "url": "https://ziv-zav.rtvslo.si/clanek/zakaj-zato/zakaj-decembra-ne-manjka-okrasitev/731107",
+   "naslov": "Kako trd je zob?",
+   "url": "https://ziv-zav.rtvslo.si/clanek/moje-telo/kako-trd-je-zob/690432",
    "vir": "Živ žav",
-   "emoji": "🎄",
+   "emoji": "🦷",
+   "vrsta": "zdravje",
+   "jezik": "sl",
+   "slika": "https://img.rtvcdn.si/_up/upload/2022/04/01/65976416.jpg"
+  },
+  {
+   "naslov": "Vitamin C",
+   "url": "https://ziv-zav.rtvslo.si/clanek/moje-telo/vitamin-c/602610",
+   "vir": "Živ žav",
+   "emoji": "🍊",
+   "vrsta": "zdravje",
+   "jezik": "sl",
+   "slika": "https://img.rtvcdn.si/_up/upload/2021/11/25/65943223.jpg"
+  },
+  {
+   "naslov": "Vesela novica iz danskega živalskega vrta",
+   "url": "https://casoris.si/znanost/vesela-novica-iz-danskega-zivalskega-vrta/",
+   "vir": "Časoris",
+   "emoji": "🐻",
+   "vrsta": "novice",
+   "jezik": "sl",
+   "slika": "https://casoris.si/wp-content/uploads/2026/12/profimedia-0210079251-570x429.jpg"
+  },
+  {
+   "naslov": "Svet je poln dobrih novic, samo najti jih moraš",
+   "url": "https://casoris.si/zabava/svet-je-poln-dobrih-novic-samo-najti-jih-moras/",
+   "vir": "Časoris",
+   "emoji": "🌟",
+   "vrsta": "zabava",
+   "jezik": "sl",
+   "slika": "https://casoris.si/wp-content/uploads/2026/12/snapgramio-3an238eswzwf-570x713.jpg"
+  },
+  {
+   "naslov": "Tudi otroci lahko oblikujete podobo mesta, v katerem odraščate",
+   "url": "https://casoris.si/zabava/tudi-otroci-lahko-oblikujejo-podobo-mesta-v-katerem-odrascajo/",
+   "vir": "Časoris",
+   "emoji": "🎨",
+   "vrsta": "zabava",
+   "jezik": "sl",
+   "slika": "https://casoris.si/wp-content/uploads/2026/12/profimedia-1159452556-570x374.jpg"
+  },
+  {
+   "naslov": "Kaj si želiš doseči, spremeniti ali narediti v novem letu?",
+   "url": "https://casoris.si/novice/kaj-si-zelis-doseci-spremeniti-ali-narediti-v-novem-letu/",
+   "vir": "Časoris",
+   "emoji": "🎯",
+   "vrsta": "novice",
+   "jezik": "sl",
+   "slika": "https://casoris.si/wp-content/uploads/2026/12/adobestock-2181369658-570x321.jpeg"
+  },
+  {
+   "naslov": "Imela sem srečo, da sem se lahko udeležila mladinskih olimpijskih iger v Dakarju",
+   "url": "https://casoris.si/sola-se-predstavi/imela-sem-sreco-da-sem-se-lahko-udelezila-mladinskih-olimpijskih-iger-v-dakarju/",
+   "vir": "Časoris",
+   "emoji": "🏅",
    "vrsta": "slovenscina",
    "jezik": "sl",
-   "slika": "https://img.rtvcdn.si/_up/upload/2023/12/28/66145583.jpg"
+   "slika": "https://casoris.si/wp-content/uploads/2026/12/dreamstime-s-480254093-570x283.jpg"
+  },
+  {
+   "naslov": "Zmagovalci natečaja Giving Back: Ko domišljija postane igrišče",
+   "url": "https://casoris.si/sola-se-predstavi/zmagovalci-natecaja-giving-back-ko-domisljija-postane-igrisce/",
+   "vir": "Časoris",
+   "emoji": "🌳",
+   "vrsta": "slovenscina",
+   "jezik": "sl",
+   "slika": "https://casoris.si/wp-content/uploads/2026/11/giving-back-570x380.jpg"
+  },
+  {
+   "naslov": "Evelyn Rendić: Ko sem jezna, si nekaj zapojem, to mi pomaga",
+   "url": "https://casoris.si/sola-se-predstavi/evelyn-rendic-ko-sem-jezna-si-nekaj-zapojem-to-mi-pomaga/",
+   "vir": "Časoris",
+   "emoji": "🎤",
+   "vrsta": "slovenscina",
+   "jezik": "sl",
+   "slika": "https://casoris.si/wp-content/uploads/2026/12/elelejpg-570x570.webp"
   },
   {
    "naslov": "Christmas ads bring human creativity back into focus",
    "url": "https://casoris.si/english/christmas-ads-bring-human-creativity-back-into-focus/",
    "vir": "Časoris",
-   "emoji": "🎁",
+   "emoji": "🎄",
    "vrsta": "anglescina",
    "jezik": "en",
    "slika": "https://casoris.si/wp-content/uploads/2026/12/profimedia-1153458849-1-570x315.jpg"
+  },
+  {
+   "naslov": "10 facts about Christmas!",
+   "url": "https://www.natgeokids.com/uk/discover/history/general-history/facts-about-christmas/",
+   "vir": "Nat Geo Kids",
+   "emoji": "🎅",
+   "vrsta": "anglescina",
+   "jezik": "en",
+   "slika": "https://cdn.creatureandcoagency.com/uploads/2020/10/Facts-about-Chrismtas-4.jpg"
+  },
+  {
+   "naslov": "Have an eco-friendly Christmas!",
+   "url": "https://www.natgeokids.com/uk/kids-club/cool-kids/general-kids-club/eco-friendly-christmas/",
+   "vir": "Nat Geo Kids",
+   "emoji": "🌍",
+   "vrsta": "anglescina",
+   "jezik": "en",
+   "slika": "https://cdn.creatureandcoagency.com/uploads/2020/11/eco-christmas-guide-featured.jpg"
   },
   {
    "naslov": "10 brr-illiant reindeer facts!",
@@ -181,24 +199,6 @@
    "vrsta": "anglescina",
    "jezik": "en",
    "slika": "https://cdn.creatureandcoagency.com/uploads/2019/12/Reindeer-facts-featured.jpg"
-  },
-  {
-   "naslov": "How to make an advent calendar!",
-   "url": "https://www.natgeokids.com/uk/kids-club/cool-kids/general-kids-club/make-an-advent-calendar/",
-   "vir": "Nat Geo Kids",
-   "emoji": "📅",
-   "vrsta": "anglescina",
-   "jezik": "en",
-   "slika": "https://cdn.creatureandcoagency.com/uploads/2021/11/How-to-make-an-advent-calendar-featured.jpg"
-  },
-  {
-   "naslov": "10 facts about Christmas!",
-   "url": "https://www.natgeokids.com/uk/discover/history/general-history/facts-about-christmas/",
-   "vir": "Nat Geo Kids",
-   "emoji": "⭐",
-   "vrsta": "anglescina",
-   "jezik": "en",
-   "slika": "https://cdn.creatureandcoagency.com/uploads/2020/10/Facts-about-Chrismtas-4.jpg"
   }
  ]
 }
