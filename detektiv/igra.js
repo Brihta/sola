@@ -105,6 +105,9 @@
   /* Brihtina polica: vsaka najdena stvar dobi mesto na polici. Šteje vsaka rešena uganka, tudi dodatna (shr.najd). */
   const najdeno = () => { const n = {}; PP.forEach(p => { if (jeResen(p.id)) n[p.plenId] = 1; }); PREISKAVE.forEach(q => q.poglavja.forEach((g, i) => { if (jeResen(`p-${q.id}-${i + 1}`)) n[g.plen] = 1; })); Object.keys(shr.najd || {}).forEach(k => { if (Logika.PLENI[k]) n[k] = 1; }); return n; };
   function polica() {
+    /* Uganke dneva, rešene pred polico ali na drugi napravi. */
+    let novo = false; [4, 5, 6].forEach(q => { const p = osnova(q, danes()); if (jeResen(p.id) && !shr.najd?.[p.plen]) { (shr.najd = shr.najd || {})[p.plen] = 1; novo = true; } });
+    if (novo) { try { localStorage.setItem(KLJUC, JSON.stringify(shr)); } catch {} posljiOblak(); }
     const n = najdeno(), v = Object.keys(Logika.PLENI), st = v.filter(k => n[k]).length;
     $('#polStevilo').textContent = `${st} od ${v.length}`;
     $('#polica').innerHTML = v.map(k => `<button type="button" data-k="${k}" class="${n[k] ? 'je' : ''}" aria-label="${n[k] ? Logika.PLENI[k].cel : 'Še ni najdeno'}">${slika(PLEN[k])}</button>`).join('');
