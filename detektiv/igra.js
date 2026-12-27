@@ -121,14 +121,21 @@
   });
 
   /* Začetna stran: vsi kraji po težavnosti, pri vsakem tri uganke. */
-  function domov() {
-    document.body.classList.remove('gradi', 'tozi'); document.body.classList.add('doma'); utihni(); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  /* Zavihki začetne strani: uganke, pisarna, preiskave, za razred. */
+  let zavihek = 'uganke'; try { zavihek = sessionStorage.getItem('detektiv-zavihek') || zavihek; } catch {}
+  function pokaziDel() {
+    document.querySelectorAll('[data-del]').forEach(d => { d.hidden = d.dataset.del !== zavihek; }); document.querySelectorAll('#zavihki button').forEach(b => b.setAttribute('aria-current', b.dataset.z === zavihek));
+    try { sessionStorage.setItem('detektiv-zavihek', zavihek); } catch {}
+  }
+  $('#zavihki').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) { zavihek = b.dataset.z; pokaziDel(); } });
+  function domov(del) {
+    document.body.classList.remove('gradi', 'tozi', 'urad'); document.body.classList.add('doma'); if (typeof del === 'string') zavihek = del; pokaziDel(); $('#triKoraki').hidden = resenih() > 2; utihni(); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     const n = resenih(), nasl = NAZIVI.find(x => x[0] > n);
     $('#naziv').innerHTML = `<div><b>${naziv(n)}</b><span>${n ? `Rešenih ugank: ${n} od ${PP.length}.` : `Čaka te ${PP.length} ugank.`} ${nasl ? `Do naziva ${nasl[1]} jih manjka še ${nasl[0] - n}.` : 'Najdeno je vse, kar je izginilo!'}</span></div>${n < PP.length ? `<button type="button" class="gl1" id="zacni">${n ? 'Nadaljuj' : 'Začni'}</button>` : ''}<div class="crta"><i style="width:${n / PP.length * 100}%"></i></div>`;
     const st = {}; KRAJI.forEach(k => (st[k.tezavnost] = st[k.tezavnost] || []).push(k));
     const d = danes();
     $('#dneva').innerHTML = [[4, 'Lahka'], [5, 'Srednja'], [6, 'Težja']].map(([n, t]) => { const p = osnova(n, d), r = jeResen(p.id); return `<button type="button" data-n="${n}" class="${r ? 'resen' : ''}">${slika(PLEN[p.plen])}<span>${r ? 'Rešeno' : t}</span><small>${p.ime}</small></button>`; }).join('');
-    $('#dan').textContent = datum(d); preiskave(); polica();
+    $('#dan').textContent = datum(d); preiskave(); polica(); Pis.doma();
     $('#kraji').innerHTML = Object.entries(st).map(([t, ks]) => `<h2>${{ Lahek: 'Lahke uganke', Srednji: 'Srednje težke', 'Težji': 'Težje', Mojstrski: 'Za mojstre' }[t]} <small>${ks[0].tloris.length} × ${ks[0].tloris.length}</small></h2><div class="kartice">${ks.map(k => {
       const u = PP.map((p, i) => [p, i]).filter(([p]) => p.kraj === k.id);
       return `<article><div class="mini">${tloris(u[0][0], true)}</div><h3>${k.ime}</h3><div class="uganke">${u.map(([p, i]) => {
@@ -138,7 +145,7 @@
     }).join('')}</div>`).join('');
   }
   function odpri(i, dod) {
-    document.body.classList.remove('doma', 'gradi'); utihni();
+    document.body.classList.remove('doma', 'gradi', 'urad'); utihni();
     ip = i; P = dod || PP[i]; S = shr.st[P.id] || prazno(); izbran = naslednji(); orodje = 'm'; zgod = []; pocisti();
     try { history.replaceState(null, '', '#' + P.id); } catch {}
     $('#uIme').textContent = P.preiskava ? `${P.preiskava.ime}, ${P.st}. poglavje` : P.koda ? `${P.ime}, koda ${P.koda}` : !P.dodatna ? `${P.ime}, ${P.st}. uganka` : P.st >= 10000 ? `${P.ime}, uganka dneva ${datum(P.st)}` : `${P.ime}, številka ${P.st}`; $('#uPlen').innerHTML = glava('globus'); $('#uKaj').textContent = `${P.plen.cel} je ${sp('globus', 'izginil', 'izginila')}!`;
@@ -398,14 +405,17 @@
   /* Branje namigov na glas: samo, če ima naprava slovenski glas. */
   const govor = window.speechSynthesis, glasSl = () => govor && govor.getVoices().find(v => /^sl/i.test(v.lang));
   const utihni = () => { try { govor && govor.cancel(); } catch {} $('#beri')?.setAttribute('aria-pressed', 'false'); };
-  function pokaziBranje() { $('#beri').hidden = !glasSl(); }
+  function pokaziBranje() { $('#beri').hidden = $('#uBeri').hidden = !glasSl(); }
   if (govor) { pokaziBranje(); govor.addEventListener?.('voiceschanged', pokaziBranje); }
   $('#beri').onclick = () => {
     if (govor.speaking) return utihni();
     $('#beri').setAttribute('aria-pressed', 'true');
-    const t = P.kdo.map(k => Z(k).ime + '. ' + namig(k));
+    beri(P.kdo.map(k => Z(k).ime + '. ' + namig(k)));
+  };
+  const beri = t => {
     t.forEach((b, i) => { const u = new SpeechSynthesisUtterance(b); u.lang = 'sl-SI'; u.voice = glasSl(); u.rate = .92; if (i === t.length - 1) u.onend = utihni; govor.speak(u); });
   };
+  $('#uBeri').onclick = () => { if (govor.speaking) return utihni(); beri([$('#uZgodba').textContent, $('#uPravilo').textContent, ...[...document.querySelectorAll('#uMiza .podatki li, #uMiza .osum:not(.opis) button')].map(x => x.innerText)]); };
   /* Sestavi svojo uganko: učenec postavi živali in predmet, sova napiše namige in da kodo. */
   let G;
   const gradim = () => document.body.classList.contains('gradi'), gN = () => P.n - 1, gZivali = () => Object.keys(G.m).filter(k => k !== 'globus').length;
@@ -510,7 +520,7 @@
   $('#kraji').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) odpri(+b.dataset.p); });
   $('#naprej').onclick = () => { $('#konec').close(); P.preiskava ? nadaljujPreiskavo(P.preiskava) : P.dodatna ? nakljucna(P.n) : odpri(neresena()); };
   $('#zapri').onclick = () => $('#konec').close();
-  $('#vse').onclick = domov; $('#kVse').onclick = () => { $('#konec').close(); domov(); };
+  $('#vse').onclick = () => domov(); $('#kVse').onclick = () => { $('#konec').close(); domov(); };
   $('#natisni').onclick = () => print();
   if (self !== top) $('#natisni').hidden = true; // v okvirju tiskanje ne deluje
   $('#naziv').addEventListener('click', e => { if (e.target.id === 'zacni') odpri(PP.findIndex(p => !jeResen(p.id))); });
@@ -518,12 +528,16 @@
   $('#poStevilki').addEventListener('submit', e => { e.preventDefault(); const st = Math.round(+$('#stevilka').value); st >= 1 && st <= 9999 ? odpriDodatno(+$('#stopnja').value, st) : ($('#stevilka').value = '', $('#stevilka').focus()); });
   $('#presenecenje').onclick = () => nakljucna(+$('#stopnja').value);
   function izHash() {
+    const pi = /^#([a-z]+-\d)$/.exec(location.hash); if (pi && Pis.odpri(pi[1])) return;
     const x = location.hash.match(/^#x-([456])-([1-9]\d{0,4})$/), i = PP.findIndex(p => '#' + p.id === location.hash);
     const kd = location.hash.match(/^#k-([0-9A-Z-]{6,12})$/i), ku = kd && izKode(kd[1]); if (ku && ku.id !== P?.id) return odpri(-1, ku);
     const pg = location.hash.match(/^#p-([a-z]+)-(\d)$/), pq = pg && PREISKAVE.find(q => q.id === pg[1]); if (pq && pq.poglavja[pg[2] - 1] && poglavij(pq) >= pg[2] - 1 && P?.id !== pg[0].slice(1)) return odpriPoglavje(pq, pg[2] - 1);
     if (P && location.hash === '#' + P.id && !document.body.classList.contains('doma')) return;
     x ? odpriDodatno(+x[1], +x[2]) : i >= 0 ? odpri(i) : domov();
   }
+  /* Brihtina pisarna (pisarna*.js): napredek je v isti shrambi kot pri drugih ugankah, zato gre tudi v oblak. */
+  const Pis = PisarnaUI({ slika, ZVEZDA: zvezda, jeResen, zvezda: id => !!shr.st[id]?.zvezda, domov,
+    reseno(id, zv, plen) { shr.st[id] = { ...prazno(), resen: true, ...(zv ? { zvezda: true } : {}) }; (shr.najd = shr.najd || {})[plen] = 1; try { localStorage.setItem(KLJUC, JSON.stringify(shr)); } catch {} posljiOblak(); } });
   addEventListener('hashchange', izHash); izHash();
   if (window.Oblak) Oblak.nalozi().then(o => { if (!o) return; izOblaka(o); const v = vOblak();
     /* Pošlji samo, če ima ta naprava kaj, česar v oblaku še ni. */
