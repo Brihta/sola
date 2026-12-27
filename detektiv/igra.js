@@ -5,11 +5,27 @@
   /* Na Brihti ima vsak račun svoj napredek (BRIHTA_IGRALEC nastavi vstop.js), da se na šolskih iPadih ne meša. */
   const KLJUC = 'brihta-detektiv-v2' + (window.BRIHTA_IGRALEC ? ':' + window.BRIHTA_IGRALEC : ''), prazno = () => ({ m: {}, moz: {}, x: [], resen: false });
   /* Nazivi so namenoma brez spola. */
-  const NAZIVI = [[0, 'Bistro oko'], [3, 'Dober nos'], [8, 'Ostra lupa'], [15, 'Brihtna glava'], [24, 'Zlata lupa'], [36, 'Brihtina desna roka']];
+  const NAZIVI = [[0, 'Bistro oko'], [3, 'Dober nos'], [8, 'Ostra lupa'], [15, 'Brihtna glava'], [24, 'Srebrna lupa'], [36, 'Zlata lupa'], [48, 'Brihtina desna roka']];
   let shr = {}; try { shr = JSON.parse(localStorage.getItem(KLJUC)) || {}; } catch {}
   shr.st = shr.st || {};
   /* Napredek iz prve različice (trije primeri). */
   if (!Object.keys(shr.st).length) try { const v1 = JSON.parse(localStorage.getItem('brihta-detektiv-v1'))?.st || {}; for (const k in v1) shr.st[k + '-1'] = v1[k]; } catch {}
+  /* Napredek gre z učencem na vsako napravo (oblak.js, samo na Brihti): rešene uganke, zvezdice, razkrite preiskave in polica.
+     Začete uganke ostanejo na napravi. Iz oblaka samo dodaja, nikoli ne briše. */
+  const STARIH = 34, vOblak = () => ({ resene: Object.fromEntries(Object.keys(shr.st).filter(k => shr.st[k]?.resen && (/^(p-)?[a-z]{2,}-\d+$/.test(k) || /^x-[456]-1\d{4}$/.test(k))).map(k => [k, shr.st[k].zvezda ? 2 : 1])), preiskave: Object.keys(shr.pr || {}), polica: Object.keys(shr.najd || {}) });
+  function izOblaka(o) {
+    let novo = false; const d = danes();
+    for (const [k, v] of Object.entries(o.resene || {})) {
+      const x = /^x-\d-(\d+)$/.exec(k); if (x && +x[1] !== d) continue;
+      const t = shr.st[k]; if (t?.resen && (t.zvezda || v < 2)) continue;
+      shr.st[k] = { ...prazno(), ...t, resen: true, ...(v > 1 ? { zvezda: true } : {}) }; novo = true;
+    }
+    for (const k of o.preiskave || []) if (!shr.pr?.[k]) { (shr.pr = shr.pr || {})[k] = true; novo = true; }
+    for (const k of o.polica || []) if (!shr.najd?.[k]) { (shr.najd = shr.najd || {})[k] = 1; novo = true; }
+    if (!novo) return; try { localStorage.setItem(KLJUC, JSON.stringify(shr)); } catch {}
+    if (document.body.classList.contains('doma')) domov();
+  }
+  const posljiOblak = () => { if (window.Oblak) Oblak.shrani(vOblak()); };
   let ip = 0, P, S, izbran, orodje, zgod, pomoc, sij, preveri;
   const shrani = () => { shr.st[P.id] = S; const x = Object.keys(shr.st).filter(k => /^[xk]-/.test(k)); if (x.length > 60) delete shr.st[x.find(k => k !== P.id)]; try { localStorage.setItem(KLJUC, JSON.stringify(shr)); } catch {} };
   const jeResen = id => !!shr.st[id]?.resen, resenih = () => PP.filter(p => jeResen(p.id)).length;
@@ -28,9 +44,11 @@
   const KONCI = [(z, p) => `${z ? 'Hotela' : 'Hotel'} ${p ? 'jo' : 'ga'} je samo malo očistiti.`, (z, p) => `${z ? 'Mislila' : 'Mislil'} je, da ${p ? 'je' : 'ga'} nihče ne pogreša.`,
     (z, p) => `${z ? 'Hotela' : 'Hotel'} ${p ? 'jo' : 'ga'} je pokazati babici.`, z => `${z ? 'Vadila' : 'Vadil'} je čarovniški trik. Uspel je samo prvi del, izginotje.`,
     (z, p) => `${z ? 'Hotela' : 'Hotel'} je preveriti, kako hitro ${p ? 'jo' : 'ga'} Brihta najde.`, (z, p) => `Brez očal ${p ? 'jo' : 'ga'} je ${z ? 'zamenjala' : 'zamenjal'} za svojo malico.`];
+  /* Številke do 999 imajo samo prvih 12 krajev in 34 predmetov, da ostanejo enake kot v videu in na listih (npr. Zimski dan 60).
+     Od 1000 naprej in v ugankah dneva so tudi novi kraji. */
   const osnova = (n, st) => {
-    const rnd = Generator.nakljucje(st * 31 + n), izb = a => a[Math.floor(rnd() * a.length)], k = izb(KRAJI.filter(q => q.tloris.length === n));
-    return { ...k, uganke: undefined, kraj: k.id, id: `x-${n}-${st}`, st, dodatna: true, plen: izb(Object.keys(Logika.PLENI)), kon: Math.floor(rnd() * KONCI.length) };
+    const star = st < 1000, rnd = Generator.nakljucje(st * 31 + n), izb = a => a[Math.floor(rnd() * a.length)], k = izb(KRAJI.filter((q, i) => q.tloris.length === n && (!star || i < 12)));
+    return { ...k, uganke: undefined, kraj: k.id, id: `x-${n}-${st}`, st, dodatna: true, plen: izb(Object.keys(Logika.PLENI).slice(0, star ? STARIH : undefined)), kon: Math.floor(rnd() * KONCI.length) };
   };
   function odpriDodatno(n, st) {
     const p = osnova(n, st), u = Generator.uganka(p, st, n < 6 ? 3 : 1);
@@ -71,7 +89,7 @@
   }
   $('#rOsumljenci').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
-    if (k === raz.storilec) { (shr.pr = shr.pr || {})[raz.id] = true; try { localStorage.setItem(KLJUC, JSON.stringify(shr)); } catch {} pokaziStorilca(raz); return $('#razkritje').scrollTop = 0; }
+    if (k === raz.storilec) { (shr.pr = shr.pr || {})[raz.id] = true; try { localStorage.setItem(KLJUC, JSON.stringify(shr)); } catch {} posljiOblak(); pokaziStorilca(raz); return $('#razkritje').scrollTop = 0; }
     const g = raz.poglavja.find(g => KARTOTEKA[k].includes(g.dokaz.l) !== g.dokaz.da); b.classList.add('ne');
     $('#rPove').textContent = `${ZIVALI[k].ime} se ne ujema z dokazom: »${g.dokaz.t}« Kdo pa se?`;
   });
@@ -84,6 +102,21 @@
   }
   $('#preiskave').addEventListener('click', e => { const b = e.target.closest('[data-pr]'); if (b) nadaljujPreiskavo(PREISKAVE[+b.dataset.pr]); });
 
+  /* Brihtina polica: vsaka najdena stvar dobi mesto na polici. Šteje vsaka rešena uganka, tudi dodatna (shr.najd). */
+  const najdeno = () => { const n = {}; PP.forEach(p => { if (jeResen(p.id)) n[p.plenId] = 1; }); PREISKAVE.forEach(q => q.poglavja.forEach((g, i) => { if (jeResen(`p-${q.id}-${i + 1}`)) n[g.plen] = 1; })); Object.keys(shr.najd || {}).forEach(k => { if (Logika.PLENI[k]) n[k] = 1; }); return n; };
+  function polica() {
+    const n = najdeno(), v = Object.keys(Logika.PLENI), st = v.filter(k => n[k]).length;
+    $('#polStevilo').textContent = `${st} od ${v.length}`;
+    $('#polica').innerHTML = v.map(k => `<button type="button" data-k="${k}" class="${n[k] ? 'je' : ''}" aria-label="${n[k] ? Logika.PLENI[k].cel : 'Še ni najdeno'}">${slika(PLEN[k])}</button>`).join('');
+    $('#polPove').textContent = st === v.length ? 'Polica je polna! Vse, kar je izginilo, je spet doma.' : st ? 'Tapni stvar in poglej, kje se je skrivala.' : 'Polica je še prazna. Vsaka stvar, ki jo najdeš, dobi tu svoje mesto.';
+  }
+  $('#polica').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, L = Logika.PLENI[k];
+    if (!najdeno()[k]) return $('#polPove').textContent = 'Te stvari še pogrešamo. V kateri uganki se skriva?';
+    const p = PP.find(q => q.plenId === k && jeResen(q.id)), kr = p && Logika.krivci(p, p.res)[0];
+    $('#polPove').textContent = p ? `${L.cel}: ${ZIVALI[kr].ime}, ${p.prostori[p.res.globus.prostor].kje} (${p.ime}). ${p.konec}` : `${L.cel} je spet doma.`;
+  });
+
   /* Začetna stran: vsi kraji po težavnosti, pri vsakem tri uganke. */
   function domov() {
     document.body.classList.remove('gradi', 'tozi'); document.body.classList.add('doma'); utihni(); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -92,7 +125,7 @@
     const st = {}; KRAJI.forEach(k => (st[k.tezavnost] = st[k.tezavnost] || []).push(k));
     const d = danes();
     $('#dneva').innerHTML = [[4, 'Lahka'], [5, 'Srednja'], [6, 'Težja']].map(([n, t]) => { const p = osnova(n, d), r = jeResen(p.id); return `<button type="button" data-n="${n}" class="${r ? 'resen' : ''}">${slika(PLEN[p.plen])}<span>${r ? 'Rešeno' : t}</span><small>${p.ime}</small></button>`; }).join('');
-    $('#dan').textContent = datum(d); preiskave();
+    $('#dan').textContent = datum(d); preiskave(); polica();
     $('#kraji').innerHTML = Object.entries(st).map(([t, ks]) => `<h2>${{ Lahek: 'Lahke uganke', Srednji: 'Srednje težke', 'Težji': 'Težje', Mojstrski: 'Za mojstre' }[t]} <small>${ks[0].tloris.length} × ${ks[0].tloris.length}</small></h2><div class="kartice">${ks.map(k => {
       const u = PP.map((p, i) => [p, i]).filter(([p]) => p.kraj === k.id);
       return `<article><div class="mini">${tloris(u[0][0], true)}</div><h3>${k.ime}</h3><div class="uganke">${u.map(([p, i]) => {
@@ -347,12 +380,13 @@
     const kr = Logika.napake(P, S.m).krivec, kje = q => P.prostori[P.polja[S.m[q]].prostor].kje;
     if (k !== kr) { niso.add(k); sum = null; narisi(); return reci(`${Z(k).ime} ni ${sp(k, 'kriv', 'kriva')}, ker je ${sp(k, 'bil', 'bila')} ${kje(k)}. ${P.plen.ime} je ${sp('globus', 'bil', 'bila')} ${kje('globus')}. Kdo je bil tam?`); }
     S.obt = true;
-    const prej = resenih(), nov = !S.resen; S.resen = true; if (nov && !S.pom) S.zvezda = true; shrani(); narisi();
+    const prejNajdeno = najdeno(), prej = resenih(), nov = !S.resen; S.resen = true; if (nov && !S.pom) S.zvezda = true; shrani(); narisi();
     const n = resenih(), visji = naziv(n) !== naziv(prej);
     $('#kNaslov').textContent = `${sp(k, 'Kriv je', 'Kriva je')} ${Z(k).ime}!`; $('#kGlava').innerHTML = glava(k) + glava('globus');
     $('#kBesedilo').textContent = `${P.plen.toz[0].toUpperCase() + P.plen.toz.slice(1)} je ${sp(k, 'vzel', 'vzela')} ${Z(k).ime}. ${P.konec} Zdaj je ${P.plen.ime.toLowerCase()} spet na svojem mestu.`;
-    if (nov && P.dodatna) { shr.dod = (shr.dod || 0) + 1; shrani(); }
-    $('#kDosezek').innerHTML = P.preiskava ? `Novi dokaz: <b>${P.dokaz.t}</b>` : (S.zvezda && nov ? zvezda + ' Rešeno brez pomoči!<br>' : '') + (visji && nov ? `Tvoj novi naziv je <b>${naziv(n)}</b>.` : P.dodatna ? `Rešenih dodatnih ugank: ${shr.dod || 1}.` : `Rešenih ugank: ${n} od ${PP.length}.`);
+    if (nov && P.dodatna) { shr.dod = (shr.dod || 0) + 1; }
+    const nova = nov && !(shr.najd = shr.najd || {})[P.plenId] && !prejNajdeno[P.plenId]; if (nov) { shr.najd[P.plenId] = 1; shrani(); posljiOblak(); }
+    $('#kDosezek').innerHTML = P.preiskava ? `Novi dokaz: <b>${P.dokaz.t}</b>` : (S.zvezda && nov ? zvezda + ' Rešeno brez pomoči!<br>' : '') + (visji && nov ? `Tvoj novi naziv je <b>${naziv(n)}</b>.` : P.dodatna ? `Rešenih dodatnih ugank: ${shr.dod || 1}.` : `Rešenih ugank: ${n} od ${PP.length}.`) + (nova && !P.preiskava ? `<br>${P.plen.ime}: ${sp('globus', 'nov', 'nova')} na Brihtini polici!` : '');
     $('#naprej').hidden = !P.dodatna && !P.preiskava && neresena() < 0; $('#naprej').textContent = P.preiskava ? (poglavij(P.preiskava) < P.preiskava.poglavja.length ? 'Naslednje poglavje' : 'Pokaži storilca') : P.dodatna ? 'Še ena taka' : 'Naslednja uganka'; $('#konec').showModal(); reci('Uganka je rešena!');
   }
   /* Naslednja še neresena uganka, najprej za to, potem od začetka. */
@@ -488,4 +522,7 @@
     x ? odpriDodatno(+x[1], +x[2]) : i >= 0 ? odpri(i) : domov();
   }
   addEventListener('hashchange', izHash); izHash();
+  if (window.Oblak) Oblak.nalozi().then(o => { if (!o) return; izOblaka(o); const v = vOblak();
+    /* Pošlji samo, če ima ta naprava kaj, česar v oblaku še ni. */
+    if (Object.keys(v.resene).some(k => v.resene[k] > (o.resene?.[k] || 0)) || v.preiskave.some(k => !o.preiskave?.includes(k)) || v.polica.some(k => !o.polica?.includes(k))) posljiOblak(); });
 }

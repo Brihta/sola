@@ -389,6 +389,8 @@ zelena). Brez barvnih okvirjev, valovitih črt in debelih senc; pod naslovom sek
 sovo `slike/sova-pozdrav.webp` (izrezana). Kartica predmeta pokaže sliko, če ima `slika` (`slike/predmeti/*.webp`, zdaj Računalništvo).
 CSS je blok »Domača stran: mirni slog« na koncu sloga. Novih ilustracij zaenkrat ne delaj; če jih, v Geminiju v istem klepetu
 (sova manjša, ob strani, svoj prizor, natanko dve krili).
+Napredek učenca (rešene uganke, preiskave, Brihtina polica) shranjuje `detektiv/oblak.js` v bazo (`supabase_detektiv_napredek.sql`, zagnano 27. 12. 2026). Kraji, predmeti in
+izgubljene stvari gredo vedno NA KONEC seznama (vrstni red je zapisan v kodah ugank); številke ugank do 999 uporabljajo samo prvih 12 krajev, da ostanejo enake.
 
 ## Programi in igre (kartica na domači strani, od 2. 12. 2026)
 

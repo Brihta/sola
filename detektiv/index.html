@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script src="vstop.js"></script>
+<script src="vstop.js?v=131e5c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="nunito.css">
 <style>
@@ -50,6 +50,8 @@ select:focus-visible{outline:3px solid #6c5ce7;outline-offset:2px}
 article{background:var(--povrsina);border:2px solid var(--rob);border-radius:18px;padding:12px;display:grid;grid-template-columns:92px 1fr;gap:8px 12px;align-items:center}
 article h3{margin:0;font-size:20px;font-weight:900;line-height:1.15}
 .mini{border:3px solid var(--temen);border-radius:9px;overflow:hidden;aspect-ratio:1}.mini svg{display:block;width:100%}
+@media(min-width:720px){#kraji .kartice,#vsakDan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#polica{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px 8px;padding:12px;background:repeating-linear-gradient(#0000 0 62px,#a8693a 62px 68px) 0 12px,var(--povrsina);border:3px solid #a8693a;border-radius:16px}#polica button{height:62px;border:0;background:none;padding:4px;display:grid;place-items:end center;border-radius:10px}#polica .gl{width:50px;filter:brightness(0);opacity:.13}#polica .je .gl{filter:none;opacity:1}#polica .je:hover{background:var(--izb)}#polPove{min-height:3em}
 .uganke{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .uganke button{position:relative;border:2px solid var(--rob);background:var(--bg);border-radius:14px;padding:8px 4px 6px;font-size:14px;font-weight:800;line-height:1.2;display:grid;justify-items:center;gap:4px;min-height:84px}
 .uganke .gl{width:44px;filter:grayscale(1);opacity:.42}.uganke .resen{background:var(--izb);border-color:#ffb020}.uganke .resen .gl{filter:none;opacity:1}
@@ -129,6 +131,7 @@ dialog img{width:min(250px,70%);height:auto;margin:-30px auto 0;display:block}di
     <section><h2>Sestavi svojo uganko</h2><p>Skrij živali po tlorisu, sova pa napiše namige. Uganko dobi sošolec s tvojo kodo.</p><form id="mojaUganka"><label for="sestavi">Kraj</label><select id="sestavi"></select><button type="submit" class="gl1">Sestavi</button></form></section>
     <section><h2>Imaš kodo?</h2><p>Vpiši kodo, ki jo je dobil sošolec, in reši njegovo uganko.</p><form id="poKodi"><label for="vpisKode">Koda</label><input id="vpisKode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="npr. 3KD-7FMR"><button type="submit" class="gl1">Odpri</button></form><p id="kodaNapaka" role="alert"></p></section></div>
     <h2 class="odmik">Velike preiskave</h2><p class="podnaslov">Vsako poglavje ti da nov dokaz. Na koncu iz dokazov ugotovi, kdo stoji za vsem.</p><div id="preiskave" class="kartice"></div>
+    <h2 class="odmik">Brihtina polica <small id="polStevilo"></small></h2><p id="polPove" class="podnaslov" aria-live="polite"></p><div id="polica"></div>
     <div id="kraji"></div></section>
   <div id="igra">
   <div id="vrh"><button type="button" id="vse">Vse uganke</button><div><h1 id="uIme"></h1><p id="uKaj"></p></div><div id="uPlen"></div></div>
@@ -172,6 +175,6 @@ dialog img{width:min(250px,70%);height:auto;margin:-30px auto 0;display:block}di
 <dialog id="konec" aria-labelledby="kNaslov"><h2 id="kNaslov">Uganka je rešena!</h2><div id="kGlava"></div><p id="kBesedilo"></p><p id="kDosezek"></p><div class="vrsta"><button type="button" id="naprej" class="gl1">Naslednja uganka</button><button type="button" id="kVse">Vse uganke</button><button type="button" id="zapri">Poglej tloris</button></div></dialog>
 <dialog id="razkritje" aria-labelledby="rNaslov"><h2 id="rNaslov"></h2><div id="rPovabilo"><ul id="rDokazi"></ul><p id="rPove" aria-live="polite"></p><div id="rOsumljenci"></div></div><div id="rKonec" hidden><div id="rGlava"></div><p id="rZgodba"></p></div><div class="vrsta"><button type="button" id="rZapri">Vse uganke</button></div></dialog>
 <dialog id="koda" aria-labelledby="koNaslov"><h2 id="koNaslov">Uganka je nared!</h2><p>To je njena koda:</p><p id="mojaKoda"></p><p>Napiši jo na listek in jo daj sošolcu. Krivca nikomu ne izdaj!</p><div class="vrsta"><button type="button" id="kodaResi" class="gl1">Poglej uganko</button><button type="button" id="kodaZapri">Zapri</button></div></dialog>
-<script src="logika.js"></script><script src="generator.js"></script><script src="primeri.js"></script><script src="preiskave.js"></script><script src="risbe.js"></script><script src="igra.js"></script>
+<script src="logika.js?v=717cc7"></script><script src="generator.js?v=fe2353"></script><script src="primeri.js?v=c0bb9f"></script><script src="preiskave.js?v=1214f1"></script><script src="risbe.js?v=e7025e"></script><script src="oblak.js?v=d52d81"></script><script src="igra.js?v=0e819b"></script>
 </body>
 </html>
