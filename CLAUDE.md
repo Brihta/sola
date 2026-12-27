@@ -389,6 +389,9 @@ zelena). Brez barvnih okvirjev, valovitih črt in debelih senc; pod naslovom sek
 sovo `slike/sova-pozdrav.webp` (izrezana). Kartica predmeta pokaže sliko, če ima `slika` (`slike/predmeti/*.webp`, zdaj Računalništvo).
 CSS je blok »Domača stran: mirni slog« na koncu sloga. Novih ilustracij zaenkrat ne delaj; če jih, v Geminiju v istem klepetu
 (sova manjša, ob strani, svoj prizor, natanko dve krili).
+**Brihtina pisarna** (noč 27. 12. 2026, zavihek »Pisarna«): 28 primerov v 7 predalih (izjave, opis storilca, alibi, vrstni red, tajna pisava, sledi, sef), po štirje od lahkega do
+mojstrskega. `pisarna.js` = pravila in reševalniki, `pisarna-primeri.js` = primeri (rešitve niso zapisane, izračuna jih reševalnik), `pisarna-ui.js` = prikaz. Nove poišče
+`ustvari-pisarna.js`, vse preveri `preveri-pisarna.js` (ena rešitev, nič odvečnega). Napredek gre v isto shrambo in oblak kot druge uganke.
 Napredek učenca (rešene uganke, preiskave, Brihtina polica) shranjuje `detektiv/oblak.js` v bazo (`supabase_detektiv_napredek.sql`, zagnano 27. 12. 2026). Kraji, predmeti in
 izgubljene stvari gredo vedno NA KONEC seznama (vrstni red je zapisan v kodah ugank); številke ugank do 999 uporabljajo samo prvih 12 krajev, da ostanejo enake.
 
