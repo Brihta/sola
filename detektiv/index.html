@@ -122,6 +122,9 @@ dialog img{width:min(250px,70%);height:auto;margin:-30px auto 0;display:block}di
 #triKoraki{list-style:none;counter-reset:k;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}#triKoraki li{counter-increment:k;margin:0;background:var(--povrsina);border:2px solid var(--rob);border-radius:16px;padding:10px 14px 10px 50px;position:relative;font-size:15px;line-height:1.35}#triKoraki b{display:block;font-size:16px;font-weight:900}#triKoraki li::before{content:counter(k);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;display:grid;place-items:center}
 #zacetek [hidden]{display:none!important}
 .polji>section:only-child{grid-column:1/-1}
+/* Video z navodili */
+.videoG{min-height:48px;margin-top:12px;padding:0 18px;border-radius:14px;border:2px solid var(--rdec);background:var(--povrsina);color:var(--rdec);font-weight:900;font-size:17px}details .videoG{margin:4px 0 14px}.videoG:hover{background:var(--izb)}
+#video{max-width:none;width:min(1100px,calc(100vw - 24px),calc((100dvh - 120px)*1.6));padding:12px}#video video{display:block;width:100%;aspect-ratio:16/10;border-radius:14px;background:#000}#video .vrsta{margin-top:10px}
 /* Pisarna */
 body.urad #igra,body.urad #zacetek,body.urad header,body:not(.urad) #urad{display:none}
 #predali article{grid-template-columns:64px 1fr auto}#predali article>.gl{width:60px}#predali small{color:var(--tih);font-weight:700}#predali .stiri{grid-template-columns:repeat(4,minmax(0,1fr))}#predali .uganke button{min-height:88px;font-size:13px}
@@ -167,6 +170,7 @@ body.urad #igra,body.urad #zacetek,body.urad header,body:not(.urad) #urad{displa
     <nav id="zavihki" aria-label="Deli igre"><button type="button" data-z="uganke">Uganke</button><button type="button" data-z="pisarna">Pisarna <small>novo</small></button><button type="button" data-z="preiskave">Preiskave</button><button type="button" data-z="razred">Za razred</button></nav>
     <div data-del="uganke">
       <ol id="triKoraki"><li><b>Preberi namige.</b> Povejo, kje je bila katera žival.</li><li><b>Postavi živali na tloris.</b> V vsaki vrstici in v vsakem stolpcu je natanko eden.</li><li><b>Obtoži krivca.</b> To je žival, ki je bila v istem prostoru kot izgubljena stvar.</li></ol>
+      <button type="button" class="videoG" data-video>▶ Video: kako igram</button>
       <div class="polji"><section><h2>Uganka dneva <small id="dan"></small></h2><div class="uganke" id="dneva"></div></section></div>
       <div id="kraji"></div></div>
     <div data-del="pisarna"><h2 class="odmik">Brihtina pisarna <small id="pisStevilo"></small></h2><p id="pisPove" class="podnaslov"></p><div id="predali" class="kartice"></div></div>
@@ -201,7 +205,7 @@ body.urad #igra,body.urad #zacetek,body.urad header,body:not(.urad) #urad{displa
       <div id="namigi"></div>
       <div id="tozba" hidden><h2 id="tNaslov"></h2><p id="tDejstvo"></p><div id="osumljenci" role="group" aria-labelledby="tNaslov"></div><button type="button" id="obtozi"></button></div>
       <details id="pot" hidden><summary>Kako se pride do rešitve?</summary><ol id="koraki"></ol></details>
-      <details><summary>Kako igram?</summary><ol>
+      <details><summary>Kako igram?</summary><button type="button" class="videoG" data-video>▶ Video: kako igram</button><ol>
         <li>V vsaki vrstici in v vsakem stolpcu je natanko eden: žival ali izgubljeni predmet.</li>
         <li>Na temnejših poljih (miza, polica, drevo, omara …) ne more biti nihče. Na stol, klop, posteljo, preprogo, seno, traktor in v čoln pa živali lahko gredo.</li>
         <li>»Ob« pomeni levo, desno, nad ali pod predmetom v istem prostoru, ne čez steno.</li>
@@ -218,10 +222,11 @@ body.urad #igra,body.urad #zacetek,body.urad header,body:not(.urad) #urad{displa
   <p class="podpis">Ime: ______________________________ &nbsp; Krivec: ______________________</p>
   </div>
 </div>
+<dialog id="video" aria-label="Video: kako igram"><video controls playsinline preload="none" src="video-navodila.mp4?v=474361"></video><div class="vrsta"><button type="button" id="videoZapri">Zapri</button></div></dialog>
 <dialog id="konec" aria-labelledby="kNaslov"><h2 id="kNaslov">Uganka je rešena!</h2><div id="kGlava"></div><p id="kBesedilo"></p><p id="kDosezek"></p><div class="vrsta"><button type="button" id="naprej" class="gl1">Naslednja uganka</button><button type="button" id="kVse">Vse uganke</button><button type="button" id="zapri">Poglej tloris</button></div></dialog>
 <dialog id="uKonec" aria-labelledby="uKNaslov"><h2 id="uKNaslov"></h2><div id="uKGlava"></div><p id="uKBesedilo"></p><p id="uKDosezek"></p><details id="uKRazlaga"></details><div class="vrsta"><button type="button" id="uNaprej" class="gl1"></button><button type="button" id="uVse2">V pisarno</button><button type="button" id="uZapri">Poglej primer</button></div></dialog>
 <dialog id="razkritje" aria-labelledby="rNaslov"><h2 id="rNaslov"></h2><div id="rPovabilo"><ul id="rDokazi"></ul><p id="rPove" aria-live="polite"></p><div id="rOsumljenci"></div></div><div id="rKonec" hidden><div id="rGlava"></div><p id="rZgodba"></p></div><div class="vrsta"><button type="button" id="rZapri">Vse uganke</button></div></dialog>
 <dialog id="koda" aria-labelledby="koNaslov"><h2 id="koNaslov">Uganka je nared!</h2><p>To je njena koda:</p><p id="mojaKoda"></p><p>Napiši jo na listek in jo daj sošolcu. Krivca nikomu ne izdaj!</p><div class="vrsta"><button type="button" id="kodaResi" class="gl1">Poglej uganko</button><button type="button" id="kodaZapri">Zapri</button></div></dialog>
-<script src="logika.js?v=717cc7"></script><script src="generator.js?v=fe2353"></script><script src="primeri.js?v=c0bb9f"></script><script src="preiskave.js?v=1214f1"></script><script src="pisarna.js?v=dcfd9d"></script><script src="pisarna-primeri.js?v=fb709a"></script><script src="risbe.js?v=e7025e"></script><script src="pisarna-ui.js?v=cd1eee"></script><script src="oblak.js?v=d52d81"></script><script src="igra.js?v=ced214"></script>
+<script src="logika.js?v=717cc7"></script><script src="generator.js?v=fe2353"></script><script src="primeri.js?v=c0bb9f"></script><script src="preiskave.js?v=1214f1"></script><script src="pisarna.js?v=dcfd9d"></script><script src="pisarna-primeri.js?v=fb709a"></script><script src="risbe.js?v=e7025e"></script><script src="pisarna-ui.js?v=cd1eee"></script><script src="oblak.js?v=d52d81"></script><script src="igra.js?v=4fb911"></script>
 </body>
 </html>

@@ -522,6 +522,10 @@
   $('#zapri').onclick = () => $('#konec').close();
   $('#vse').onclick = () => domov(); $('#kVse').onclick = () => { $('#konec').close(); domov(); };
   $('#natisni').onclick = () => print();
+  // Video z navodili: ob odprtju steče, ob zaprtju (tudi s tipko Esc) se ustavi.
+  for (const b of document.querySelectorAll('[data-video]')) b.onclick = () => { const v = $('#video video'); window.speechSynthesis?.cancel(); $('#video').showModal(); if (v.ended) v.currentTime = 0; v.play().catch(() => {}); };
+  $('#videoZapri').onclick = () => $('#video').close();
+  $('#video').addEventListener('close', () => $('#video video').pause());
   if (self !== top) $('#natisni').hidden = true; // v okvirju tiskanje ne deluje
   $('#naziv').addEventListener('click', e => { if (e.target.id === 'zacni') odpri(PP.findIndex(p => !jeResen(p.id))); });
   $('#dneva').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) odpriDodatno(+b.dataset.n, danes()); });
