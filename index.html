@@ -3049,7 +3049,7 @@ function vsebinaKoraka(p, g, k) {
       if (!ze) setTimeout(() => location.assign(hrefGradiva(p, kv)), 0);
     }
     return `<div class="open-card wide">${tile('kviz')}<h2>${esc(kv.ime)}</h2>
-      <p>${o ? `Kviz si že rešil: <b>${o.tocke}/${o.vseh}</b> ${tock(o.vseh)}.` : `${kv.vprasanj ? kv.vprasanj + ' vprašanj · ' : ''}${esc(kv.opis || 'Reši sam. Imaš en poskus.')}`}</p>
+      <p>${o ? `Kviz si že rešil: <b>${o.tocke}/${o.vseh}</b> ${tock(o.vseh)}.` : `${kv.vprasanj ? kv.vprasanj + ' vprašanj · ' : ''}${esc(kv.opis || 'Reši samostojno. Imaš en poskus.')}`}</p>
       <a class="btn btn-go btn-big" href="${hrefGradiva(p, kv)}">${o ? 'Poglej rezultat' : 'Reši kviz'} ${SVG.next}</a></div>`;
   }
   /* Korak »Zabava …« (arkadna igra na koncu ure) se učencu odpre šele, ko so rešeni vsi koraki pred njim in oddan kviz (Nino, 17. 12. 2026). */
@@ -3557,8 +3557,8 @@ function resujKviz(p, g, vpr, h, red) {
   }
   const vNazaj = a => { const v = vsaVpr.map(() => null); vpr.forEach((q, j) => { v[q.orig] = a[j]; }); return v; };
   okvirKviza(p, g, `${vaja ? `<p class="note" style="margin:-8px 0 14px">🔁 Vadba: rešuješ lahko, kolikokrat želiš.${vpr.length < vsaVpr.length ? ` 🎲 Vsakič dobiš ${vpr.length} ${({1:'naključno vprašanje',2:'naključni vprašanji',3:'naključna vprašanja',4:'naključna vprašanja'})[vpr.length % 100] || 'naključnih vprašanj'} od ${vsaVpr.length}.` : ' Vprašanja so vsakič v drugem vrstnem redu.'}${prej ? ` Tvoj najboljši rezultat: <b>${prej.tocke}/${prej.vseh}</b>.` : ''}</p>
-    <div class="igra-sam-pas"><span>🎮 <b>Raje igraš?</b> Reši ta kviz kot igro: 60 sekund na vprašanje, točke za hitrost. Igraš sam, to ni igra v živo z razredom.</span>
-      <button class="btn btn-go" type="button" id="k-igra">🎮 Igraj sam</button></div>` : ''}<div class="progress" aria-live="polite"><span id="k-st">0 / ${vpr.length}</span><span class="bar"><i id="k-bar"></i></span><span aria-hidden="true">🎯</span></div>
+    <div class="igra-sam-pas"><span>🎮 <b>Raje igraš?</b> Reši ta kviz kot igro: 60 sekund na vprašanje, točke za hitrost. Igraš sam/a, to ni igra v živo z razredom.</span>
+      <button class="btn btn-go" type="button" id="k-igra">🎮 Igraj sam/a</button></div>` : ''}<div class="progress" aria-live="polite"><span id="k-st">0 / ${vpr.length}</span><span class="bar"><i id="k-bar"></i></span><span aria-hidden="true">🎯</span></div>
     <form id="kviz" novalidate>${htmlVprasanj(vpr)}
     <div class="quiz-foot"><span class="saved" id="k-shranjeno"></span><span class="msg" id="k-msg"></span>
       <button class="btn btn-go btn-big" type="submit" id="k-oddaj">Oddaj kviz 🚀</button></div></form>`);
@@ -3772,7 +3772,7 @@ async function rezultatiKviza(p, g, h) {
    Enaka pravila kot scripts/kvizi.py. Brskalnik besedilo razčleni in pošlje
    javni del (premešan, brez odgovorov) in ključ; ocenjuje strežnik. */
 const PRIMER_KVIZA = `Naslov: Naprave računalnika
-Opis: Reši sam. Imaš en poskus.
+Opis: Reši samostojno. Imaš en poskus.
 
 ? Katera naprava je vhodna?
 - zaslon
@@ -5803,7 +5803,7 @@ async function igraSam(p, g, vsaVpr) {
 
   const uvod = () => {
     $ig.innerHTML = glava(false) + `<div class="ig-sredisce"><div class="ig-velik">🎮</div><h1>Igra za enega</h1><p class="ig-plus" style="font-size:1.6rem">${esc(g.ime)}</p>
-      <p class="ig-sam-info">To <b>ni</b> igra v živo z razredom: igraš sam in treniraš.<br>
+      <p class="ig-sam-info">To <b>ni</b> igra v živo z razredom: igraš sam/a in treniraš.<br>
       Vsako vprašanje ima ${CAS_SAM} sekund. Hitreje ko pravilno odgovoriš, več točk dobiš (500 do 1000).</p>
       <p class="ig-siv">${vpr.length} ${vpr.length === 1 ? 'vprašanje' : vpr.length === 2 ? 'vprašanji' : vpr.length < 5 ? 'vprašanja' : 'vprašanj'}${rekord ? ` · tvoj rekord: 🏆 ${rekord}` : ''}</p>
       <button class="btn btn-go btn-big" type="button" id="ig-start" style="margin-top:14px">Začni ▶</button></div>`;
