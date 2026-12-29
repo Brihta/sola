@@ -515,6 +515,15 @@
   $('#nazaj').onclick = nazaj;
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); nazaj(); } });
   $('#pomoc').onclick = namigni;
+  /* Razloži namig: pove isto z drugimi besedami, ne šteje kot pomoč. Na lahkih tlorisih pokaže še polja, ki se ujemajo samo s tem namigom. */
+  $('#razlozi').onclick = () => {
+    if (document.body.classList.contains('tozi')) return reci(`Poglej, v katerem prostoru je ${P.plen.ime.toLowerCase()}. Žival v istem prostoru je krivec.`);
+    const k = izbran; sij = new Set(); preveri = null;
+    if (k !== 'globus' && P.n === 4) sij = new Set(P.polja.filter(f => !f.poln && P.namigi[k].every(g => g.kdo || Logika.enojni(P, g, f))).map(f => f.i));
+    narisi();
+    if (k === 'globus') return reci(`${P.plen.ime} nima svojega namiga. ${sp(k, 'Postavi ga zadnjega', 'Postavi jo zadnjo')}: ostane samo še ena vrstica in en stolpec. V istem prostoru mora biti natanko ena žival.`);
+    reci(`${Z(k).ime}: ${P.namigi[k].map(g => Logika.razlaga(P, g)).join(' ')}${sij.size === 1 ? ' Tako polje se sveti.' : sij.size ? ' Taka polja se svetijo.' : ''}`);
+  };
   $('#znova').onclick = () => { const st = S; sprememba(() => { S = prazno(); for (const q of ['resen', 'zvezda', 'pom']) S[q] = st[q]; }); izbran = naslednji(); orodje = 'm'; narisi(); if (!vodic()) reci('Začni znova. Za prejšnje stanje tapni Razveljavi.'); };
   $('#samo').onchange = e => { (shr.samo = shr.samo || {})[P.kraj] = e.target.checked; shrani(); narisi(); };
   $('#kraji').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) odpri(+b.dataset.p); });

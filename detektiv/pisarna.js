@@ -1,4 +1,4 @@
-/* Brihtina pisarna: sedem vrst posebnih primerov (izjave, opis, alibi, vrstni red, tajna pisava, sledi, sef).
+/* Brihtina pisarna: deset vrst posebnih primerov (izjave, opis, alibi, vrstni red, tajna pisava, sledi, sef, kdo ima kaj, dve sliki, tehtnica).
    Tu so samo pravila in reševalniki, brez risanja, da se da vse preveriti z node (preveri-pisarna.js).
    Rešitve NISO zapisane v primerih: vedno jih izračuna reševalnik. Primeri so v pisarna-primeri.js. */
 const Pisarna = (() => {
@@ -151,7 +151,57 @@ const Pisarna = (() => {
       const o = sef.oceni(c.poskus, k); return `Ne ujema se ${i + 1}. namig. Če bi bila koda ${k.join(' ')}, bi pri poskusu ${c.poskus.join(' ')} pisalo: »${sef.besedilo({ poskus: 1, ...o })}«`;
     },
   };
-  const VRSTE = { izjave, opis, alibi, vrsta, sifra, sledi, sef };
-  return { VRSTE, ABECEDA, BARVE, SM, cas, nastej, ime, sp, ORODNIK, resitve: g => VRSTE[g.vrsta].resitve(g) };
+
+  /* 8. KDO IMA KAJ: g.kdo = živali, g.stvari = predmeti (PLENI), g.kraji = kraji (KRAJ, lahko manjkajo). Vsaka žival ima natanko eno stvar in en kraj.
+     Rešitev: { stvari: [stvar 1. živali, …], kraji: […] }. Krivec je tisti, ki ima g.plen. */
+  const ROD = { krof: 'krofa', balon: 'balona', zoga: 'žoge', kitara: 'kitare', klobuk: 'klobuka', kapa: 'kape', ura: 'ure', kompas: 'kompasa', deznik: 'dežnika', banana: 'banane', budilka: 'budilke', trobenta: 'trobente', skoljka: 'školjke', svetilka: 'svetilke', krona: 'krone', knjiga: 'knjige' };
+  const KRAJ = { kmetija: ['na kmetiji', 'Kmetija', 'seno'], muzej: ['v muzeju', 'Muzej', 'vaza'], morje: ['na morju', 'Morje', 'sencnik'], vlak: ['na vlaku', 'Vlak', 'kovcek'], cirkus: ['v cirkusu', 'Cirkus', 'baloni'], grad: ['na gradu', 'Grad', 'oklep'] };
+  const imetje = {
+    kdo: g => g.kdo,
+    drzi(g, c, s, p) {
+      const S = k => s[g.kdo.indexOf(k)], K = k => p[g.kdo.indexOf(k)], PS = x => p[s.indexOf(x)];
+      return c.ima ? S(c.ima[0]) === c.ima[1] : c.nima ? S(c.nima[0]) !== c.nima[1] : c.ali ? S(c.ali[0]) === c.ali[1] || S(c.ali[0]) === c.ali[2] : c.bil ? K(c.bil[0]) === c.bil[1] : c.nibil ? K(c.nibil[0]) !== c.nibil[1] : c.s ? PS(c.s[0]) === c.s[1] : c.nis ? PS(c.nis[0]) !== c.nis[1] : false;
+    },
+    resitve(g) { const izid = [], KR = g.kraji ? permutacije(g.kraji) : [[]]; for (const s of permutacije(g.stvari)) for (const p of KR) if (g.podatki.every(c => imetje.drzi(g, c, s, p))) izid.push({ stvari: s, kraji: p }); return izid; },
+    besedilo(c) {
+      const P = L.PLENI, or = x => `Žival ${P[x].or}`;
+      if (c.ima) return `${ime(c.ima[0])} ima ${P[c.ima[1]].toz}.`;
+      if (c.nima) return `${ime(c.nima[0])} nima ${ROD[c.nima[1]]}.`;
+      if (c.ali) return `${ime(c.ali[0])} ima ${P[c.ali[1]].toz} ali ${P[c.ali[2]].toz}.`;
+      if (c.bil) return `${ime(c.bil[0])} je ${sp(c.bil[0], 'bil', 'bila')} ${KRAJ[c.bil[1]][0]}.`;
+      if (c.nibil) return `${ime(c.nibil[0])} ni ${sp(c.nibil[0], 'bil', 'bila')} ${KRAJ[c.nibil[1]][0]}.`;
+      return c.s ? `${or(c.s[0])} je bila ${KRAJ[c.s[1]][0]}.` : `${or(c.nis[0])} ni bila ${KRAJ[c.nis[1]][0]}.`;
+    },
+    pravilo: g => `Vsaka žival ima natanko eno stvar${g.kraji ? ' in je bila na natanko enem kraju' : ''}. Vsaka stvar ${g.kraji ? 'in vsak kraj pripadata samo eni živali' : 'pripada samo eni živali'}. Krivec je žival, ki ima ${L.PLENI[g.plen].toz}.`,
+    krivec: (g, r) => g.kdo[r.stvari.indexOf(g.plen)],
+    zakaj(g, s, p) { const i = g.podatki.findIndex(c => !imetje.drzi(g, c, s, p)); return i < 0 ? null : `Ne ujema se ${i + 1}. podatek: ${imetje.besedilo(g.podatki[i])}`; },
+  };
+
+  /* 9. DVE SLIKI: g.prej in g.zdaj = { predmet: [vrstica, stolpec] } v istih koordinatah, g.pogled = 'zrcalo' ali 'nasproti' (kako je obrnjena druga slika).
+     Rešitev: polja, na katerih se sliki razlikujeta. */
+  const slike = {
+    na: (o, p) => Object.keys(o).find(t => o[t].join() === p) || null,
+    resitve: g => { const v = []; for (let r = 0; r < g.n; r++) for (let c = 0; c < g.n; c++) { const p = r + ',' + c; if (slike.na(g.prej, p) !== slike.na(g.zdaj, p)) v.push(p); } return [v]; },
+    /* Polje na drugi sliki (vidna mreža) → polje v sobi. Preslikava je sama sebi obratna. */
+    obrni: (g, r, c) => g.pogled === 'zrcalo' ? [r, g.n - 1 - c] : g.pogled === 'nasproti' ? [g.n - 1 - r, g.n - 1 - c] : [r, c],
+    pravilo(g) { const n = slike.resitve(g)[0].length; return `Na drugi sliki poišči ${n} ${n < 5 ? 'spremenjena polja' : 'spremenjenih polj'}. Polje je spremenjeno, če je na njem zdaj kaj drugega, kaj novega ali pa ni več ničesar.` + (g.pogled === 'zrcalo' ? ' Pozor: druga slika je odsev v ogledalu. Kar je bilo levo, je zdaj desno.' : g.pogled === 'nasproti' ? ' Pozor: druga slika je posneta z nasprotne strani. Levo in desno sta zamenjana, zgoraj in spodaj tudi.' : ''); },
+    razlaga(g, p) { const I = t => t ? L.PREDMETI[t].ime : null, a = I(slike.na(g.prej, p)), b = I(slike.na(g.zdaj, p)); return a && b ? `Prej je bilo tu: ${a}. Zdaj je tu: ${b}.` : a ? `Prej je bilo tu: ${a}. Zdaj ni ničesar.` : `Prej ni bilo tu ničesar. Zdaj je tu: ${b}.`; },
+  };
+
+  /* 10. TEHTNICA: g.skatle = barve, g.tehtnice = [{ l: [...], d: [...] }], kjer je člen barva ali število kilogramov. Vse tehtnice so v ravnovesju.
+     Teže so cela števila od 1 do g.do. Izgubljena stvar je v najtežji škatli. */
+  const SKATLE = { rdeca: ['Rdeča', 'R', '#d9412f'], modra: ['Modra', 'M', '#2f6fc4'], zelena: ['Zelena', 'Z', '#2f8a46'], oranzna: ['Oranžna', 'O', '#c96a00'] };
+  const tehtnica = {
+    stran: (g, a, k) => a.reduce((v, x) => v + (typeof x === 'number' ? x : k[g.skatle.indexOf(x)]), 0),
+    drzi: (g, t, k) => tehtnica.stran(g, t.l, k) === tehtnica.stran(g, t.d, k),
+    resitve(g) { const izid = []; (function d(a) { if (a.length === g.skatle.length) { if (g.tehtnice.every(t => tehtnica.drzi(g, t, a))) izid.push(a); return; } for (let x = 1; x <= g.do; x++) d([...a, x]); })([]); return izid; },
+    najtezja: (g, k) => g.skatle[k.indexOf(Math.max(...k))],
+    clen: a => nastej(a.map(x => typeof x === 'number' ? `${x} kg` : SKATLE[x][0].toLowerCase())),
+    besedilo: t => `Levo: ${tehtnica.clen(t.l)}. Desno: ${tehtnica.clen(t.d)}.`,
+    pravilo: g => `Vse tehtnice so v ravnovesju: levo je enako težko kot desno. Škatle iste barve so enako težke. Ugotovi, koliko kilogramov tehta katera. ${L.PLENI[g.plen].ime} je v najtežji škatli.`,
+    zakaj(g, k) { const i = g.tehtnice.findIndex(t => !tehtnica.drzi(g, t, k)); return i < 0 ? null : `${i + 1}. tehtnica še ni v ravnovesju. S tvojimi številkami bi bilo levo ${tehtnica.stran(g, g.tehtnice[i].l, k)} kg, desno pa ${tehtnica.stran(g, g.tehtnice[i].d, k)} kg.`; },
+  };
+  const VRSTE = { izjave, opis, alibi, vrsta, sifra, sledi, sef, imetje, slike, tehtnica };
+  return { VRSTE, KRAJ, SKATLE, ABECEDA, BARVE, SM, cas, nastej, ime, sp, ORODNIK, resitve: g => VRSTE[g.vrsta].resitve(g) };
 })();
 if (typeof module !== 'undefined') module.exports = Pisarna;

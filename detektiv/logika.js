@@ -159,6 +159,29 @@ const Logika = (() => {
     if (c) del.push((Math.abs(c) === 1 ? 'en stolpec' : 'dva stolpca') + ' ' + (c < 0 ? 'zahodno' : 'vzhodno'));
     return bil + 'natanko ' + del.join(' in ') + ' od ' + d.rod + '.';
   }
+  /* Razlaga namiga z drugimi besedami: kaj točno pomeni in kaj ne. */
+  function razlaga(P, g) {
+    const d = g.kdo && ZIVALI[g.kdo], kje = x => P.prostori[x].kje, vel = t => t[0].toUpperCase() + t.slice(1);
+    if (g.v) return `»${vel(kje(g.v))}« pomeni katerokoli prosto polje tega prostora.`;
+    if (g.vali) return `V poštev prideta oba prostora: ${g.vali.map(x => P.prostori[x].ime.toLowerCase()).join(' in ')}. Pravega ti pokažejo drugi namigi.`;
+    if (g.niv) return `Ta prostor izloči: prekrižaj vsa polja ${kje(g.niv)}. Vsi drugi prostori so še mogoči.`;
+    if (g.ob) return `»${vel(PREDMETI[g.ob].ob)}« pomeni sosednje polje v istem prostoru: levo, desno, zgoraj ali spodaj. Poševno in čez steno ne velja.`;
+    if (g.nob) return `Izloči polja, ki so ${PREDMETI[g.nob].ob}: levo, desno, zgoraj in spodaj v istem prostoru. Vsa druga polja so mogoča.`;
+    if (g.na) return `Poišči, kje na tlorisu je ${PREDMETI[g.na].ime}. Prav na tem polju je bila žival.`;
+    if (g.vogal) return 'Vogali tlorisa so štirje: zgoraj levo, zgoraj desno, spodaj levo in spodaj desno.';
+    if (g.rob) return g.rob === 1 ? 'Rob so vsa zunanja polja: prva in zadnja vrstica ter prvi in zadnji stolpec.' : 'Izloči vsa zunanja polja: prvo in zadnjo vrstico ter prvi in zadnji stolpec. Ostanejo samo notranja.';
+    if (g.vrstica) return `Vrstice tečejo od leve proti desni. Njihove številke so levo ob tlorisu. Poišči številko ${g.vrstica}.`;
+    if (g.stolpec) return `Stolpci tečejo od zgoraj navzdol. Njihove številke so nad tlorisom. Poišči številko ${g.stolpec}.`;
+    if (g.smer) return `»${vel(SMERI[g.smer])} od ${d.rod}« pomeni ${{ S: 'v katerikoli vrstici nad njenim poljem', J: 'v katerikoli vrstici pod njenim poljem', V: 'v kateremkoli stolpcu desno od njenega polja', Z: 'v kateremkoli stolpcu levo od njenega polja' }[g.smer].replace('njenim', d.z ? 'njenim' : 'njegovim').replace('njenega', d.z ? 'njenega' : 'njegovega')}. Lahko je tik zraven ali daleč stran, tudi poševno.`;
+    if (g.skupaj) return `Živali sta v istem prostoru, a ne nujno na sosednjih poljih. Najprej ugotovi, kje je ${d.z ? 'bila' : 'bil'} ${d.ime}.`;
+    if (g.narazen) return `Prostor, v katerem je ${d.z ? 'bila' : 'bil'} ${d.ime}, izloči. Vsi drugi prostori so mogoči.`;
+    if (g.sosvr) return `Sosednja vrstica je tik nad vrstico, v kateri je ${d.z ? 'bila' : 'bil'} ${d.ime}, ali tik pod njo. Stolpec je lahko katerikoli.`;
+    if (g.sosst) return `Sosednji stolpec je tik levo ali tik desno od stolpca, v katerem je ${d.z ? 'bila' : 'bil'} ${d.ime}. Vrstica je lahko katerakoli.`;
+    const [r, c] = g.premik, kor = [];
+    if (r) kor.push(`${Math.abs(r) === 1 ? '1 polje' : '2 polji'} ${r < 0 ? 'navzgor' : 'navzdol'}`);
+    if (c) kor.push(`${Math.abs(c) === 1 ? '1 polje' : '2 polji'} ${c < 0 ? 'v levo' : 'v desno'}`);
+    return `Začni na polju, kjer je ${d.z ? 'bila' : 'bil'} ${d.ime}, in pojdi ${kor.join(' in ')}. Tam je pravo polje.`;
+  }
   const krivci = (P, m) => P.kdo.filter(k => k !== 'globus' && m[k].prostor === m.globus.prostor);
 
   /* Vse rešitve (do najvec), s čistim preizkušanjem. */
@@ -268,6 +291,6 @@ const Logika = (() => {
     const poln = ks.length === P.n;
     return { crte, namigi, globus: poln && krivci(P, m).length !== 1, poln, krivec: poln ? krivci(P, m)[0] : null };
   }
-  return { ZIVALI, PREDMETI, PLENI, pripravi, enojni, dvojni, besedilo, resitve, sklep, povezani, resiSSklepi, napake, krivci };
+  return { ZIVALI, PREDMETI, PLENI, pripravi, enojni, dvojni, besedilo, razlaga, resitve, sklep, povezani, resiSSklepi, napake, krivci };
 })();
 if (typeof module !== 'undefined') module.exports = Logika;

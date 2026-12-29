@@ -1,4 +1,4 @@
-/* Primeri za Brihtino pisarno. V vsakem predalu so štirje, od lahkega do mojstrskega. Rešitve tu NISO zapisane: izračuna jih pisarna.js.
+/* Primeri za Brihtino pisarno. V vsakem od desetih predalov so štirje, od lahkega do mojstrskega. Rešitve tu NISO zapisane: izračuna jih pisarna.js.
    Nove poišče ustvari-pisarna.js, vse preveri preveri-pisarna.js. Oznaka primera (za napredek) je <predal>-<številka>. */
 const PREDALI = [
   { id: 'izjave', ime: 'Kdo laže?', plen: 'nos', kaj: 'Primerjaj izjave in ujemi lažnivca.',
@@ -28,7 +28,7 @@ const PREDALI = [
   { id: 'alibi', ime: 'Kdo je imel čas?', plen: 'ura', kaj: 'Preveri ure in poišči, kdo ni imel alibija.',
     navodilo: ['Alibi pove, kje je bila žival ob določeni uri. Takrat ni mogla biti storilec.', 'Izračunaj, koliko prostega časa skupaj je imela. Če ga ima premalo, jo prekrižaj.', 'Ko ostane ena sama, jo obtoži.'],
     primeri: [
-      { plen: 'torta', ime: 'Prazna škatla za torto', zgodba: 'Nekdo je pojedel celo torto. Kdor je celo torto, potrebuje zanjo kar nekaj časa.', od: 600, do: 630, treba: 15,
+      { plen: 'torta', ime: 'Prazna škatla za torto', zgodba: 'Nekdo je pojedel vso torto. Za to je potreboval kar nekaj časa.', od: 600, do: 630, treba: 15,
         urniki: { zajec: [{ od: 590, tr: 15, kaj: 'bral v knjižnici' }, { od: 610, tr: 20, kaj: 'tekel po igrišču' }], raca: [{ od: 600, tr: 10, kaj: 'hranila ribe' }, { od: 625, tr: 15, kaj: 'plavala v ribniku' }], jez: [{ od: 570, tr: 50, kaj: 'spal pod grmom' }] }, konec: 'Raca je mislila, da je torta za tistega, ki pride prvi. In drugi. In tretji.' },
       { plen: 'piscalka', ime: 'Tekma brez piščalke', zgodba: 'Sodnik si je zavezal čevelj, piščalke pa ni bilo več. Skrita je bila zelo skrbno.', od: 790, do: 840, treba: 20,
         urniki: { lisica: [{ od: 785, tr: 25, kako: 'tr', kaj: 'kosilo' }, { od: 825, tr: 25, kaj: 'ura klavirja' }], medved: [{ od: 800, tr: 30, kako: 'tr', kaj: 'popoldanski spanec' }], zaba: [{ od: 780, tr: 15, kaj: 'skakanje v daljino' }, { od: 820, tr: 25, kako: 'tr', kaj: 'pevske vaje' }], pujs: [{ od: 770, tr: 35, kako: 'tr', kaj: 'blatna kopel' }, { od: 820, tr: 20, kaj: 'malica' }] }, konec: 'Žabina ekipa je izgubljala in upala je, da se tekma brez piščalke ne šteje.' },
@@ -44,7 +44,7 @@ const PREDALI = [
         kdo: ['lisica', 'medved', 'jez', 'zajec'], pogoji: [{ pred: ['zajec', 'jez'] }, { tik: ['lisica', 'zajec'] }, { mesto: ['lisica', 2] }], konec: 'Zajec je iz sendviča pobral samo solato. Kdo je pojedel vse drugo, je že nov primer.' },
       { plen: 'vozovnica', ime: 'Zadnja postaja', zgodba: 'Pet živali je druga za drugo stopilo na vlak. Zlato vozovnico je sprevodnik zadnjič videl, ko je vstopila tretja. Ko je vstopila peta, je ni bilo več.', pove: 'Krivec je žival, ki je prišla četrta.', mesto: 4,
         kdo: ['jez', 'zajec', 'pujs', 'lisica', 'zaba'], pogoji: [{ kraj: 'zajec' }, { vmes: ['lisica', 'zaba', 1] }, { mesto: ['zaba', 4] }, { nimesto: ['pujs', 3] }, { pred: ['pujs', 'zajec'] }], konec: 'Žaba je mislila, da zlata vozovnica pelje tudi po vodi.' },
-      { plen: 'kompas', ime: 'Kompas ne kaže več', zgodba: 'Pet mornarjev je druga za drugo pogledalo na kompas. Prva žival ga je še videla. Tretja je vprašala: »Kje pa je kompas?«', pove: 'Krivec je žival, ki je prišla druga.', mesto: 2,
+      { plen: 'kompas', ime: 'Kompas ne kaže več', zgodba: 'Pet živali je druga za drugo stopilo na krov in pogledalo, kam kaže kompas. Prva ga je še videla. Tretja je vprašala: »Kje pa je kompas?«', pove: 'Krivec je žival, ki je prišla druga.', mesto: 2,
         kdo: ['zajec', 'jez', 'lisica', 'medved', 'zaba'], pogoji: [{ pred: ['zajec', 'medved'] }, { kraj: 'zaba' }, { med: ['lisica', 'zaba', 'zajec'] }, { vmes: ['medved', 'jez', 2] }, { nimesto: ['jez', 1] }], konec: 'Jež je hotel vedeti, ali kompas pokaže tudi pot do jabolk.' },
       { plen: 'trobenta', ime: 'Tišina na gradu', zgodba: 'Šest živali je druga za drugo prišlo na grajski ples. Trobenta je zadnjič zatrobila ob prihodu četrte. Šesta je prišla v popolni tišini.', pove: 'Krivec je žival, ki je prišla peta.', mesto: 5,
         kdo: ['lisica', 'zaba', 'raca', 'medved', 'jez', 'zajec'], pogoji: [{ vmes: ['zajec', 'zaba', 2] }, { nimesto: ['zaba', 1] }, { tik: ['jez', 'medved'] }, { kraj: 'lisica' }, { pred: ['zajec', 'lisica'] }, { med: ['raca', 'lisica', 'zaba'] }], konec: 'Raca je trobento napolnila z vodo. Zdaj je to najimenitnejša vodna pištola na gradu.' },
@@ -72,6 +72,42 @@ const PREDALI = [
       { plen: 'zvonec', ime: 'Mlinarjev sef', zgodba: 'V starem mlinu nekaj zvoni, a samo iz sefa.', mest: 3, od: 1, do: 9, namigi: [{ najvecja: 3 }, { liha: 3 }, { vecja: [3, 1, 3] }, { vsota: 14 }], konec: 'V sefu je bil kravji zvonec. Krava je medtem zvonila s kolesarskim.' },
       { plen: 'napoj', ime: 'Čarovnikov sef', zgodba: 'Nekdo je kodo že poskušal uganiti. Ob vsakem poskusu je sef povedal, koliko je pravega.', mest: 3, od: 1, do: 6, namigi: [{ poskus: [3, 6, 1], na: 1, drugje: 1 }, { poskus: [6, 4, 2], na: 1, drugje: 1 }, { poskus: [5, 2, 1], na: 0, drugje: 0 }], konec: 'Napoj je bil za nevidnost. Steklenička je polna, samo videti se je ne da.' },
       { plen: 'krona', ime: 'Kraljevi sef', zgodba: 'Najtrši oreh v pisarni. Kralj je sef odpiral trikrat in trikrat zgrešil.', mest: 4, od: 1, do: 6, namigi: [{ liha: 1 }, { poskus: [3, 4, 1, 5], na: 1, drugje: 2 }, { poskus: [3, 5, 6, 4], na: 0, drugje: 2 }, { poskus: [2, 4, 1, 6], na: 0, drugje: 3 }], konec: 'V sefu ob kroni leži listek: »Koda je rojstni dan kraljice.« Kralj je zardel.' },
+    ] },
+  { id: 'imetje', ime: 'Kdo ima kaj?', plen: 'deznik', kaj: 'V tabeli izloči, kar ne drži, in poveži živali s stvarmi.',
+    navodilo: ['Tapni polje v tabeli: prvi tap naredi ✗ (ne drži), drugi ✓ (drži), tretji ga izprazni.', 'Ko narediš ✓, se druga polja v isti vrstici in stolpcu sama prekrižajo.', 'Ko ima vsaka žival v vsaki tabeli svojo ✓, tapni Preveri.'],
+    primeri: [
+      { plen: 'svetilka', ime: 'Trije ob tabornem ognju', zgodba: 'Taborniki sedijo ob ognju in vsak nekaj skriva za hrbtom. Ena od teh stvari je izginula svetilka.',
+        kdo: ['zaba', 'jez', 'raca'], stvari: ['trobenta', 'svetilka', 'ura'], podatki: [{ ali: ['raca', 'ura', 'trobenta'] }, { ali: ['raca', 'svetilka', 'ura'] }, { nima: ['zaba', 'trobenta'] }], konec: 'Žaba je s svetilko risala sence na šotor. Najbolj ji je uspel krokodil.' },
+      { plen: 'deznik', ime: 'Zamenjava v garderobi', zgodba: 'V garderobi je zmanjkalo luči in vsak je na slepo vzel eno stvar. Lastnik dežnika zdaj stoji na dežju.',
+        kdo: ['pujs', 'jez', 'lisica', 'medved'], stvari: ['kapa', 'kitara', 'banana', 'deznik'], podatki: [{ nima: ['pujs', 'banana'] }, { nima: ['lisica', 'kitara'] }, { ali: ['jez', 'kapa', 'deznik'] }, { ali: ['pujs', 'kapa', 'banana'] }], konec: 'Jež je mislil, da je vzel svojo palico. Potem se je palica odprla.' },
+      { plen: 'kompas', ime: 'Trije izletniki', zgodba: 'Trije izletniki so šli vsak na svoj konec in vsak je imel v nahrbtniku eno stvar. V enem je bil izgubljeni kompas.',
+        kdo: ['lisica', 'zajec', 'pujs'], stvari: ['budilka', 'kompas', 'trobenta'], kraji: ['vlak', 'kmetija', 'muzej'], podatki: [{ nibil: ['lisica', 'vlak'] }, { ali: ['lisica', 'kompas', 'budilka'] }, { nima: ['zajec', 'trobenta'] }, { nis: ['kompas', 'kmetija'] }, { s: ['budilka', 'muzej'] }], konec: 'Zajec je s kompasom na vlaku preverjal, ali strojevodja vozi v pravo smer.' },
+      { plen: 'ura', ime: 'Štiri razglednice', zgodba: 'Štiri živali so Brihti poslale razglednice s štirih krajev. Na eni od njih se v kotu blešči izgubljena žepna ura.',
+        kdo: ['raca', 'medved', 'zajec', 'lisica'], stvari: ['ura', 'deznik', 'svetilka', 'balon'], kraji: ['kmetija', 'muzej', 'grad', 'vlak'], podatki: [{ nis: ['deznik', 'muzej'] }, { nis: ['balon', 'muzej'] }, { s: ['svetilka', 'vlak'] }, { nibil: ['medved', 'grad'] }, { bil: ['raca', 'kmetija'] }, { nima: ['raca', 'balon'] }, { ali: ['lisica', 'ura', 'deznik'] }], konec: 'Lisica je v muzeju merila, kako dolgo zna mirno stati. Vodič jo je skoraj uvrstil med kipe.' },
+    ] },
+  { id: 'slike', ime: 'Dve sliki', plen: 'fotoaparat', kaj: 'Primerjaj sliki in poišči, kaj se je spremenilo.',
+    navodilo: ['Na prvi sliki je soba prej, na drugi pozneje.', 'Primerjaj polje za poljem. Vrata ti povejo, kako je druga slika obrnjena.', 'Na drugi sliki tapni vsa spremenjena polja, nato Preveri.'],
+    primeri: [
+      { plen: 'kapa', ime: 'Nočni obisk', zgodba: 'Brihta zvečer slika svojo sobo, zjutraj še enkrat. Nekdo je ponoči iskal kapo in pri tem premikal stvari.', n: 3, tla: '#ffe3b0', vrata: 1,
+        prej: { stol: [0, 0], polica: [0, 2], miza: [1, 1], cvetlica: [2, 0], omara: [2, 2] }, zdaj: { stol: [0, 0], polica: [0, 2], miza: [1, 1], cvetlica: [2, 1], omara: [2, 2] }, konec: 'Kapa je bila pod cvetličnim loncem. Cvetlici je bilo ponoči malo hladno.' },
+      { plen: 'fotoaparat', ime: 'Prostor za eno skrinjo', zgodba: 'V skladišču je pet minut ugasnila luč. Ko se je spet prižgala, ni bilo vse na svojem mestu.', n: 4, tla: '#e2cba6', vrata: 2,
+        prej: { sod: [0, 0], kovcek: [0, 2], polica: [1, 3], vaza: [2, 1], darila: [3, 0], stol: [3, 3], omara: [1, 0] }, zdaj: { sod: [0, 0], kovcek: [1, 2], polica: [1, 3], skrinja: [2, 1], darila: [3, 0], vaza: [3, 3], omara: [1, 0] }, konec: 'Fotoaparat je bil v novi skrinji. Na njem je 40 slik teme.' },
+      { plen: 'maska', ime: 'Slika v ogledalu', zgodba: 'Druga slika je nastala po pomoti: fotograf je slikal ogledalo na steni. A tudi ta pove, kaj se je spremenilo.', n: 4, pogled: 'zrcalo', tla: '#d9cdf2', vrata: 1,
+        prej: { miza: [0, 1], omara: [0, 3], stol: [1, 2], krogla: [2, 0], kotel: [3, 1], klop: [3, 3], polica: [2, 2] }, zdaj: { miza: [0, 1], omara: [0, 3], stol: [1, 1], krogla: [2, 0], kotel: [3, 1], robot: [3, 3], polica: [2, 2] }, konec: 'Masko si je nadel novi robot. V ogledalu se je sam sebi zdel zelo skrivnosten.' },
+      { plen: 'krona', ime: 'Z druge strani dvorane', zgodba: 'Prvo sliko je naredil stražar pri vratih, drugo pa stražar na nasprotni strani dvorane. Med obema slikama je izginila krona.', n: 5, pogled: 'nasproti', tla: '#f6d2a2', vrata: 3,
+        prej: { prestol: [0, 2], oklep: [0, 4], vaza: [1, 0], kamin: [1, 3], skrinja: [2, 2], sod: [3, 1], cvetlica: [3, 4], stol: [4, 0], klop: [4, 3] }, zdaj: { prestol: [0, 2], oklep: [1, 4], vaza: [1, 0], kamin: [1, 3], skrinja: [2, 2], sod: [3, 3], cvetlica: [3, 4], kovcek: [4, 0], klop: [4, 3] }, konec: 'Krona je bila v kovčku, pripravljena na počitnice. Kralj je pozabil, da jo je spakiral sam.' },
+    ] },
+  { id: 'tehtnica', ime: 'Tehtnica pove', plen: 'krona', kaj: 'Iz tehtnic izračunaj, koliko tehta katera škatla.',
+    navodilo: ['Začni pri tehtnici, na kateri so škatle samo ene barve. Če take ni, primerjaj dve tehtnici med sabo.', 'Kar izveš, uporabi pri naslednji tehtnici.', 'S puščicama nastavi težo vsake škatle, nato tapni Preveri.'],
+    primeri: [
+      { plen: 'meteorit', ime: 'Težak paket', zgodba: 'Na pošti so tri škatle brez napisov. V eni je izgubljeni meteorit, ki je zelo težak.', do: 12, skatle: ['rdeca', 'modra', 'zelena'],
+        tehtnice: [{ l: ['rdeca'], d: [3] }, { l: ['rdeca', 'modra'], d: [10] }, { l: ['zelena', 'rdeca'], d: ['modra'] }], konec: 'Poštar je mislil, da nekdo po pošti pošilja krompir.' },
+      { plen: 'zvonec', ime: 'Dve enaki škatli', zgodba: 'V kleti nekaj pozvanja, a škatel ne smemo odpreti. Tehtnica pa zna molče povedati vse.', do: 12, skatle: ['rdeca', 'modra', 'zelena'],
+        tehtnice: [{ l: ['modra', 'modra'], d: [8] }, { l: ['zelena', 'modra'], d: [13] }, { l: ['rdeca', 'modra'], d: ['zelena'] }], konec: 'V škatli je bil zvonec in v zvoncu miška. Od takrat trenira za zvonjenje.' },
+      { plen: 'krona', ime: 'Kraljeva zakladnica', zgodba: 'Zakladnik pozna uganko, ključa pa ne. Krona je iz pravega zlata, zato je njena škatla najtežja.', do: 12, skatle: ['rdeca', 'modra', 'zelena'],
+        tehtnice: [{ l: ['rdeca'], d: ['modra', 3] }, { l: ['rdeca', 'modra'], d: [9] }, { l: ['zelena', 'zelena'], d: ['rdeca', 'modra', 1] }], konec: 'Zakladnik je krono hotel samo zloščiti. Zdaj se sveti tako, da kralj ponoči ne more spati.' },
+      { plen: 'knjiga', ime: 'Štiri škatle iz knjigarne', zgodba: 'Knjigarna je poslala štiri škatle. Debela knjiga je v najtežji, a na nobeni ne piše, koliko tehta.', do: 12, skatle: ['rdeca', 'modra', 'zelena', 'oranzna'],
+        tehtnice: [{ l: ['rdeca', 'modra'], d: [10] }, { l: ['modra', 'zelena'], d: [7] }, { l: ['rdeca', 'zelena'], d: [9] }, { l: ['oranzna', 'oranzna'], d: ['rdeca', 'modra', 'modra'] }], konec: 'Knjiga ima 900 strani. Naslov ji je »Kako pisati na kratko«.' },
     ] },
 ];
 const RAVNI = ['Lahka', 'Srednja', 'Težja', 'Mojstrska'];
