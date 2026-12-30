@@ -4,7 +4,7 @@
    { r: številka različice, korak, stopnja, izb: koga/kaj, bil: {korak: 1}, k: [kartice], odk: [odkrita mesta], poi: [najdeni odgovori], … }
    kartica: { i: oznaka, d: del, b: [besede], m: zapiski, p: moje povedi, z: uvod/jedro/zakljucek, s: 1 = isti odstavek kot prejšnja, u: 1 = že napisano } */
 'use strict';
-const UCNI_V = '20261230c';
+const UCNI_V = '20261230d';
 const ucniKes = {};
 async function ucniNalozi(id) {
   if (!/^[a-z0-9-]{1,60}$/.test(id || '')) return null;
@@ -38,9 +38,9 @@ const GRADITELJI = {
   pot: { ime: 'pot zgodbe', navod: 'Potuj po poti od začetka do konca. Na vsaki postaji zapiši, kaj se zgodi.', cone: 'uredi' },
   koraki: { ime: 'koraki postopka', navod: 'Zberi, kaj potrebujemo, nato naredi kartico za vsak korak in jih postavi v pravi vrstni red.', cone: '' },
   tehtnica: { ime: 'tehtnica razlogov', navod: 'Odloči se, kaj misliš. Nato zberi razloge in jih položi na tehtnico.', cone: 'uredi' },
-  pismo: { ime: 'list z deli sporočila', navod: 'Klikni del na listu in ga napiši. Vsak del ima svoje mesto.', cone: '', zdruzi: 1 },
-  intervju: { ime: 'pogovor z vprašanji', navod: 'Sestavi vprašanja, ki zahtevajo več kot »da« ali »ne«, in zapiši odgovore.', cone: '', zdruzi: 1 },
-  slike: { ime: 'zgodba v slikah', navod: 'Slike postavi v pravi vrstni red. Nato k vsaki zberi besede.', cone: '' },
+  pismo: { ime: 'list z deli sporočila', navod: 'Klikni del na listu in piši kar vanj. Vprašanja in besede ob njem ti pomagajo.', cone: '', zdruzi: 1 },
+  intervju: { ime: 'pogovor z vprašanji', navod: 'Sestavi vprašanja, ki zahtevajo več kot »da« ali »ne«, in zapiši odgovore. Piši kar na kartice.', cone: '', zdruzi: 1 },
+  slike: { ime: 'zgodba v slikah', navod: 'Slike postavi v pravi vrstni red. Nato pod vsako napiši, kaj se zgodi.', cone: '' },
 };
 function korakiZa(P, stopnja) {
   const G = GRADITELJI[P.graditelj], zdruzi = G.zdruzi || P.zdruzi;
@@ -134,6 +134,7 @@ function narediVodeno(pid, r, P0, o) {
   const koraki = () => korakiZa(P, stopnja());
   const del = id => P.deli.find(d => d.id === id) || { id, ime: 'Kartica', e: '📝', vpr: [], besede: [], zac: [], z: 'jedro' };
   const zdruzeno = () => !koraki().includes('povedi'); // povedi pišemo kar na kartici
+  const naListu = !!(G.zdruzi || P0.zdruzi); // učenec piše neposredno na list ali kartico; plošča ob njej je samo pomoč
 
   /* Kartice: vsak del ima vsaj eno; deli z »vec« jih imajo več in jih je mogoče dodajati. */
   let st = 0;
@@ -143,7 +144,7 @@ function narediVodeno(pid, r, P0, o) {
     if (P.slike && (!Array.isArray(s.sl) || s.sl.length !== P.slike.length)) { s.sl = P.slike.map((_, i) => i).sort((a, b) => (a * 7 + 3) % 5 - (b * 7 + 3) % 5 || b - a); if (s.sl.every((x, i) => x === i)) s.sl.reverse(); s.slOk = false; }
   }
   dopolni();
-  const polna = k => !!(k.b.length || (k.m || '').trim() || (k.p || '').trim());
+  const polna = k => !!((k.p || '').trim() || (naListu ? del(k.d).tip === 'vpr' && (k.m || '').trim() : k.b.length || (k.m || '').trim())); // na listu šteje samo, kar je res napisano
   const stPolnih = () => s.k.filter(polna).length;
 
   /* Shranjevanje: v napravo takoj, na strežnik po krajšem premoru in ob odhodu. */
@@ -181,7 +182,7 @@ function narediVodeno(pid, r, P0, o) {
   }
 
   /* ─── Stran koraka ─── */
-  const ZDAJ = { spoznaj: 'Spoznaj nalogo.', zgled: 'Preberi zgled in odkrij, zakaj je dober.', ideje: P0.navod || G.navod, povedi: 'Iz zbranih idej sestavi svoje povedi. Izberi začetek, dodaj besede in poved dokončaj.', uredi: 'Kartice razporedi v uvod, jedro in zaključek. Vsaka kartica bo svoj odstavek.' };
+  const ZDAJ = { spoznaj: 'Spoznaj nalogo.', zgled: 'Preberi zgled in odkrij, zakaj je dober.', ideje: P0.navod || (naListu && !G.zdruzi && P0.graditelj !== 'slike' ? 'Klikni kartico in piši kar vanjo. Vprašanja in besede ob njej ti pomagajo.' : G.navod), povedi: 'Iz zbranih idej sestavi svoje povedi. Izberi začetek, dodaj besede in poved dokončaj.', uredi: 'Kartice razporedi v uvod, jedro in zaključek. Vsaka kartica bo svoj odstavek.' };
   function narisi(k) {
     sprosti.forEach(f => f()); sprosti = [];
     const kk = koraki(); if (!kk.includes(k)) k = kjeSem(); if (k === 'pisi') { location.hash = povezava('pisi'); return; }
@@ -300,12 +301,36 @@ function narediVodeno(pid, r, P0, o) {
   const stev = k => { const v = s.k.filter(x => x.d === k.d); return v.length > 1 ? v.indexOf(k) + 1 : 0; };
   const imeK = k => { const d = del(k.d), n = stev(k); return d.slika ? `${n || 1}. slika` : d.ime + (n ? ` ${n}` : ''); };
   function kartica(k, o2) {
-    const d = del(k.d), vse = [...k.b, ...((k.m || '').trim() ? [k.m.trim()] : [])]; o2 = o2 || {};
+    o2 = o2 || {}; if (naListu) return kartaZaPisanje(k, o2);
+    const d = del(k.d), vse = [...k.b, ...((k.m || '').trim() ? [k.m.trim()] : [])];
     return `<button type="button" class="kart ${polna(k) ? 'da' : ''} ${izb === k.i ? 'on' : ''}" data-k="${k.i}" style="--k:${barva(d)}" aria-pressed="${izb === k.i}"><span class="kart-g"><span aria-hidden="true">${vio === 3 && !o2.e ? '' : d.e || ''}</span><b>${esc(o2.ime || imeK(k))}</b>${d.neobv ? '<small>po želji</small>' : ''}${polna(k) ? '<i aria-label="izpolnjeno">✓</i>' : ''}</span>
-      ${zdruzeno() && (k.p || '').trim() ? `<span class="kart-p">${esc(k.p.trim())}</span>` : vse.length ? `<span class="kart-b">${vse.slice(0, 5).map(x => `<em>${esc(x)}</em>`).join('')}${vse.length > 5 ? `<em>+${vse.length - 5}</em>` : ''}</span>` : `<span class="kart-v">${esc(o2.vpr || (d.tip === 'vpr' && (d.vpr || [])[Math.max(0, stev(k) - 1)]) || (d.tip === 'vpr' ? 'Napiši vprašanje.' : (d.vpr || [])[0]) || 'Klikni in izpolni.')}</span>`}</button>`;
+      ${zdruzeno() && !naListu && (k.p || '').trim() ? `<span class="kart-p">${esc(k.p.trim())}</span>` : vse.length ? `<span class="kart-b">${vse.slice(0, 5).map(x => `<em>${esc(x)}</em>`).join('')}${vse.length > 5 ? `<em>+${vse.length - 5}</em>` : ''}</span>` : `<span class="kart-v">${esc(o2.vpr || (d.tip === 'vpr' && (d.vpr || [])[Math.max(0, stev(k) - 1)]) || (d.tip === 'vpr' ? 'Napiši vprašanje.' : (d.vpr || [])[0]) || 'Klikni in izpolni.')}</span>`}</button>`;
+  }
+  function kartaZaPisanje(k, o2) {
+    const d = del(k.d), vpr = d.tip === 'vpr', ime = o2.ime || imeK(k), q = (d.vpr || [])[vpr ? Math.max(0, stev(k) - 1) : 0] || (vpr ? 'Napiši vprašanje.' : '');
+    const polje = (f, o_, pl, n) => `<textarea data-f="${f}" rows="1" maxlength="${n}" aria-label="${esc(o_)}" placeholder="${esc(pl)}">${esc(k[f] || '')}</textarea>`;
+    return `<div class="kart pise ${polna(k) ? 'da' : ''} ${izb === k.i ? 'on' : ''}" data-k="${k.i}" style="--k:${barva(d)}" role="group" aria-label="${esc(ime)}"><div class="kart-g"><span aria-hidden="true">${vio === 3 ? '' : d.e || ''}</span><b>${esc(ime)}</b>${d.neobv ? '<small>po želji</small>' : ''}<i aria-hidden="true">✓</i></div>
+      ${q ? `<p class="kart-v">${esc(q)}</p>` : ''}${vpr ? polje('p', ime, d.zacP || 'Kako …?', 600) + polje('m', 'Odgovor: ' + ime, 'Odgovor (kratki zapiski)', 1200) : polje('p', `${ime}. ${q}`, d.kratko && !/\?$/.test(d.kratko) ? d.kratko + ' …' : 'Piši tukaj …', 1500)}<p class="sest-n" role="status"></p></div>`;
   }
   const odprtaPomoc = k => stopnja() !== 'samostojna' || s.odp[k.d];
+  // Je natanko ta beseda že v besedilu? (gumb je tedaj označen, ponoven klik jo odstrani)
+  const natanko = x => new RegExp(`(?<!\\p{L})${x.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'iu');
+  /* Plošča ob listu: samo vprašanja, začetki, besede in primer. Vse, kar učenec izbere, gre naravnost na list. */
+  function vodnik(k) {
+    const d = del(k.d), sT = stopnja(), pom = odprtaPomoc(k), vse = sT === 'polna' || s.odp['b' + k.d], n = (x, i) => vse ? x || [] : (x || []).slice(0, i);
+    const razB = (nast.besede || []).filter(Boolean), sk = [...(d.besede || []), ...(razB.length ? [['Besede našega razreda', razB]] : [])], svoje = [...new Set([...k.b, ...(d.tip === 'vpr' ? [] : [k.m])].map(x => (x || '').trim()).filter(Boolean))] /* zbrano v starejši različici */, t = `${k.p || ''} ${k.m || ''}`;
+    const vec = !vse && ((d.vpr || []).length > 2 || (d.zac || []).length > 2 || sk.some(g => g[1].length > 6)), vpr = n(d.vpr, 2);
+    return `<div class="pl vodnik" style="--k:${barva(d)}"><div class="pl-g"><h2><span aria-hidden="true">💡</span> <span class="pl-po">Pomoč: </span>${esc(imeK(k))}</h2><button type="button" class="pl-x" data-zapri-pl aria-label="Zapri pomoč">✕</button></div><div class="pl-t">
+      ${d.pozor ? `<p class="pl-poz">🔒 ${esc(d.pozor)}</p>` : ''}${pom ? '' : `<button class="btn btn-sm" type="button" data-pomoc="${k.d}">💡 Pokaži vprašanja in besede</button>`}
+      ${pom && vpr.length ? `<ul class="pl-v">${vpr.map(v => `<li>${esc(v)}</li>`).join('')}</ul>${beriGumb(vpr.join(' '))}` : ''}
+      ${pom && (d.zac || []).length ? `<div class="pl-b"><h3>Začni takole</h3><div class="cip zac">${n(d.zac, 2).flatMap(oblike).map(x => `<button type="button" data-z="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div></div>` : ''}
+      ${[...(svoje.length ? [['Moje zbrane besede', svoje]] : []), ...(pom ? sk.map(([i, b]) => [i, n(b, 6)]) : [])].map(([i, b]) => `<div class="pl-b"><h3>${esc(i)}</h3><div class="cip">${b.flatMap(oblike).map(x => `<button type="button" data-w="${esc(x)}" aria-pressed="${natanko(x).test(t)}">${esc(x)}</button>`).join('')}</div></div>`).join('')}
+      ${pom && vec ? `<button class="btn btn-sm" type="button" data-pomoc="b${k.d}">＋ Več pomoči</button>` : ''}
+      ${pom && d.primer && sT === 'polna' ? `<details class="pl-p"><summary>Poglej primer</summary><p>»${esc(d.primer)}«</p></details>` : ''}
+      </div><div class="pl-d">${d.vec && !d.slika && s.k.filter(x => x.d === d.id).length > 1 ? '<button class="btn btn-sm btn-bad" type="button" data-brisi>Odstrani kartico</button>' : ''}<button class="btn btn-go" type="button" data-nasl>${P.graditelj === 'pismo' ? 'Naslednji del' : 'Naslednja kartica'} →</button></div></div>`;
+  }
   function plosca(k) {
+    if (naListu) return vodnik(k);
     const d = del(k.d), sT = stopnja(), pom = odprtaPomoc(k), vseB = sT === 'polna' || s.odp['b' + k.d], vpr = sT === 'delna' && !s.odp['b' + k.d] ? (d.vpr || []).slice(0, 2) : d.vpr || [], n = stev(k);
     const razB = (nast.besede || []).filter(Boolean), sk = [...(d.besede || []), ...(razB.length ? [['Besede našega razreda', razB]] : [])];
     const svoje = k.b.filter(b => !sk.some(g => g[1].includes(b)));
@@ -317,7 +342,7 @@ function narediVodeno(pid, r, P0, o) {
       ${d.tip === 'vpr' ? `<label class="pl-m">Moje vprašanje<textarea data-p rows="2" maxlength="600" placeholder="${esc(d.zacP || 'Kako …?')}">${esc(k.p || '')}</textarea></label>${pom && (d.zac || []).length ? `<div class="cip zac">${d.zac.flatMap(oblike).map(x => `<button type="button" data-z="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div>` : ''}<label class="pl-m">Odgovor (kratki zapiski)<textarea data-m rows="3" maxlength="1200">${esc(k.m || '')}</textarea></label>` : `
       ${d.brezLocil && !sk.length && !svoje.length ? '' : `<div class="pl-s"><h3>Moje besede in misli</h3>${svoje.length ? `<div class="cip moje">${svoje.map(x => `<button type="button" data-b="${esc(x)}" aria-pressed="true" title="Odstrani">${esc(x)} ✕</button>`).join('')}</div>` : ''}
         <form data-svoje><input type="text" maxlength="120" enterkeyhint="done" autocomplete="off" aria-label="Dodaj besedo ali misel" placeholder="Dodaj besedo ali misel"><button class="btn btn-sm" type="submit">Dodaj</button></form></div>`}
-      ${zdruzeno() && stopnja() !== 'samostojna' || G.zdruzi || P.zdruzi ? sestavljalnica(k) : ''}`}
+      `}
       ${pom && d.primer && sT === 'polna' ? `<details class="pl-p"><summary>Poglej primer</summary><p>»${esc(d.primer)}«</p></details>` : ''}
       </div><div class="pl-d">${d.vec && !d.slika && s.k.filter(x => x.d === d.id).length > 1 ? '<button class="btn btn-sm btn-bad" type="button" data-brisi>Odstrani kartico</button>' : ''}<button class="btn btn-go" type="button" data-nasl>Naslednja kartica →</button></div></div>`;
   }
@@ -337,13 +362,24 @@ function narediVodeno(pid, r, P0, o) {
     return k.b.length > 1 && up === k.b.length ? '⭐ Uporabil/-a si vse zbrane besede.' : b >= 7 ? '⭐ Poved je bogata. Bralec si lahko veliko predstavlja.' : '✓ Dobro. Bi dodal/-a še primer ali »ker …«?';
   }
   // Skupno obnašanje plošče; ob = kaj naj se zgodi ob spremembi (na novo nariši desko)
-  function poveziPlosco(ohr, ob, naslednja) {
+  function poveziPlosco(ohr, ob, naslednja, polje) {
     const k = () => s.k.find(x => x.i === izb), risi = () => { const y = (ohr.querySelector('.pl-t') || {}).scrollTop || 0; ohr.innerHTML = k() ? plosca(k()) : ''; ohr.querySelectorAll('[data-beri]').forEach(b => { b.hidden = !glasZa('sl'); }); const pt = ohr.querySelector('.pl-t'); if (pt) pt.scrollTop = y; };
-    const vstavi = (ta, x0) => { const a = ta.selectionStart ?? ta.value.length, pr = ta.value.slice(0, a), x = brezPonovitve(pr, x0), za = ta.value.slice(ta.selectionEnd ?? a), t = (pr && !/\s$/.test(pr) ? ' ' : '') + x + (za && !/^\s/.test(za) && !/\s$/.test(x) ? ' ' : ''); ta.value = pr + t + za; ta.focus({ preventScroll: true }); ta.setSelectionRange((pr + t).length, (pr + t).length); ta.dispatchEvent(new Event('input', { bubbles: true })); };
+    // Polje, ki ga učenec še ni kliknil, dobi besedo na konec. Na tablici tipkovnice ne odpiramo sami.
+    const vstavi = (ta, x0, zac) => { if (zac && zac.some(y => / $/.test(y) && y.trim() === ta.value.trim())) ta.value = ''; const v = ta.dataset.kaz ? ta.selectionStart : ta.value.length, a = Math.min(v ?? ta.value.length, ta.value.length), pr = ta.value.slice(0, a), x = brezPonovitve(pr, x0), za = ta.value.slice(ta.dataset.kaz ? Math.max(a, ta.selectionEnd ?? a) : a), t = (pr && !/\s$/.test(pr) ? ' ' : '') + x + (za && !/^\s/.test(za) && !/\s$/.test(x) ? ' ' : ''); ta.value = pr + t + za; ta.dataset.kaz = 1; if (!polje || document.activeElement === ta || !matchMedia('(pointer: coarse)').matches) ta.focus({ preventScroll: true }); ta.setSelectionRange((pr + t).length, (pr + t).length); ta.dispatchEvent(new Event('input', { bubbles: true })); };
+    // Beseda, ki je del daljše zveze ali začetka povedi (»copate« v »športne copate«), ni samostojna in je ne odstranimo.
+    const samostojna = (t, x) => { const d = del(k().d), n = x.trim().toLowerCase(); let m = t; [...(d.zac || []), ...(d.besede || []).flatMap(g => g[1])].flatMap(oblike).map(y => y.trim()).filter(y => y.length > n.length && y.toLowerCase().includes(n)).forEach(y => { m = m.replace(new RegExp(natanko(y).source, 'giu'), c => '\u0001'.repeat(c.length)); }); return natanko(x).exec(m); };
+    const odstrani = (ta, x) => {
+      const m = samostojna(ta.value, x); if (!m) return sporocilce('Ta beseda je že v besedilu.');
+      let a = ta.value.slice(0, m.index), b = ta.value.slice(m.index + m[0].length); if (!a || /\s$/.test(a)) b = b.replace(/^ +/, ''); if (/^[,.!?]/.test(b)) a = a.replace(/ +$/, ''); if (/,$/.test(a) && /^,/.test(b)) b = b.slice(1);
+      ta.value = a + b; ta.dataset.kaz = 1; ta.setSelectionRange(a.length, a.length); ta.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const oznaci = () => { const K = k(); if (K) ohr.querySelectorAll('[data-w][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', natanko(b.dataset.w).test(`${K.p || ''} ${K.m || ''}`))); };
+    if (polje) ohr.addEventListener('mousedown', e => { if (e.target.closest('[data-z], [data-w]')) e.preventDefault(); }); // pisalno mesto na listu ostane, kjer je
     ohr.addEventListener('click', e => {
       const b = e.target.closest('button'), K = k(); if (!b || !K) return;
       if (b.dataset.b != null) { const i = K.b.indexOf(b.dataset.b); if (i >= 0) K.b.splice(i, 1); else K.b.push(b.dataset.b); spremenjeno(); const x = b.dataset.b; risi(); ob(); const n = [...ohr.querySelectorAll('[data-b]')].find(y => y.dataset.b === x); if (n) n.focus({ preventScroll: true }); }
       else if (b.dataset.pomoc) { s.odp[b.dataset.pomoc] = 1; spremenjeno(); risi(); }
+      else if (polje && (b.dataset.z != null || b.dataset.w != null)) { const x = b.dataset.w, ta = polje(b.dataset.z != null, x); if (!ta) return; if (x != null && natanko(x).test(ta.value)) odstrani(ta, x); else vstavi(ta, b.dataset.z ?? x, b.dataset.z != null && (del(K.d).zac || []).flatMap(oblike)); }
       else if (b.dataset.z != null || b.dataset.w != null) { const ta = ohr.querySelector('textarea[data-p]'); if (ta) vstavi(ta, b.dataset.z ?? b.dataset.w); }
       else if (b.hasAttribute('data-nasl')) naslednja(K);
       else if (b.hasAttribute('data-zapri-pl')) { izb = null; risi(); ohr.classList.remove('odprt'); ob(); }
@@ -354,25 +390,41 @@ function narediVodeno(pid, r, P0, o) {
     // Napisana, a ne dodana misel se ne sme izgubiti.
     ohr.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('[data-svoje] input') && e.target.value.trim() && !ohr.contains(e.relatedTarget)) { const f = e.target.closest('form'); f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); } });
     poveziBeri(ohr);
-    return { odpri(i) { izb = i; risi(); ohr.classList.add('odprt'); const pt = ohr.querySelector('.pl-t'); if (pt) pt.scrollTop = 0; ob(); }, risi };
+    return { odpri(i) { izb = i; risi(); ohr.classList.add('odprt'); const pt = ohr.querySelector('.pl-t'); if (pt) pt.scrollTop = 0; ob(); }, risi, oznaci };
   }
 
   /* ─── 3. Ideje: deska po meri besedilne vrste ─── */
   function kIdeje(t) {
-    t.innerHTML = '<div class="gr"><div class="gr-d" id="gr-d"></div><aside class="gr-p" id="gr-p" aria-label="Izbrana kartica"></aside></div>';
+    t.innerHTML = `<div class="gr ${naListu ? 'gr-l' : ''}"><div class="gr-d" id="gr-d"></div><aside class="gr-p" id="gr-p" aria-label="${naListu ? 'Pomoč pri pisanju' : 'Izbrana kartica'}"></aside></div>`;
     const D = t.querySelector('#gr-d'), pl = t.querySelector('#gr-p');
     // plošča naj bo cela vidna nad spodnjo vrstico tudi takrat, ko je glava visoka
-    const visina = () => pl.style.setProperty('--pl-v', Math.max(340, innerHeight - Math.max(74, pl.parentElement.getBoundingClientRect().top + scrollY) - 92) + 'px'); visina(); addEventListener('resize', visina); sprosti.push(() => removeEventListener('resize', visina));
+    const visina = () => pl.style.setProperty('--pl-v', Math.max(340, innerHeight - Math.max(74, D.parentElement.getBoundingClientRect().top + scrollY) - 92) + 'px'); visina(); requestAnimationFrame(visina); addEventListener('resize', visina); sprosti.push(() => removeEventListener('resize', visina));
     const vrstni = () => { const r_ = []; D.querySelectorAll('[data-k]').forEach(x => r_.push(x.dataset.k)); return r_; };
-    const ris = tiho => { if (tiho) { const k = s.k.find(x => x.i === izb), st_ = D.querySelector(`[data-k="${izb}"]`); if (k && st_) { const d = document.createElement('div'); d.innerHTML = kartica(k, DESKE[P.graditelj].o ? DESKE[P.graditelj].o(k) : {}); st_.innerHTML = d.firstElementChild.innerHTML; st_.className = d.firstElementChild.className; } slikaj(); return; } D.innerHTML = DESKE[P.graditelj].h(); slikaj(); };
+    const siroko = matchMedia('(min-width: 1000px)'), karta = i => D.querySelector(`.kart.pise[data-k="${i}"]`);
+    // List: na širokem zaslonu je pomoč desno, na ožjem pa takoj pod delom, ki ga učenec piše.
+    const osvezi = () => { D.querySelectorAll('.kart.pise').forEach(c => c.classList.toggle('on', c.dataset.k === izb)); const kam = !siroko.matches && karta(izb) || D.parentElement; if (pl.parentElement !== kam) kam.append(pl); };
+    const rast = ta => { if (CSS.supports('field-sizing', 'content')) return; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 3 + 'px'; };
+    const ris = tiho => { if (naListu) { if (tiho === 'plosca' && vrstni().every(i => s.k.some(k => k.i === i))) return osvezi(); D.parentElement.append(pl); D.innerHTML = DESKE[P.graditelj].h(); D.querySelectorAll('.pise textarea').forEach(rast); osvezi(); return slikaj(); }
+      if (tiho) { const k = s.k.find(x => x.i === izb), st_ = D.querySelector(`[data-k="${izb}"]`); if (k && st_) { const d = document.createElement('div'); d.innerHTML = kartica(k, DESKE[P.graditelj].o ? DESKE[P.graditelj].o(k) : {}); st_.innerHTML = d.firstElementChild.innerHTML; st_.className = d.firstElementChild.className; } slikaj(); return; } D.innerHTML = DESKE[P.graditelj].h(); slikaj(); };
     const slikaj = () => { const x = D.querySelector('#portret'); if (x) x.innerHTML = portret(s.k.map(k => k.b.join(', ') + ' ' + (k.m || '') + ' ' + (k.p || '')).join('. '), s.koza || 0, { lasje: s.k.filter(k => k.d === 'lasje').map(k => k.b.join(' ')).join(' '), spol: (P.izbran && P.izbran.spol) || P.spol }); };
-    const plo = poveziPlosco(pl, ris, K => { const v = vrstni(), i = v.indexOf(K.i), nasl = v.slice(i + 1).concat(v.slice(0, i)).find(x => !polna(s.k.find(y => y.i === x))) || v[i + 1]; if (nasl) plo.odpri(nasl); else { izb = null; pl.innerHTML = ''; pl.classList.remove('odprt'); ris(); sporocilce('🎉 Vse kartice so izpolnjene.'); } });
+    const vPolje = ta => { ta.focus({ preventScroll: true }); if (!ta.dataset.kaz) ta.setSelectionRange(ta.value.length, ta.value.length); };
+    const pisi = i => { const c = karta(i), ta = c && c.querySelector('textarea'); if (!ta) return; vPolje(ta); const y = c.getBoundingClientRect(); if (y.top < 84 || y.top > innerHeight * .55) scrollBy({ top: y.top - 96, behavior: 'smooth' }); };
+    const plo = poveziPlosco(pl, naListu ? () => ris('plosca') : ris, K => { const v = vrstni(), i = v.indexOf(K.i), nasl = v.slice(i + 1).concat(v.slice(0, i)).find(x => !polna(s.k.find(y => y.i === x))) || v[i + 1]; if (nasl) { plo.odpri(nasl); if (naListu) pisi(nasl); } else { izb = null; pl.innerHTML = ''; pl.classList.remove('odprt'); ris(); sporocilce(naListu ? '🎉 Vsi deli so napisani.' : '🎉 Vse kartice so izpolnjene.'); } }, naListu && ((zac, x) => { const c = karta(izb); if (!c) return null; const v = [...c.querySelectorAll('textarea')]; return zac ? v[0] : v.find(t_ => natanko(x).test(t_.value)) || v.find(t_ => t_ === zadnje) || v[0]; }));
+    let zadnje = null;
+    if (naListu) {
+      // Klik v del na listu: pomoč se prilagodi temu delu, stran pa pri tem ne poskoči.
+      const izberi = (c, ta) => { zadnje = ta; if (izb === c.dataset.k && pl.firstChild) return; const y = c.getBoundingClientRect().top; plo.odpri(c.dataset.k); const n = c.getBoundingClientRect().top; if (Math.abs(n - y) > 1) scrollBy(0, n - y); };
+      D.addEventListener('focusin', e => { const c = e.target.closest('.kart.pise'); if (c && e.target.dataset.f) { izberi(c, e.target); setTimeout(() => { e.target.dataset.kaz = 1; }); } });
+      D.addEventListener('click', e => { const c = e.target.closest('.kart.pise'); if (!c || e.target.closest('button, .gr-p')) return; if (e.target.dataset.f) return izberi(c, e.target); vPolje(c.querySelector('textarea')); });
+      D.addEventListener('input', e => { const c = e.target.closest('.kart.pise'), K = c && s.k.find(x => x.i === c.dataset.k); if (!K || !e.target.dataset.f) return; K[e.target.dataset.f] = e.target.value; rast(e.target); c.classList.toggle('da', polna(K)); spremenjeno(); slikaj(); plo.oznaci(); const st_ = D.querySelector('.d-em small'), n = c.querySelector('.sest-n'); if (st_) st_.textContent = `${stPolnih()} od ${s.k.length} kartic`; clearTimeout(n._t); n._t = setTimeout(() => { n.innerHTML = del(K.d).tip === 'vpr' ? '' : nasvet(K); }, 700); });
+      siroko.addEventListener('change', osvezi); sprosti.push(() => siroko.removeEventListener('change', osvezi));
+    }
     ris();
-    if (matchMedia('(min-width: 1000px)').matches) { const p = s.k.find(k => !polna(k)) || s.k[0]; const v = vrstni(); plo.odpri(v.find(i => !polna(s.k.find(k => k.i === i))) || v[0] || p.i); } else pl.innerHTML = '';
+    if (matchMedia('(min-width: 1000px)').matches) { const p = s.k.find(k => !polna(k)) || s.k[0]; const v = vrstni(); const prvi = v.find(i => !polna(s.k.find(k => k.i === i))) || v[0] || p.i; plo.odpri(prvi); if (naListu && !matchMedia('(pointer: coarse)').matches) { const ta = (karta(prvi) || t).querySelector('textarea'); if (ta) vPolje(ta); } } else pl.innerHTML = '';
     D.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.k) return plo.odpri(b.dataset.k);
-      if (b.dataset.dodaj) { const d = del(b.dataset.dodaj), k = novaK(d); let i = s.k.map(x => x.d).lastIndexOf(d.id); s.k.splice(i + 1, 0, k); spremenjeno(); return plo.odpri(k.i); }
+      if (b.dataset.dodaj) { const d = del(b.dataset.dodaj), k = novaK(d); let i = s.k.map(x => x.d).lastIndexOf(d.id); s.k.splice(i + 1, 0, k); spremenjeno(); if (naListu) { ris(); plo.odpri(k.i); return pisi(k.i); } return plo.odpri(k.i); }
       if (b.dataset.premik) { const [i, sm] = b.dataset.premik.split(':'), v = s.k.filter(x => x.d === s.k.find(y => y.i === i).d), a = v.findIndex(x => x.i === i), c = v[a + +sm]; if (!c) return; zamenjaj(s.k.find(x => x.i === i), c); spremenjeno(); ris(); plo.risi(); return; }
       if (b.dataset.koza) { s.koza = +b.dataset.koza; spremenjeno(); return ris(); }
       if (b.dataset.stal != null) { s.stal = b.dataset.stal; spremenjeno(); return ris(); }
@@ -400,7 +452,7 @@ function narediVodeno(pid, r, P0, o) {
         <div class="d-teh"><section><h2 style="color:#15803d">${esc(P.zaIme || 'Razlogi za')}</h2>${dZ.map(d => s.k.filter(k => k.d === d.id).map(k => kartica(k)).join('') + (d.vec ? dodajG(d) : '')).join('')}</section><section><h2 style="color:#b45309">${esc(P.protiIme || 'Druga stran')}</h2>${dP.map(d => s.k.filter(k => k.d === d.id).map(k => kartica(k)).join('') + (d.vec ? dodajG(d) : '')).join('')}</section></div>
         ${cel(k => del(k.d).z !== 'uvod' && !del(k.d).stran)}`; } },
     pismo: { h: () => `<div class="d-list ${P.list || ''}">${P.deli.map(d => `<div class="dl dl-${d.polje || 'telo'}">${cel(k => k.d === d.id)}${d.vec ? dodajG(d) : ''}</div>`).join('')}</div>` },
-    intervju: { h: () => P.deli.map(d => { const v = s.k.filter(k => k.d === d.id); return d.vec ? `<section class="d-int"><h2>${esc(d.naslov || 'Vprašanja')}</h2>${v.map((k, i) => `${vrsticaV(k, i + 1)}${(k.m || '').trim() ? `<p class="odgov">${esc(k.m.trim())}</p>` : ''}`).join('')}${dodajG(d)}</section>` : v.map(k => kartica(k)).join(''); }).join('') },
+    intervju: { h: () => P.deli.map(d => { const v = s.k.filter(k => k.d === d.id); return d.vec ? `<section class="d-int"><h2>${esc(d.naslov || 'Vprašanja')}</h2>${v.map((k, i) => `${vrsticaV(k, i + 1)}`).join('')}${dodajG(d)}</section>` : v.map(k => kartica(k)).join(''); }).join('') },
     slike: { h: () => `<section class="d-sl">${s.sl.map((x, i) => { const k = s.slOk ? s.k.filter(y => del(y.d).slika)[i] : null; return `<div class="sl"><button type="button" class="sl-s ${izbS === i ? 'on' : ''}" data-sl="${i}" aria-label="${i + 1}. slika: ${esc(P.slike[x].alt)}"><b>${i + 1}</b>${prizor(P.slike[x])}</button>${k ? kartica(k, { ime: `${i + 1}. slika` }) : ''}</div>`; }).join('')}</section>${s.slOk ? cel(k => !del(k.d).slika) : `<div class="sl-n"><p>Dotakni se dveh slik, da ju zamenjaš. Katera je prva?</p><button class="btn btn-go" type="button" data-sl-ok>✔ Preveri vrstni red</button><p id="sl-o" role="status"></p></div>`}` },
   };
   function klikSlike(i, ris, plo) {
@@ -419,7 +471,7 @@ function narediVodeno(pid, r, P0, o) {
     // S prstom vlečemo za ročaj (da se stran lahko drsa), z miško za celo kartico.
     let v = null, cak = null;
     const brezKlika = x => { x.stopPropagation(); x.preventDefault(); }; // klik, ki sledi vlečenju, ni izbira
-    const zac = e => { const h = e.target.closest(rocaj), n = e.target.closest('[data-vleci]'); if (!n || e.button > 0) return; if (h) { e.preventDefault(); return zgrabi(n, e); } if (e.pointerType === 'mouse' && !e.target.closest('.kor-p, .spoj')) cak = { n, x: e.clientX, y: e.clientY }; };
+    const zac = e => { const h = e.target.closest(rocaj), n = e.target.closest('[data-vleci]'); if (!n || e.button > 0) return; if (h) { e.preventDefault(); return zgrabi(n, e); } if (e.pointerType === 'mouse' && !e.target.closest('.kor-p, .spoj, textarea, .gr-p')) cak = { n, x: e.clientX, y: e.clientY }; };
     const zgrabi = (n, e) => { const r_ = n.getBoundingClientRect(), d = n.cloneNode(true); d.className += ' duh'; d.style.cssText = `width:${r_.width}px;left:${r_.left}px;top:${r_.top}px`; document.body.appendChild(d); n.classList.add('vlecem'); v = { n, d, dx: e.clientX - r_.left, dy: e.clientY - r_.top, id: e.pointerId, kam: null, pred: true }; };
     const pre = e => {
       if (cak && Math.hypot(e.clientX - cak.x, e.clientY - cak.y) > 6) { const n = cak.n; cak = null; zgrabi(n, e); addEventListener('click', brezKlika, true); }

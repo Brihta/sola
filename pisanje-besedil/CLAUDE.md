@@ -42,6 +42,10 @@ in morajo biti varni: majhni, preverjeni, takoj objavljeni.
 - `vodeno.js` + `vodeno.css`: koraki Spoznaj, Zgled, Ideje, Povedi, Uredi, Piši; 8 graditeljev (lik, mreza, pot, koraki, tehtnica, pismo,
   intervju, slike); stopnje pomoči Z vodnikom, Z namigi, Po svoje. `ucitelj-knjiznica.js`: knjižnica, predogled, vključitev in nastavitev pomoči.
   Ob spremembi povečaj `UCNI_V` in `?v=` pri teh datotekah v `index.html` (sicer učencem ostane stara različica).
+- **Učenec piše na levi, desna je samo pomoč** (Nino, 30. 12. 2026): v 15 projektih, kjer se piše na list ali kartice (`pismo`, `intervju`
+  in vsi z `zdruzi: 1`), je vsak del na levi polje za pisanje; plošča na desni (na telefonu in tablici pod izbranim delom) ima samo vprašanja,
+  začetke, besede in primer, nikoli polja za pisanje. Klik na besedo jo vstavi na list, ponoven klik jo odstrani (`naListu`, `kartaZaPisanje`,
+  `vodnik` v `vodeno.js`). Ostalih 25 projektov (starejši razredi) najprej zbira besede na karticah, povedi pišejo v koraku Povedi.
 - Baza (`supabase_pisanje_stopnje.sql`): `projekti.ucni` (id iz knjižnice), `ucni_nast` (stopnja, menjava, besede, trditev, posebnosti po učencih),
   `besedila.vodeno` (učenčev načrt; številka `r` prepreči, da bi stara naprava prepisala novejši načrt).
 - Načela: končno besedilo vedno napiše učenec (gumbi vstavijo začetek ali besedo, nikoli celega besedila); stopnje pomoči pred učencem nikoli

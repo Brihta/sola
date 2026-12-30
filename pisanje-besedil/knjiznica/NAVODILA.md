@@ -43,6 +43,10 @@ učiteljeve predloge. Za nov projekt torej ni treba spreminjati programa, napiš
 | `intervju` | intervju | pari vprašanje in odgovor |
 | `slike` | pripoved po slikah | potrebuje `slike`; učenec jih najprej uredi |
 
+Kje učenec piše: pri `pismo`, `intervju` in pri projektih z `zdruzi: 1` piše **naravnost na list ali kartico** (leva stran), plošča ob njej je
+samo pomoč. `kratko` se tam pokaže kot namig v praznem polju, prvo vprašanje iz `vpr` pa nad njim, zato naj bosta kratka in jasna.
+Pri ostalih projektih na karticah zbira besede, povedi piše v koraku Povedi.
+
 ## Stopnje pomoči (naredi jih program)
 - **Z vodnikom** (polna): vprašanja, besede, začetki povedi in primeri so ves čas na zaslonu.
 - **Z namigi** (delna): nekaj vprašanj in besed, ostalo učenec odpre, ko potrebuje.
