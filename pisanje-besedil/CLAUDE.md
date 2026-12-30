@@ -36,6 +36,18 @@ in morajo biti varni: majhni, preverjeni, takoj objavljeni.
   samo pozna besedila; »Razdeli znova« pa IZBRIŠE vse presoje (opozori).
 - Varnost pisanja: ob sporu različic (KONFLIKT) se učenčevo besedilo ponudi nazaj (»Vrni moje besedilo«); brez povezave ostane kopija v napravi.
 
+## Vodeni projekti (knjižnica, 30. 12. 2026)
+- 40 projektov za 1. do 9. razred v `knjiznica/<id>.mjs`; vzor je `opis-oceta.mjs`, navodila za nov projekt so v `knjiznica/NAVODILA.md`.
+  Po vsaki spremembi vsebine: `node pisanje-besedil/knjiznica/preveri.mjs` (preveri kakovost in naredi `kazalo.json`).
+- `vodeno.js` + `vodeno.css`: koraki Spoznaj, Zgled, Ideje, Povedi, Uredi, Piši; 8 graditeljev (lik, mreza, pot, koraki, tehtnica, pismo,
+  intervju, slike); stopnje pomoči Z vodnikom, Z namigi, Po svoje. `ucitelj-knjiznica.js`: knjižnica, predogled, vključitev in nastavitev pomoči.
+  Ob spremembi povečaj `UCNI_V` in `?v=` pri teh datotekah v `index.html` (sicer učencem ostane stara različica).
+- Baza (`supabase_pisanje_stopnje.sql`): `projekti.ucni` (id iz knjižnice), `ucni_nast` (stopnja, menjava, besede, trditev, posebnosti po učencih),
+  `besedila.vodeno` (učenčev načrt; številka `r` prepreči, da bi stara naprava prepisala novejši načrt).
+- Načela: končno besedilo vedno napiše učenec (gumbi vstavijo začetek ali besedo, nikoli celega besedila); stopnje pomoči pred učencem nikoli
+  ne imenuj lažja ali težja; sošolci je ne vidijo; »poševnica« (`prepričan/-a`) se v besedilo vstavi kot izbrana oblika.
+- Preizkus vseh projektov naenkrat: `_test.html` + `_avto.js` (lokalno, izključeno iz gita): `VKLOPI(stopnja)`, nato `VSE(null, izbira)`.
+
 ## Objava
 - Stran: commit in push na `main` → GitHub Pages, približno 1 minuta. Učenci naj pritisnejo Ctrl+F5.
 - Baza: SQL mora Nino pognati v Supabase → SQL Editor. Ko je za Macom, mu ga daj s

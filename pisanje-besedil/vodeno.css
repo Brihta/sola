@@ -105,6 +105,7 @@
 }
 
 /* Knjižnica (učitelj) */
+.kn-k .dno { gap: 8px; } .kn-k .dno .btn { padding: 0 15px; }
 .kn-f { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-bottom: 4px; } .kn-f .filtri { margin: 0; } .kn-f .filtri button { padding: 8px 13px; } .kn-f select, .kn-f input { width: auto; } .kn-k .opis { flex: 1; } .kn-k h3 a { color: inherit; text-decoration: none; } .kn-k h3 a:hover { text-decoration: underline; }
 .kn-p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; align-items: start; } .kn-p .panel ul { margin: 4px 0 8px; padding-left: 22px; } .kn-p .panel li { margin: 3px 0; } .kn-zg { font-size: 1.05rem; line-height: 1.75; } .kn-h { margin: 6px 0 10px; } .kn-oz { background: #fffcf0; } .kn-m { margin: 0; } .kn-m dt { font-weight: 800; } .kn-m dd { margin: 0 0 9px; color: var(--muted); }
 .kn-pred { justify-content: space-between; } .kn-s { border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; } .kn-s legend { font-weight: 800; margin-bottom: 6px; } .kn-s label { display: grid; grid-template-columns: 24px 34px 1fr; align-items: center; gap: 0 8px; border: 2px solid var(--line-2); border-radius: 14px; padding: 9px 14px; cursor: pointer; } .kn-s label:has(:checked) { border-color: #0ea5e9; background: #f0f9ff; } .kn-s span { font-size: 1.4rem; grid-row: 1 / 3; grid-column: 2; } .kn-s input { grid-row: 1 / 3; } .kn-s b, .kn-s label > small { grid-column: 3; }
@@ -116,3 +117,4 @@
 .moje-fr { flex: 1 1 100%; } .moje-fr summary { cursor: pointer; font-weight: 800; color: var(--muted); } .moje-fr button { margin: 6px 6px 0 0; }
 .kn-f input[type=search] { border: 1.5px solid var(--line-2); border-radius: 12px; padding: 9px 13px; font: inherit; background: #fff; min-width: 190px; }
 .zg-o.vp { font-weight: 800; } .zg-o.vp p { margin-bottom: 2px; }
+.d-tr p { text-wrap: balance; }

@@ -2,25 +2,26 @@
    Funkcije iz glavne skripte (rpc, esc, okno, $main …) kliče šele med delovanjem. */
 'use strict';
 const razrediIme = r => r.length > 1 && r[r.length - 1] - r[0] === r.length - 1 ? `${r[0]}.–${r[r.length - 1]}. razred` : r.map(x => x + '.').join(', ') + ' razred';
+/* Skupine besedilnih vrst za izbiro v knjižnici (točna vrsta piše na kartici). */
+const KN_SKUPINE = { 'Opis in predstavitev': ['opis'], 'Zgodba in doživetje': ['zgodba', 'dozivljaj'], 'Pismo, vabilo, sporočilo': ['pismo'], 'Navodila in postopki': ['navodilo'], 'Obnova, ocena, interpretacija': ['obnova', 'ocena'], 'Poročilo in intervju': ['porocilo'], 'Mnenje, razprava, govor': ['mnenje', 'splosno'] };
 const knjFilter = { r: 0, z: '', q: '' };
 
 /* ─── Seznam ─── */
 async function knjiznica() {
   const jaz = pot, vsi = await ucniKazalo(); if (jaz !== pot) return;
   if (!vsi) return napaka('Knjižnice ni bilo mogoče naložiti. <a href="#/">Nazaj</a>');
-  const zvrsti = [...new Set(vsi.map(p => p.zvrst))].sort((a, b) => a.localeCompare(b, 'sl'));
   $main.classList.add('siroko');
   $main.innerHTML = `<div class="crumb"><a href="#/">← Vsi projekti</a></div>
     <section class="hero nizek"><div><h1>📚 Knjižnica učnih projektov</h1><p>Pripravljeni projekti od motivacije do vrednotenja. Izberite razred, poglejte vsebino in jo vključite za svoje učence.</p></div></section>
     <div class="kn-f"><div class="filtri" role="group" aria-label="Razred"><button type="button" data-r="0">Vsi razredi</button>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(r => `<button type="button" data-r="${r}">${r}. r</button>`).join('')}</div>
-      <div class="row"><select id="kn-z" aria-label="Besedilna vrsta"><option value="">Vse besedilne vrste</option>${zvrsti.map(z => `<option ${knjFilter.z === z ? 'selected' : ''}>${esc(z)}</option>`).join('')}</select>
+      <div class="row"><select id="kn-z" aria-label="Besedilna vrsta"><option value="">Vse besedilne vrste</option>${Object.keys(KN_SKUPINE).map(z => `<option ${knjFilter.z === z ? 'selected' : ''}>${esc(z)}</option>`).join('')}</select>
       <input type="search" id="kn-q" placeholder="Išči, npr. pismo" aria-label="Išči po knjižnici" value="${esc(knjFilter.q)}"></div></div>
     <p class="meta" id="kn-st" role="status"></p><div class="cards" id="kn"></div>`;
   const brez = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const risi = () => {
     $main.querySelectorAll('[data-r]').forEach(b => { const on = +b.dataset.r === knjFilter.r; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    const q = brez(knjFilter.q).split(/\s+/).filter(Boolean);
-    const s = vsi.filter(p => (!knjFilter.r || p.razredi.includes(knjFilter.r)) && (!knjFilter.z || p.zvrst === knjFilter.z) && q.every(x => brez([p.ime, p.zvrst, p.kratko, ...p.cilji].join(' ')).includes(x)));
+    const q = brez(knjFilter.q).split(/\s+/).filter(Boolean).map(x => x.length > 5 ? x.slice(0, -2) : x.length > 4 ? x.slice(0, -1) : x); // »slike« najde tudi »slikah«
+    const s = vsi.filter(p => (!knjFilter.r || p.razredi.includes(knjFilter.r)) && (!knjFilter.z || KN_SKUPINE[knjFilter.z].includes(p.vrsta)) && q.every(x => brez([p.ime, p.zvrst, p.kratko, ...p.cilji].join(' ')).includes(x)));
     document.getElementById('kn-st').textContent = s.length ? `${s.length} ${s.length % 100 === 1 ? 'projekt' : s.length % 100 === 2 ? 'projekta' : [3, 4].includes(s.length % 100) ? 'projekti' : 'projektov'}` : '';
     document.getElementById('kn').innerHTML = s.length ? s.map(p => `<article class="card kn-k"><div class="card-vrh"><span class="vrsta" aria-hidden="true">${p.emoji}</span><div><h3><a href="#/knjiznica/${p.id}">${esc(p.ime)}</a></h3><div class="meta">${razrediIme(p.razredi)} · ${esc(p.zvrst.toLowerCase())}</div></div></div>
       <p class="opis">${esc(p.kratko)}</p><div class="meta">⏱ ${esc(p.ure)}${p.cilj ? ` · približno ${besed(p.cilj)}` : ''}</div>

@@ -356,7 +356,7 @@
   @media (max-width: 560px) {
     main { padding: 12px 10px 60px; } .glava-pr, .panel { padding: 14px; } .ed-wrap .ql-editor { padding: 14px 16px 30px; min-height: 40vh; } .ql-editor.ql-blank::before { left: 16px; } .ed-title { font-size: 1.5rem; padding: 14px 14px 8px !important; }
     .dejanja { padding: 8px 10px; gap: 6px; } .dejanja .btn { padding: 0 12px; font-size: .92rem; } .dejanja .stevec { flex: 1 0 100%; } .dejanja > .btn { flex: 1 1 auto; justify-content: center; } .dejanja > .btn-go { flex-basis: 100%; }
-    .brand span { display: none; } .ed-bar { gap: 4px; padding: 8px; position: static; } .ed-bar .sep { display: none; } .stopnje { font-size: .68rem; } dialog.okno { padding: 20px 16px; } .nas { max-width: 170px; }
+    .brand span { display: none; } .ed-bar { gap: 4px; padding: 8px; position: static; } .ed-bar .sep { display: none; } .ed-bar .skupina { flex-wrap: nowrap; gap: 4px; } .ed-bar .skupina:has(select) { order: -1; flex: 1 0 100%; } .ed-bar .skupina select { flex: 1 1 0; min-width: 0; font-size: .88rem; padding: 0 4px 0 8px; } .stopnje { font-size: .68rem; } dialog.okno { padding: 20px 16px; } .nas { max-width: 170px; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
   @media print { .naslovnica { display: grid !important; place-items: center; min-height: 240mm; text-align: center; } .naslovnica h1 { font-size: 34pt; } .naslovnica p { font-size: 18pt; } .naslovnica ol { text-align: left; font-size: 13pt; } }
@@ -1876,7 +1876,7 @@ async function uciteljProjekt(pid) {
   /* Seznam učencev */
   function narisi() {
     const st = f => p.besedila.filter(b => b.faza === f).length, brez = [...(p.niso_zaceli || []).map(u => ({ ucenec: u, faza: 'ni' })), ...p.besedila.filter(b => b.faza === 'prazno')].sort(poImenu);
-    const F = [['vsi', 'Vsa besedila', pisnih().length], ['oddano', '📬 Čaka na pregled', st('oddano')], ['popravlja', '🔧 Popravlja', st('popravlja')], ['pise', '✏️ Piše', st('pise')], ['koncano', '🏁 Končano', st('koncano')], ['ni', 'Še ni začel/-a', brez.length]];
+    const F = [['vsi', 'Vsa besedila', pisnih().length], ['oddano', '📬 Čaka na pregled', st('oddano')], ['popravlja', '🔧 Popravlja', st('popravlja')], ['pise', '✏️ Piše', st('pise')], ['koncano', '🏁 Končano', st('koncano')], ['ni', 'Še brez besedila', brez.length]];
     if (p.ucni) g('ucni-p').innerHTML = ucniPregled(p, uP);
     const mr = merilaRazreda(p); g('merila-r').hidden = !mr; g('merila-r').innerHTML = mr;
     if (!izborFaze[pid] || !F.some(f => f[0] === izborFaze[pid] && f[2])) izborFaze[pid] = 'vsi';
