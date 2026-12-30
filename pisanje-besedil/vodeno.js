@@ -4,7 +4,7 @@
    { r: številka različice, korak, stopnja, izb: koga/kaj, bil: {korak: 1}, k: [kartice], odk: [odkrita mesta], poi: [najdeni odgovori], … }
    kartica: { i: oznaka, d: del, b: [besede], m: zapiski, p: moje povedi, z: uvod/jedro/zakljucek, s: 1 = isti odstavek kot prejšnja, u: 1 = že napisano } */
 'use strict';
-const UCNI_V = '20261230d';
+const UCNI_V = '20261230e';
 const ucniKes = {};
 async function ucniNalozi(id) {
   if (!/^[a-z0-9-]{1,60}$/.test(id || '')) return null;
@@ -30,7 +30,7 @@ const STOPNJE_P = {
   delna: { ime: 'Z namigi', e: '🗺️', u: 'delna pomoč', opis: 'Pred tabo je nekaj vprašanj in besed. Ostalo odpreš, ko potrebuješ.', uc: 'Učenec vidi nekaj vprašanj in besed, ostalo odpre, ko potrebuje.' },
   samostojna: { ime: 'Po svoje', e: '🚀', u: 'samostojno delo', opis: 'Prostor za načrt in pisanje je tvoj. Pomoč je skrita, a vedno na dosegu.', uc: 'Učenec načrtuje in piše sam. Pomoč je skrita, a jo lahko vedno odpre.' },
 };
-const KORAKI_V = { spoznaj: ['Spoznaj', '👋'], zgled: ['Zgled', '📖'], ideje: ['Ideje', '💡'], povedi: ['Povedi', '🧩'], uredi: ['Uredi', '🗂️'], pisi: ['Piši', '✏️'] };
+const KORAKI_V = { spoznaj: ['Spoznaj', '👋'], zgled: ['Zgled', '📖'], zgledi: ['Zgledi', '📖'], sraka: ['Sraka', '✨'], vaje: ['Delavnica', '🛠️'], izberi: ['Izberi', '🔍'], nacrt: ['Načrt', '🗺️'], ideje: ['Ideje', '💡'], povedi: ['Povedi', '🧩'], uredi: ['Uredi', '🗂️'], pisi: ['Piši', '✏️'] };
 /* Graditelji: vsaka besedilna vrsta ima svojo podobo načrta in svoje korake. */
 const GRADITELJI = {
   lik: { ime: 'portret s karticami', navod: 'Odpri kartice ob sliki in vanje zberi, kar veš. Slika se spreminja s tvojimi besedami.', cone: 'uredi' },
@@ -41,9 +41,12 @@ const GRADITELJI = {
   pismo: { ime: 'list z deli sporočila', navod: 'Klikni del na listu in piši kar vanj. Vprašanja in besede ob njem ti pomagajo.', cone: '', zdruzi: 1 },
   intervju: { ime: 'pogovor z vprašanji', navod: 'Sestavi vprašanja, ki zahtevajo več kot »da« ali »ne«, in zapiši odgovore. Piši kar na kartice.', cone: '', zdruzi: 1 },
   slike: { ime: 'zgodba v slikah', navod: 'Slike postavi v pravi vrstni red. Nato pod vsako napiši, kaj se zgodi.', cone: '' },
+  // Učna pot (ucna-pot.js): več zgledov, zbirka izrazov, vaje posameznih tehnik, izbira trenutka in načrt iz drobcev.
+  lok: { ime: 'lok zgodbe iz drobcev spomina', navod: '', cone: '', pot: 1 },
 };
 function korakiZa(P, stopnja) {
   const G = GRADITELJI[P.graditelj], zdruzi = G.zdruzi || P.zdruzi;
+  if (G.pot) return P.koraki || ['spoznaj', 'zgledi', 'sraka', 'vaje', 'izberi', 'nacrt', 'pisi'];
   return ['spoznaj', 'zgled', 'ideje', 'povedi', 'uredi', 'pisi'].filter(k => !(k === 'povedi' && (zdruzi || stopnja === 'samostojna')) && !(k === 'uredi' && (!G.cone || P.zdruzi)) && !(k === 'zgled' && stopnja === 'samostojna'));
 }
 const CONE = { uvod: 'Uvod', jedro: 'Jedro', zakljucek: 'Zaključek' };
@@ -128,22 +131,26 @@ function narediVodeno(pid, r, P0, o) {
   let s = r.vodeno && typeof r.vodeno === 'object' ? JSON.parse(JSON.stringify(r.vodeno)) : { r: 0, bil: {}, k: [] }, umazano = false;
   if (!o.predogled) try { const k = JSON.parse(ls.get(KLJ) || 'null'); if (k && k.r >= (s.r || 0)) { s = k; umazano = true; } } catch (e) {}
   s.bil = s.bil || {}; s.k = Array.isArray(s.k) ? s.k : []; s.odk = s.odk || []; s.poi = s.poi || []; s.odp = s.odp || {};
-  let P = ucniPrilagodi(P0, s.izb), tik = null, izb = null, el = null, sprosti = [], tren = null;
+  let P = ucniPrilagodi(P0, s.izb), tik = null, izb = null, el = null, sprosti = [], tren = null, pt = null; // pt = učna pot (graditelj »lok«)
   const vio = obdobje(P0), G = GRADITELJI[P0.graditelj];
   const stopnja = () => { const x = nast.menjava !== false && s.stopnja || nast.stopnja || 'polna'; return STOPNJE_P[x] ? x : 'polna'; };
   const koraki = () => korakiZa(P, stopnja());
   const del = id => P.deli.find(d => d.id === id) || { id, ime: 'Kartica', e: '📝', vpr: [], besede: [], zac: [], z: 'jedro' };
   const zdruzeno = () => !koraki().includes('povedi'); // povedi pišemo kar na kartici
+  const imeKoraka = k => (P0.imenaKorakov || {})[k] || KORAKI_V[k];
   const naListu = !!(G.zdruzi || P0.zdruzi); // učenec piše neposredno na list ali kartico; plošča ob njej je samo pomoč
 
   /* Kartice: vsak del ima vsaj eno; deli z »vec« jih imajo več in jih je mogoče dodajati. */
   let st = 0;
   const novaK = d => ({ i: Date.now().toString(36) + (st++).toString(36), d: d.id, b: [], m: '', p: '' });
   function dopolni() {
+    if (pt) pt.uredi();
     for (const d of P.deli) { const n = s.k.filter(k => k.d === d.id).length; if (!n) for (let i = 0; i < (d.vec || 1); i++) s.k.push(novaK(d)); }
     if (P.slike && (!Array.isArray(s.sl) || s.sl.length !== P.slike.length)) { s.sl = P.slike.map((_, i) => i).sort((a, b) => (a * 7 + 3) % 5 - (b * 7 + 3) % 5 || b - a); if (s.sl.every((x, i) => x === i)) s.sl.reverse(); s.slOk = false; }
   }
   dopolni();
+  if (G.pot) pt = ucnaPot({ get s() { return s; }, get P() { return P; }, vio, nast, opis: r.projekt.opis && r.projekt.opis !== P0.navodilo ? r.projekt.opis : '', stopnja, koraki, imeKoraka, del, spremenjeno: () => spremenjeno(), shrani: () => shrani(),
+    sprosti: { push: f => sprosti.push(f) }, beriGumb: t => beriGumb(t), poveziBeri: k => poveziBeri(k), barva: d => barva(d), povezava: k => povezava(k), polna: k => polna(k) });
   const polna = k => !!((k.p || '').trim() || (naListu ? del(k.d).tip === 'vpr' && (k.m || '').trim() : k.b.length || (k.m || '').trim())); // na listu šteje samo, kar je res napisano
   const stPolnih = () => s.k.filter(polna).length;
 
@@ -173,7 +180,7 @@ function narediVodeno(pid, r, P0, o) {
   const povezava = k => o.predogled ? `#/knjiznica/${P.id}/ucenec/${k}` : `#/b/${pid}/${k}`;
   function sled(trenutni) {
     const k = koraki(), i = k.indexOf(trenutni);
-    return `<nav class="sled" aria-label="Koraki pisanja"><ol>${k.map((x, j) => `<li class="${s.bil[x] && j !== i ? 'da' : ''}${j === i ? ' zdaj' : ''}"><a href="${povezava(x)}"${j === i ? ' aria-current="step"' : ''}><span aria-hidden="true">${s.bil[x] && j !== i ? '✓' : vio === 3 ? j + 1 : KORAKI_V[x][1]}</span>${KORAKI_V[x][0]}</a></li>`).join('')}</ol></nav>`;
+    return `<nav class="sled${pt ? ' dolg' : ''}" aria-label="Koraki pisanja"><ol>${k.map((x, j) => `<li class="${s.bil[x] && j !== i ? 'da' : ''}${j === i ? ' zdaj' : ''}"><a href="${povezava(x)}"${j === i ? ' aria-current="step"' : ''}><span aria-hidden="true">${s.bil[x] && j !== i ? '✓' : vio === 3 ? j + 1 : imeKoraka(x)[1]}</span>${imeKoraka(x)[0]}</a></li>`).join('')}</ol></nav>`;
   }
   const gumbStopnja = () => nast.menjava === false ? '' : `<button class="vod-st" type="button" data-stopnja title="Koliko pomoči želiš?">${STOPNJE_P[stopnja()].e} ${STOPNJE_P[stopnja()].ime} <span aria-hidden="true">▾</span></button>`;
   function izberiStopnjo(naprej) {
@@ -182,7 +189,7 @@ function narediVodeno(pid, r, P0, o) {
   }
 
   /* ─── Stran koraka ─── */
-  const ZDAJ = { spoznaj: 'Spoznaj nalogo.', zgled: 'Preberi zgled in odkrij, zakaj je dober.', ideje: P0.navod || (naListu && !G.zdruzi && P0.graditelj !== 'slike' ? 'Klikni kartico in piši kar vanjo. Vprašanja in besede ob njej ti pomagajo.' : G.navod), povedi: 'Iz zbranih idej sestavi svoje povedi. Izberi začetek, dodaj besede in poved dokončaj.', uredi: 'Kartice razporedi v uvod, jedro in zaključek. Vsaka kartica bo svoj odstavek.' };
+  const ZDAJ = pt ? P0.zdaj : { spoznaj: 'Spoznaj nalogo.', zgled: 'Preberi zgled in odkrij, zakaj je dober.', ideje: P0.navod || (naListu && !G.zdruzi && P0.graditelj !== 'slike' ? 'Klikni kartico in piši kar vanjo. Vprašanja in besede ob njej ti pomagajo.' : G.navod), povedi: 'Iz zbranih idej sestavi svoje povedi. Izberi začetek, dodaj besede in poved dokončaj.', uredi: 'Kartice razporedi v uvod, jedro in zaključek. Vsaka kartica bo svoj odstavek.' };
   function narisi(k) {
     sprosti.forEach(f => f()); sprosti = [];
     const kk = koraki(); if (!kk.includes(k)) k = kjeSem(); if (k === 'pisi') { location.hash = povezava('pisi'); return; }
@@ -190,22 +197,25 @@ function narediVodeno(pid, r, P0, o) {
     const i = kk.indexOf(k), nasl = kk[i + 1], prej = kk[i - 1];
     $main.classList.add('siroko');
     $main.innerHTML = `<div class="vodeno v${vio}" id="vod">${o.predogled ? '' : '<div class="crumb"><a href="#/">← Moji projekti</a></div>'}
-      <header class="vod-g"><div class="vod-n"><h1><span aria-hidden="true">${P.emoji}</span> ${esc(r.projekt.ime)}</h1>${gumbStopnja()}</div>${sled(k)}</header>
+      <header class="vod-g"><div class="vod-n"><h1><span aria-hidden="true">${P.emoji}</span> ${esc(r.projekt.ime)}</h1>${pt ? `<div class="vod-d">${pt.gumbGnezdo()}${gumbStopnja()}</div>` : gumbStopnja()}</div>${sled(k)}</header>
       <p class="vod-zdaj"><b>Zdaj:</b> ${esc(ZDAJ[k])}</p>
       <div id="vod-telo"></div>
-      <div class="dejanja vod-noga">${prej ? `<a class="btn" href="${povezava(prej)}">← ${KORAKI_V[prej][0]}</a>` : ''}<span class="vod-stanje" id="vod-stanje" role="status"></span><span class="vod-nam" id="vod-nam" role="status"></span><button class="btn btn-go" type="button" id="vod-dalje">${nasl === 'pisi' ? 'Zdaj pišem' : 'Naprej: ' + KORAKI_V[nasl][0]} →</button></div></div>`;
+      <div class="dejanja vod-noga">${prej ? `<a class="btn" href="${povezava(prej)}">← ${imeKoraka(prej)[0]}</a>` : ''}<span class="vod-stanje" id="vod-stanje" role="status"></span><span class="vod-nam" id="vod-nam" role="status"></span><button class="btn btn-go" type="button" id="vod-dalje">${nasl === 'pisi' ? 'Zdaj pišem' : 'Naprej: ' + imeKoraka(nasl)[0]} →</button></div></div>`;
     el = document.getElementById('vod');
     const telo = document.getElementById('vod-telo');
-    ({ spoznaj: kSpoznaj, zgled: kZgled, ideje: kIdeje, povedi: kPovedi, uredi: kUredi })[k](telo);
-    el.addEventListener('click', e => { if (e.target.closest('[data-stopnja]')) izberiStopnjo(() => { const n = koraki(); usmeriNa(n.includes(k) ? k : 'ideje'); }); });
+    (pt ? pt.koraki : { spoznaj: kSpoznaj, zgled: kZgled, ideje: kIdeje, povedi: kPovedi, uredi: kUredi })[k](telo);
+    if (pt) el.addEventListener('click', e => { if (e.target.closest('[data-gnezdo]')) pt.odpriGnezdo(() => { if (tren === k && el.isConnected) narisi(k); }); });
+    el.addEventListener('click', e => { if (e.target.closest('[data-stopnja]')) izberiStopnjo(() => { const n = koraki(); usmeriNa(n.includes(k) ? k : pt ? 'spoznaj' : 'ideje'); }); });
     document.getElementById('vod-dalje').addEventListener('click', e => {
       const n = namig(k), b = e.currentTarget;
+      if (pt && !n && pt.prestrezi(k)) { narisi(k); return scrollTo(0, 0); }
       if (n && !b.dataset.vseeno) { b.dataset.vseeno = 1; b.textContent = 'Vseeno naprej →'; document.getElementById('vod-nam').textContent = n; return; }
       s.bil[k] = 1; spremenjeno(); location.hash = povezava(nasl);
     });
   }
   const usmeriNa = k => { if (location.hash === povezava(k)) narisi(k); else location.hash = povezava(k); };
   function namig(k) {
+    if (pt) return pt.namig(k);
     if (k === 'ideje') { const n = stPolnih(), c = Math.min(3, P.deli.length); return n < c ? (zdruzeno() ? 'Izpolni še kakšen del. Tako bo besedilo popolno.' : `Izpolni vsaj ${c === 3 ? 'tri kartice' : 'dve kartici'}. Potem bo pisanje lažje.`) : P.slike && !s.slOk ? 'Najprej preveri vrstni red slik.' : ''; }
     if (k === 'povedi') return s.k.some(x => (x.p || '').trim()) ? '' : 'Sestavi vsaj eno poved. Potem začetek ne bo težak.';
     if (k === 'uredi') return s.k.some(x => polna(x) && !x.z) ? 'Nekaj kartic še čaka na svoje mesto.' : '';
@@ -551,6 +561,7 @@ function narediVodeno(pid, r, P0, o) {
   /* ─── 6. Piši: načrt ob urejevalniku ─── */
   // Odstavki načrta: seznam seznamov kartic, po vrsti.
   function odstavkiNacrta() {
+    if (pt) return P.deli.map(d => s.k.filter(k => k.d === d.id)).filter(x => x.length);
     const v = s.k.filter(polna), ure = koraki().includes('uredi') && v.some(k => k.z), red = ure ? [...Object.keys(CONE).flatMap(c => v.filter(k => k.z === c)), ...v.filter(k => !k.z)] : v, out = [];
     red.forEach((k, i) => { const pr = red[i - 1]; if (i && k.s && pr && pr.z === k.z) out[out.length - 1].push(k); else out.push([k]); });
     return out;
@@ -560,13 +571,14 @@ function narediVodeno(pid, r, P0, o) {
     const od = odstavkiNacrta(); if (!od.length) return `<p class="pom-uvod">Načrt je še prazen. S karticami bo pisanje lažje.</p><a class="btn btn-go" href="${povezava('ideje')}">💡 Zberi ideje</a>`;
     if (kje === null || kje >= od.length) { kje = od.findIndex(o_ => o_.some(k => !k.u)); if (kje < 0) kje = od.length; }
     const nap = od.filter(o_ => o_.every(k => k.u)).length, b = s.k.flatMap(k => k.b), up = b.filter(x => jeUporabljena(x, besedilo));
-    return `<div class="np-v" role="img" aria-label="Napisanih ${nap} od ${od.length} delov">${od.map(o_ => `<i class="${o_.every(k => k.u) ? 'da' : ''}"></i>`).join('')}</div>
-      <p class="pom-uvod">${nap === od.length ? '🎉 Vsi deli načrta so napisani. Preberi besedilo še enkrat in odpri Preglej.' : 'Piši del za delom. Svojo poved lahko klikneš, da jo preneseš v besedilo.'}</p>
+    return `${pt ? pt.uvodOb() : ''}<div class="np-v" role="img" aria-label="Napisanih ${nap} od ${od.length} delov">${od.map(o_ => `<i class="${o_.every(k => k.u) ? 'da' : ''}"></i>`).join('')}</div>
+      <p class="pom-uvod">${nap === od.length ? '🎉 Vsi deli načrta so napisani. Preberi besedilo še enkrat in odpri Preglej.' : pt && pt.mali ? 'Piši del za delom. Tapni besedo in dodala se bo v besedilo.' : 'Piši del za delom. Svojo poved lahko klikneš, da jo preneseš v besedilo.'}</p>
       <ol class="np">${od.map((o_, i) => { const z = o_[0].z, d = o_.map(k => imeK(k)).join(' + '), da = o_.every(k => k.u); return `<li class="${i === kje ? 'zdaj' : ''} ${da ? 'da' : ''}" style="--k:${barva(del(o_[0].d))}"><button type="button" class="np-g" data-np="${i}" aria-expanded="${i === kje}"><span>${da ? '✓' : i + 1}</span><b>${esc(d)}</b>${z && koraki().includes('uredi') ? `<small>${CONE[z].toLowerCase()}</small>` : ''}</button>
-        ${i === kje ? `<div class="np-t">${o_.map(k => { const dd = del(k.d); return `${dd.tip === 'vpr' ? (k.p ? `<button type="button" class="np-p" data-pv-vst="${k.i}">${esc(k.p.trim())}</button>` : '') + (k.m ? `<p class="np-m">${esc(k.m)}</p>` : '') : `${(k.p || '').trim() ? `<button type="button" class="np-p" data-pv-vst="${k.i}" title="Dodaj v besedilo">${esc(k.p.trim())}</button>` : ''}${k.b.length || (k.m || '').trim() ? `<p class="np-b">${[...k.b, k.m].filter(x => (x || '').trim()).map(x => `<em class="${jeUporabljena(x, besedilo) ? 'up' : ''}">${esc(x)}</em>`).join('')}</p>` : ''}`}${!(k.p || '').trim() && stopnja() === 'polna' && (dd.zac || []).length ? `<div class="cip zac">${dd.zac.slice(0, 3).flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div>` : ''}`; }).join('')}<button type="button" class="btn btn-sm ${da ? '' : 'btn-go'}" data-np-ok="${i}">${da ? '↶ Še pišem ta del' : '✓ Ta del je napisan'}</button></div>` : ''}</li>`; }).join('')}</ol>
-      ${b.length ? `<p class="pom-op">Besede iz načrta v besedilu: <b>${up.length} od ${b.length}</b>. Ni treba, da uporabiš vse.</p>` : ''}<p class="pom-op"><a href="${povezava('ideje')}">Spremeni načrt</a></p>`;
+        ${i === kje ? `<div class="np-t">${o_.map(k => { if (pt) return pt.delOb(k, besedilo); const dd = del(k.d); return `${dd.tip === 'vpr' ? (k.p ? `<button type="button" class="np-p" data-pv-vst="${k.i}">${esc(k.p.trim())}</button>` : '') + (k.m ? `<p class="np-m">${esc(k.m)}</p>` : '') : `${(k.p || '').trim() ? `<button type="button" class="np-p" data-pv-vst="${k.i}" title="Dodaj v besedilo">${esc(k.p.trim())}</button>` : ''}${k.b.length || (k.m || '').trim() ? `<p class="np-b">${[...k.b, k.m].filter(x => (x || '').trim()).map(x => `<em class="${jeUporabljena(x, besedilo) ? 'up' : ''}">${esc(x)}</em>`).join('')}</p>` : ''}`}${!(k.p || '').trim() && stopnja() === 'polna' && (dd.zac || []).length ? `<div class="cip zac">${dd.zac.slice(0, 3).flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div>` : ''}`; }).join('')}<button type="button" class="btn btn-sm ${da ? '' : 'btn-go'}" data-np-ok="${i}">${da ? '↶ Še pišem ta del' : '✓ Ta del je napisan'}</button></div>` : ''}</li>`; }).join('')}</ol>
+      ${b.length ? `<p class="pom-op">Besede iz načrta v besedilu: <b>${up.length} od ${b.length}</b>. Ni treba, da uporabiš vse.</p>` : ''}<p class="pom-op"><a href="${povezava(pt ? 'nacrt' : 'ideje')}">Spremeni načrt</a></p>`;
   }
-  function besedeHtml() {
+  function besedeHtml(besedilo) {
+    if (pt) return pt.gnezdoOb(besedilo || '');
     const sT = stopnja(); if (sT === 'samostojna' && !s.odp.vse) return `<p class="pom-uvod">Besede in začetki povedi so na voljo, kadar jih potrebuješ.</p><button class="btn btn-go" type="button" data-vp="vse">💡 Pokaži</button>`;
     return `<p class="pom-uvod">Dotakni se začetka ali besede in dodala se bo v besedilo.</p>${(P.povezave || []).length ? `<div class="pom-sk"><b>Povežem misli</b><div>${P.povezave.flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div></div>` : ''}
       ${(nast.besede || []).length ? `<div class="pom-sk"><b>Besede našega razreda</b><div>${nast.besede.flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
@@ -584,7 +596,7 @@ function narediVodeno(pid, r, P0, o) {
   const merilaNasveti = Object.fromEntries((P.merila || []).map(m => [m[0], m[1]]));
   if (!o.predogled) obOdhodu.push(keep => { clearTimeout(tik); shrani(keep); });
   if (umazano) tik = setTimeout(shrani, 1500);
-  return { narisi, sled, trditev, kjeSem, koraki, gumbStopnja, izberiStopnjo, nacrtHtml, besedeHtml, klikPom, shrani, merilaNasveti, vio, get P() { return P; }, get s() { return s; }, naPisanje() { if (s.korak !== 'pisi') { s.korak = 'pisi'; spremenjeno(); } }, oddano() { s.bil.pisi = 1; spremenjeno(); } };
+  return { pot: pt, narisi, sled, trditev, kjeSem, koraki, gumbStopnja, izberiStopnjo, nacrtHtml, besedeHtml, klikPom, shrani, merilaNasveti, vio, get P() { return P; }, get s() { return s; }, naPisanje() { if (s.korak !== 'pisi') { s.korak = 'pisi'; spremenjeno(); } }, oddano() { s.bil.pisi = 1; spremenjeno(); } };
 }
 
 /* Prizor za zgodbo v slikah: ozadje in liki iz znakov. el: [znak, x %, y %, velikost, obrnjen] */

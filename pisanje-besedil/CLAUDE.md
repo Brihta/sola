@@ -37,7 +37,7 @@ in morajo biti varni: majhni, preverjeni, takoj objavljeni.
 - Varnost pisanja: ob sporu različic (KONFLIKT) se učenčevo besedilo ponudi nazaj (»Vrni moje besedilo«); brez povezave ostane kopija v napravi.
 
 ## Vodeni projekti (knjižnica, 30. 12. 2026)
-- 40 projektov za 1. do 9. razred v `knjiznica/<id>.mjs`; vzor je `opis-oceta.mjs`, navodila za nov projekt so v `knjiznica/NAVODILA.md`.
+- 40 projektov (in učna pot Moje počitnice v 9 različicah) za 1. do 9. razred v `knjiznica/<id>.mjs`; vzor je `opis-oceta.mjs`, navodila za nov projekt so v `knjiznica/NAVODILA.md`.
   Po vsaki spremembi vsebine: `node pisanje-besedil/knjiznica/preveri.mjs` (preveri kakovost in naredi `kazalo.json`).
 - `vodeno.js` + `vodeno.css`: koraki Spoznaj, Zgled, Ideje, Povedi, Uredi, Piši; 8 graditeljev (lik, mreza, pot, koraki, tehtnica, pismo,
   intervju, slike); stopnje pomoči Z vodnikom, Z namigi, Po svoje. `ucitelj-knjiznica.js`: knjižnica, predogled, vključitev in nastavitev pomoči.
@@ -51,6 +51,17 @@ in morajo biti varni: majhni, preverjeni, takoj objavljeni.
 - Načela: končno besedilo vedno napiše učenec (gumbi vstavijo začetek ali besedo, nikoli celega besedila); stopnje pomoči pred učencem nikoli
   ne imenuj lažja ali težja; sošolci je ne vidijo; »poševnica« (`prepričan/-a`) se v besedilo vstavi kot izbrana oblika.
 - Preizkus vseh projektov naenkrat: `_test.html` + `_avto.js` (lokalno, izključeno iz gita): `VKLOPI(stopnja)`, nato `VSE(null, izbira)`.
+
+## Učna pot in »Moje počitnice« (30. 12. 2026)
+- Ninova zamisel (Read Write Inc., Magpie Writing, WAGOLL): najprej se naučim, naberem in poskusim, **pisanje je vrhunec**. Načrt mora iz izkušnje
+  narediti gradivo za pisanje, ne samo ogrodja. To je vzor za prihodnje projekte.
+- `ucna-pot.js` + `ucna-pot.css`: koraki Spoznaj, Zgledi, Sraka, Delavnica, Izberi, Načrt, Piši (graditelj `lok`). Vsebina: `knjiznica/pocitnice/`,
+  9 različic (`pocitnice-1` … `pocitnice-9`), v knjižnici ena kartica. Kako narediti novo pot: `knjiznica/NAVODILA.md`, razdelek Učna pot.
+- Baza je nespremenjena: vse je v `besedila.vodeno` (omejitev 40.000 znakov, največ izmerjeno okoli 5.000).
+- 1. in 2. razred (`mali`): slike namesto vprašanj, »besede« namesto »izrazi«, izbrano se samo postavi v pravi del zgodbe. 7. do 9.: brez srake in znakov.
+- Po oddaji učenec izbere **zlato poved**; učitelj ima gumb »🏅 Razstava zlatih povedi« (brez imen).
+- Samopregled doživetja (`pregledDozivetja` v `pomocnik.js`) dela samo pri projektih s `pregled.dozivetje`; pri drugih se ni nič spremenilo.
+- Preizkus: `VKLOPI('polna', '4A', null, /^pocitnice/)`, nato `VSE()`; avtomatski učenec prehodi vse zglede, vaje in vrste doživetij.
 
 ## Objava
 - Stran: commit in push na `main` → GitHub Pages, približno 1 minuta. Učenci naj pritisnejo Ctrl+F5.

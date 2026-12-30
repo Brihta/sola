@@ -87,7 +87,16 @@ const VEJICA_PRED = 'ker|ki|da|če|ko|kjer|kadar|čeprav|saj';
 const BREZ_VEJICE = new Set('kaj in pa ali ter zato tako kot že šele samo tudi medtem potem namesto kakor niti razen le ne takoj vedno vsakič toliko celo torej ampak vendar a saj toda prav ravno še češ to tisti tista tisto tam takrat zdaj tedaj vsakokrat'.split(' '));
 const POGOVORNO = { ful: 'zelo', kul: 'odlično', tko: 'tako', zdej: 'zdaj', jst: 'jaz', jest: '', skos: 'ves čas', skoz: '', mal: 'malo', tud: 'tudi', kr: 'kar', sm: 'sem', blo: 'bilo', bla: 'bila', bli: 'bili', mel: 'imel', mela: 'imela', mel_: '', kej: 'kaj', tm: 'tam', nč: 'nič', dons: 'danes', učer: 'včeraj', sam: '', lohk: 'lahko', rabm: 'potrebujem' };
 const DNEVI_EN = 'monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english|slovenian|slovenia';
-function pregled(naslov, besedilo, kljuc, vrstice) {
+/* Dodatni pregled za zapis o doživetju (vklopi ga učni projekt s poljem `pregled`): seznam dejavnosti, obrabljen začetek in konec, »bilo je lepo«. */
+function pregledDozivetja(pv, dodaj) {
+  const dej = s => stBesed(s.t) <= 8 && !/[,:»?]/.test(s.t) && /(?<!\p{L})(smo|sem|sva)(?!\p{L})/iu.test(s.t);
+  for (let i = 0, a = 0; i <= pv.length; i++) if (i === pv.length || !dej(pv[i])) { if (i - a >= 4) dodaj('razmisli', pv[a].zac, pv[a].zac + pv[a].t.length, `${i - a < 5 ? 'Štiri kratke povedi zapored povedo' : `${i - a} kratkih povedi zapored pove`} samo, kaj ste delali. Katera od teh stvari si zasluži več prostora? Ostale lahko izpustiš.`); a = i + 1; }
+  const s = pv.map(x => x.t);
+  if (s[0] && /^(med|na|v|za)\s(\p{L}+\s)?(počitnic|morj|dopust)\p{L}*\s.*(?<!\p{L})(šel|šla|šli|bil|bila|bili|odšli)(?!\p{L})/iu.test(s[0])) dodaj('razmisli', pv[0].zac, pv[0].kon, 'Tako se začne veliko spisov. Bi bralca prej pritegnil zvok, prizor ali misel?');
+  for (const x of pv) if (/(?<!\p{L})(bil[oai]?)\s(mi\s|nam\s)?(je|so|smo|sem)\s(zelo\s|res\s|tako\s|čisto\s)?(lepo|super|zabavno|zanimivo|dobro|odlično|fajn|kul)(?!\p{L})|(?<!\p{L})(je|smo|sem)\s(nam\s|mi\s)?bil[oai]?\s(zelo\s|res\s|tako\s|čisto\s)?(lepo|super|zabavno|zanimivo|fajn|kul)(?!\p{L})/iu.test(x.t)) dodaj('razmisli', x.zac, x.kon, 'Ta poved bralcu pove sodbo, ne pa prizora. Kaj naj vidi ali sliši, da si bo to mislil sam?');
+  const z = pv.at(-1); if (pv.length > 3 && /komaj čaka|se že veseli|že veselim|najlepše počitnice|najboljše počitnice/iu.test(z.t)) dodaj('razmisli', z.zac, z.kon, 'Tako se konča veliko spisov. Poskusi s podrobnostjo, mislijo ali prizorom, ki je samo tvoj.');
+}
+function pregled(naslov, besedilo, kljuc, vrstice, moznosti) {
   const V = vrsta(kljuc), en = V.jezik === 'en', t = besedilo || '', naj = [], n = stBesed(t);
   const dodaj = (nuja, zac, kon, opis, polje) => naj.push({ nuja, zac, kon, t: opis, polje: polje || 'besedilo' });
   const pv = povedi(t), stat = { besed: n, povedi: pv.length, odstavkov: odstavki(t) };
@@ -137,6 +146,7 @@ function pregled(naslov, besedilo, kljuc, vrstice) {
   const prva = s => (s.t.match(/\p{L}+/u) || [''])[0].toLowerCase();
   for (let i = 2; i < pv.length; i++) if (prva(pv[i]) && prva(pv[i]) === prva(pv[i - 1]) && prva(pv[i]) === prva(pv[i - 2]) && !(i > 2 && prva(pv[i - 3]) === prva(pv[i])))
     dodaj('razmisli', pv[i].zac, pv[i].zac + prva(pv[i]).length, `Tri povedi zapored začneš z besedo »${pv[i].t.match(/\p{L}+/u)[0]}«. Poskusi eno začeti drugače.`);
+  if (moznosti && moznosti.dozivetje && !en) pregledDozivetja(pv, dodaj);
   // Na istem mestu pokaži samo eno opozorilo; najprej nujna, nato po vrsti v besedilu.
   naj.sort((a, b) => (a.polje === 'naslov' ? -1 : b.polje === 'naslov' ? 1 : 0) || a.zac - b.zac || (a.nuja === 'popravi' ? -1 : 1));
   const najdbe = []; for (const x of naj) { const z = najdbe[najdbe.length - 1]; if (!(z && z.polje === x.polje && x.zac < z.kon && z.kon - z.zac < 60)) najdbe.push(x); }

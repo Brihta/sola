@@ -17,7 +17,7 @@ učiteljeve predloge. Za nov projekt torej ni treba spreminjati programa, napiš
 | `id, ime, razredi, emoji` | `id` = ime datoteke; `razredi` je seznam (`[4]` ali `[4, 5]`); iz prvega razreda se določi obdobje (1. do 3., 4. do 6., 7. do 9.) in s tem videz ter dolžina navodil |
 | `vrsta` | vrsta iz `pomocnik.js` (samopregled ve, kaj preverjati) |
 | `zvrst` | ime besedilne vrste za učitelja |
-| `graditelj` | eden od osmih, glej spodaj |
+| `graditelj` | eden od osmih, glej spodaj, ali `lok` (učna pot) |
 | `ure, cilj` | okviren čas in število besed |
 | `kratko, un, navodilo` | opis za učitelja; povezava z učnim načrtom (**samo preverjeno**, sicer »Dodatna vsebina«); navodilo učencu |
 | `uvod` | `mot` (spodbuda), `kaj`, `zakaj`, `komu` |
@@ -46,6 +46,31 @@ učiteljeve predloge. Za nov projekt torej ni treba spreminjati programa, napiš
 Kje učenec piše: pri `pismo`, `intervju` in pri projektih z `zdruzi: 1` piše **naravnost na list ali kartico** (leva stran), plošča ob njej je
 samo pomoč. `kratko` se tam pokaže kot namig v praznem polju, prvo vprašanje iz `vpr` pa nad njim, zato naj bosta kratka in jasna.
 Pri ostalih projektih na karticah zbira besede, povedi piše v koraku Povedi.
+
+## Učna pot (`graditelj: 'lok'`)
+Najbogatejša oblika projekta. Vzor je **Moje počitnice** (`pocitnice/`). Pisanje je vrhunec poti: ko učenec odpre list,
+ima s seboj prebrane zglede, zbirko izrazov, preizkušene trike in načrt. Program je v `../ucna-pot.js`, projekt je samo vsebina.
+
+| Korak | Kaj naredi učenec | Polja |
+|---|---|---|
+| Spoznaj | primerja seznam dogodkov in razvito besedilo | `uganka`, `seznam` (`a`, `b`: `[poved, oznaka, 'd' dogodek / 's' sodba / brez = podrobnost]`), `znacilnosti` |
+| Zgledi | bere, razišče, nabira izraze | `zgledi` (vsaj 4): `[[odlomek\|c g o m z b\|razlaga]]`, znotraj njega `((izraz\|polica))`; `isci`, `seznam`, `triki` |
+| Sraka (zbirka) | zamenja puste povedi, izbere omejeno število izrazov | `sraka`: `naj`, `najmanj`, `puscoba`, `kat` (police: zvok, vonj, dotik, gib, prid, obc, vzd, zac, vez, mis) |
+| Delavnica | ena tehnika naenkrat: primerjaj, odkrij trik, poskusi | `vaje`: `moz`, `trik`, `pred`, `po`, `naloga`, `pr` (samopreverjanje: sam, brez, ima, vsaj, povedi, kratka, dolga), `del` (kateremu delu besedila pomaga) |
+| Izberi | izbere en spomin in ga pod lupo zmanjša na en trenutek | `izberi`: `vpr`, `test`, `dan`, `trenutek`, `vrste` (vsaka vrsta doživetja ima svoja vprašanja); za 1. in 2. razred `slike: 1` |
+| Načrt | z vprašanji zbere drobce, nato sestavi lok zgodbe | `lece`, `deli` (en del ima `vrh: 1`; `iz` = vrste začetka ali konca), `povej` |
+| Piši | ob listu ima načrt, izraze, trike in pregled | `zdaj.pisi`, `slavje` (stran pred pisanjem in zlata poved) |
+
+**Različica za vsak razred.** Štiri datoteke v `pocitnice/` (`r1-2`, `r3-4`, `r5-6`, `r7-9`) vrnejo projekt za izbrani razred,
+`pocitnice-1.mjs` … `pocitnice-9.mjs` so samo tri vrstice. `zaRazred(seznam, r)` izbere elemente z `{ od, do }`; `jedro: [7, 8]` pomeni
+»priporočeno« samo v teh razredih. Ne spreminjaj samo števila besed: vsak pas ima svoje zglede, vaje, izraze, vprašanja in merila.
+Skupno polje `skupina` združi različice v eno kartico v knjižnici.
+
+**Nova učna pot (npr. »Strah«, »Moj junak«)**: kopiraj mapo `pocitnice/` pod novim imenom in zamenjaj vsebino. Najprej napiši zglede,
+iz njih izpelji izraze in vaje, šele nato vprašanja za načrt. Preveri z `preveri.mjs -v`, ki pozna vsa pravila učne poti
+(npr. da vsak vzorčni odgovor prestane svoja merila in da vsaka naloga »poišči« res ima odgovor v besedilu).
+
+**Merila in samopregled**: `pregled: { dozivetje: 1 }` vklopi opozorila »to je seznam«, obrabljen začetek ali konec in »bilo je lepo«.
 
 ## Stopnje pomoči (naredi jih program)
 - **Z vodnikom** (polna): vprašanja, besede, začetki povedi in primeri so ves čas na zaslonu.

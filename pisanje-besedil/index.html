@@ -9,7 +9,8 @@
 <link rel="preload" href="../pisave/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../pisave/nunito.css">
 <link rel="stylesheet" href="quill-2.0.3/quill.core.css">
-<link rel="stylesheet" href="vodeno.css?v=20261230d">
+<link rel="stylesheet" href="vodeno.css?v=20261230e">
+<link rel="stylesheet" href="ucna-pot.css?v=20261230e">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
@@ -381,9 +382,10 @@
 <dialog class="video" id="video-okno" aria-label="Video: kako začnem"><button class="btn btn-sm zapri" type="button" data-video-zapri>✕ Zapri</button><video controls playsinline preload="none" src="navodila.mp4"></video></dialog>
 
 <script src="quill-2.0.3/quill.js"></script>
-<script src="pomocnik.js?v=20261230d"></script>
-<script src="vodeno.js?v=20261230d"></script>
-<script src="ucitelj-knjiznica.js?v=20261230d"></script>
+<script src="pomocnik.js?v=20261230e"></script>
+<script src="vodeno.js?v=20261230e"></script>
+<script src="ucna-pot.js?v=20261230e"></script>
+<script src="ucitelj-knjiznica.js?v=20261230e"></script>
 <script>
 /* ─── Nastavitve ───
    Dokler ZA_UCENCE ni true, stran vidi samo prijavljen učitelj (in učenčev način
@@ -1317,6 +1319,7 @@ async function ucenecPisi(pid, uredi, korakV) {
   if (vod && !uredi && !prj.zaklenjen) {
     const k = korakV || (pop || !['prazno', 'pise'].includes(f) ? 'pisi' : vod.kjeSem());
     if (k !== 'pisi') return vod.narisi(k);
+    if (vod.pot && f === 'prazno' && vod.pot.slavje(() => ucenecPisi(pid, uredi, 'pisi'))) return;
     if (f === 'prazno' || f === 'pise') vod.naPisanje();
   }
   const poZ = pop ? { ...r.popravki.po, vsebina: r.popravki.vsebina || (r.urejal === 'ucitelj' ? r.vsebina : null) } : null;
@@ -1325,7 +1328,7 @@ async function ucenecPisi(pid, uredi, korakV) {
   $main.classList.toggle('siroko', !!(pop || obPredlogi || obStrani));
   const vPoti = vod && !prj.zaklenjen && !pop && ['prazno', 'pise'].includes(f);
   $main.innerHTML = `<div class="crumb"><a href="#/">← Moji projekti</a></div>
-    ${vPoti ? `<div class="vodeno v${vod.vio}"><header class="vod-g"><div class="vod-n"><h1><span aria-hidden="true">${ucni.emoji}</span> ${esc(prj.ime)}</h1>${vod.gumbStopnja()}</div>${vod.sled('pisi')}</header><p class="vod-zdaj"><b>Zdaj:</b> Po svojem načrtu napiši besedilo. ${vod.trditev ? `Pišeš o: <b class="zd-tr">»${esc(vod.trditev)}«</b> ` : ''}${prj.opis ? esc(prj.opis) : ''}</p></div>`
+    ${vPoti ? `<div class="vodeno v${vod.vio}"><header class="vod-g"><div class="vod-n"><h1><span aria-hidden="true">${ucni.emoji}</span> ${esc(prj.ime)}</h1>${vod.gumbStopnja()}</div>${vod.sled('pisi')}</header><p class="vod-zdaj"><b>Zdaj:</b> ${vod.pot && prj.opis === vod.P.navodilo ? esc(vod.P.zdaj.pisi) : 'Po svojem načrtu napiši besedilo.'} ${vod.trditev ? `Pišeš o: <b class="zd-tr">»${esc(vod.trditev)}«</b> ` : ''}${prj.opis && !(vod.pot && prj.opis === vod.P.navodilo) ? esc(prj.opis) : ''}</p></div>`
       : `<section class="glava-pr"><div class="glava-pr-l"><h1><span aria-hidden="true">${ucni ? ucni.emoji : V.emoji}</span> ${esc(prj.ime)}</h1>${prj.ucitelj ? `<div class="meta">${esc(prj.ucitelj)}</div>` : ''}${prj.opis ? `<p class="navodilo">${esc(prj.opis)}</p>` : ''}</div>${stopnjeHtml(f)}</section>`}
     ${prj.zaklenjen ? '<div class="note warn">🔒 Učitelj je zaklenil projekt. Svoje besedilo lahko prebereš, spreminjati ga ne moreš.</div>' : ''}
     ${r.komentar || r.merila_u ? `<div class="komentar"><h3>💬 Učitelj ti sporoča${r.komentar ? ` <small style="color:var(--muted);font-weight:700">· ${cas(r.komentar_cas)}</small>` : ''}</h3>${r.komentar ? `<p>${esc(r.komentar)}</p>` : ''}${merilaPrimerjava(prj.merila, r, vod && vod.merilaNasveti)}</div>` : ''}
@@ -1495,10 +1498,11 @@ function narediPomocnika(el, r, ed, V, obStrani, vod) {
   const $odpri = document.getElementById('pom-odpri');
   const shraniNacrt = () => { if (!tik) return; clearTimeout(tik); tik = null; rpc('sola_pis_nacrt', { p_student: ucenec.id, p_id: r.id, p_nacrt: nacrt }); };
   obOdhodu.push(shraniNacrt);
-  const ZAVIHKI = [['nacrt', '🗺️ Načrt'], ['zacetki', vod ? '💬 Besede' : '💬 Začetki'], ['pregled', '🔍 Preglej']];
+  const ZAVIHKI = [['nacrt', '🗺️ Načrt'], ['zacetki', vod && vod.pot ? `✨ ${vod.pot.IMENA.g}` : vod ? '💬 Besede' : '💬 Začetki'], ...(vod && vod.pot && vod.pot.triki ? [['triki', '🛠️ Triki']] : []), ['pregled', '🔍 Preglej']];
   function telo() {
     if (vod && zav === 'nacrt') return vod.nacrtHtml(ed.trenutno().besedilo);
-    if (vod && zav === 'zacetki') return vod.besedeHtml();
+    if (vod && zav === 'zacetki') return vod.besedeHtml(ed.trenutno().besedilo);
+    if (zav === 'triki') return vod.pot.trikiOb();
     if (zav === 'nacrt') return `${merila.length ? `<div class="pom-merila"><b>🎯 Tako bo besedilo uspešno</b><ul>${merila.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
       <p class="pom-uvod">Na kratko odgovori. Samo besede, ne cele povedi. Načrt vidita samo ti in učitelj.</p>
       ${V.nacrt.map(([k, v]) => `<label class="pom-v">${esc(v)}<textarea rows="2" maxlength="600" data-nacrt="${k}">${esc(nacrt[k] || '')}</textarea></label>`).join('')}`;
@@ -1512,9 +1516,9 @@ function narediPomocnika(el, r, ed, V, obStrani, vod) {
       <p class="pom-op">Program ne najde vseh napak in se lahko zmoti. Odločiš ti.</p>`;
   }
   function narisi() {
-    el.innerHTML = `<div class="pom-g"><div class="pom-z" role="tablist">${ZAVIHKI.map(([k, t]) => `<button type="button" role="tab" aria-selected="${zav === k}" data-zav="${k}">${t}</button>`).join('')}</div><button type="button" class="pom-x" data-pom-zapri aria-label="Zapri pomoč">✕</button></div><div class="pom-t">${telo()}</div>`;
+    el.innerHTML = `<div class="pom-g"><div class="pom-z${ZAVIHKI.length > 3 ? ' ozko' : ''}" role="tablist">${ZAVIHKI.map(([k, t]) => `<button type="button" role="tab" aria-selected="${zav === k}" data-zav="${k}">${t}</button>`).join('')}</div><button type="button" class="pom-x" data-pom-zapri aria-label="Zapri pomoč">✕</button></div><div class="pom-t">${telo()}</div>`;
   }
-  const preglej = () => { const t = ed.trenutno(), ob = oblika(ed.vsebina(), t.besedilo); izid = P_.pregled(t.naslov, t.besedilo, r.projekt.vrsta, ob && ob.vr); zadnji = null; return izid; };
+  const preglej = () => { const t = ed.trenutno(), ob = oblika(ed.vsebina(), t.besedilo); izid = P_.pregled(t.naslov, t.besedilo, r.projekt.vrsta, ob && ob.vr, vod && vod.P.pregled); zadnji = null; return izid; };
   const siroko = () => matchMedia('(min-width: 1040px)').matches;
   const odpri = da => { document.getElementById('pisem').classList.toggle('brez-pom', obStrani && siroko() && !da); el.classList.toggle('odprt', da); if ($odpri) { $odpri.setAttribute('aria-expanded', da); $odpri.classList.toggle('on', da); } };
   el.addEventListener('click', e => {
@@ -1590,7 +1594,8 @@ function oknoOddaja(r, ed, V, pomocnik, prepis, predloga, oddaj, osvezi, pid, vo
     d.innerHTML = `<div class="oddano"><div class="oddano-e" aria-hidden="true">📬</div><h2>${r.oddaj ? 'Izboljšano besedilo je oddano!' : 'Besedilo je oddano!'}</h2>
       <p>Zdaj čaka na branje (${esc(r.projekt.ucitelj || 'učitelj')}). Do takrat ga lahko še vedno popravljaš.</p>
       ${seNe.length ? `<div class="note info" style="text-align:left">${vod && vod.merilaNasveti[seNe[0]] ? `To lahko še izboljšaš: <b>${esc(seNe[0])}</b><br>${esc(vod.merilaNasveti[seNe[0]])}` : `Naslednjič bodi pozoren/-na na: <b>${esc(seNe[0])}</b>`}</div>` : ''}
-      <div class="row sredina"><a class="btn btn-go" href="#/" data-zapri-okno>Na moje projekte</a><button class="btn" type="button" data-zapri-okno>Ostani tukaj</button></div></div>`;
+      ${vod && vod.pot ? '<div id="zlata"></div>' : ''}<div class="row sredina"><a class="btn btn-go" href="#/" data-zapri-okno>Na moje projekte</a><button class="btn" type="button" data-zapri-okno>Ostani tukaj</button></div></div>`;
+    if (vod && vod.pot) vod.pot.zlata(d.querySelector('#zlata'), t.besedilo);
     d.addEventListener('close', () => { if (location.hash === `#/b/${pid}`) osvezi(); });
     konfeti();
   });
@@ -1877,7 +1882,7 @@ async function uciteljProjekt(pid) {
   function narisi() {
     const st = f => p.besedila.filter(b => b.faza === f).length, brez = [...(p.niso_zaceli || []).map(u => ({ ucenec: u, faza: 'ni' })), ...p.besedila.filter(b => b.faza === 'prazno')].sort(poImenu);
     const F = [['vsi', 'Vsa besedila', pisnih().length], ['oddano', '📬 Čaka na pregled', st('oddano')], ['popravlja', '🔧 Popravlja', st('popravlja')], ['pise', '✏️ Piše', st('pise')], ['koncano', '🏁 Končano', st('koncano')], ['ni', 'Še brez besedila', brez.length]];
-    if (p.ucni) g('ucni-p').innerHTML = ucniPregled(p, uP);
+    if (p.ucni) { g('ucni-p').innerHTML = ucniPregled(p, uP); if (g('razst')) g('razst').addEventListener('click', () => razstava(p)); }
     const mr = merilaRazreda(p); g('merila-r').hidden = !mr; g('merila-r').innerHTML = mr;
     if (!izborFaze[pid] || !F.some(f => f[0] === izborFaze[pid] && f[2])) izborFaze[pid] = 'vsi';
     const izb = izborFaze[pid];

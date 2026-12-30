@@ -27,6 +27,13 @@ T('naslovna vrstica brez pike', P.pregled('N', 'Moj zelo lep dan danes\nBilo je 
 { const pis = 'Zadeva: Odsotnost na treningu v četrtek\nSpoštovana trenerka,\nv četrtek me na treningu ne bo\nHvala in lep pozdrav\nTian Zupan, ekipa mlajših dečkov', x = P.pregled('N', pis, 'pismo').najdbe.filter(n => /manjka ločilo/.test(n.t)); T('pismo: pika samo v povedi', x.length === 1 && pis.slice(x[0].zac, x[0].kon) === 'bo', x); }
 T('pismo: datum', !P.pregled('N', 'Žalec, 14. marca 2027\nDraga Neža!', 'pismo').najdbe.some(n => /manjka ločilo/.test(n.t)));
 { const t = 'Danes je lep dan. šli smo.', x = naj(t)[0]; T('položaj', t.slice(x.zac, x.kon) === 'šli', x); }
+{ const d = (t) => P.pregled('N', t, 'dozivljaj', null, { dozivetje: 1 }).najdbe.map(x => x.t).join('|');
+  T('doživetje: seznam', /Katera od teh stvari/.test(d('Šli smo na morje. Plavali smo cel dan. Jedli smo sladoled. Potem smo šli domov.')));
+  T('doživetje: začetek', /začne veliko spisov/.test(d('Med počitnicami sem šel na morje. Tam je pihalo.')));
+  T('doživetje: bilo je lepo', /pove sodbo/.test(d('Babica je mesila testo. Bilo je zelo lepo.')) && /pove sodbo/.test(d('Danes je bilo res super.')));
+  T('doživetje: konec', /konča veliko spisov/.test(d('Dež je tolkel po strehi. Babica je spala. Muca tudi. Jaz ne. Komaj čakam naslednje počitnice.')));
+  T('doživetje: brez opozoril', d('Zbudil me je dež. Trkal je po okencu nad posteljo, kot bi želel noter. »Danes ne bo nič z morjem,« je rekel ata.') === '');
+  T('doživetje samo na zahtevo', !/pove sodbo/.test(naj('Bilo je zelo lepo na morju.', 'dozivljaj').map(x => x.t).join())); }
 T('povedi', P.povedi('Ena. Dve! Tri? »Kaj?« je rekel. Konec').length === 5, P.povedi('Ena. Dve! Tri? »Kaj?« je rekel. Konec').map(x => x.t));
 const po = (a, b) => P.podrocja(a, spremembe(a, b, false));
 T('vejice', po('Vem da pride.', 'Vem, da pride.').vejice === 1); T('začetnica', po('šola je.', 'Šola je.').zacetnica === 1); T('črkovanje', po('Gledam filem doma.', 'Gledam film doma.').crkovanje === 1);

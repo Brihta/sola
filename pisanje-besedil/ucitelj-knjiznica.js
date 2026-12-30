@@ -22,8 +22,13 @@ async function knjiznica() {
     $main.querySelectorAll('[data-r]').forEach(b => { const on = +b.dataset.r === knjFilter.r; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     const q = brez(knjFilter.q).split(/\s+/).filter(Boolean).map(x => x.length > 5 ? x.slice(0, -2) : x.length > 4 ? x.slice(0, -1) : x); // »slike« najde tudi »slikah«
     const s = vsi.filter(p => (!knjFilter.r || p.razredi.includes(knjFilter.r)) && (!knjFilter.z || KN_SKUPINE[knjFilter.z].includes(p.vrsta)) && q.every(x => brez([p.ime, p.zvrst, p.kratko, ...p.cilji].join(' ')).includes(x)));
-    document.getElementById('kn-st').textContent = s.length ? `${s.length} ${s.length % 100 === 1 ? 'projekt' : s.length % 100 === 2 ? 'projekta' : [3, 4].includes(s.length % 100) ? 'projekti' : 'projektov'}` : '';
-    document.getElementById('kn').innerHTML = s.length ? s.map(p => `<article class="card kn-k"><div class="card-vrh"><span class="vrsta" aria-hidden="true">${p.emoji}</span><div><h3><a href="#/knjiznica/${p.id}">${esc(p.ime)}</a></h3><div class="meta">${razrediIme(p.razredi)} · ${esc(p.zvrst.toLowerCase())}</div></div></div>
+    // Projekt z različico za vsak razred je brez izbranega razreda ena sama kartica z gumbi za razrede.
+    const sk = {}; if (!knjFilter.r) s.forEach(p => { if (p.skupina) (sk[p.skupina] = sk[p.skupina] || []).push(p); });
+    const skupine = Object.values(sk).filter(x => x.length > 1), posam = s.filter(p => !skupine.some(x => x.includes(p)));
+    const st = skupine.length + posam.length; document.getElementById('kn-st').textContent = st ? `${st} ${st % 100 === 1 ? 'projekt' : st % 100 === 2 ? 'projekta' : [3, 4].includes(st % 100) ? 'projekti' : 'projektov'}` : '';
+    document.getElementById('kn').innerHTML = s.length ? skupine.map(x => `<article class="card kn-k kn-sk"><div class="card-vrh"><span class="vrsta" aria-hidden="true">${x[0].emoji}</span><div><h3>${esc(x[0].ime)}</h3><div class="meta">${razrediIme(x.map(p => p.razredi[0]))} · učna pot od zgledov do zlate povedi</div></div></div>
+      <p class="opis">Vsak razred ima svojo različico: svoje zglede, izraze, vaje in merila. Izberite razred.</p>
+      <div class="row dno">${x.map(p => `<a class="btn" href="#/knjiznica/${p.id}" aria-label="${esc(p.ime)}, ${p.razredi[0]}. razred">${p.razredi[0]}. r</a>`).join('')}</div></article>`).join('') + posam.map(p => `<article class="card kn-k"><div class="card-vrh"><span class="vrsta" aria-hidden="true">${p.emoji}</span><div><h3><a href="#/knjiznica/${p.id}">${esc(p.ime)}</a></h3><div class="meta">${razrediIme(p.razredi)} · ${esc(p.zvrst.toLowerCase())}</div></div></div>
       <p class="opis">${esc(p.kratko)}</p><div class="meta">⏱ ${esc(p.ure)}${p.cilj ? ` · približno ${besed(p.cilj)}` : ''}</div>
       <div class="row dno"><a class="btn" href="#/knjiznica/${p.id}">Poglej</a><button class="btn btn-go" type="button" data-vkl="${p.id}">Vključi za razred</button></div></article>`).join('')
       : '<div class="panel empty">Za ta izbor ni projekta. Poskusite z drugim razredom ali vrsto.</div>';
@@ -45,21 +50,24 @@ function zgledUcitelju(P) {
 async function knjiznicaProjekt(id) {
   const jaz = pot, P0 = await ucniNalozi(id); if (jaz !== pot) return;
   if (!P0) return napaka('Tega projekta ni v knjižnici. <a href="#/knjiznica">Nazaj v knjižnico</a>');
-  const P = ucniPrilagodi(P0), u = P.ucitelj, ul = (a, c) => `<ul${c ? ` class="${c}"` : ''}>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const kz = P0.skupina ? await ucniKazalo() || [] : []; if (jaz !== pot) return;
+  const P = ucniPrilagodi(P0), pt = !!GRADITELJI[P.graditelj].pot, imeK_ = k => (P.imenaKorakov || {})[k] || KORAKI_V[k], u = P.ucitelj, ul = (a, c) => `<ul${c ? ` class="${c}"` : ''}>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   $main.classList.add('siroko');
   $main.innerHTML = `<div class="crumb"><a href="#/knjiznica">← Knjižnica</a></div>
     <section class="glava-pr"><div class="glava-pr-l"><h1><span aria-hidden="true">${P.emoji}</span> ${esc(P.ime)}</h1><div class="meta">${razrediIme(P.razredi)} · ${esc(P.zvrst.toLowerCase())} · ⏱ ${esc(P.ure)}${P.cilj ? ` · približno ${besed(P.cilj)}` : ''}</div><p class="navodilo">${esc(P.kratko)}</p></div>
       <div class="row"><a class="btn" href="#/knjiznica/${id}/ucenec">👀 Preizkusi kot učenec</a><button class="btn btn-go" type="button" id="vkl">Vključi za razred</button></div></section>
+    ${P.skupina ? `<nav class="filtri kn-raz" aria-label="Različice po razredih"><span class="meta">Različica za razred:</span>${kz.filter(x => x.skupina === P.skupina).map(x => `<a href="#/knjiznica/${x.id}" class="${x.id === id ? 'on' : ''}" ${x.id === id ? 'aria-current="page"' : ''}>${x.razredi[0]}. r</a>`).join('')}</nav>` : ''}
     <div class="kn-p"><div>
       <div class="panel"><h2>🎯 Cilji za učenca</h2>${ul(P.cilji)}<p class="meta">${esc(P.un)}</p></div>
-      <div class="panel"><h2>🗓️ Potek</h2><p>${esc(u.uvod)}</p>${ul(u.potek)}<p><b>Graditelj:</b> ${esc(GRADITELJI[P.graditelj].ime)}. Koraki učenca: ${korakiZa(P, 'polna').map(k => KORAKI_V[k][0]).join(' → ')}.</p></div>
+      <div class="panel"><h2>🗓️ Potek</h2><p>${esc(u.uvod)}</p>${ul(u.potek)}<p><b>Graditelj:</b> ${esc(GRADITELJI[P.graditelj].ime)}. Koraki učenca: ${korakiZa(P, 'polna').map(k => imeK_(k)[0]).join(' → ')}.</p></div>
+      ${u.napredek ? `<div class="panel"><h2>📈 Kako projekt raste od 1. do 9. razreda</h2><ul class="kn-rast">${u.napredek.map(([r, x]) => `<li class="${r === String(P.razredi[0]) ? 'on' : ''}"><b>${r}.</b> ${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${u.obcutljivo ? `<div class="panel kn-oz"><h2>🤝 Bodite pozorni</h2><p>${esc(u.obcutljivo)}</p></div>` : ''}
       <div class="panel"><h2>🚀 Za učence, ki zmorejo več</h2><p>${esc(u.nadgradnja)}</p></div>
       <div class="panel"><h2>✅ Merila in nasveti</h2><dl class="kn-m">${P.merila.map(([m, n]) => `<dt>${esc(m)}</dt><dd>${esc(n)}</dd>`).join('')}</dl></div>
       <div class="panel"><h2>⭐⭐🪄 Dve zvezdici in želja</h2><p>Sošolec med branjem pazi na to:</p>${ul(P.sosed.glej)}</div>
     </div><div>
-      <h2 class="kn-h">📖 Zgled z razlago</h2>${zgledUcitelju(P)}
-      <div class="panel"><h2>💬 Besedna banka in začetki povedi</h2>${P.deli.filter(d => d.besede && d.besede.length || (d.zac || []).length).map(d => `<details class="bb"><summary>${d.e} ${esc(d.ime)}</summary>${(d.besede || []).map(([n, b]) => `<p><b>${esc(n)}</b> ${esc(b.join(', '))}</p>`).join('')}${(d.zac || []).length ? `<p><b>Začetki:</b> ${d.zac.map(x => esc(x.trim()) + ' …').join(' · ')}</p>` : ''}</details>`).join('')}</div>
+      ${pt ? potKnjiznica(P) : `<h2 class="kn-h">📖 Zgled z razlago</h2>${zgledUcitelju(P)}`}
+      <div class="panel"><h2>💬 ${pt ? 'Deli besedila in začetki' : 'Besedna banka in začetki povedi'}</h2>${P.deli.filter(d => d.besede && d.besede.length || (d.zac || []).length).map(d => `<details class="bb"><summary>${d.e} ${esc(d.ime)}</summary>${(d.besede || []).map(([n, b]) => `<p><b>${esc(n)}</b> ${esc(b.join(', '))}</p>`).join('')}${(d.zac || []).length ? `<p><b>Začetki:</b> ${d.zac.map(x => esc(x.trim()) + ' …').join(' · ')}</p>` : ''}</details>`).join('')}</div>
     </div></div>`;
   document.getElementById('vkl').addEventListener('click', () => vkljuciProjekt(P0));
 }
@@ -93,13 +101,13 @@ const beriStopnjo = k => ({ stopnja: (k.querySelector('[name="kn-stopnja"]:check
 
 /* ─── Vklop za razred ─── */
 function vkljuciProjekt(P) {
-  const raz = knjFilter.r && P.razredi.includes(knjFilter.r) ? knjFilter.r : P.razredi[0];
+  const raz = knjFilter.r && P.razredi.includes(knjFilter.r) ? knjFilter.r : P.razredi[0], privzeto = P.privzeto ? { stopnja: P.privzeto } : null;
   const d = okno(`<h2>${P.emoji} ${esc(P.ime)}: vključi za razred</h2><p class="meta">Učencem se pokaže takoj, ko potrdite. Vse lahko pozneje spremenite.</p>
     <div class="obr-2"><div class="field"><label for="kn-ime">Ime projekta</label><input type="text" id="kn-ime" maxlength="120" value="${esc(P.ime)}"></div>
       <div class="field"><label for="kn-raz">Razred <small>(npr. 4 ali 4A)</small></label><input type="text" id="kn-raz" maxlength="10" value="${raz}"></div>
       <div class="field"><label for="kn-cilj">Cilj <small>(število besed)</small></label><input type="number" id="kn-cilj" min="1" max="2000" value="${P.cilj || ''}" placeholder="brez"></div></div>
     <div class="field"><label for="kn-nav">Navodilo za učence</label><textarea id="kn-nav" maxlength="2000" style="min-height:70px">${esc(ucniPrilagodi(P).navodilo)}</textarea></div>
-    ${stopnjaPolja(null, P)}<div class="msg" id="kn-msg" role="alert"></div>
+    ${stopnjaPolja(privzeto, P)}<div class="msg" id="kn-msg" role="alert"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-zapri-okno>Prekliči</button><button class="btn btn-go" type="button" id="kn-ok">Vključi za učence</button></div>`, 'siroko');
   const g = x => d.querySelector('#' + x); let id = null;
   g('kn-ok').addEventListener('click', async e => {
@@ -123,7 +131,7 @@ function vkljuciProjekt(P) {
 /* ─── Na strani projekta: koraki razreda, stopnje pomoči ─── */
 function ucniPregled(p, P) {
   const v = p.besedila.filter(b => b.korak && !['oddano', 'popravlja', 'koncano'].includes(b.faza)), s = {}; v.forEach(b => { s[b.korak] = (s[b.korak] || 0) + 1; });
-  return `<div class="kn-u"><span>📚 Projekt iz knjižnice: <a href="#/knjiznica/${p.ucni}">${esc(P ? P.ime : p.ucni)}</a></span>${v.length ? `<span class="kn-kje"><b>Pred oddajo so tukaj:</b> ${Object.entries(KORAKI_V).filter(([k]) => s[k]).map(([k, x]) => `<i>${x[1]} ${x[0]} <b>${s[k]}</b></i>`).join('')}</span>` : ''}</div>`;
+  return `<div class="kn-u"><span>📚 Projekt iz knjižnice: <a href="#/knjiznica/${p.ucni}">${esc(P ? P.ime : p.ucni)}</a></span>${P && GRADITELJI[P.graditelj].pot ? '<button class="btn btn-sm" type="button" id="razst">🏅 Razstava zlatih povedi</button>' : ''}${v.length ? `<span class="kn-kje"><b>Pred oddajo so tukaj:</b> ${Object.entries(KORAKI_V).filter(([k]) => s[k]).map(([k, x]) => `<i>${x[1]} ${x[0]} <b>${s[k]}</b></i>`).join('')}</span>` : ''}</div>`;
 }
 function ucniNastavitveHtml(p, P) {
   const n = p.ucni_nast || {}, st = n.stopnje || {}, vsi = [...p.besedila.map(b => ({ ...b.ucenec, izbral: b.stopnja })), ...(p.niso_zaceli || [])].sort((a, b) => (a.razred || '').localeCompare(b.razred || '') || a.ime.localeCompare(b.ime, 'sl'));
@@ -151,10 +159,11 @@ function merilaRazreda(p) {
 /* ─── Učenčev načrt ob pregledu besedila ─── */
 function vodenoUcitelju(P, v) {
   if (!P || !v || !Array.isArray(v.k)) return '';
-  const Pi = ucniPrilagodi(P, v.izb), k = v.k.filter(x => (x.b || []).length || (x.m || '').trim() || (x.p || '').trim()); if (!k.length) return '';
+  const Pi = ucniPrilagodi(P, v.izb), k = v.k.filter(x => (x.b || []).length || (x.m || '').trim() || (x.p || '').trim()); if (!k.length && !(v.mg || v.dr || []).length) return '';
   const red = ['uvod', 'jedro', 'zakljucek', undefined, null];
-  return `<details class="nacrt-u"><summary>🗺️ Učenčev načrt${v.stopnja && STOPNJE_P[v.stopnja] ? ` <small>(izbral/-a: ${STOPNJE_P[v.stopnja].ime.toLowerCase()})</small>` : ''}</summary>${Pi.izbran ? `<p class="meta">Izbral/-a: ${esc(Pi.izbran.im)}</p>` : ''}<dl>${[...k].sort((a, b) => red.indexOf(a.z) - red.indexOf(b.z)).map(x => { const d = Pi.deli.find(y => y.id === x.d) || {};
-    return `<dt>${esc(d.ime || '')}${x.z ? ` <small>${CONE[x.z].toLowerCase()}</small>` : ''}</dt><dd>${(x.b || []).length ? `<em>${esc(x.b.join(', '))}</em>` : ''}${(x.m || '').trim() ? `<div>${esc(x.m)}</div>` : ''}${(x.p || '').trim() ? `<div>»${esc(x.p.trim())}«</div>` : ''}</dd>`; }).join('')}</dl></details>`;
+  const pt = GRADITELJI[P.graditelj].pot;
+  return `<details class="nacrt-u" ${pt ? 'open' : ''}><summary>🗺️ Učenčev načrt${v.stopnja && STOPNJE_P[v.stopnja] ? ` <small>(izbral/-a: ${STOPNJE_P[v.stopnja].ime.toLowerCase()})</small>` : ''}</summary>${pt ? potUcitelju(P, v) : ''}${Pi.izbran ? `<p class="meta">Izbral/-a: ${esc(Pi.izbran.im)}</p>` : ''}<dl>${[...k].sort((a, b) => red.indexOf(a.z) - red.indexOf(b.z)).map(x => { const d = Pi.deli.find(y => y.id === x.d) || {};
+    return `<dt>${esc(d.ime || '')}${x.z ? ` <small>${CONE[x.z].toLowerCase()}</small>` : ''}</dt><dd>${(x.b || []).length ? `<em>${esc(x.b.join(', '))}</em>` : ''}${(x.m || '').trim() ? `<div>${esc(x.m)}</div>` : ''}${(x.p || '').trim() ? `<div>${cit(x.p.trim())}</div>` : ''}</dd>`; }).join('')}</dl></details>`;
 }
 
 /* ─── Napredek enega učenca ─── */
