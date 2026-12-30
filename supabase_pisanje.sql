@@ -1,5 +1,7 @@
 -- Brihta — Šola: pisanje besedil (stran pisanje-besedil/)
 --
+-- POZOR: po vsakem zagonu te datoteke zaženi še supabase_pisanje_stopnje.sql (nadomesti nekatere funkcije).
+--
 -- Učitelj ustvari projekt (npr. »Moj najljubši dan«). Učenec v projektu napiše
 -- svoje besedilo; stran ga shranjuje vsakih nekaj sekund. Učitelj vidi vsa
 -- besedila, jih lahko popravi in napiše komentar. Učenec vidi samo svoje.

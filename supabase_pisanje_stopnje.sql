@@ -36,6 +36,7 @@ create table if not exists sola_pis_oddaje (
   primary key (besedilo_id, st)
 );
 alter table sola_pis_oddaje enable row level security;
+revoke all on sola_pis_oddaje from anon, authenticated; -- dostop samo prek funkcij
 
 -- oznaka: z njo avtor odgovori na presojo, ne da bi izvedel, kdo jo je napisal.
 alter table sola_pis_presoje add column if not exists oznaka    uuid not null default gen_random_uuid();

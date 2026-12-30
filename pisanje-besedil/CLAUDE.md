@@ -14,6 +14,28 @@ in morajo biti varni: majhni, preverjeni, takoj objavljeni.
 - Supabase projekt je isti kot pri Brihta-MAT in kvizih. Učenci se prijavijo z računom
   z Brihte (tabela `students`), učitelji pa s sejo iz `supabase_kvizi_ucitelj.sql` (`_sola_ucitelj`).
 
+- `pisanje-besedil/pomocnik.js` (30. 12. 2026): vrste besedil (načrt, začetki povedi, merila), samopregled, primerjava
+  prepisa s predlogo, področja napak, koristnost presoje. Čista logika brez zaslona; preizkus: `node pisanje-besedil/pomocnik.test.mjs`.
+  Ob spremembi povečaj `?v=` pri `<script src="pomocnik.js?v=…">`.
+- `supabase_pisanje_stopnje.sql` (30. 12. 2026): stopnje, oddaje, merila, prepis, odziv na presojo. **Zažene se PO `supabase_pisanje.sql`**,
+  ker nekatere funkcije nadomesti; po vsakem ponovnem zagonu prve datoteke zaženi še drugo.
+
+## Stopnje, oddaja in pregled (30. 12. 2026)
+- `_sola_pis_faza`: prazno → pise → oddano → popravlja → (oddano …) → koncano. Oddaja NI zaklep: učenec lahko piše naprej.
+  Vsaka oddaja shrani posnetek v `sola_pis_oddaje` (učenec: »Kako raste moje besedilo«, učitelj: »Oddaje«).
+  Stara besedila s popravki so samodejno v stopnji »popravlja«.
+- Projekt ima `vrsta`, `cilj` (besed), `merila` (seznam), `predloga` (prepis) in `pomoc` (vklop pomočnika).
+- Učenec: »💡 Pomoč« (Načrt, Začetki, Preglej). Pomočnik samo pokaže mesto in vpraša; NIKOLI ne popravi sam (Ninovo načelo »Popravi sam«).
+  Pred oddajo se učenec oceni po merilih (ni ocena). Končana besedila so knjige na »Moji polici«; 6 značk je za navade (oddal, izboljšal,
+  pomagal), ne za dolžino ali število napak. Lestvice ni namenoma.
+- Prepis: učenec sam preveri (»Preveri prepis«), učitelj »✨ Samodejno preglej prepise«: enaki → končano, z razlikami → popravki in
+  vrnitev. Nedokončanih (manj kot 85 % besed) in zelo različnih se ne dotakne. Besedila učencev se nikoli ne spremenijo.
+- Učitelj: »▶ Preglej po vrsti«, »Vrni učencu in naprej« (Ctrl/Cmd+Enter), pogoste povedi za komentar (`fraze`, vsak učitelj svoje),
+  »Kaj razredu dela težave« (od 3 učencev naprej), osvežitev seznama na 15 s.
+- Presoja: 3 vprašanja za vajo (enkrat na napravo), merilnik koristnosti, avtor anonimno odgovori (`odziv`). »Dodaj v presojo« razdeli
+  samo pozna besedila; »Razdeli znova« pa IZBRIŠE vse presoje (opozori).
+- Varnost pisanja: ob sporu različic (KONFLIKT) se učenčevo besedilo ponudi nazaj (»Vrni moje besedilo«); brez povezave ostane kopija v napravi.
+
 ## Objava
 - Stran: commit in push na `main` → GitHub Pages, približno 1 minuta. Učenci naj pritisnejo Ctrl+F5.
 - Baza: SQL mora Nino pognati v Supabase → SQL Editor. Ko je za Macom, mu ga daj s
