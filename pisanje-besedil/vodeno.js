@@ -280,7 +280,7 @@ function narediVodeno(pid, r, P0, o) {
   /* ─── Kartica in njena plošča (vprašanja, besede, moje misli) ─── */
   const barva = d => BARVE_K[Math.max(0, P.deli.findIndex(x => x.id === d.id)) % BARVE_K.length];
   const stev = k => { const v = s.k.filter(x => x.d === k.d); return v.length > 1 ? v.indexOf(k) + 1 : 0; };
-  const imeK = k => { const d = del(k.d), n = stev(k); return d.ime + (n ? ` ${n}` : ''); };
+  const imeK = k => { const d = del(k.d), n = stev(k); return d.slika ? `${n || 1}. slika` : d.ime + (n ? ` ${n}` : ''); };
   function kartica(k, o2) {
     const d = del(k.d), vse = [...k.b, ...((k.m || '').trim() ? [k.m.trim()] : [])]; o2 = o2 || {};
     return `<button type="button" class="kart ${polna(k) ? 'da' : ''} ${izb === k.i ? 'on' : ''}" data-k="${k.i}" style="--k:${barva(d)}" aria-pressed="${izb === k.i}"><span class="kart-g"><span aria-hidden="true">${vio === 3 && !o2.e ? '' : d.e || ''}</span><b>${esc(o2.ime || imeK(k))}</b>${d.neobv ? '<small>po želji</small>' : ''}${polna(k) ? '<i aria-label="izpolnjeno">✓</i>' : ''}</span>
@@ -301,7 +301,7 @@ function narediVodeno(pid, r, P0, o) {
         <form data-svoje><input type="text" maxlength="120" enterkeyhint="done" autocomplete="off" aria-label="Dodaj svojo besedo ali misel" placeholder="Dodaj svojo besedo ali misel"><button class="btn btn-sm" type="submit">Dodaj</button></form></div>
       ${zdruzeno() && stopnja() !== 'samostojna' || G.zdruzi || P.zdruzi ? sestavljalnica(k) : ''}`}
       ${pom && d.primer && sT === 'polna' ? `<details class="pl-p"><summary>Poglej primer</summary><p>»${esc(d.primer)}«</p></details>` : ''}
-      </div><div class="pl-d">${d.vec && s.k.filter(x => x.d === d.id).length > 1 ? '<button class="btn btn-sm btn-bad" type="button" data-brisi>Odstrani kartico</button>' : ''}<button class="btn btn-go" type="button" data-nasl>Naslednja kartica →</button></div></div>`;
+      </div><div class="pl-d">${d.vec && !d.slika && s.k.filter(x => x.d === d.id).length > 1 ? '<button class="btn btn-sm btn-bad" type="button" data-brisi>Odstrani kartico</button>' : ''}<button class="btn btn-go" type="button" data-nasl>Naslednja kartica →</button></div></div>`;
   }
   function sestavljalnica(k) {
     const d = del(k.d), pom = odprtaPomoc(k), sT = stopnja();

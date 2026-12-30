@@ -7,7 +7,7 @@ vm.runInContext(fs.readFileSync(path.join(tu, '../vodeno.js'), 'utf8') + '\nthis
 const { GRADITELJI, OZNAKE, CONE, korakiZa, razcleni, zgledGolo, ucniPrilagodi, obdobje } = ctx.X;
 
 const POLJA = ['id', 'ime', 'razredi', 'emoji', 'vrsta', 'zvrst', 'graditelj', 'ure', 'kratko', 'un', 'navodilo', 'uvod', 'cilji', 'znacilnosti', 'kviz', 'zgled', 'nastaja', 'deli', 'merila', 'sosed', 'ucitelj'];
-const SLOG = [[/"/, 'ravni narekovaji (uporabi » «)'], [/\.\.\./, 'tri pike (uporabi …)'], [/ [—–] /, 'pomišljaj kot vrinek'], [/\s{2,}/, 'dvojni presledek'], [/ [,.!?;:](?!\w)/, 'presledek pred ločilom'], [/\b(\p{L}+) \1\b/iu, 'ponovljena beseda'], [/[а-яА-Я]/, 'cirilica']];
+const SLOG = [[/"/, 'ravni narekovaji (uporabi » «)'], [/\.\.\./, 'tri pike (uporabi …)'], [/ [—–] /, 'pomišljaj kot vrinek'], [/\s{2,}/, 'dvojni presledek'], [/ [,.!?;:](?!\w)/, 'presledek pred ločilom'], [/(?<![\p{L}-])(\p{L}+) \1(?!\p{L})/iu, 'ponovljena beseda'], [/[а-яА-Я]/, 'cirilica']];
 export function preveri(P, ime) {
   const n = [], o = [], v = obdobje(P), manj = P.zdruzi || GRADITELJI[P.graditelj]?.zdruzi;
   for (const k of POLJA) if (P[k] == null || P[k].length === 0) n.push(`manjka: ${k}`);
@@ -59,7 +59,7 @@ export function preveri(P, ime) {
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const kaz = []; let napak = 0, opozoril = 0;
-  for (const f of fs.readdirSync(tu).filter(x => x.endsWith('.mjs') && x !== 'preveri.mjs').sort()) {
+  for (const f of fs.readdirSync(tu).filter(x => x.endsWith('.mjs') && !['preveri.mjs', 'skupno.mjs'].includes(x)).sort()) {
     const ime = f.slice(0, -4), P = (await import('./' + f)).default, r = preveri(P, ime); napak += r.n.length; opozoril += r.o.length;
     if (r.n.length || (r.o.length && process.argv.includes('-v'))) console.log(`\n${ime}\n` + r.n.map(x => '  ✗ ' + x).join('\n') + (process.argv.includes('-v') ? '\n' + r.o.map(x => '  · ' + x).join('\n') : ''));
     kaz.push({ id: P.id, ime: P.ime, emoji: P.emoji, razredi: P.razredi, vrsta: P.vrsta, zvrst: P.zvrst, graditelj: P.graditelj, kratko: P.kratko, ure: P.ure, cilj: P.cilj || null, cilji: P.cilji });
