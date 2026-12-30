@@ -2,6 +2,7 @@
 --
 -- Zaženi v Supabase → SQL Editor (celo datoteko naenkrat), PO supabase_pisanje.sql.
 -- Če kdaj znova poženeš supabase_pisanje.sql, nato VEDNO poženi še to datoteko.
+-- 30. 12. 2026 (2. del): učni projekti iz knjižnice (ucni, ucni_nast, vodeno). Datoteko je zato treba pred objavo zagnati ZNOVA.
 -- Datoteka samo dodaja: nobenega besedila, popravka ali presoje ne spremeni in ne izbriše.
 -- Stara stran deluje tudi z novo bazo (funkcije vračajo vse, kar so prej, in še nekaj več).
 --
@@ -16,6 +17,12 @@ alter table sola_pis_projekti add column if not exists merila   jsonb;    -- mer
 alter table sola_pis_projekti add column if not exists predloga jsonb;    -- prepis: {naslov, besedilo, vidna}
 alter table sola_pis_projekti add column if not exists pomoc    boolean not null default true; -- pomočnik pri pisanju
 
+-- Učni projekt iz knjižnice (pisanje-besedil/knjiznica/<ucni>.mjs). Vsebina je v datoteki, tukaj so samo izbire učitelja:
+-- ucni_nast = {stopnja: 'polna'|'delna'|'samostojna', menjava: true/false, besede: ["…"], stopnje: {<učenec>: 'polna'|…}}
+alter table sola_pis_projekti add column if not exists ucni      text;
+alter table sola_pis_projekti add column if not exists ucni_nast jsonb;
+
+alter table sola_pis_besedila add column if not exists vodeno    jsonb;       -- vodeno pisanje: {r: različica, korak, k: [kartice načrta], …}
 alter table sola_pis_besedila add column if not exists nacrt     jsonb;       -- učenčev načrt: {vprašanje: odgovor}
 alter table sola_pis_besedila add column if not exists oddano    timestamptz; -- zadnja oddaja
 alter table sola_pis_besedila add column if not exists oddaj     int not null default 0; -- številka zadnje oddaje
@@ -75,12 +82,22 @@ returns boolean language sql stable security definer set search_path = public as
 $$;
 revoke execute on function public._sola_pis_sme(uuid, uuid) from public, anon, authenticated;
 
+-- Stopnja pomoči za učenca: učiteljeva izbira zanj, sicer privzeta. Drugih učencev in njihovih stopenj učenec nikoli ne dobi.
+create or replace function public._sola_pis_ucni_nast(p sola_pis_projekti, p_student uuid)
+returns jsonb language sql immutable set search_path = public as $$
+  select case when p.ucni is null then null else jsonb_build_object(
+    'stopnja', coalesce(p.ucni_nast #>> array['stopnje', p_student::text], p.ucni_nast ->> 'stopnja', 'polna'),
+    'menjava', coalesce((p.ucni_nast ->> 'menjava')::boolean, true),
+    'besede', coalesce(p.ucni_nast -> 'besede', '[]'::jsonb)) end;
+$$;
+revoke execute on function public._sola_pis_ucni_nast(sola_pis_projekti, uuid) from public, anon, authenticated;
+
 -- ── 3. Za učence ──────────────────────────────────────────────────────────
 create or replace function public.sola_pis_moji(p_student uuid)
 returns jsonb language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', p.id, 'ime', p.ime, 'opis', p.opis, 'presoja', p.presoja, 'popravi_sam', p.popravi_sam, 'ustvarjeno', p.ustvarjeno,
-           'vrsta', p.vrsta, 'cilj', p.cilj,
+           'vrsta', p.vrsta, 'cilj', p.cilj, 'ucni', p.ucni,
            'zaklenjen', p.zaklenjen and not coalesce((select b.odklenjen from sola_pis_besedila b
                                                        where b.projekt_id = p.id and b.student_id = p_student), false),
            'ucitelj', public._sola_pis_ucitelj_ime(p.ucitelj_id),
@@ -88,7 +105,7 @@ returns jsonb language sql stable security definer set search_path = public as $
                                                   'posodobljeno', b.posodobljeno, 'urejal', b.urejal,
                                                   'komentar', b.komentar is not null and b.komentar <> '',
                                                   'faza', public._sola_pis_faza(b), 'oddano', b.oddano, 'oddaj', b.oddaj,
-                                                  'koncano', b.koncano, 'popravki_cas', b.popravki ->> 'cas',
+                                                  'koncano', b.koncano, 'popravki_cas', b.popravki ->> 'cas', 'korak', b.vodeno ->> 'korak',
                                                   'presoj', (select count(*) from sola_pis_presoje r
                                                               where r.besedilo_id = b.id and r.oddano is not null),
                                                   'novih_presoj', (select count(*) from sola_pis_presoje r
@@ -120,12 +137,13 @@ begin
   return jsonb_build_object(
     'projekt', jsonb_build_object('id', p.id, 'ime', p.ime, 'opis', p.opis, 'presoja', p.presoja, 'zaklenjen', p.zaklenjen and not b.odklenjen, 'popravi_sam', p.popravi_sam,
                                   'vrsta', p.vrsta, 'cilj', p.cilj, 'merila', coalesce(p.merila, '[]'::jsonb), 'pomoc', p.pomoc,
+                                  'ucni', p.ucni, 'ucni_nast', public._sola_pis_ucni_nast(p, p_student),
                                   -- predlogo za prepis dobi učenec samo, če jo je učitelj pokazal
                                   'predloga', case when p.vrsta = 'prepis' and (p.predloga ->> 'vidna')::boolean then p.predloga end,
                                   'ucitelj', public._sola_pis_ucitelj_ime(p.ucitelj_id)),
     'id', b.id, 'naslov', b.naslov, 'vsebina', b.vsebina, 'verzija', b.verzija, 'urejal', b.urejal,
     'komentar', b.komentar, 'komentar_cas', b.komentar_cas, 'posodobljeno', b.posodobljeno, 'popravki', b.popravki,
-    'nacrt', b.nacrt, 'faza', public._sola_pis_faza(b), 'oddano', b.oddano, 'oddaj', b.oddaj, 'samoocena', b.samoocena,
+    'nacrt', b.nacrt, 'vodeno', b.vodeno, 'faza', public._sola_pis_faza(b), 'oddano', b.oddano, 'oddaj', b.oddaj, 'samoocena', b.samoocena,
     'vrnjeno', b.vrnjeno, 'koncano', b.koncano, 'merila_u', b.merila_u, 'oddaje', public._sola_pis_oddaje(b.id),
     'presoje', (select coalesce(jsonb_agg(jsonb_build_object('oznaka', r.oznaka, 'zvezda1', r.zvezda1, 'zvezda2', r.zvezda2,
                                                              'zelja', r.zelja, 'oddano', r.oddano, 'odziv', r.odziv) order by r.oddano), '[]'::jsonb)
@@ -176,12 +194,28 @@ begin
   return found;
 end; $$;
 
+-- Vodeno pisanje: stanje korakov in kartic. r = številka različice; starejša različica (druga naprava) ne prepiše novejše.
+create or replace function public.sola_pis_vodeno(p_student uuid, p_id uuid, p_stanje jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v jsonb;
+begin
+  if p_stanje is null or jsonb_typeof(p_stanje) <> 'object' or jsonb_typeof(p_stanje -> 'r') is distinct from 'number'
+     or length(p_stanje::text) > 40000 then return jsonb_build_object('ok', false, 'napaka', 'PREVELIKO'); end if;
+  if not public._sola_pis_sme(p_student, p_id) then return jsonb_build_object('ok', false, 'napaka', 'ZAKLENJENO'); end if;
+  select vodeno into v from sola_pis_besedila where id = p_id for update;
+  if v is not null and (v ->> 'r')::numeric >= (p_stanje ->> 'r')::numeric then
+    return jsonb_build_object('ok', false, 'napaka', 'STARO', 'stanje', v);
+  end if;
+  update sola_pis_besedila set vodeno = p_stanje where id = p_id;
+  return jsonb_build_object('ok', true);
+end; $$;
+
 create or replace function public.sola_pis_naloge(p_student uuid, p_projekt uuid)
 returns jsonb language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', b.id, 'zap', r.zap, 'naslov', b.naslov, 'vsebina', b.vsebina, 'besed', b.besed,
            'zvezda1', r.zvezda1, 'zvezda2', r.zvezda2, 'zelja', r.zelja, 'oddano', r.oddano, 'odziv', r.odziv,
-           'projekt', p.ime, 'opis', p.opis, 'vrsta', p.vrsta, 'merila', coalesce(p.merila, '[]'::jsonb)
+           'projekt', p.ime, 'opis', p.opis, 'vrsta', p.vrsta, 'ucni', p.ucni, 'merila', coalesce(p.merila, '[]'::jsonb)
          ) order by r.zap), '[]'::jsonb)
     from sola_pis_presoje r
     join sola_pis_besedila b on b.id = r.besedilo_id
@@ -210,7 +244,7 @@ begin
   return (select coalesce(jsonb_agg(jsonb_build_object(
             'id', p.id, 'ime', p.ime, 'opis', p.opis, 'razred', p.razred, 'presoja', p.presoja,
             'presoja_n', p.presoja_n, 'arhiviran', p.arhiviran, 'zaklenjen', p.zaklenjen, 'popravi_sam', p.popravi_sam, 'ustvarjeno', p.ustvarjeno,
-            'vrsta', p.vrsta,
+            'vrsta', p.vrsta, 'ucni', p.ucni,
             'besedil', (select count(*) from sola_pis_besedila b where b.projekt_id = p.id and b.besed > 0),
             'faze', (select coalesce(jsonb_object_agg(f, n), '{}'::jsonb) from
                        (select public._sola_pis_faza(b) f, count(*) n from sola_pis_besedila b where b.projekt_id = p.id group by 1) q),
@@ -233,6 +267,39 @@ begin
   return found;
 end; $$;
 
+-- Projekt iz knjižnice: oznaka in učiteljeve izbire (p_ucni NULL = navaden projekt).
+create or replace function public.sola_pis_u_ucni(p_seja uuid, p_id uuid, p_ucni text, p_nast jsonb)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if public._sola_ucitelj(p_seja) is null or not public._sola_pis_lastnik(p_seja, p_id) then return false; end if;
+  if (p_ucni is not null and p_ucni !~ '^[a-z0-9-]{1,60}$')
+     or (p_nast is not null and (jsonb_typeof(p_nast) <> 'object' or length(p_nast::text) > 20000
+         or coalesce(p_nast ->> 'stopnja', 'polna') not in ('polna', 'delna', 'samostojna')
+         or jsonb_typeof(coalesce(p_nast -> 'menjava', 'true')) <> 'boolean'
+         or jsonb_typeof(coalesce(p_nast -> 'besede', '[]')) <> 'array'
+         or jsonb_typeof(coalesce(p_nast -> 'stopnje', '{}')) <> 'object')) then return false; end if;
+  update sola_pis_projekti set ucni = p_ucni, ucni_nast = p_nast where id = p_id;
+  return found;
+end; $$;
+
+-- Napredek enega učenca: vsa njegova besedila v projektih tega učitelja (od najstarejšega).
+create or replace function public.sola_pis_u_ucenec(p_seja uuid, p_student uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  if public._sola_ucitelj(p_seja) is null then return null; end if;
+  if not exists (select 1 from sola_pis_besedila b where b.student_id = p_student and public._sola_pis_lastnik(p_seja, b.projekt_id)) then return null; end if;
+  return jsonb_build_object('ucenec', public._sola_pis_ime(p_student), 'besedila',
+    (select coalesce(jsonb_agg(jsonb_build_object(
+        'id', b.id, 'projekt_id', p.id, 'projekt', p.ime, 'vrsta', p.vrsta, 'cilj', p.cilj, 'arhiviran', p.arhiviran, 'naslov', b.naslov, 'besed', b.besed,
+        'faza', public._sola_pis_faza(b), 'oddaj', b.oddaj, 'posodobljeno', b.posodobljeno, 'ustvarjeno', p.ustvarjeno,
+        'merila', coalesce(p.merila, '[]'::jsonb), 'merila_u', b.merila_u, 'samoocena', b.samoocena,
+        'prva', (select jsonb_build_object('besed', o.besed, 'cas', o.cas) from sola_pis_oddaje o where o.besedilo_id = b.id order by o.st limit 1),
+        'popravki', case when b.popravki is null then null else jsonb_build_object('pred', b.popravki -> 'pred', 'po', b.popravki -> 'po') end
+      ) order by p.ustvarjeno), '[]'::jsonb)
+       from sola_pis_besedila b join sola_pis_projekti p on p.id = b.projekt_id
+      where b.student_id = p_student and b.besed > 0 and public._sola_pis_lastnik(p_seja, p.id)));
+end; $$;
+
 -- Kopija projekta (nastavitve brez besedil), npr. za drug oddelek.
 create or replace function public.sola_pis_u_podvoji(p_seja uuid, p_id uuid, p_ime text, p_razred text)
 returns uuid language plpgsql security definer set search_path = public as $$
@@ -240,9 +307,9 @@ declare i uuid;
 begin
   if not public._sola_pis_lastnik(p_seja, p_id) or btrim(coalesce(p_ime, '')) = '' or length(p_ime) > 120
      or length(coalesce(p_razred, '')) > 10 then return null; end if;
-  insert into sola_pis_projekti (ime, opis, razred, popravi_sam, presoja_n, vrsta, cilj, merila, predloga, pomoc, ucitelj_id)
+  insert into sola_pis_projekti (ime, opis, razred, popravi_sam, presoja_n, vrsta, cilj, merila, predloga, pomoc, ucni, ucni_nast, ucitelj_id)
   select btrim(p_ime), opis, nullif(upper(btrim(coalesce(p_razred, ''))), ''), popravi_sam, presoja_n, vrsta, cilj, merila, predloga, pomoc,
-         public._sola_ucitelj(p_seja)
+         ucni, ucni_nast - 'stopnje', public._sola_ucitelj(p_seja)
     from sola_pis_projekti where id = p_id
   returning id into i;
   return i;
@@ -256,6 +323,7 @@ begin
             'id', p.id, 'ime', p.ime, 'opis', p.opis, 'razred', p.razred, 'presoja', p.presoja,
             'presoja_n', p.presoja_n, 'arhiviran', p.arhiviran, 'zaklenjen', p.zaklenjen, 'popravi_sam', p.popravi_sam,
             'vrsta', p.vrsta, 'cilj', p.cilj, 'merila', coalesce(p.merila, '[]'::jsonb), 'predloga', p.predloga, 'pomoc', p.pomoc,
+            'ucni', p.ucni, 'ucni_nast', p.ucni_nast,
             'ucitelj_id', p.ucitelj_id, 'ucitelj', public._sola_pis_ucitelj_ime(p.ucitelj_id),
             'moj', p.ucitelj_id is not distinct from public._sola_ucitelj(p_seja),
             'razdeljeno', exists (select 1 from sola_pis_presoje r join sola_pis_besedila b on b.id = r.besedilo_id
@@ -272,6 +340,7 @@ begin
                            'komentar', b.komentar is not null and b.komentar <> '',
                            'faza', public._sola_pis_faza(b), 'oddano', b.oddano, 'oddaj', b.oddaj, 'vrnjeno', b.vrnjeno,
                            'popravki_cas', b.popravki ->> 'cas', 'samoocena', b.samoocena,
+                           'korak', b.vodeno ->> 'korak', 'stopnja', b.vodeno ->> 'stopnja', 'merila_u', b.merila_u,
                            'prejetih', (select count(r.oddano) from sola_pis_presoje r where r.besedilo_id = b.id),
                            'dodeljenih', (select count(*) from sola_pis_presoje r where r.besedilo_id = b.id),
                            'napisal', (select count(r.oddano) from sola_pis_presoje r join sola_pis_besedila x on x.id = r.besedilo_id
@@ -292,7 +361,7 @@ begin
             'naslov', b.naslov, 'vsebina', b.vsebina, 'besedilo', b.besedilo, 'verzija', b.verzija, 'urejal', b.urejal,
             'besed', b.besed, 'komentar', b.komentar, 'komentar_cas', b.komentar_cas, 'posodobljeno', b.posodobljeno,
             'popravki', b.popravki, 'rezerva', b.rezerva - 'vsebina',
-            'nacrt', b.nacrt, 'faza', public._sola_pis_faza(b), 'oddano', b.oddano, 'oddaj', b.oddaj, 'samoocena', b.samoocena,
+            'nacrt', b.nacrt, 'vodeno', b.vodeno, 'faza', public._sola_pis_faza(b), 'oddano', b.oddano, 'oddaj', b.oddaj, 'samoocena', b.samoocena,
             'vrnjeno', b.vrnjeno, 'koncano', b.koncano, 'merila_u', b.merila_u, 'oddaje', public._sola_pis_oddaje(b.id),
             'presoje', (select coalesce(jsonb_agg(jsonb_build_object(
                           'ocenjevalec', public._sola_pis_ime(r.ocenjevalec), 'zvezda1', r.zvezda1,
@@ -397,6 +466,9 @@ grant execute on function public.sola_pis_oddaj(uuid, uuid, jsonb) to anon;
 grant execute on function public.sola_pis_umakni(uuid, uuid) to anon;
 grant execute on function public.sola_pis_nacrt(uuid, uuid, jsonb) to anon;
 grant execute on function public.sola_pis_odziv(uuid, uuid, text) to anon;
+grant execute on function public.sola_pis_vodeno(uuid, uuid, jsonb) to anon;
+grant execute on function public.sola_pis_u_ucni(uuid, uuid, text, jsonb) to anon;
+grant execute on function public.sola_pis_u_ucenec(uuid, uuid) to anon;
 grant execute on function public.sola_pis_u_nastavi(uuid, uuid, text, int, jsonb, jsonb, boolean) to anon;
 grant execute on function public.sola_pis_u_podvoji(uuid, uuid, text, text) to anon;
 grant execute on function public.sola_pis_u_faza(uuid, uuid[], text) to anon;
