@@ -18,7 +18,7 @@ alter table sola_pis_projekti add column if not exists predloga jsonb;    -- pre
 alter table sola_pis_projekti add column if not exists pomoc    boolean not null default true; -- pomočnik pri pisanju
 
 -- Učni projekt iz knjižnice (pisanje-besedil/knjiznica/<ucni>.mjs). Vsebina je v datoteki, tukaj so samo izbire učitelja:
--- ucni_nast = {stopnja: 'polna'|'delna'|'samostojna', menjava: true/false, besede: ["…"], stopnje: {<učenec>: 'polna'|…}}
+-- ucni_nast = {stopnja: 'polna'|'delna'|'samostojna', menjava: true/false, besede: ["…"], trditev: "…" (samo tehtnica), stopnje: {<učenec>: 'polna'|…}}
 alter table sola_pis_projekti add column if not exists ucni      text;
 alter table sola_pis_projekti add column if not exists ucni_nast jsonb;
 
@@ -88,6 +88,7 @@ returns jsonb language sql immutable set search_path = public as $$
   select case when p.ucni is null then null else jsonb_build_object(
     'stopnja', coalesce(p.ucni_nast #>> array['stopnje', p_student::text], p.ucni_nast ->> 'stopnja', 'polna'),
     'menjava', coalesce((p.ucni_nast ->> 'menjava')::boolean, true),
+    'trditev', p.ucni_nast -> 'trditev',
     'besede', coalesce(p.ucni_nast -> 'besede', '[]'::jsonb)) end;
 $$;
 revoke execute on function public._sola_pis_ucni_nast(sola_pis_projekti, uuid) from public, anon, authenticated;
@@ -276,6 +277,7 @@ begin
      or (p_nast is not null and (jsonb_typeof(p_nast) <> 'object' or length(p_nast::text) > 20000
          or coalesce(p_nast ->> 'stopnja', 'polna') not in ('polna', 'delna', 'samostojna')
          or jsonb_typeof(coalesce(p_nast -> 'menjava', 'true')) <> 'boolean'
+         or jsonb_typeof(coalesce(p_nast -> 'trditev', '""')) <> 'string' or length(p_nast ->> 'trditev') > 300
          or jsonb_typeof(coalesce(p_nast -> 'besede', '[]')) <> 'array'
          or jsonb_typeof(coalesce(p_nast -> 'stopnje', '{}')) <> 'object')) then return false; end if;
   update sola_pis_projekti set ucni = p_ucni, ucni_nast = p_nast where id = p_id;

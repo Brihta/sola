@@ -84,7 +84,7 @@ const odstavki = t => t.split('\n').filter(v => v.trim()).length;
 
 /* ─── Samopregled ─── vrne { najdbe: [{ nuja: 'popravi'|'razmisli', t, polje, zac, kon }], pohvale: [t], stat } */
 const VEJICA_PRED = 'ker|ki|da|če|ko|kjer|kadar|čeprav|saj';
-const BREZ_VEJICE = new Set('in pa ali ter zato tako kot že šele samo tudi medtem potem namesto kakor niti razen le ne takoj vedno vsakič toliko celo torej ampak vendar a saj toda prav ravno še češ to tisti tista tisto tam takrat zdaj tedaj vsakokrat'.split(' '));
+const BREZ_VEJICE = new Set('kaj in pa ali ter zato tako kot že šele samo tudi medtem potem namesto kakor niti razen le ne takoj vedno vsakič toliko celo torej ampak vendar a saj toda prav ravno še češ to tisti tista tisto tam takrat zdaj tedaj vsakokrat'.split(' '));
 const POGOVORNO = { ful: 'zelo', kul: 'odlično', tko: 'tako', zdej: 'zdaj', jst: 'jaz', jest: '', skos: 'ves čas', skoz: '', mal: 'malo', tud: 'tudi', kr: 'kar', sm: 'sem', blo: 'bilo', bla: 'bila', bli: 'bili', mel: 'imel', mela: 'imela', mel_: '', kej: 'kaj', tm: 'tam', nč: 'nič', dons: 'danes', učer: 'včeraj', sam: '', lohk: 'lahko', rabm: 'potrebujem' };
 const DNEVI_EN = 'monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english|slovenian|slovenia';
 function pregled(naslov, besedilo, kljuc, vrstice) {
@@ -95,12 +95,14 @@ function pregled(naslov, besedilo, kljuc, vrstice) {
   const navadna = i => !(vrstice && vrstice[i] && (vrstice[i].h || vrstice[i].l));
   if (!(naslov || '').trim() && n >= 10) dodaj('popravi', 0, 0, 'Tvoje besedilo še nima naslova. Kaj bi bralca pritegnilo?', 'naslov');
   // vrstice (odstavki)
+  // v pismu datum, zadeva, naslov, pozdrav in podpis nimajo pike
+  const polneVr = t.split('\n').map((v, i) => v.trim() ? i : -1).filter(i => i >= 0), brezPike = (g, i) => /^zadeva/i.test(g) || /pozdrav/i.test(g) || /\d{4}(\s+\p{Lu}[\p{L} ]*)?$/u.test(g) || (polneVr.length > 3 && i >= polneVr[polneVr.length - 2] && stBesed(g) <= 8);
   let p = 0, prejsnja = '';
   t.split('\n').forEach((v, i) => {
     const g = v.trim(), za = p + (v.length - v.trimStart().length), ko = za + g.length;
     if (g && navadna(i)) {
       if (/^[»«"„“(]*\p{Ll}/u.test(g) && !/,$/.test(prejsnja)) dodaj('popravi', za, za + g.match(/^\S+/)[0].length, 'Odstavek se začne z malo začetnico. Je tako prav?');
-      if (stBesed(g) >= 4 && !/[.!?…:;,»«"“”)]$/.test(g) && !/[\p{Extended_Pictographic}\uFE0F]$/u.test(g)) dodaj('popravi', ko - (g.match(/\S+$/)[0].length), ko, 'Na koncu manjka ločilo (pika, vprašaj ali klicaj).');
+      if (stBesed(g) >= 4 && !(kljuc === 'pismo' && brezPike(g, i)) && !/[.!?…:;,»«"“”)]$/.test(g) && !/[\p{Extended_Pictographic}\uFE0F]$/u.test(g)) dodaj('popravi', ko - (g.match(/\S+$/)[0].length), ko, 'Na koncu manjka ločilo (pika, vprašaj ali klicaj).');
     }
     if (g) prejsnja = g;
     p += v.length + 1;

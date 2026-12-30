@@ -24,6 +24,8 @@ T('dolga poved', ima('Šli smo ' + 'in smo hodili '.repeat(12) + 'domov.', /razd
 T('brez naslova', P.pregled('', 'Danes je bil zelo lep dan in smo šli na dolg izlet.', 'splosno').najdbe[0].polje === 'naslov');
 T('en: i', ima('My friend and i like dogs.', /capital/, 'anglesko')); T('en: monday', ima('On monday I play football.', /capital/, 'anglesko')); T('en: brez vejic', !ima('Pes ker mačka.', /vejica/, 'anglesko'));
 T('naslovna vrstica brez pike', P.pregled('N', 'Moj zelo lep dan danes\nBilo je lepo.', 'splosno', [{ h: 2 }, {}]).najdbe.length === 0);
+{ const pis = 'Zadeva: Odsotnost na treningu v četrtek\nSpoštovana trenerka,\nv četrtek me na treningu ne bo\nHvala in lep pozdrav\nTian Zupan, ekipa mlajših dečkov', x = P.pregled('N', pis, 'pismo').najdbe.filter(n => /manjka ločilo/.test(n.t)); T('pismo: pika samo v povedi', x.length === 1 && pis.slice(x[0].zac, x[0].kon) === 'bo', x); }
+T('pismo: datum', !P.pregled('N', 'Žalec, 14. marca 2027\nDraga Neža!', 'pismo').najdbe.some(n => /manjka ločilo/.test(n.t)));
 { const t = 'Danes je lep dan. šli smo.', x = naj(t)[0]; T('položaj', t.slice(x.zac, x.kon) === 'šli', x); }
 T('povedi', P.povedi('Ena. Dve! Tri? »Kaj?« je rekel. Konec').length === 5, P.povedi('Ena. Dve! Tri? »Kaj?« je rekel. Konec').map(x => x.t));
 const po = (a, b) => P.podrocja(a, spremembe(a, b, false));

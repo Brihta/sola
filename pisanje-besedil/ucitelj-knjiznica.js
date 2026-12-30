@@ -37,7 +37,7 @@ async function knjiznica() {
 /* ─── Zgled z oznakami za učitelja ─── */
 function zgledUcitelju(P) {
   return `<div class="zg-b kn-zg"><h2>${esc(P.zgled.naslov)}</h2>${P.zgled.odst.map(([, t]) => { const { t: g, o } = razcleni(t); let h = '', i = 0;
-    for (const x of o) { h += esc(g.slice(i, x.zac)) + `<mark class="da" style="--o:${OZNAKE[x.k][1]}" title="${esc(x.r)}">${esc(g.slice(x.zac, x.kon))}</mark>`; i = x.kon; } return `<p class="zg-o">${h + esc(g.slice(i))}</p>`; }).join('')}${P.zgled.avtor ? `<p class="meta">${esc(P.zgled.avtor)}</p>` : ''}</div>`;
+    for (const x of o) { h += esc(g.slice(i, x.zac)) + `<mark class="da" style="--o:${OZNAKE[x.k][1]}" title="${esc(x.r)}">${esc(g.slice(x.zac, x.kon))}</mark>`; i = x.kon; } return `<p class="zg-o${P.graditelj === 'intervju' && /\?$/.test(g.trim()) ? ' vp' : ''}">${h + esc(g.slice(i))}</p>`; }).join('')}${P.zgled.avtor ? `<p class="meta">${esc(P.zgled.avtor)}</p>` : ''}</div>`;
 }
 
 /* ─── Predstavitev projekta ─── */
@@ -81,13 +81,13 @@ async function knjiznicaUcenec(id, korak) {
 }
 
 /* ─── Izbira stopnje pomoči (skupno za vklop in nastavitve) ─── */
-function stopnjaPolja(n) {
+function stopnjaPolja(n, P) {
   n = n || {};
-  return `<fieldset class="field kn-s"><legend>Koliko pomoči naj imajo učenci?</legend>${Object.entries(STOPNJE_P).map(([k, x]) => `<label><input type="radio" name="kn-stopnja" value="${k}" ${(n.stopnja || 'polna') === k ? 'checked' : ''}><span>${x.e}</span><b>${x.ime} <small>(${x.u})</small></b><small>${x.opis}</small></label>`).join('')}</fieldset>
+  return `${P && P.trditev ? `<div class="field"><label for="kn-trd">Trditev ali vprašanje <small>(o tem učenci pišejo; lahko ga zamenjate)</small></label><input type="text" id="kn-trd" maxlength="300" value="${esc(n.trditev || P.trditev)}"></div>` : ''}<fieldset class="field kn-s"><legend>Koliko pomoči naj imajo učenci?</legend>${Object.entries(STOPNJE_P).map(([k, x]) => `<label><input type="radio" name="kn-stopnja" value="${k}" ${(n.stopnja || 'polna') === k ? 'checked' : ''}><span>${x.e}</span><b>${x.ime} <small>(${x.u})</small></b><small>${x.opis}</small></label>`).join('')}</fieldset>
     <label class="kljuk"><input type="checkbox" id="kn-men" ${n.menjava === false ? '' : 'checked'}> Učenec sme sam izbrati več ali manj pomoči</label>
     <div class="field"><label for="kn-bes">Besede našega razreda <small>(neobvezno; vsaka v svojo vrstico, učenci jih vidijo med pisanjem)</small></label><textarea id="kn-bes" maxlength="3000" style="min-height:70px">${esc((n.besede || []).join('\n'))}</textarea></div>`;
 }
-const beriStopnjo = k => ({ stopnja: (k.querySelector('[name="kn-stopnja"]:checked') || {}).value || 'polna', menjava: k.querySelector('#kn-men').checked,
+const beriStopnjo = k => ({ stopnja: (k.querySelector('[name="kn-stopnja"]:checked') || {}).value || 'polna', menjava: k.querySelector('#kn-men').checked, ...(k.querySelector('#kn-trd') && k.querySelector('#kn-trd').value.trim() ? { trditev: k.querySelector('#kn-trd').value.trim() } : {}),
   besede: [...new Set(k.querySelector('#kn-bes').value.split('\n').map(x => x.trim().slice(0, 80)).filter(Boolean))].slice(0, 60) });
 
 /* ─── Vklop za razred ─── */
@@ -98,7 +98,7 @@ function vkljuciProjekt(P) {
       <div class="field"><label for="kn-raz">Razred <small>(npr. 4 ali 4A)</small></label><input type="text" id="kn-raz" maxlength="10" value="${raz}"></div>
       <div class="field"><label for="kn-cilj">Cilj <small>(število besed)</small></label><input type="number" id="kn-cilj" min="1" max="2000" value="${P.cilj || ''}" placeholder="brez"></div></div>
     <div class="field"><label for="kn-nav">Navodilo za učence</label><textarea id="kn-nav" maxlength="2000" style="min-height:70px">${esc(ucniPrilagodi(P).navodilo)}</textarea></div>
-    ${stopnjaPolja()}<div class="msg" id="kn-msg" role="alert"></div>
+    ${stopnjaPolja(null, P)}<div class="msg" id="kn-msg" role="alert"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-zapri-okno>Prekliči</button><button class="btn btn-go" type="button" id="kn-ok">Vključi za učence</button></div>`, 'siroko');
   const g = x => d.querySelector('#' + x); let id = null;
   g('kn-ok').addEventListener('click', async e => {
@@ -124,9 +124,9 @@ function ucniPregled(p, P) {
   const v = p.besedila.filter(b => b.korak && !['oddano', 'popravlja', 'koncano'].includes(b.faza)), s = {}; v.forEach(b => { s[b.korak] = (s[b.korak] || 0) + 1; });
   return `<div class="kn-u"><span>📚 Projekt iz knjižnice: <a href="#/knjiznica/${p.ucni}">${esc(P ? P.ime : p.ucni)}</a></span>${v.length ? `<span class="kn-kje"><b>Pred oddajo so tukaj:</b> ${Object.entries(KORAKI_V).filter(([k]) => s[k]).map(([k, x]) => `<i>${x[1]} ${x[0]} <b>${s[k]}</b></i>`).join('')}</span>` : ''}</div>`;
 }
-function ucniNastavitveHtml(p) {
+function ucniNastavitveHtml(p, P) {
   const n = p.ucni_nast || {}, st = n.stopnje || {}, vsi = [...p.besedila.map(b => ({ ...b.ucenec, izbral: b.stopnja })), ...(p.niso_zaceli || [])].sort((a, b) => (a.razred || '').localeCompare(b.razred || '') || a.ime.localeCompare(b.ime, 'sl'));
-  return `<details class="panel zlozi" id="ucni-okvir"><summary>🧭 Pomoč pri pisanju: ${STOPNJE_P[n.stopnja || 'polna'].ime.toLowerCase()}${Object.keys(st).length ? ` · posebej za ${Object.keys(st).length}` : ''}</summary><div style="margin-top:12px">${stopnjaPolja(n)}
+  return `<details class="panel zlozi" id="ucni-okvir"><summary>🧭 Pomoč pri pisanju: ${STOPNJE_P[n.stopnja || 'polna'].ime.toLowerCase()}${Object.keys(st).length ? ` · posebej za ${Object.keys(st).length}` : ''}</summary><div style="margin-top:12px">${stopnjaPolja(n, P)}
     ${vsi.length ? `<details class="kn-po"><summary>Drugače za posameznega učenca</summary><p class="meta">Drugi učenci tega ne vidijo.</p><div class="kn-uc">${vsi.map(u => `<label>${esc(u.emoji || '')} ${esc(u.ime)}<select data-st="${u.id}"><option value="">kot razred</option>${Object.entries(STOPNJE_P).map(([k, x]) => `<option value="${k}" ${st[u.id] === k ? 'selected' : ''}>${x.ime}</option>`).join('')}</select></label>`).join('')}</div></details>` : ''}
     <div class="msg" id="ucni-msg" role="alert"></div><button class="btn btn-go" type="button" id="ucni-ok">Shrani pomoč</button></div></details>`;
 }

@@ -56,6 +56,7 @@ function razcleni(t) { // → { t: golo besedilo, o: [{zac, kon, k, r}] }
   t.split(/(\[\[.*?\]\])/).forEach(x => { const m = /^\[\[(.*?)\|(\w)\|(.*)\]\]$/.exec(x); if (m) { o.push({ zac: g.length, kon: g.length + m[1].length, k: m[2], r: m[3] }); g += m[1]; } else g += x; });
   return { t: g, o };
 }
+const trditevZa = (P, n) => P.trditev ? (n && n.trditev) || P.trditev : '';
 const zgledGolo = z => z.odst.map(x => razcleni(x[1]).t);
 
 /* Ali je beseda iz načrta že v besedilu (tudi v drugi obliki: »široka ramena« ↔ »širokimi rameni«). */
@@ -110,7 +111,7 @@ function portret(besedilo, koza, o) {
 /* ─── Vodeno pisanje: en predmet na odprto besedilo ─── */
 function narediVodeno(pid, r, P0, o) {
   o = o || {}; // o.predogled: nič se ne shranjuje (učitelj gleda kot učenec)
-  const nast = r.projekt.ucni_nast || {}, KLJ = `pisanje_vod_${r.id}`;
+  const nast = r.projekt.ucni_nast || {}, trditev = trditevZa(P0, nast), KLJ = `pisanje_vod_${r.id}`;
   let s = r.vodeno && typeof r.vodeno === 'object' ? JSON.parse(JSON.stringify(r.vodeno)) : { r: 0, bil: {}, k: [] }, umazano = false;
   if (!o.predogled) try { const k = JSON.parse(ls.get(KLJ) || 'null'); if (k && k.r >= (s.r || 0)) { s = k; umazano = true; } } catch (e) {}
   s.bil = s.bil || {}; s.k = Array.isArray(s.k) ? s.k : []; s.odk = s.odk || []; s.poi = s.poi || []; s.odp = s.odp || {};
@@ -210,7 +211,7 @@ function narediVodeno(pid, r, P0, o) {
     t.innerHTML = `<div class="sp">
       <section class="sp-mot"><p>${esc(u.mot)} ${beriGumb(u.mot)}</p></section>
       ${P.izbira ? `<section class="panel sp-izb"><h2>${esc(P.izbira.v)}</h2><div class="izb">${P0.izbira.m.map(m => `<button type="button" data-izb="${m.id}" aria-pressed="${(s.izb || '') === m.id}"><span aria-hidden="true">${m.e || ''}</span>${esc(m.n || m.im)}</button>`).join('')}</div></section>` : ''}
-      <section class="panel sp-kaj"><h2>Kaj te čaka</h2><dl><dt>Napisal/-a boš</dt><dd>${esc(u.kaj)}</dd><dt>Zakaj</dt><dd>${esc(u.zakaj)}</dd><dt>Za koga</dt><dd>${esc(u.komu)}</dd></dl>${r.projekt.opis && r.projekt.opis !== P0.navodilo ? `<p class="sp-uc"><b>Navodilo učitelja:</b> ${esc(r.projekt.opis)}</p>` : ''}</section>
+      <section class="panel sp-kaj"><h2>Kaj te čaka</h2><dl>${trditev ? `<dt>${/\?$/.test(trditev) ? 'Vprašanje' : 'Trditev'}</dt><dd><b>»${esc(trditev)}«</b></dd>` : ''}<dt>Napisal/-a boš</dt><dd>${esc(u.kaj)}</dd><dt>Zakaj</dt><dd>${esc(u.zakaj)}</dd><dt>Za koga</dt><dd>${esc(u.komu)}</dd></dl>${r.projekt.opis && r.projekt.opis !== P0.navodilo ? `<p class="sp-uc"><b>Navodilo učitelja:</b> ${esc(r.projekt.opis)}</p>` : ''}</section>
       <section class="panel sp-cilji"><h2>Tega se boš naučil/-a</h2><ul>${P.cilji.map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>
       <section class="panel sp-zn"><h2>${esc(P.znNaslov || 'Kaj je pomembno pri tem besedilu?')}</h2><div class="zn">${P.znacilnosti.map(([e, n, x]) => `<div><span aria-hidden="true">${e}</span><b>${esc(n)}</b><p>${esc(x)}</p></div>`).join('')}</div></section>
       ${kv ? `<section class="panel sp-kv"><h2>Hitri izziv</h2><p>${esc(kv.v)} <small>Izberi vse, kar sodi.</small></p><div class="kv">${nal.map(([x, p]) => `<button type="button" data-kv="${p}">${esc(x)}</button>`).join('')}</div><p class="kv-o" role="status"></p></section>` : ''}
@@ -239,7 +240,7 @@ function narediVodeno(pid, r, P0, o) {
         const ozn = (a, b) => { let g = '', q = a; x.o.forEach((o_, j) => { if (o_.kon <= a || o_.zac >= b) return; const A = Math.max(a, o_.zac), B = Math.min(b, o_.kon), n = st[i] + j; g += esc(x.t.slice(q, A)) + (z === 'razisci' ? `<mark tabindex="0" role="button" data-o="${n}" class="${s.odk.includes(n) ? 'da' : ''}${kaz === n ? ' zdaj' : ''}" style="--o:${OZNAKE[o_.k][1]}">${esc(x.t.slice(A, B))}</mark>` : esc(x.t.slice(A, B))); q = B; }); return g + esc(x.t.slice(q, b)); };
         pv.forEach(v => { h += esc(x.t.slice(p, v.zac)) + `<span class="pv" data-pv="${i}:${v.zac}">${ozn(v.zac, v.kon)}</span>`; p = v.kon; });
         const prejD = i && od[i - 1].d === x.d;
-        return `<div class="zg-o"${z === 'razisci' && !prejD && CONE[x.d] ? ` data-cona="${CONE[x.d]}"` : ''}><p>${h}${esc(x.t.slice(p))}</p></div>`;
+        return `<div class="zg-o${P.graditelj === 'intervju' && /\?$/.test(x.t.trim()) ? ' vp' : ''}"${z === 'razisci' && !prejD && CONE[x.d] ? ` data-cona="${CONE[x.d]}"` : ''}><p>${h}${esc(x.t.slice(p))}</p></div>`;
       }).join('');
     }
     function ob() {
@@ -374,7 +375,7 @@ function narediVodeno(pid, r, P0, o) {
     tehtnica: { h: () => {
       const za = s.k.filter(k => del(k.d).stran === 'za' && polna(k)).length, pr = s.k.filter(k => del(k.d).stran === 'proti' && polna(k)).length, kot = Math.max(-11, Math.min(11, (pr - za) * 5)), dZ = P.deli.filter(d => d.stran === 'za'), dP = P.deli.filter(d => d.stran === 'proti');
       const y = x => (58 + x * Math.tan(kot * Math.PI / 180)).toFixed(1);
-      return `${P.trditev ? `<section class="d-tr"><p>»${esc(P.trditev)}«</p><div class="izb" role="group" aria-label="Moje mnenje">${(P.stalisca || ['Strinjam se', 'Ne strinjam se', 'Odvisno']).map(x => `<button type="button" data-stal="${esc(x)}" aria-pressed="${s.stal === x}">${esc(x)}</button>`).join('')}</div></section>` : ''}
+      return `${trditev ? `<section class="d-tr"><p>»${esc(trditev)}«</p><div class="izb" role="group" aria-label="Moje mnenje">${(P.stalisca || ['Strinjam se', 'Ne strinjam se', 'Odvisno']).map(x => `<button type="button" data-stal="${esc(x)}" aria-pressed="${s.stal === x}">${esc(x)}</button>`).join('')}</div></section>` : ''}
         ${cel(k => del(k.d).z === 'uvod')}
         <svg class="teh" viewBox="0 0 400 128" role="img" aria-label="Tehtnica: ${za} za, ${pr} proti"><path d="M200 40v72M160 116h80" stroke="#8a7d68" stroke-width="7" stroke-linecap="round"/><path d="M60 ${y(-140)}L340 ${y(140)}" stroke="#3f4a5a" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="58" r="8" fill="#3f4a5a"/>${[[60, y(-140), za, '#15803d'], [340, y(140), pr, '#b45309']].map(([x, yy, n, c]) => `<path d="M${x} ${yy}l-34 34h68z" fill="none" stroke="#8a93a3" stroke-width="2.5"/><path d="M${x - 40} ${+yy + 34}h80q-8 20-40 20t-40-20z" fill="${c}"/><text x="${x}" y="${+yy + 49}" text-anchor="middle" fill="#fff" font-weight="900" font-size="15">${n}</text>`).join('')}</svg>
         <div class="d-teh"><section><h2 style="color:#15803d">${esc(P.zaIme || 'Razlogi za')}</h2>${dZ.map(d => s.k.filter(k => k.d === d.id).map(k => kartica(k)).join('') + (d.vec ? dodajG(d) : '')).join('')}</section><section><h2 style="color:#b45309">${esc(P.protiIme || 'Druga stran')}</h2>${dP.map(d => s.k.filter(k => k.d === d.id).map(k => kartica(k)).join('') + (d.vec ? dodajG(d) : '')).join('')}</section></div>

@@ -115,3 +115,4 @@
 @media (max-width: 860px) { .kn-p { grid-template-columns: minmax(0, 1fr); } .kn-n li { grid-template-columns: 1fr auto; } .kn-n .stolp { grid-column: 1 / -1; grid-row: 2; } }
 .moje-fr { flex: 1 1 100%; } .moje-fr summary { cursor: pointer; font-weight: 800; color: var(--muted); } .moje-fr button { margin: 6px 6px 0 0; }
 .kn-f input[type=search] { border: 1.5px solid var(--line-2); border-radius: 12px; padding: 9px 13px; font: inherit; background: #fff; min-width: 190px; }
+.zg-o.vp { font-weight: 800; } .zg-o.vp p { margin-bottom: 2px; }

@@ -1858,7 +1858,7 @@ async function uciteljProjekt(pid) {
     <div class="panel" id="merila-r" hidden></div>
     <div class="panel" id="vpogled" hidden></div>
     <details class="panel zlozi" id="pr-okvir" ${p.presoja ? 'open' : ''}><summary>⭐⭐🪄 Vrstniška presoja: dve zvezdi in želja ${p.presoja ? '<span class="tag ok">vklopljena</span>' : ''}</summary><div id="presoja-t"></div><div class="msg" id="pr-msg" role="alert"></div></details>
-    ${p.ucni ? ucniNastavitveHtml(p) : ''}
+    ${p.ucni ? ucniNastavitveHtml(p, uP) : ''}
     <details class="panel zlozi" id="nast-okvir"><summary>⚙️ Nastavitve projekta</summary><div style="margin-top:12px">${obrazecProjekta(p)}
       <div class="field"><label for="nacin">Popravljanje besedil</label>
         <select id="nacin" style="max-width:560px"><option value="1">Popravi sam: popravke označim, učenec jih vnese sam</option><option value="0">Popravljam jaz: popravke pišem v učenčevo besedilo</option></select></div>
