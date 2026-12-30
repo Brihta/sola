@@ -4,7 +4,7 @@
    { r: številka različice, korak, stopnja, izb: koga/kaj, bil: {korak: 1}, k: [kartice], odk: [odkrita mesta], poi: [najdeni odgovori], … }
    kartica: { i: oznaka, d: del, b: [besede], m: zapiski, p: moje povedi, z: uvod/jedro/zakljucek, s: 1 = isti odstavek kot prejšnja, u: 1 = že napisano } */
 'use strict';
-const UCNI_V = '20261230b';
+const UCNI_V = '20261230c';
 const ucniKes = {};
 async function ucniNalozi(id) {
   if (!/^[a-z0-9-]{1,60}$/.test(id || '')) return null;
