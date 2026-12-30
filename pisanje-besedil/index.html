@@ -683,7 +683,7 @@ function urejevalnik(el, o) {
     vstavi(t) {
       if (zaklenjeno) return;
       const s = q.getSelection(), n = q.getLength() - 1, i = s ? s.index : zadnjiKazalec != null ? Math.min(zadnjiKazalec, n) : n;
-      const pred = i > 0 ? q.getText(i - 1, 1) : '\n', x = (/\s/.test(pred) ? '' : ' ') + t;
+      const pred = i > 0 ? q.getText(i - 1, 1) : '\n', x = (/\s/.test(pred) ? '' : ' ') + brezPonovitve(q.getText(Math.max(0, i - 40), Math.min(40, i)), t);
       q.insertText(i, x, 'user'); q.setSelection(i + x.length, 0, 'user'); q.focus();
     },
     // Del načrta: nov odstavek začne v novi vrstici, isti odstavek nadaljuje v isti.
@@ -1325,7 +1325,7 @@ async function ucenecPisi(pid, uredi, korakV) {
   $main.classList.toggle('siroko', !!(pop || obPredlogi || obStrani));
   const vPoti = vod && !prj.zaklenjen && !pop && ['prazno', 'pise'].includes(f);
   $main.innerHTML = `<div class="crumb"><a href="#/">← Moji projekti</a></div>
-    ${vPoti ? `<div class="vodeno v${vod.vio}"><header class="vod-g"><div class="vod-n"><h1><span aria-hidden="true">${ucni.emoji}</span> ${esc(prj.ime)}</h1>${vod.gumbStopnja()}</div>${vod.sled('pisi')}</header><p class="vod-zdaj"><b>Zdaj:</b> Po svojem načrtu napiši besedilo. ${prj.opis ? esc(prj.opis) : ''}</p></div>`
+    ${vPoti ? `<div class="vodeno v${vod.vio}"><header class="vod-g"><div class="vod-n"><h1><span aria-hidden="true">${ucni.emoji}</span> ${esc(prj.ime)}</h1>${vod.gumbStopnja()}</div>${vod.sled('pisi')}</header><p class="vod-zdaj"><b>Zdaj:</b> Po svojem načrtu napiši besedilo. ${vod.trditev ? `Pišeš o: <b class="zd-tr">»${esc(vod.trditev)}«</b> ` : ''}${prj.opis ? esc(prj.opis) : ''}</p></div>`
       : `<section class="glava-pr"><div class="glava-pr-l"><h1><span aria-hidden="true">${ucni ? ucni.emoji : V.emoji}</span> ${esc(prj.ime)}</h1>${prj.ucitelj ? `<div class="meta">${esc(prj.ucitelj)}</div>` : ''}${prj.opis ? `<p class="navodilo">${esc(prj.opis)}</p>` : ''}</div>${stopnjeHtml(f)}</section>`}
     ${prj.zaklenjen ? '<div class="note warn">🔒 Učitelj je zaklenil projekt. Svoje besedilo lahko prebereš, spreminjati ga ne moreš.</div>' : ''}
     ${r.komentar || r.merila_u ? `<div class="komentar"><h3>💬 Učitelj ti sporoča${r.komentar ? ` <small style="color:var(--muted);font-weight:700">· ${cas(r.komentar_cas)}</small>` : ''}</h3>${r.komentar ? `<p>${esc(r.komentar)}</p>` : ''}${merilaPrimerjava(prj.merila, r, vod && vod.merilaNasveti)}</div>` : ''}
@@ -1502,7 +1502,7 @@ function narediPomocnika(el, r, ed, V, obStrani, vod) {
     if (zav === 'nacrt') return `${merila.length ? `<div class="pom-merila"><b>🎯 Tako bo besedilo uspešno</b><ul>${merila.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
       <p class="pom-uvod">Na kratko odgovori. Samo besede, ne cele povedi. Načrt vidita samo ti in učitelj.</p>
       ${V.nacrt.map(([k, v]) => `<label class="pom-v">${esc(v)}<textarea rows="2" maxlength="600" data-nacrt="${k}">${esc(nacrt[k] || '')}</textarea></label>`).join('')}`;
-    if (zav === 'zacetki') return `<p class="pom-uvod">Ne veš, kako naprej? Dotakni se začetka in ga dokončaj.</p>${V.zacetki.map(([n, s]) => `<div class="pom-sk"><b>${n}</b><div>${s.map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x.trim())} …</button>`).join('')}</div></div>`).join('')}`;
+    if (zav === 'zacetki') return `<p class="pom-uvod">Ne veš, kako naprej? Dotakni se začetka in ga dokončaj.</p>${V.zacetki.map(([n, s]) => `<div class="pom-sk"><b>${n}</b><div>${s.flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div></div>`).join('')}`;
     if (!izid) return `<p class="pom-uvod">Preberi svoje besedilo in poišči mesta, ki jih lahko izboljšaš. Pokazal ti bom, kje pogledati. Popraviš sam/-a.</p><button class="btn btn-go" type="button" data-preglej>🔍 Preglej moje besedilo</button>`;
     const n = izid.najdbe, s = izid.stat;
     return `<div class="pom-stat"><span><b>${s.besed}</b> besed</span><span><b>${s.povedi}</b> povedi</span><span><b>${s.odstavkov}</b> odst.</span></div>
@@ -1639,7 +1639,7 @@ async function ucenecPresoja(pid, izbran) {
   if (jaz !== pot) return;
   const n = r[i], predlogi = sos ? { z1: sos.z1, z2: sos.z2, ze: sos.ze } : n.vrsta === 'anglesko' ? { ...POMOC_PRESOJA_EN } : POMOC_PRESOJA;
   const polje = (id, naslov, v, prim) => `<div class="field presoja-p" data-polje="${id}"><label for="${id}">${naslov}</label><textarea id="${id}" maxlength="1000" placeholder="${prim}">${esc(v || '')}</textarea>
-    <div class="zacni">${predlogi[id].map(x => `<button type="button" data-zacni="${esc(x)}">${esc(x.trim())} …</button>`).join('')}</div><div class="koristno" aria-live="polite"></div></div>`;
+    <div class="zacni">${predlogi[id].flatMap(oblike).map(x => `<button type="button" data-zacni="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div><div class="koristno" aria-live="polite"></div></div>`;
   $main.classList.add('siroko');
   $main.innerHTML = `<div class="crumb"><a href="#/">← Moji projekti</a></div>
     <section class="glava-pr zvezde"><div class="glava-pr-l"><h1>⭐⭐🪄 Dve zvezdi in želja</h1><p class="navodilo">Preberi besedilo sošolca. Napiši, kaj ti je všeč (dve zvezdi), in en nasvet, kako bi bilo še boljše (želja). Ne ti ne avtor ne bosta vedela, kdo je drugi.</p></div></section>

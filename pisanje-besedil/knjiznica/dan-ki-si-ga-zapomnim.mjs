@@ -4,10 +4,10 @@ export default {
   kratko: 'Učenec pripoveduje o resničnem dogodku: po vrsti in z občutki.',
   un: 'Pripoved o doživetju je predvidena v 3. razredu (učni načrt 2025).',
   navodilo: 'Napiši o dnevu, ki ti je ostal v spominu. Povej, kaj se je zgodilo in kako si se počutil/-a.',
-  uvod: { mot: 'Zapri oči in pomisli na dan, ko te je bilo strah, ko si se smejal/-a do solz ali ko ti je prvič nekaj uspelo. Prav tega dneva te vabim nazaj.', kaj: 'Pripoved o enem resničnem dogodku.', zakaj: 'Da bo tudi bralec začutil, kako je bilo.', komu: 'Sošolcem in svojim domačim.' },
+  uvod: { mot: 'Zapri oči in pomisli na dan, ko te je bilo strah, ko si se smejal/-a do solz ali ko ti je prvič nekaj uspelo. Prav v tisti dan te vabim nazaj.', kaj: 'Pripoved o enem resničnem dogodku.', zakaj: 'Da bo tudi bralec začutil, kako je bilo.', komu: 'Sošolcem in svojim domačim.' },
   cilji: ['O dogodku pripovedujem po vrsti.', 'Povem, kaj sem videl/-a, slišal/-a in čutil/-a.', 'Izberem en sam dogodek in ga povem natančno.'],
   znacilnosti: [['📍', 'Kdaj, kje, s kom', 'To bralec izve na začetku.'], ['🔝', 'Najbolj napeto', 'Pri tem delu se ustavim in povem več.'], ['💓', 'Občutki', 'Kaj sem čutil/-a in kako se je to videlo.'], ['⏪', 'Preteklik', 'Zgodilo se je že: šli smo, padel sem, zaslišala sem.']],
-  kviz: { v: 'Kaj je dobra tema za to besedilo?', da: ['ko sem se prvič peljal/-a brez pomožnih koles', 'ko smo v gozdu srečali srno', 'ko nam je zagorelo pecivo'], ne: ['kaj bi delal/-a na Luni', 'kako narediš sendvič'] },
+  kviz: { v: 'Kaj je dobra tema za to besedilo?', da: ['ko sem se prvič peljal/-a brez pomožnih koles', 'ko smo v gozdu srečali srno', 'ko se nam je zažgalo pecivo'], ne: ['kaj bi delal/-a na Luni', 'kako narediš sendvič'] },
   zgled: { naslov: 'Prvič brez pomožnih koles', avtor: 'Rok, 3. razred', odst: [
     ['uvod', '[[Lani spomladi sva šla z dedkom na dvorišče za blokom.|d|V eni povedi izvemo, kdaj, kje in s kom.]] Rekel je, da je danes pravi dan za kolo.'],
     ['jedro', 'Najprej je dedek odvil pomožni kolesi. V trebuhu me je stisnilo. [[»Držim te,« je rekel in tekel za mano.|i|Kar kdo reče, zapišemo v narekovaju. Zgodba oživi.]] Pedala so se vrtela, veter mi je pihal v obraz. [[Potem sem pogledal nazaj.|r|Kratka poved ustavi zgodbo pred najbolj napetim delom.]] [[Dedek je stal daleč zadaj in mahal z obema rokama!|p|To je najbolj napet trenutek. Avtor ga ni povedal že v naslovu.]] Peljal sem čisto sam. Tako sem se začudil, da sem zavil naravnost v živo mejo.'],

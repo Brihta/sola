@@ -83,7 +83,7 @@ async function knjiznicaUcenec(id, korak) {
 /* ─── Izbira stopnje pomoči (skupno za vklop in nastavitve) ─── */
 function stopnjaPolja(n, P) {
   n = n || {};
-  return `${P && P.trditev ? `<div class="field"><label for="kn-trd">Trditev ali vprašanje <small>(o tem učenci pišejo; lahko ga zamenjate)</small></label><input type="text" id="kn-trd" maxlength="300" value="${esc(n.trditev || P.trditev)}"></div>` : ''}<fieldset class="field kn-s"><legend>Koliko pomoči naj imajo učenci?</legend>${Object.entries(STOPNJE_P).map(([k, x]) => `<label><input type="radio" name="kn-stopnja" value="${k}" ${(n.stopnja || 'polna') === k ? 'checked' : ''}><span>${x.e}</span><b>${x.ime} <small>(${x.u})</small></b><small>${x.opis}</small></label>`).join('')}</fieldset>
+  return `${P && P.trditev ? `<div class="field"><label for="kn-trd">Trditev ali vprašanje <small>(o tem učenci pišejo; lahko ga zamenjate)</small></label><input type="text" id="kn-trd" maxlength="300" value="${esc(n.trditev || P.trditev)}"></div>` : ''}<fieldset class="field kn-s"><legend>Koliko pomoči naj imajo učenci?</legend>${Object.entries(STOPNJE_P).map(([k, x]) => `<label><input type="radio" name="kn-stopnja" value="${k}" ${(n.stopnja || 'polna') === k ? 'checked' : ''}><span>${x.e}</span><b>${x.ime} <small>(${x.u})</small></b><small>${x.uc}</small></label>`).join('')}</fieldset>
     <label class="kljuk"><input type="checkbox" id="kn-men" ${n.menjava === false ? '' : 'checked'}> Učenec sme sam izbrati več ali manj pomoči</label>
     <div class="field"><label for="kn-bes">Besede našega razreda <small>(neobvezno; vsaka v svojo vrstico, učenci jih vidijo med pisanjem)</small></label><textarea id="kn-bes" maxlength="3000" style="min-height:70px">${esc((n.besede || []).join('\n'))}</textarea></div>`;
 }
@@ -126,7 +126,7 @@ function ucniPregled(p, P) {
 }
 function ucniNastavitveHtml(p, P) {
   const n = p.ucni_nast || {}, st = n.stopnje || {}, vsi = [...p.besedila.map(b => ({ ...b.ucenec, izbral: b.stopnja })), ...(p.niso_zaceli || [])].sort((a, b) => (a.razred || '').localeCompare(b.razred || '') || a.ime.localeCompare(b.ime, 'sl'));
-  return `<details class="panel zlozi" id="ucni-okvir"><summary>🧭 Pomoč pri pisanju: ${STOPNJE_P[n.stopnja || 'polna'].ime.toLowerCase()}${Object.keys(st).length ? ` · posebej za ${Object.keys(st).length}` : ''}</summary><div style="margin-top:12px">${stopnjaPolja(n, P)}
+  return `<details class="panel zlozi" id="ucni-okvir"><summary>🧭 Pomoč pri pisanju: ${STOPNJE_P[n.stopnja || 'polna'].ime.toLowerCase()}${Object.keys(st).length ? ` · posebej za ${Object.keys(st).length === 1 ? 'enega učenca' : Object.keys(st).length === 2 ? 'dva učenca' : Object.keys(st).length + (Object.keys(st).length < 5 ? ' učence' : ' učencev')}` : ''}</summary><div style="margin-top:12px">${stopnjaPolja(n, P)}
     ${vsi.length ? `<details class="kn-po"><summary>Drugače za posameznega učenca</summary><p class="meta">Drugi učenci tega ne vidijo.</p><div class="kn-uc">${vsi.map(u => `<label>${esc(u.emoji || '')} ${esc(u.ime)}<select data-st="${u.id}"><option value="">kot razred</option>${Object.entries(STOPNJE_P).map(([k, x]) => `<option value="${k}" ${st[u.id] === k ? 'selected' : ''}>${x.ime}</option>`).join('')}</select></label>`).join('')}</div></details>` : ''}
     <div class="msg" id="ucni-msg" role="alert"></div><button class="btn btn-go" type="button" id="ucni-ok">Shrani pomoč</button></div></details>`;
 }

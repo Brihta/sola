@@ -26,9 +26,9 @@ function ucniPrilagodi(P, izb) {
 const obdobje = P => Math.max(...P.razredi) <= 3 ? 1 : Math.min(...P.razredi) >= 7 ? 3 : 2;
 
 const STOPNJE_P = {
-  polna: { ime: 'Z vodnikom', e: '🧭', u: 'polna pomoč', opis: 'Vprašanja, besede, začetki povedi in primeri so ves čas pred tabo.' },
-  delna: { ime: 'Z namigi', e: '🗺️', u: 'delna pomoč', opis: 'Pred tabo je nekaj vprašanj in besed. Ostalo odpreš, ko potrebuješ.' },
-  samostojna: { ime: 'Po svoje', e: '🚀', u: 'samostojno delo', opis: 'Prostor za načrt in pisanje je tvoj. Pomoč je skrita, a vedno na dosegu.' },
+  polna: { ime: 'Z vodnikom', e: '🧭', u: 'polna pomoč', opis: 'Vprašanja, besede, začetki povedi in primeri so ves čas pred tabo.', uc: 'Učenec ima vprašanja, besede, začetke povedi in primere ves čas pred seboj.' },
+  delna: { ime: 'Z namigi', e: '🗺️', u: 'delna pomoč', opis: 'Pred tabo je nekaj vprašanj in besed. Ostalo odpreš, ko potrebuješ.', uc: 'Učenec vidi nekaj vprašanj in besed, ostalo odpre, ko potrebuje.' },
+  samostojna: { ime: 'Po svoje', e: '🚀', u: 'samostojno delo', opis: 'Prostor za načrt in pisanje je tvoj. Pomoč je skrita, a vedno na dosegu.', uc: 'Učenec načrtuje in piše sam. Pomoč je skrita, a jo lahko vedno odpre.' },
 };
 const KORAKI_V = { spoznaj: ['Spoznaj', '👋'], zgled: ['Zgled', '📖'], ideje: ['Ideje', '💡'], povedi: ['Povedi', '🧩'], uredi: ['Uredi', '🗂️'], pisi: ['Piši', '✏️'] };
 /* Graditelji: vsaka besedilna vrsta ima svojo podobo načrta in svoje korake. */
@@ -59,8 +59,21 @@ function razcleni(t) { // → { t: golo besedilo, o: [{zac, kon, k, r}] }
 const trditevZa = (P, n) => P.trditev ? (n && n.trditev) || P.trditev : '';
 const zgledGolo = z => z.odst.map(x => razcleni(x[1]).t);
 
+/* »prepričan/-a sem« → [»prepričan sem«, »prepričana sem«]: v besedilo gre vedno cela oblika, brez poševnice. */
+function oblike(x) {
+  const re = /(\p{L}+)\/(-?)(\p{L}+)/gu; if (!re.test(x)) return [x];
+  return [x.replace(re, '$1'), x.replace(re, (_, a, c, b) => !c ? b : b === 'na' ? a.replace(/en$/, '') + b : /i$/.test(a) ? a.slice(0, -1) + b : a + b)];
+}
+/* Napis na gumbu: nedokončan začetek dobi tri pike, cela poved ne. */
+const zacIme = x => { const t = x.trim(); return /[.!?…«]$/.test(t) ? t : t + ' …'; };
+/* Začetek »Velika je kot« in beseda »kot dlan« → »Velika je kot dlan«: besede na stiku ne ponovimo. */
+function brezPonovitve(pred, x) {
+  const a = /(\p{L}+)\s*$/u.exec(pred), b = /^(\p{L}+)(?:\s+|$)/u.exec(x);
+  return a && b && a[1].toLowerCase() === b[1].toLowerCase() ? x.slice(b[0].length) : x;
+}
 /* Ali je beseda iz načrta že v besedilu (tudi v drugi obliki: »široka ramena« ↔ »širokimi rameni«). */
 function jeUporabljena(fraza, besedilo) {
+  const ob = oblike(fraza); if (ob.length > 1) return ob.some(x => jeUporabljena(x, besedilo));
   const n = x => (x || '').toLowerCase().normalize('NFC'), t = n(besedilo).match(/\p{L}+/gu) || [], b = (n(fraza).match(/\p{L}+/gu) || []).filter(x => x.length > 2 && !/^(ima|kot|ali|pri|nad|pod|iste|isto|ob|se|si|je)$/.test(x));
   return b.length > 0 && b.every(x => { const k = x.slice(0, Math.max(3, x.length > 5 ? x.length - 2 : x.length - 1)); return t.some(y => y.startsWith(k)); });
 }
@@ -223,7 +236,7 @@ function narediVodeno(pid, r, P0, o) {
       else if (b.dataset.kv != null) {
         b.classList.add(b.dataset.kv === '1' ? 'prav' : 'narobe'); b.setAttribute('aria-pressed', 'true');
         const vsi = t.querySelectorAll('[data-kv="1"]').length, n = t.querySelectorAll('.kv .prav').length;
-        t.querySelector('.kv-o').textContent = n === vsi ? '🎉 Vse si našel/-la!' : b.dataset.kv === '1' ? `Tako je! Še ${vsi - n}.` : `»${b.textContent}« sem ne sodi. Pomisli: ali to bralcu tukaj pomaga?`;
+        t.querySelector('.kv-o').textContent = n === vsi ? '🎉 Vse si našel/našla!' : b.dataset.kv === '1' ? `Tako je! Še ${vsi - n}.` : `»${b.textContent}« sem ne sodi. Pomisli: ali to bralcu tukaj pomaga?`;
       } else if (b.hasAttribute('data-zgled')) { const d = okno(`<div id="zg"></div>`, 'siroko'); kZgled(d.querySelector('#zg')); }
     });
   }
@@ -279,13 +292,17 @@ function narediVodeno(pid, r, P0, o) {
   }
 
   /* ─── Kartica in njena plošča (vprašanja, besede, moje misli) ─── */
-  const barva = d => BARVE_K[Math.max(0, P.deli.findIndex(x => x.id === d.id)) % BARVE_K.length];
+  const barva = d => d.stran === 'za' ? '#15803d' : d.stran === 'proti' ? '#b45309' : BARVE_K[Math.max(0, P.deli.findIndex(x => x.id === d.id)) % BARVE_K.length];
+  // Vrstni red kartic po zgradbi besedilne vrste (deska in povedi), neodvisno od poznejšega razporejanja v odstavke.
+  const poDelih = () => P.deli.flatMap(d => s.k.filter(k => k.d === d.id));
+  // Izpolnjene kartice naj bodo pred praznimi, da se štejejo 1, 2, 3 (vrstni red izpolnjenih ostane).
+  const pospravi = () => { s.k = [...s.k.filter(polna), ...s.k.filter(k => !polna(k))]; };
   const stev = k => { const v = s.k.filter(x => x.d === k.d); return v.length > 1 ? v.indexOf(k) + 1 : 0; };
   const imeK = k => { const d = del(k.d), n = stev(k); return d.slika ? `${n || 1}. slika` : d.ime + (n ? ` ${n}` : ''); };
   function kartica(k, o2) {
     const d = del(k.d), vse = [...k.b, ...((k.m || '').trim() ? [k.m.trim()] : [])]; o2 = o2 || {};
     return `<button type="button" class="kart ${polna(k) ? 'da' : ''} ${izb === k.i ? 'on' : ''}" data-k="${k.i}" style="--k:${barva(d)}" aria-pressed="${izb === k.i}"><span class="kart-g"><span aria-hidden="true">${vio === 3 && !o2.e ? '' : d.e || ''}</span><b>${esc(o2.ime || imeK(k))}</b>${d.neobv ? '<small>po želji</small>' : ''}${polna(k) ? '<i aria-label="izpolnjeno">✓</i>' : ''}</span>
-      ${zdruzeno() && (k.p || '').trim() ? `<span class="kart-p">${esc(k.p.trim())}</span>` : vse.length ? `<span class="kart-b">${vse.slice(0, 5).map(x => `<em>${esc(x)}</em>`).join('')}${vse.length > 5 ? `<em>+${vse.length - 5}</em>` : ''}</span>` : `<span class="kart-v">${esc(o2.vpr || (d.vpr || [])[0] || 'Klikni in izpolni.')}</span>`}</button>`;
+      ${zdruzeno() && (k.p || '').trim() ? `<span class="kart-p">${esc(k.p.trim())}</span>` : vse.length ? `<span class="kart-b">${vse.slice(0, 5).map(x => `<em>${esc(x)}</em>`).join('')}${vse.length > 5 ? `<em>+${vse.length - 5}</em>` : ''}</span>` : `<span class="kart-v">${esc(o2.vpr || (d.tip === 'vpr' && (d.vpr || [])[Math.max(0, stev(k) - 1)]) || (d.tip === 'vpr' ? 'Napiši vprašanje.' : (d.vpr || [])[0]) || 'Klikni in izpolni.')}</span>`}</button>`;
   }
   const odprtaPomoc = k => stopnja() !== 'samostojna' || s.odp[k.d];
   function plosca(k) {
@@ -297,17 +314,17 @@ function narediVodeno(pid, r, P0, o) {
       ${pom && vpr.length ? `<ul class="pl-v">${vpr.map(v => `<li>${esc(v)}</li>`).join('')}</ul>${beriGumb(vpr.join(' '))}` : ''}
       ${pom ? sk.map(([ime, b], gi) => { const vid = vseB ? b : b.slice(0, 6), sk_ = b.filter(x => !vid.includes(x) && k.b.includes(x)); return `<div class="pl-b"><h3>${esc(ime)}</h3><div class="cip">${[...vid, ...sk_].map(x => `<button type="button" data-b="${esc(x)}" aria-pressed="${k.b.includes(x)}">${esc(x)}</button>`).join('')}</div></div>`; }).join('') : `<button class="btn btn-sm" type="button" data-pomoc="${k.d}">💡 Pokaži vprašanja in besede</button>`}
       ${pom && !vseB && (sk.some(g => g[1].length > 6) || (d.vpr || []).length > 2) ? `<button class="btn btn-sm" type="button" data-pomoc="b${k.d}">＋ Več besed in vprašanj</button>` : ''}
-      ${d.tip === 'vpr' ? `<label class="pl-m">Moje vprašanje<textarea data-p rows="2" maxlength="600" placeholder="${esc(d.zacP || 'Kako …?')}">${esc(k.p || '')}</textarea></label>${pom && (d.zac || []).length ? `<div class="cip zac">${d.zac.map(x => `<button type="button" data-z="${esc(x)}">${esc(x.trim())} …</button>`).join('')}</div>` : ''}<label class="pl-m">Odgovor (kratki zapiski)<textarea data-m rows="3" maxlength="1200">${esc(k.m || '')}</textarea></label>` : `
-      <div class="pl-s"><h3>Moje besede in misli</h3>${svoje.length ? `<div class="cip moje">${svoje.map(x => `<button type="button" data-b="${esc(x)}" aria-pressed="true" title="Odstrani">${esc(x)} ✕</button>`).join('')}</div>` : ''}
-        <form data-svoje><input type="text" maxlength="120" enterkeyhint="done" autocomplete="off" aria-label="Dodaj svojo besedo ali misel" placeholder="Dodaj svojo besedo ali misel"><button class="btn btn-sm" type="submit">Dodaj</button></form></div>
+      ${d.tip === 'vpr' ? `<label class="pl-m">Moje vprašanje<textarea data-p rows="2" maxlength="600" placeholder="${esc(d.zacP || 'Kako …?')}">${esc(k.p || '')}</textarea></label>${pom && (d.zac || []).length ? `<div class="cip zac">${d.zac.flatMap(oblike).map(x => `<button type="button" data-z="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div>` : ''}<label class="pl-m">Odgovor (kratki zapiski)<textarea data-m rows="3" maxlength="1200">${esc(k.m || '')}</textarea></label>` : `
+      ${d.brezLocil && !sk.length && !svoje.length ? '' : `<div class="pl-s"><h3>Moje besede in misli</h3>${svoje.length ? `<div class="cip moje">${svoje.map(x => `<button type="button" data-b="${esc(x)}" aria-pressed="true" title="Odstrani">${esc(x)} ✕</button>`).join('')}</div>` : ''}
+        <form data-svoje><input type="text" maxlength="120" enterkeyhint="done" autocomplete="off" aria-label="Dodaj svojo besedo ali misel" placeholder="Dodaj svojo besedo ali misel"><button class="btn btn-sm" type="submit">Dodaj</button></form></div>`}
       ${zdruzeno() && stopnja() !== 'samostojna' || G.zdruzi || P.zdruzi ? sestavljalnica(k) : ''}`}
       ${pom && d.primer && sT === 'polna' ? `<details class="pl-p"><summary>Poglej primer</summary><p>»${esc(d.primer)}«</p></details>` : ''}
       </div><div class="pl-d">${d.vec && !d.slika && s.k.filter(x => x.d === d.id).length > 1 ? '<button class="btn btn-sm btn-bad" type="button" data-brisi>Odstrani kartico</button>' : ''}<button class="btn btn-go" type="button" data-nasl>Naslednja kartica →</button></div></div>`;
   }
   function sestavljalnica(k) {
     const d = del(k.d), pom = odprtaPomoc(k), sT = stopnja();
-    return `<div class="sest"><h3>${d.kratko ? esc(d.kratko) : 'Moja poved'}</h3>${pom && (d.zac || []).length ? `<div class="cip zac" aria-label="Začetki povedi">${(sT === 'delna' && !s.odp['z' + k.d] ? d.zac.slice(0, 2) : d.zac).map(x => `<button type="button" data-z="${esc(x)}">${esc(x.trim())} …</button>`).join('')}${sT === 'delna' && !s.odp['z' + k.d] && d.zac.length > 2 ? `<button type="button" class="vec" data-pomoc="z${k.d}">＋</button>` : ''}</div>` : ''}
-      ${k.b.length ? `<div class="cip bes" aria-label="Moje besede">${k.b.map(x => `<button type="button" data-w="${esc(x)}" class="${jeUporabljena(x, k.p) ? 'up' : ''}">${esc(x)}</button>`).join('')}</div>` : ''}
+    return `<div class="sest"><h3>${d.kratko ? esc(d.kratko) : 'Moja poved'}</h3>${pom && (d.zac || []).length ? `<div class="cip zac" aria-label="Začetki povedi">${(sT === 'delna' && !s.odp['z' + k.d] ? d.zac.slice(0, 2) : d.zac).flatMap(oblike).map(x => `<button type="button" data-z="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}${sT === 'delna' && !s.odp['z' + k.d] && d.zac.length > 2 ? `<button type="button" class="vec" data-pomoc="z${k.d}">＋</button>` : ''}</div>` : ''}
+      ${k.b.length ? `<div class="cip bes" aria-label="Moje besede">${k.b.flatMap(oblike).map(x => `<button type="button" data-w="${esc(x)}" class="${jeUporabljena(x, k.p) ? 'up' : ''}">${esc(x)}</button>`).join('')}</div>` : ''}
       <textarea data-p rows="${d.vrst || 3}" maxlength="1500" placeholder="${esc(d.zac && d.zac[0] ? d.zac[0].trim() + ' …' : 'Napiši poved …')}">${esc(k.p || '')}</textarea><p class="sest-n" role="status">${nasvet(k)}</p></div>`;
   }
   // Kratek nasvet ob povedi: najprej pravopis, nato vsebina. Pohvali konkretno.
@@ -322,7 +339,7 @@ function narediVodeno(pid, r, P0, o) {
   // Skupno obnašanje plošče; ob = kaj naj se zgodi ob spremembi (na novo nariši desko)
   function poveziPlosco(ohr, ob, naslednja) {
     const k = () => s.k.find(x => x.i === izb), risi = () => { const y = (ohr.querySelector('.pl-t') || {}).scrollTop || 0; ohr.innerHTML = k() ? plosca(k()) : ''; ohr.querySelectorAll('[data-beri]').forEach(b => { b.hidden = !glasZa('sl'); }); const pt = ohr.querySelector('.pl-t'); if (pt) pt.scrollTop = y; };
-    const vstavi = (ta, x) => { const a = ta.selectionStart ?? ta.value.length, pr = ta.value.slice(0, a), za = ta.value.slice(ta.selectionEnd ?? a), t = (pr && !/\s$/.test(pr) ? ' ' : '') + x + (za && !/^\s/.test(za) && !/\s$/.test(x) ? ' ' : ''); ta.value = pr + t + za; ta.focus({ preventScroll: true }); ta.setSelectionRange((pr + t).length, (pr + t).length); ta.dispatchEvent(new Event('input', { bubbles: true })); };
+    const vstavi = (ta, x0) => { const a = ta.selectionStart ?? ta.value.length, pr = ta.value.slice(0, a), x = brezPonovitve(pr, x0), za = ta.value.slice(ta.selectionEnd ?? a), t = (pr && !/\s$/.test(pr) ? ' ' : '') + x + (za && !/^\s/.test(za) && !/\s$/.test(x) ? ' ' : ''); ta.value = pr + t + za; ta.focus({ preventScroll: true }); ta.setSelectionRange((pr + t).length, (pr + t).length); ta.dispatchEvent(new Event('input', { bubbles: true })); };
     ohr.addEventListener('click', e => {
       const b = e.target.closest('button'), K = k(); if (!b || !K) return;
       if (b.dataset.b != null) { const i = K.b.indexOf(b.dataset.b); if (i >= 0) K.b.splice(i, 1); else K.b.push(b.dataset.b); spremenjeno(); const x = b.dataset.b; risi(); ob(); const n = [...ohr.querySelectorAll('[data-b]')].find(y => y.dataset.b === x); if (n) n.focus({ preventScroll: true }); }
@@ -344,6 +361,8 @@ function narediVodeno(pid, r, P0, o) {
   function kIdeje(t) {
     t.innerHTML = '<div class="gr"><div class="gr-d" id="gr-d"></div><aside class="gr-p" id="gr-p" aria-label="Izbrana kartica"></aside></div>';
     const D = t.querySelector('#gr-d'), pl = t.querySelector('#gr-p');
+    // plošča naj bo cela vidna nad spodnjo vrstico tudi takrat, ko je glava visoka
+    const visina = () => pl.style.setProperty('--pl-v', Math.max(340, innerHeight - Math.max(74, pl.parentElement.getBoundingClientRect().top + scrollY) - 92) + 'px'); visina(); addEventListener('resize', visina); sprosti.push(() => removeEventListener('resize', visina));
     const vrstni = () => { const r_ = []; D.querySelectorAll('[data-k]').forEach(x => r_.push(x.dataset.k)); return r_; };
     const ris = tiho => { if (tiho) { const k = s.k.find(x => x.i === izb), st_ = D.querySelector(`[data-k="${izb}"]`); if (k && st_) { const d = document.createElement('div'); d.innerHTML = kartica(k, DESKE[P.graditelj].o ? DESKE[P.graditelj].o(k) : {}); st_.innerHTML = d.firstElementChild.innerHTML; st_.className = d.firstElementChild.className; } slikaj(); return; } D.innerHTML = DESKE[P.graditelj].h(); slikaj(); };
     const slikaj = () => { const x = D.querySelector('#portret'); if (x) x.innerHTML = portret(s.k.map(k => k.b.join(', ') + ' ' + (k.m || '') + ' ' + (k.p || '')).join('. '), s.koza || 0, { lasje: s.k.filter(k => k.d === 'lasje').map(k => k.b.join(' ')).join(' '), spol: (P.izbran && P.izbran.spol) || P.spol }); };
@@ -368,9 +387,9 @@ function narediVodeno(pid, r, P0, o) {
   const vrsticaV = (k, n) => `<div class="kor" data-vleci="${k.i}"><span class="vl" aria-hidden="true" title="Povleci">⠿</span>${n ? `<b class="kor-n">${n}</b>` : ''}${kartica(k)}<span class="kor-p"><button type="button" data-premik="${k.i}:-1" aria-label="Premakni gor">↑</button><button type="button" data-premik="${k.i}:1" aria-label="Premakni dol">↓</button></span></div>`;
   let izbS = null; // prva izbrana slika za zamenjavo
   const DESKE = {
-    lik: { h: () => `<div class="d-lik"><div class="d-sr"><div id="portret"></div><div class="koze" role="group" aria-label="Barva kože">${KOZE.map((c, i) => `<button type="button" data-koza="${i}" aria-pressed="${(s.koza || 0) === i}" aria-label="Odtenek ${i + 1}" style="background:${c}"></button>`).join('')}</div></div>${cel(() => true)}</div>` },
+    lik: { h: () => `<div class="d-lik"><div class="d-sr"><div id="portret"></div><div class="koze" role="group" aria-label="Barva kože">${KOZE.map((c, i) => `<button type="button" data-koza="${i}" aria-pressed="${(s.koza || 0) === i}" aria-label="Odtenek ${i + 1}" style="background:${c}"></button>`).join('')}</div></div>${poDelih().map(k => kartica(k)).join('')}</div>` },
     mreza: { h: () => `<div class="d-lik d-mr"><div class="d-sr"><div class="d-em"><span aria-hidden="true">${(P.izbran && P.izbran.e) || P.emoji}</span><b>${esc((P.izbran && (P.izbran.n || P.izbran.im)) || P.tema || P.ime)}</b><small>${stPolnih()} od ${s.k.length} kartic</small></div></div>${P.deli.map(d => cel(k => k.d === d.id) + (d.vec ? dodajG(d) : '')).join('')}</div>` },
-    pot: { h: () => { const vr = s.k.map(k => ({ k, v: del(k.d).v ?? 1 })); return `<div class="d-pot ${P.gora === false ? 'ravna' : ''}">${vr.map(({ k, v }, i) => { const n = vr[i + 1] ? vr[i + 1].v : v, zadnjaIste = !vr[i + 1] || vr[i + 1].k.d !== k.d, d = del(k.d); return `<div class="pt" style="--v:${v};--k:${barva(d)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${8 + v * 28} 0 C${8 + v * 28} 60 ${8 + n * 28} 40 ${8 + n * 28} 100" vector-effect="non-scaling-stroke"/></svg><i class="pika" aria-hidden="true"></i><div class="pt-k">${d.vec ? vrsticaV(k) : kartica(k)}${d.vec && zadnjaIste ? dodajG(d) : ''}</div></div>`; }).join('')}</div>`; } },
+    pot: { h: () => { const vr = poDelih().map(k => ({ k, v: del(k.d).v ?? 1 })); return `<div class="d-pot ${P.gora === false ? 'ravna' : ''}">${vr.map(({ k, v }, i) => { const n = vr[i + 1] ? vr[i + 1].v : v, zadnjaIste = !vr[i + 1] || vr[i + 1].k.d !== k.d, d = del(k.d); return `<div class="pt" style="--v:${v};--k:${barva(d)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${8 + v * 28} 0 C${8 + v * 28} 60 ${8 + n * 28} 40 ${8 + n * 28} 100" vector-effect="non-scaling-stroke"/></svg><i class="pika" aria-hidden="true"></i><div class="pt-k">${d.vec ? vrsticaV(k) : kartica(k)}${d.vec && zadnjaIste ? dodajG(d) : ''}</div></div>`; }).join('')}</div>`; } },
     koraki: { h: () => P.deli.map(d => { const v = s.k.filter(k => k.d === d.id); return d.vec ? `<section class="d-kor"><h2>${esc(d.naslov || d.ime)}</h2>${v.map((k, i) => vrsticaV(k, i + 1)).join('')}${dodajG(d)}</section>` : `<div class="d-ena">${v.map(k => kartica(k)).join('')}</div>`; }).join('') },
     tehtnica: { h: () => {
       const za = s.k.filter(k => del(k.d).stran === 'za' && polna(k)).length, pr = s.k.filter(k => del(k.d).stran === 'proti' && polna(k)).length, kot = Math.max(-11, Math.min(11, (pr - za) * 5)), dZ = P.deli.filter(d => d.stran === 'za'), dP = P.deli.filter(d => d.stran === 'proti');
@@ -417,16 +436,16 @@ function narediVodeno(pid, r, P0, o) {
 
   /* ─── 4. Povedi: iz besed v povedi ─── */
   function kPovedi(t) {
-    const im = s.k.filter(polna), v = im.length ? im : s.k; izb = (v.find(k => !(k.p || '').trim()) || v[0]).i;
+    const im = poDelih().filter(polna), v = im.length ? im : poDelih(); izb = (v.find(k => !(k.p || '').trim()) || v[0]).i;
     t.innerHTML = '<div class="pov"><nav class="pov-l" id="pov-l" aria-label="Kartice"></nav><section class="pov-s panel" id="pov-s"></section></div>';
     const L = t.querySelector('#pov-l'), Q = t.querySelector('#pov-s');
     const list = () => { L.innerHTML = v.map(k => `<button type="button" data-k="${k.i}" aria-pressed="${izb === k.i}" class="${(k.p || '').trim() ? 'da' : ''}" style="--k:${barva(del(k.d))}"><span aria-hidden="true">${(k.p || '').trim() ? '✓' : vio === 3 ? '' : del(k.d).e}</span>${esc(imeK(k))}</button>`).join(''); };
     const ris = () => { const k = s.k.find(x => x.i === izb), d = del(k.d), z = stopnja() === 'samostojna' ? [] : P.povezave || []; Q.style.setProperty('--k', barva(d));
       Q.innerHTML = `<h2>${vio === 3 ? '' : `<span aria-hidden="true">${d.e}</span> `}${esc(imeK(k))}</h2>${k.b.length || (k.m || '').trim() ? '' : '<p class="meta">Na tej kartici še ni besed. Lahko se vrneš k idejam ali kar začneš pisati.</p>'}${sestavljalnica(k)}
-        ${z.length && (stopnja() === 'polna' || s.odp.povez) ? `<div class="povez"><h3>Besede, ki povezujejo</h3><div class="cip vez">${z.map(x => `<button type="button" data-z="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div></div>` : z.length ? '<button class="btn btn-sm" type="button" data-pomoc="povez">＋ Besede, ki povezujejo</button>' : ''}
+        ${z.length && (stopnja() === 'polna' || s.odp.povez) ? `<div class="povez"><h3>Besede, ki povezujejo</h3><div class="cip vez">${z.flatMap(oblike).map(x => `<button type="button" data-z="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div></div>` : z.length ? '<button class="btn btn-sm" type="button" data-pomoc="povez">＋ Besede, ki povezujejo</button>' : ''}
         ${d.primer && stopnja() !== 'samostojna' ? `<details class="pl-p" ${stopnja() === 'polna' && !(k.p || '').trim() ? 'open' : ''}><summary>Primer iz zgleda</summary><p>»${esc(d.primer)}«</p></details>` : ''}
         <div class="pl-d"><button class="btn btn-go" type="button" data-nasl>${v.some(x => x !== k && !(x.p || '').trim()) ? 'Naslednja kartica →' : '✓ To je vse'}</button></div>`; };
-    const vst = x => { const ta = Q.querySelector('textarea[data-p]'), a = ta.selectionStart ?? ta.value.length, pr = ta.value.slice(0, a), za = ta.value.slice(ta.selectionEnd ?? a), y = (pr && !/\s$/.test(pr) ? ' ' : '') + x + (za && !/^\s/.test(za) && !/\s$/.test(x) ? ' ' : ''); ta.value = pr + y + za; ta.focus({ preventScroll: true }); ta.setSelectionRange((pr + y).length, (pr + y).length); ta.dispatchEvent(new Event('input', { bubbles: true })); };
+    const vst = x0 => { const ta = Q.querySelector('textarea[data-p]'), a = ta.selectionStart ?? ta.value.length, pr = ta.value.slice(0, a), x = brezPonovitve(pr, x0), za = ta.value.slice(ta.selectionEnd ?? a), y = (pr && !/\s$/.test(pr) ? ' ' : '') + x + (za && !/^\s/.test(za) && !/\s$/.test(x) ? ' ' : ''); ta.value = pr + y + za; ta.focus({ preventScroll: true }); ta.setSelectionRange((pr + y).length, (pr + y).length); ta.dispatchEvent(new Event('input', { bubbles: true })); };
     list(); ris();
     L.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { izb = b.dataset.k; list(); ris(); if (innerWidth < 800) Q.scrollIntoView({ block: 'start' }); } });
     Q.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = s.k.find(x => x.i === izb);
@@ -440,13 +459,13 @@ function narediVodeno(pid, r, P0, o) {
   /* ─── 5. Uredi: uvod, jedro, zaključek; odstavki ─── */
   function kUredi(t) {
     const C = Object.keys(CONE), viden = () => s.k.filter(polna);
-    let izbr = null;
+    let izbr = null; pospravi();
     const krt = (k, i, vsi) => { const d = del(k.d), b = (k.p || '').trim() || [...k.b, k.m].filter(Boolean).join(', '); return `<div class="uk ${k.s && i ? 'skupaj' : ''} ${izbr === k.i ? 'on' : ''}" data-vleci="${k.i}" style="--k:${barva(d)}">${i ? `<button type="button" class="spoj" data-spoj="${k.i}" aria-pressed="${!!k.s}" title="${k.s ? 'Loči v nov odstavek' : 'Združi s prejšnjo kartico v en odstavek'}">${k.s ? '✂︎ loči' : '🔗 združi'}</button>` : ''}<span class="vl" aria-hidden="true">⠿</span><button type="button" class="uk-t" data-izb="${k.i}"><b>${vio === 3 ? '' : d.e + ' '}${esc(imeK(k))}</b><span>${esc(b)}</span></button>${k.z ? `<span class="kor-p"><button type="button" data-gor="${k.i}" aria-label="Premakni gor">↑</button><button type="button" data-dol="${k.i}" aria-label="Premakni dol">↓</button></span>` : ''}</div>`; };
     function mnenje() {
       const v = viden(), n = c => v.filter(k => k.z === c), brez = v.filter(k => !k.z), o_ = [];
       if (brez.length) return `Razporedi še ${brez.length === 1 ? 'eno kartico' : brez.length === 2 ? 'dve kartici' : brez.length < 5 ? brez.length + ' kartice' : brez.length + ' kartic'}.`;
       if (!n('uvod').length) o_.push('Uvod je prazen. Kaj mora bralec izvedeti najprej?'); if (!n('zakljucek').length) o_.push('Zaključek je prazen. S čim naj se bralec poslovi?');
-      const nap = v.find(k => del(k.d).z && del(k.d).z !== k.z && (del(k.d).z !== 'jedro')); if (nap) o_.push(`Kartica »${esc(imeK(nap))}« je v delu ${CONE[nap.z].toLowerCase()}. Je tam res najbolj na mestu?`);
+      const nap = v.find(k => del(k.d).z && del(k.d).z !== k.z && (del(k.d).z !== 'jedro')); if (nap) o_.push(`Kartica »${esc(imeK(nap))}« je v ${{ uvod: 'uvodu', jedro: 'jedru', zakljucek: 'zaključku' }[nap.z]}. Je tam res najbolj na mestu?`);
       if (P.graditelj === 'pot') { const pr = v.filter(k => k.z).map(k => P.deli.findIndex(d => d.id === k.d)), vr = C.flatMap(c => n(c)).map(k => P.deli.findIndex(d => d.id === k.d)); if (vr.some((x, i) => i && x < vr[i - 1])) o_.push('Preveri vrstni red dogodkov. Lahko ga spremeniš namenoma, a bralec mora slediti.'); }
       return o_.length ? o_.join(' ') : '⭐ Odlično! Načrt je urejen. Zdaj ga samo še spremeniš v besedilo.';
     }
@@ -465,14 +484,15 @@ function narediVodeno(pid, r, P0, o) {
       else if (b.dataset.spoj) K(b.dataset.spoj).s = K(b.dataset.spoj).s ? 0 : 1;
       else if (b.dataset.gor || b.dataset.dol) { const k = K(b.dataset.gor || b.dataset.dol), n = viden().filter(x => x.z === k.z), i = n.indexOf(k), c = n[i + (b.dataset.gor ? -1 : 1)]; if (c) zamenjaj(k, c); else { const j = C.indexOf(k.z) + (b.dataset.gor ? -1 : 1); if (!C[j]) return; k.z = C[j]; k.s = 0; const r_ = s.k.splice(s.k.indexOf(k), 1)[0]; if (b.dataset.gor) { naKonec2(r_); } else s.k.unshift(r_); } }
       else return;
-      spremenjeno(); ris();
+      const fok = b.dataset.gor ? 'gor' : b.dataset.dol ? 'dol' : b.dataset.spoj ? 'spoj' : '', fI = fok && b.dataset[fok];
+      pospravi(); spremenjeno(); ris(); if (fok) { const x = t.querySelector(`[data-${fok}="${fI}"]`); if (x) x.focus({ preventScroll: true }); }
     });
     const naKonec2 = k => { let j = -1; s.k.forEach((x, i) => { if (x.z === k.z) j = i; }); s.k.splice(j + 1, 0, k); };
     sprosti.push(vleci(t, '.vl', '[data-vleci], [data-cona]', (kaj, kam, pred, cona) => {
       const k = s.k.find(x => x.i === kaj); if (!k) return;
       if (cona) { if (kam === '-') { k.z = undefined; k.s = 0; } else naKonec(k, kam); }
       else { const c = s.k.find(x => x.i === kam); if (!c) return; s.k.splice(s.k.indexOf(k), 1); k.z = c.z; k.s = 0; s.k.splice(s.k.indexOf(c) + (pred ? 0 : 1), 0, k); }
-      izbr = null; spremenjeno(); ris();
+      izbr = null; pospravi(); spremenjeno(); ris();
     }));
   }
 
@@ -491,14 +511,14 @@ function narediVodeno(pid, r, P0, o) {
     return `<div class="np-v" role="img" aria-label="Napisanih ${nap} od ${od.length} delov">${od.map(o_ => `<i class="${o_.every(k => k.u) ? 'da' : ''}"></i>`).join('')}</div>
       <p class="pom-uvod">${nap === od.length ? '🎉 Vsi deli načrta so napisani. Preberi besedilo še enkrat in odpri Preglej.' : 'Piši del za delom. Svojo poved lahko klikneš, da jo preneseš v besedilo.'}</p>
       <ol class="np">${od.map((o_, i) => { const z = o_[0].z, d = o_.map(k => imeK(k)).join(' + '), da = o_.every(k => k.u); return `<li class="${i === kje ? 'zdaj' : ''} ${da ? 'da' : ''}" style="--k:${barva(del(o_[0].d))}"><button type="button" class="np-g" data-np="${i}" aria-expanded="${i === kje}"><span>${da ? '✓' : i + 1}</span><b>${esc(d)}</b>${z && koraki().includes('uredi') ? `<small>${CONE[z].toLowerCase()}</small>` : ''}</button>
-        ${i === kje ? `<div class="np-t">${o_.map(k => { const dd = del(k.d); return `${dd.tip === 'vpr' ? (k.p ? `<button type="button" class="np-p" data-pv-vst="${k.i}">${esc(k.p.trim())}</button>` : '') + (k.m ? `<p class="np-m">${esc(k.m)}</p>` : '') : `${(k.p || '').trim() ? `<button type="button" class="np-p" data-pv-vst="${k.i}" title="Dodaj v besedilo">${esc(k.p.trim())}</button>` : ''}${k.b.length || (k.m || '').trim() ? `<p class="np-b">${[...k.b, k.m].filter(x => (x || '').trim()).map(x => `<em class="${jeUporabljena(x, besedilo) ? 'up' : ''}">${esc(x)}</em>`).join('')}</p>` : ''}`}${!(k.p || '').trim() && stopnja() === 'polna' && (dd.zac || []).length ? `<div class="cip zac">${dd.zac.slice(0, 3).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x.trim())} …</button>`).join('')}</div>` : ''}`; }).join('')}<button type="button" class="btn btn-sm ${da ? '' : 'btn-go'}" data-np-ok="${i}">${da ? '↶ Še pišem ta del' : '✓ Ta del je napisan'}</button></div>` : ''}</li>`; }).join('')}</ol>
+        ${i === kje ? `<div class="np-t">${o_.map(k => { const dd = del(k.d); return `${dd.tip === 'vpr' ? (k.p ? `<button type="button" class="np-p" data-pv-vst="${k.i}">${esc(k.p.trim())}</button>` : '') + (k.m ? `<p class="np-m">${esc(k.m)}</p>` : '') : `${(k.p || '').trim() ? `<button type="button" class="np-p" data-pv-vst="${k.i}" title="Dodaj v besedilo">${esc(k.p.trim())}</button>` : ''}${k.b.length || (k.m || '').trim() ? `<p class="np-b">${[...k.b, k.m].filter(x => (x || '').trim()).map(x => `<em class="${jeUporabljena(x, besedilo) ? 'up' : ''}">${esc(x)}</em>`).join('')}</p>` : ''}`}${!(k.p || '').trim() && stopnja() === 'polna' && (dd.zac || []).length ? `<div class="cip zac">${dd.zac.slice(0, 3).flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div>` : ''}`; }).join('')}<button type="button" class="btn btn-sm ${da ? '' : 'btn-go'}" data-np-ok="${i}">${da ? '↶ Še pišem ta del' : '✓ Ta del je napisan'}</button></div>` : ''}</li>`; }).join('')}</ol>
       ${b.length ? `<p class="pom-op">Besede iz načrta v besedilu: <b>${up.length} od ${b.length}</b>. Ni treba, da uporabiš vse.</p>` : ''}<p class="pom-op"><a href="${povezava('ideje')}">Spremeni načrt</a></p>`;
   }
   function besedeHtml() {
     const sT = stopnja(); if (sT === 'samostojna' && !s.odp.vse) return `<p class="pom-uvod">Besede in začetki povedi so na voljo, kadar jih potrebuješ.</p><button class="btn btn-go" type="button" data-vp="vse">💡 Pokaži</button>`;
-    return `<p class="pom-uvod">Dotakni se začetka ali besede in dodala se bo v besedilo.</p>${(P.povezave || []).length ? `<div class="pom-sk"><b>Povežem misli</b><div>${P.povezave.map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div></div>` : ''}
-      ${(nast.besede || []).length ? `<div class="pom-sk"><b>Besede našega razreda</b><div>${nast.besede.map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
-      ${P.deli.filter(d => (d.zac || []).length || (d.besede || []).length).map(d => `<details class="bb" ${s.bb === d.id ? 'open' : ''} data-bb="${d.id}"><summary>${vio === 3 ? '' : d.e + ' '}${esc(d.ime)}</summary><div class="pom-sk"><div>${(d.zac || []).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x.trim())} …</button>`).join('')}</div></div>${(d.besede || []).map(([n, b]) => `<div class="pom-sk bes"><b>${esc(n)}</b><div>${b.map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</details>`).join('')}
+    return `<p class="pom-uvod">Dotakni se začetka ali besede in dodala se bo v besedilo.</p>${(P.povezave || []).length ? `<div class="pom-sk"><b>Povežem misli</b><div>${P.povezave.flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div></div>` : ''}
+      ${(nast.besede || []).length ? `<div class="pom-sk"><b>Besede našega razreda</b><div>${nast.besede.flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
+      ${P.deli.filter(d => (d.zac || []).length || (d.besede || []).length).map(d => `<details class="bb" ${s.bb === d.id ? 'open' : ''} data-bb="${d.id}"><summary>${vio === 3 ? '' : d.e + ' '}${esc(d.ime)}</summary><div class="pom-sk"><div>${(d.zac || []).flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(zacIme(x))}</button>`).join('')}</div></div>${(d.besede || []).map(([n, b]) => `<div class="pom-sk bes"><b>${esc(n)}</b><div>${b.flatMap(oblike).map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</details>`).join('')}
       ${P.naslovi ? `<details class="bb"><summary>Zamisli za naslov</summary><ul>${P.naslovi.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}`;
   }
   // Klik v pomočniku; vrne true, če ga je obdelal.
@@ -512,7 +532,7 @@ function narediVodeno(pid, r, P0, o) {
   const merilaNasveti = Object.fromEntries((P.merila || []).map(m => [m[0], m[1]]));
   if (!o.predogled) obOdhodu.push(keep => { clearTimeout(tik); shrani(keep); });
   if (umazano) tik = setTimeout(shrani, 1500);
-  return { narisi, sled, kjeSem, koraki, gumbStopnja, izberiStopnjo, nacrtHtml, besedeHtml, klikPom, shrani, merilaNasveti, vio, get P() { return P; }, get s() { return s; }, naPisanje() { if (s.korak !== 'pisi') { s.korak = 'pisi'; spremenjeno(); } }, oddano() { s.bil.pisi = 1; spremenjeno(); } };
+  return { narisi, sled, trditev, kjeSem, koraki, gumbStopnja, izberiStopnjo, nacrtHtml, besedeHtml, klikPom, shrani, merilaNasveti, vio, get P() { return P; }, get s() { return s; }, naPisanje() { if (s.korak !== 'pisi') { s.korak = 'pisi'; spremenjeno(); } }, oddano() { s.bil.pisi = 1; spremenjeno(); } };
 }
 
 /* Prizor za zgodbo v slikah: ozadje in liki iz znakov. el: [znak, x %, y %, velikost, obrnjen] */

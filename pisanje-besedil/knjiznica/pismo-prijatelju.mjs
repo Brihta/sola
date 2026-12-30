@@ -11,7 +11,7 @@ export default {
   zgled: { naslov: 'Pismo Neži', avtor: 'Lovro, 4. razred', odst: [
     ['', '[[Žalec, 14. marca 2027|d|Kraj in datum. Bralec ve, kdaj in kje je pismo nastalo.]]'], ['', '[[Draga Neža!|v|Nagovor. Ker je na koncu klicaj, se naslednja vrstica začne z veliko začetnico.]]'],
     ['', 'Odkar si se preselila v Koper, je tvoja klop prazna. [[Kako je na novi šoli? Si že našla koga, ki ima rad kamne tako kot ti?|r|Pismo se začne z vprašanji. Neža ve, da Lovra res zanima, kako ji gre.]]'],
-    ['', '[[Moram ti povedati, kaj se je zgodilo v torek.|p|Ta poved zbudi radovednost.]] Pri naravoslovju smo merili temperaturo vode in Jaka je termometer pozabil v čaju učiteljice. [[Mislili smo, da bo huda, ona pa je samo rekla: »No, vsaj vemo, da je pravi.«|i|En dogodek, povedan natančno. To je zanimivejše kot seznam vsega, kar se je zgodilo.]] Vsi smo se smejali, tudi Jaka.'],
+    ['', '[[Moram ti povedati, kaj se je zgodilo v torek.|p|Ta poved zbudi radovednost.]] Pri naravoslovju smo merili temperaturo vode in Jaka je termometer pozabil v učiteljičinem čaju. [[Mislili smo, da bo huda, ona pa je samo rekla: »No, vsaj vemo, da je pravi.«|i|En dogodek, povedan natančno. To je zanimivejše kot seznam vsega, kar se je zgodilo.]] Vsi smo se smejali, tudi Jaka.'],
     ['', 'Med prvomajskimi počitnicami pridemo na morje. [[Bi se dobila na pomolu?|r|Povabilo in vprašanje. Zdaj ima Neža razlog, da odgovori.]] Prinesel ti bom kamen, ki sem ga našel ob Savinji. Ima belo črto po sredini.'],
     ['', 'Piši mi kmalu!'], ['', 'Lep pozdrav'], ['', 'Lovro'],
     ['', 'P. S. [[Muca Pika ima tri mladiče!|v|P. S. pomeni »po podpisu«. Sem zapišemo nekaj, kar smo pozabili ali kar je posebno veselo.]]']],

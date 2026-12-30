@@ -1,12 +1,12 @@
 import { PRAV3 } from './skupno.mjs';
 export default {
-  id: 'govorni-nastop', ime: 'Govorni nastop, ki ga poslušajo', razredi: [7, 8, 9], emoji: '🎤', vrsta: 'splosno', zvrst: 'Govorni nastop', graditelj: 'pot', gora: false, ure: '4 ure in nastopi', cilj: 200,
+  id: 'govorni-nastop', ime: 'Govorni nastop, ki ga poslušajo', razredi: [7, 8, 9], emoji: '🎤', vrsta: 'splosno', zvrst: 'Govorni nastop', graditelj: 'pot', gora: false, navod: 'Nastop sestavi od prve sekunde do zadnje. Vsaka kartica je en del nastopa.', ure: '4 ure in nastopi', cilj: 200,
   kratko: 'Učenec pripravi zapis govornega nastopa: vabo, tri glavne misli, stik s poslušalci in konec.',
   un: 'Govorno nastopanje je del pouka slovenščine v vseh razredih (učni načrt 2025). Zapis je priprava, ne besedilo za branje.',
   navodilo: 'Pripravi zapis za tri- do petminutni govorni nastop o temi, ki jo dobro poznaš ali te res zanima.',
   uvod: { mot: 'Poslušalec se v prvih desetih sekundah odloči, ali te bo poslušal ali štel luči na stropu. Kaj boš naredil/-a s temi desetimi sekundami?', kaj: 'Zapis nastopa: vaba, tri misli, konec in opomnik s ključnimi besedami.', zakaj: 'Da govoriš prosto in da si poslušalci nekaj zapomnijo.', komu: 'Sošolcem, ki imajo za sabo že dva nastopa in malico.' },
   cilji: ['Temo zožim na tri glavne misli.', 'Pripravim začetek, ki pritegne, in konec, ki ostane.', 'Pišem za uho: s kratkimi povedmi in ponovitvami.', 'Načrtujem stik s poslušalci.'],
-  znacilnosti: [['🪝', 'Prvih deset sekund', 'Vprašanje, predmet, zgodba ali tišina. Nikoli: Moja tema je …'], ['3️⃣', 'Tri misli', 'Več si jih nihče ne zapomni.'], ['👂', 'Besedilo za uho', 'Kratke povedi, napovedi in ponovitve.'], ['👀', 'Stik', 'Vprašanje, dvig rok, primer iz razreda.'], ['🎬', 'Zadnja poved', 'Pripravim jo na pamet. Po njej ne rečem: To je vse.']],
+  znacilnosti: [['🪝', 'Prvih deset sekund', 'Vprašanje, predmet, zgodba ali tišina. Nikoli: »Moja tema je …«'], ['3️⃣', 'Tri misli', 'Več si jih nihče ne zapomni.'], ['👂', 'Besedilo za uho', 'Kratke povedi, napovedi in ponovitve.'], ['👀', 'Stik', 'Vprašanje, dvig rok, primer iz razreda.'], ['🎬', 'Zadnja poved', 'Pripravim jo na pamet. Po njej ne rečem: »To je vse.«']],
   znNaslov: 'Zakaj koga radi poslušamo',
   kviz: { v: 'Kateri začetki poslušalce pritegnejo?', da: ['Dvignite roko, če ste danes že zazehali.', 'V tej škatli je nekaj, kar je starejše od vseh nas skupaj.'], ne: ['Moja tema je zehanje. Najprej bom povedal, kaj je zehanje.', 'Ne vem, ali vas bo to zanimalo.'] },
   zgled: { naslov: 'Zakaj je zehanje nalezljivo', avtor: 'Mark, 8. razred, zapis govornega nastopa', odst: [
