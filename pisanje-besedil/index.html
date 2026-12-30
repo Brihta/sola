@@ -256,6 +256,109 @@
     .stran .komentar, .stran .presoja { break-inside: avoid; margin-top: 12px; }
     @page { size: A4; margin: 16mm; }
   }
+
+  /* ═══ Prenova 30. 12. 2026: stopnje, pomočnik, oddaja, polica, pregled po vrsti ═══ */
+  .btn { transition: transform .12s, box-shadow .12s; } .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn-bel { border: 0; } .btn.on { background: #e0f2fe; border-color: #7dd3fc; }
+  .razmik { flex: 1; } .sredina { justify-content: center; margin: 14px 0 20px; }
+  .hero.nizek { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; padding: 20px 26px; }
+  .hero.nizek h1 { font-size: clamp(1.45rem, 3.2vw, 2rem); } .hero.nizek .btn-video { margin: 0; }
+  .note.ok { background: #e7f8ee; color: #166534; } .tag.sun { color: #7a4800; }
+  .card { min-width: 0; } .card-vrh { display: flex; gap: 12px; align-items: flex-start; } .card-vrh h3, .glava-pr h1 { overflow-wrap: anywhere; }
+  .vrsta { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px; background: #eef6ff; display: grid; place-items: center; font-size: 1.5rem; }
+  .kratek { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .kaj { margin: 0; font-weight: 800; } .card .dno { margin-top: auto; padding-top: 4px; }
+  .stopnje { list-style: none; display: flex; margin: 2px 0; padding: 0; font-size: .74rem; font-weight: 800; color: var(--muted); }
+  .stopnje li { flex: 1; text-align: center; position: relative; min-width: 62px; }
+  .stopnje li span { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 auto 3px; border-radius: 50%; background: #f1efe9; font-size: .9rem; position: relative; z-index: 1; filter: grayscale(1); opacity: .75; }
+  .stopnje li + li::before { content: ''; position: absolute; top: 14px; right: 50%; width: 100%; height: 3px; background: #ece6da; }
+  .stopnje li.da span { background: #16a34a; color: #fff; filter: none; opacity: 1; } .stopnje li.da + li::before { background: #86d9a4; }
+  .stopnje li.zdaj { color: var(--ink); } .stopnje li.zdaj span { background: #e0f2fe; box-shadow: 0 0 0 3px #0ea5e9; filter: none; opacity: 1; }
+  .stopnje li.da.zdaj span { background: #dcfce7; box-shadow: 0 0 0 3px #16a34a; }
+  .glava-pr { display: flex; justify-content: space-between; align-items: center; gap: 14px 28px; flex-wrap: wrap; background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); padding: 16px 22px; margin-bottom: 14px; }
+  .glava-pr-l { flex: 1 1 340px; min-width: 0; } .glava-pr h1 { font-size: 1.5rem; } .glava-pr .stopnje { flex: 0 1 380px; }
+  .glava-pr .meta, .meta { color: var(--muted); font-weight: 700; font-size: .92rem; }
+  .navodilo { margin: 6px 0 0; white-space: pre-wrap; max-width: 75ch; }
+  .glava-pr.zvezde { background: linear-gradient(120deg, #fff3cf, #ffe9b0); }
+
+  .pisem { display: block; } .pisem-l { min-width: 0; }
+  .dejanja { position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,.96); border: 1.5px solid var(--line-2); border-radius: 18px; padding: 10px 14px; margin: 0 0 18px; box-shadow: 0 -6px 24px -16px rgba(31,35,64,.4); }
+  .stevec { margin-right: auto; display: flex; align-items: center; gap: 10px; font-weight: 700; } .stevec small { color: var(--muted); font-weight: 700; }
+  .cilj { width: clamp(70px, 14vw, 150px); height: 10px; border-radius: 99px; background: #f1ece1; overflow: hidden; } .cilj i { display: block; height: 100%; border-radius: 99px; background: #0ea5e9; transition: width .3s; } .cilj.da i { background: #16a34a; }
+  .pom { position: fixed; z-index: 60; right: 0; top: 0; bottom: 0; width: min(390px, 100vw); background: #fff; box-shadow: -18px 0 50px -20px rgba(31,35,64,.45); display: none; flex-direction: column; }
+  .pom.odprt { display: flex; }
+  .pom-g { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1.5px solid var(--line); background: #f7fbff; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .pom-z { display: flex; flex: 1; gap: 4px; } .pom-z button { flex: 1; border: 0; background: none; border-radius: 10px; padding: 9px 4px; font-weight: 800; font-size: .92rem; cursor: pointer; white-space: nowrap; }
+  .pom-z button[aria-selected=true] { background: #0369a1; color: #fff; } .pom-x { border: 0; background: none; cursor: pointer; font-size: 1.05rem; width: 38px; height: 38px; border-radius: 10px; } .pom-x:hover { background: #e9f1f8; }
+  .pom-t { overflow: auto; padding: 14px 16px 20px; flex: 1; } .pom-uvod { margin: 0 0 12px; font-size: .95rem; } .pom-op { font-size: .82rem; color: var(--muted); margin: 10px 0 0; }
+  .pom-v { display: block; font-weight: 800; font-size: .95rem; margin-bottom: 10px; } .pom-v textarea { display: block; min-height: 0; margin-top: 4px; font-weight: 600; font-size: .95rem; } .pom-v small { color: var(--muted); }
+  .pom-merila { background: #f0fdf4; border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; font-size: .93rem; } .pom-merila ul { margin: 4px 0 0; padding-left: 18px; }
+  .pom-sk { margin-bottom: 14px; } .pom-sk > div, .zacni, .fraze { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pom-sk button, .zacni button, .fraze button { border: 1.5px solid #cfe6f7; background: #f5fbff; border-radius: 12px; padding: 7px 11px; font-weight: 700; font-size: .92rem; cursor: pointer; text-align: left; color: #075985; }
+  .pom-sk button:hover, .zacni button:hover, .fraze button:hover { background: #e0f2fe; }
+  .pom-stat { display: flex; gap: 8px; margin-bottom: 12px; } .pom-stat span { flex: 1; text-align: center; background: #f7f3ea; border-radius: 12px; padding: 6px 2px; font-size: .82rem; font-weight: 700; } .pom-stat b { display: block; font-size: 1.2rem; }
+  .pom-poh { list-style: none; margin: 0 0 12px; padding: 0; font-weight: 700; color: #166534; font-size: .93rem; } .pom-poh li { padding: 3px 0 3px 24px; position: relative; } .pom-poh li::before { content: '⭐'; position: absolute; left: 0; font-size: .85rem; }
+  .pom-ok { background: #e7f8ee; color: #166534; font-weight: 800; border-radius: 12px; padding: 10px 14px; }
+  .najdbe { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; } .najdbe button { width: 100%; display: flex; gap: 9px; text-align: left; border: 1.5px solid var(--line-2); background: #fff; border-radius: 12px; padding: 9px 11px; font-weight: 700; font-size: .92rem; cursor: pointer; line-height: 1.35; }
+  .najdbe button span { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 900; background: #e0f2fe; color: #0369a1; } .najdbe button.popravi span { background: #fee2e2; color: #dc2626; } .najdbe button.on, .najdbe button:hover { border-color: #0ea5e9; background: #f5fbff; }
+  @media (min-width: 1040px) {
+    .pisem.ob { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+    .pisem.ob.brez-pom { grid-template-columns: minmax(0, 1fr); } .pisem.ob.brez-pom .pom { display: none; }
+    .pisem.ob .pom { position: sticky; top: 74px; bottom: auto; width: auto; max-height: calc(100vh - 92px); border-radius: 20px; box-shadow: var(--shadow); z-index: 1; }
+  }
+
+  .predloga { position: sticky; top: 70px; max-height: calc(100vh - 86px); overflow: auto; background: #fffdf5; border-radius: 20px; box-shadow: var(--shadow); border: 2px solid #fde68a; margin-bottom: 18px; }
+  .predloga .glava-p { position: sticky; top: 0; background: #fef9e3; padding: 10px 16px; border-bottom: 1.5px solid #fde68a; } .predloga .glava-vr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; } .predloga h2 { font-size: 1.1rem; }
+  .predloga .legenda { color: var(--muted); font-weight: 700; font-size: .9rem; } .predloga .povzetek { font-weight: 800; margin-top: 6px; } .predloga .povzetek.vse { color: #15803d; }
+  .predloga .p-naslov { text-align: center; font-size: 2rem; font-weight: 900; padding: 14px 20px 6px; } .predloga .p-besedilo { padding: 6px 20px 24px; font-size: 18px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .prepis-r { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 0; } .prepis-r button { border: 1.5px solid #fbbf24; background: #fff; border-radius: 99px; padding: 5px 12px; font-weight: 800; font-size: .88rem; cursor: pointer; }
+  @media (max-width: 900px) { .predloga { position: static; max-height: 45vh; } }
+
+  .pazi { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin-bottom: 12px; } .pazi > b { padding: 6px 2px; } .pazi details { background: #fff; border: 1.5px solid var(--line-2); border-radius: 14px; padding: 5px 13px; font-weight: 700; max-width: 380px; } .pazi summary { cursor: pointer; } .pazi summary span { color: var(--bad); } .pazi p { margin: 4px 0; font-size: .92rem; }
+  .merila-p { list-style: none; padding: 0; margin: 10px 0 0; font-weight: 700; } .merila-p li { padding: 3px 0; } .merila-p li > span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; margin-right: 8px; background: #16a34a; color: #fff; font-size: .8rem; } .merila-p .se > span { background: #f59e0b; } .merila-p em { color: #8a5300; } .merila-p small { color: var(--muted); }
+  .rast { list-style: none; margin: 0; padding: 0; } .rast li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 0; border-bottom: 1.5px solid var(--line); } .rast li:last-child { border: 0; } .rast span { color: var(--muted); font-weight: 700; margin-right: auto; }
+
+  dialog.okno { border: 0; border-radius: 22px; padding: 24px 26px; width: min(620px, 94vw); max-height: 90vh; overflow: auto; box-shadow: 0 30px 80px -20px rgba(31,35,64,.6); color: var(--ink); } dialog.okno.siroko { width: min(900px, 94vw); } dialog.okno::backdrop { background: rgba(31,35,64,.45); backdrop-filter: blur(3px); }
+  .okno h2 { font-size: 1.45rem; margin: 0 36px 10px 0; } .okno-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; background: #f4f0e7; border-radius: 50%; cursor: pointer; font-weight: 900; } .okno-u { margin: 0 0 10px; }
+  .merila-s { display: grid; gap: 8px; margin-bottom: 14px; } .merila-s fieldset { border: 1.5px solid var(--line-2); border-radius: 14px; padding: 8px 14px 10px; margin: 0; min-width: 0; } .merila-s legend { float: left; width: 100%; font-weight: 800; padding: 0; margin-bottom: 6px; } .merila-s label { clear: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; border: 1.5px solid var(--line-2); padding: 6px 13px; margin-right: 8px; font-weight: 700; cursor: pointer; } .merila-s legend + label { clear: left; }
+  .merila-s label:has(:checked) { background: #e0f2fe; border-color: #0ea5e9; } .merila-s input { accent-color: #0369a1; width: 18px; height: 18px; } .merila-s.manjka fieldset:not(:has(:checked)) { border-color: #f59e0b; background: #fffaf0; }
+  .oddano { text-align: center; padding: 10px 0; } .oddano h2 { margin: 6px 0; } .oddano-e { font-size: 3.6rem; line-height: 1.1; animation: prileti .6s cubic-bezier(.2,1.4,.4,1); } @keyframes prileti { from { transform: translateY(-50px) rotate(-14deg); opacity: 0; } }
+  .konfeti { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; } .konfeti i { position: absolute; top: -20px; width: 9px; height: 15px; border-radius: 2px; animation: pada linear forwards; } @keyframes pada { to { transform: translateY(105vh) rotate(560deg); } }
+  .sporocilce { position: fixed; z-index: 150; left: 50%; bottom: 84px; transform: translateX(-50%); background: #1f2340; color: #fff; font-weight: 700; padding: 12px 20px; border-radius: 16px; max-width: 92vw; box-shadow: var(--shadow); animation: vzpon .25s; } @keyframes vzpon { from { opacity: 0; transform: translate(-50%, 14px); } }
+
+  .polica-okvir, .znacke { margin-top: 28px; } .polica-okvir h2, .znacke h2 { font-size: 1.3rem; } .znacke small { color: var(--muted); font-size: .9rem; }
+  .polica { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: flex-end; margin-top: 12px; padding: 0 16px; background: repeating-linear-gradient(to bottom, transparent 0 168px, #c89b6a 168px 178px, #a87b4c 178px 181px, transparent 181px 196px); }
+  .knjiga { width: 118px; height: 156px; margin: 12px 0 28px; border-radius: 4px 10px 10px 4px; background: var(--b); color: #fff; text-decoration: none; padding: 14px 10px 10px 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 7px 0 0 rgba(0,0,0,.2), 3px 3px 9px -3px rgba(31,35,64,.5); transition: transform .15s; } .knjiga:hover { transform: translateY(-6px); } .knjiga b { line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow-wrap: anywhere; } .knjiga small { font-weight: 700; }
+  .polica.prazna span { width: 60px; height: 120px; margin: 48px 0 28px; border: 2px dashed #d9cbb2; border-radius: 4px 8px 8px 4px; }
+  .znacke ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; } .znacke li { background: #fff; border-radius: 16px; padding: 14px 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow); } .znacke li > span { font-size: 2rem; } .znacke li:not(.da) { background: #f7f2e8; box-shadow: none; } .znacke li:not(.da) > span { filter: grayscale(1); opacity: .45; } .znacke li small { font-weight: 700; line-height: 1.3; font-size: .84rem; } .znacke li.da small { color: #166534; }
+  .koncano { background: var(--b); padding: 10px 10px 10px 22px; border-radius: 8px 22px 22px 8px; box-shadow: var(--shadow); max-width: 820px; margin: 0 auto; } .koncano-g { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; color: #fff; font-weight: 800; padding: 2px 8px 10px; } .koncano article { background: #fffefa; border-radius: 4px 14px 14px 4px; padding: 24px clamp(18px, 5vw, 54px) 30px; } .podpis { text-align: right; font-weight: 800; color: var(--muted); margin: 16px 0 0; }
+
+  .tsw .citat #besedilo { cursor: pointer; } .bere h2.naslov { text-align: center; font-size: 1.8rem; } .namig { color: var(--muted); font-weight: 700; font-size: .92rem; border-top: 1.5px solid var(--line); padding-top: 10px; margin: 12px 0 0; }
+  .presoja-p { border: 2px solid transparent; border-radius: 16px; padding: 10px; margin: 0 -10px 6px; } .presoja-p.zdaj { border-color: #fcd34d; background: #fffcf0; } .presoja-p textarea { min-height: 72px; } .zacni button { font-size: .86rem; padding: 5px 10px; }
+  .koristno { font-size: .9rem; font-weight: 700; min-height: 1.4em; margin-top: 4px; display: flex; gap: 8px; align-items: center; } .koristno span { display: inline-flex; gap: 3px; } .koristno i { width: 16px; height: 8px; border-radius: 9px; background: #e8e2d4; } .koristno i.da { background: #f59e0b; } .koristno.k3 i.da { background: #16a34a; } .koristno.k3 { color: #166534; }
+  .odzivi { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-weight: 800; font-size: .9rem; } .odzivi button { border: 1.5px solid var(--line-2); background: #fff; border-radius: 99px; padding: 6px 12px; font-weight: 800; cursor: pointer; } .odzivi button.on { background: #dcfce7; border-color: #16a34a; } .odziv-b { font-weight: 800; font-size: .9rem; color: #166534; margin-top: 4px; }
+  .trening { max-width: 680px; margin: 0 auto; text-align: center; padding: 28px; } .trening h1 { font-size: 1.6rem; } .pike-t { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; } .pike-t i { width: 34px; height: 8px; border-radius: 9px; background: #ece6da; } .pike-t i.da { background: #16a34a; } .pike-t i.zdaj { background: #0ea5e9; }
+  .izbira { display: grid; gap: 10px; margin: 14px 0; } .izbira button { border: 2px solid var(--line-2); background: #fff; border-radius: 16px; padding: 14px 18px; font-weight: 800; font-size: 1.08rem; cursor: pointer; } .izbira button:hover { border-color: #0ea5e9; } .izbira .prav { background: #dcfce7; border-color: #16a34a; } .izbira .narobe { background: #fff4d6; border-color: #f59e0b; } .odgovor { min-height: 96px; font-weight: 700; }
+
+  .zlozi > summary { cursor: pointer; font-weight: 800; } .zlozi > .cards { margin-top: 14px; } .faze-c { display: flex; gap: 3px; height: 9px; } .faze-c i { border-radius: 9px; min-width: 6px; } .f-oddano { background: #f59e0b; } .f-popravlja { background: #f472b6; } .f-pise { background: #7dd3fc; } .f-koncano { background: #16a34a; }
+  .filtri { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; } .filtri button { border-radius: 99px; border: 1.5px solid var(--line-2); background: #fff; padding: 8px 14px; font-weight: 800; cursor: pointer; } .filtri button b { background: #f1efe9; border-radius: 99px; padding: 1px 8px; margin-left: 4px; font-size: .88rem; } .filtri button.on { background: #0369a1; border-color: #0369a1; color: #fff; } .filtri button.on b { background: rgba(255,255,255,.25); }
+  .uc { font-weight: 800; color: var(--ink); text-decoration: none; } .uc:hover { text-decoration: underline; } .nas { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } table.ucenci .tag { white-space: nowrap; }
+  .izbor { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 14px; } .niso { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; font-weight: 800; } .niso li { background: #f7f2e8; border-radius: 12px; padding: 8px 12px; } .niso small { display: block; color: var(--muted); }
+  .vpogled { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .vpogled li { display: grid; grid-template-columns: 210px minmax(60px, 1fr) auto; gap: 12px; align-items: center; } .vpogled li > span:last-child { color: var(--muted); font-weight: 700; font-size: .9rem; } .stolp { height: 12px; border-radius: 9px; background: #f1ece1; overflow: hidden; } .stolp i { display: block; height: 100%; background: #0ea5e9; border-radius: 9px; }
+  @media (max-width: 640px) { .vpogled li { grid-template-columns: 1fr auto; } .vpogled .stolp { grid-row: 2; grid-column: 1 / -1; } }
+  .obr-2 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; } @media (max-width: 560px) { .obr-2 { grid-template-columns: 1fr; } } input[type=number] { border: 1.5px solid var(--line-2); border-radius: 12px; padding: 9px 12px; width: 100%; } .kljuk { display: flex; gap: 10px; align-items: center; font-weight: 700; margin-bottom: 12px; cursor: pointer; } .kljuk input { flex: 0 0 auto; } .samod { padding-left: 20px; } .samod li { margin-bottom: 6px; }
+  .ucenec-g { margin-bottom: 12px; } .ucenec-g h1 { font-size: 1.6rem; } .odziv-m { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: start; } .odziv-m.en { grid-template-columns: 1fr; } @media (max-width: 820px) { .odziv-m { grid-template-columns: 1fr; gap: 0; } }
+  .fraze { margin: 8px 0; } .fraze button { font-size: .86rem; padding: 5px 10px; } .fraze .uredi { background: none; border-style: dashed; color: var(--muted); }
+  .merila-u { list-style: none; margin: 0; padding: 0; } .merila-u li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1.5px solid var(--line); font-weight: 700; } .merila-u small { display: block; color: var(--muted); } .mu { display: flex; gap: 6px; flex: 0 0 auto; } .mu button { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line-2); background: #fff; font-weight: 900; cursor: pointer; } .mu [data-v="1"][aria-pressed=true] { background: #16a34a; color: #fff; border-color: #16a34a; } .mu [data-v="0"][aria-pressed=true] { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+  .citat-u { background: #f7fbff; border-radius: 12px; padding: 8px 12px; margin: 12px 0 0; } .nacrt-u { margin-top: 12px; font-weight: 700; } .nacrt-u dt { color: var(--muted); font-size: .88rem; margin-top: 6px; } .nacrt-u dd { margin: 0; }
+  .popravki.prosto { position: static; max-height: none; }
+  @media (max-width: 560px) {
+    main { padding: 12px 10px 60px; } .glava-pr, .panel { padding: 14px; } .ed-wrap .ql-editor { padding: 14px 16px 30px; min-height: 40vh; } .ql-editor.ql-blank::before { left: 16px; } .ed-title { font-size: 1.5rem; padding: 14px 14px 8px !important; }
+    .dejanja { padding: 8px 10px; gap: 6px; } .dejanja .btn { padding: 0 12px; font-size: .92rem; } .dejanja .stevec { flex: 1 0 100%; }
+    .brand span { display: none; } .ed-bar { gap: 4px; padding: 8px; position: static; } .ed-bar .sep { display: none; } .stopnje { font-size: .68rem; } dialog.okno { padding: 20px 16px; } .nas { max-width: 170px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  @media print { .naslovnica { display: grid !important; place-items: center; min-height: 240mm; text-align: center; } .naslovnica h1 { font-size: 34pt; } .naslovnica p { font-size: 18pt; } .naslovnica ol { text-align: left; font-size: 13pt; } }
 </style>
 </head>
 <body>
@@ -277,6 +380,7 @@
 <dialog class="video" id="video-okno" aria-label="Video: kako začnem"><button class="btn btn-sm zapri" type="button" data-video-zapri>✕ Zapri</button><video controls playsinline preload="none" src="navodila.mp4"></video></dialog>
 
 <script src="quill-2.0.3/quill.js"></script>
+<script src="pomocnik.js?v=20261230"></script>
 <script>
 /* ─── Nastavitve ───
    Dokler ZA_UCENCE ni true, stran vidi samo prijavljen učitelj (in učenčev način
@@ -354,6 +458,7 @@ function prikazi(el, vsebina) {
 /* Urejevalnik s samodejnim shranjevanjem.
    o = { id, naslov, vsebina, verzija, shrani(podatki) → {ok, verzija | napaka, ...}, kdoDrug, osvezi() → {naslov, vsebina, verzija} } */
 let aktivni = null;
+const goloBesedilo = v => ((v && v.ops) || []).map(o => typeof o.insert === 'string' ? o.insert : '').join('').trim();
 function urejevalnik(el, o) {
   el.innerHTML = `<div class="ed-wrap">
     <div class="ed-bar" role="toolbar" aria-label="Oblikovanje">
@@ -389,10 +494,12 @@ function urejevalnik(el, o) {
   const $naslov = el.querySelector('[data-naslov]'), $status = el.querySelector('[data-status]');
   const q = new Quill(el.querySelector('[data-q]'), { formats: FORMATI, modules: { toolbar: false, history: { delay: 800, maxStack: 300, userOnly: true } },
     placeholder: 'Tukaj začni pisati …' });
-  q.root.spellcheck = true; q.root.lang = "sl";
+  q.root.spellcheck = true; q.root.lang = $naslov.lang = o.jezik || "sl";
   const KOPIJA = 'pisanje_kopija_' + (o.kljuc || o.id);
   let verzija = o.verzija, umazano = false, shranjujem = false, zaklenjeno = false, zadnjic = null;
-  let nf = {}, vNaslovu = false;
+  let nf = {}, vNaslovu = false, unicen = false;
+  const OSNOVA = goloBesedilo(o.vsebina); // iz česa je kopija nastala (učiteljeva kopija začne vsak krog z verzijo 0)
+  const kopiraj = () => ls.set(KOPIJA, JSON.stringify({ verzija, osnova: OSNOVA, naslov: $naslov.value, vsebina: vsebinaZdaj() }));
   const slogNaslova = () => { $naslov.style.textAlign = nf.a || ''; $naslov.style.color = BARVA_OK(nf.c) ? nf.c : ''; };
   const vsebinaZdaj = () => { const v = { ops: q.getContents().ops }; if (nf.a || nf.c) v.naslov = { ...nf }; return v; };
 
@@ -415,23 +522,35 @@ function urejevalnik(el, o) {
   try {
     const k = JSON.parse(ls.get(KOPIJA) || 'null');
     if (zaklenjeno) {}
-    else if (k && k.verzija === verzija) { nalozi(k.naslov, k.vsebina); umazano = true; }
-    else if (k) ls.del(KOPIJA);
+    else if (k && k.verzija === verzija && (k.osnova === undefined ? !!verzija : k.osnova === OSNOVA)) { nalozi(k.naslov, k.vsebina); umazano = true; }
+    else if (k) {
+      ls.del(KOPIJA);
+      if (goloBesedilo(k.vsebina) && (goloBesedilo(k.vsebina) !== OSNOVA || (k.naslov || '').trim() !== (o.naslov || '').trim()) && k.osnova !== undefined && o.jaz === 'ucenec')
+        setTimeout(() => ponudi('Na tej napravi je različica tvojega besedila, ki se prej ni shranila.', k), 0);
+    }
   } catch (e) {}
 
   function stanje(t, c) { $status.textContent = t; $status.className = 'status ' + (c || ''); }
   stanje(umazano ? 'Shranjujem …' : '✓ Shranjeno');
   function obvestilo(t) {
     let n = el.querySelector('.note');
-    if (!n) { n = document.createElement('div'); n.className = 'note warn'; el.prepend(n); }
+    if (!n) { n = document.createElement('div'); n.className = 'note warn'; n.setAttribute('role', 'status'); el.prepend(n); }
     n.textContent = t;
+    return n;
+  }
+  // Neshranjenega besedila nikoli ne zavrži brez vprašanja: ponudi ga nazaj.
+  function ponudi(t, k) {
+    const n = obvestilo(t + ' '), b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-sm'; b.textContent = '↶ Vrni to besedilo';
+    b.addEventListener('click', () => { nalozi(k.naslov, k.vsebina); spremenjeno(); n.remove(); });
+    n.append(b);
   }
 
   function spremenjeno() {
     if (zaklenjeno) return;
     umazano = true;
     stanje('Shranjujem …');
-    ls.set(KOPIJA, JSON.stringify({ verzija, naslov: $naslov.value, vsebina: vsebinaZdaj() }));
+    kopiraj();
   }
   q.on('text-change', (d, s, src) => { if (src === 'user') { spremenjeno(); javiKmalu(); } });
   $naslov.addEventListener('input', javiKmalu);
@@ -446,19 +565,25 @@ function urejevalnik(el, o) {
     if (r && r.ok) {
       verzija = r.verzija; zadnjic = new Date();
       if (!umazano) { ls.del(KOPIJA); stanje('✓ Shranjeno', 'ok'); }
-      else ls.set(KOPIJA, JSON.stringify({ verzija, naslov: $naslov.value, vsebina: vsebinaZdaj() }));
+      else { kopiraj(); if (unicen) return shrani(); } // stran se je zamenjala med shranjevanjem: shrani še zadnje črke
     } else if (r && r.napaka === 'KONFLIKT') {
+      const moje = { naslov: $naslov.value, vsebina: vsebinaZdaj() };
       verzija = r.verzija; umazano = false; ls.del(KOPIJA);
       nalozi(r.naslov, r.vsebina);
       stanje('✓ Shranjeno', 'ok');
-      obvestilo(`Besedilo je medtem spremenil ${o.kdoDrug}. Naložil sem novo različico.`);
+      const opis = r.urejal && r.urejal !== o.jaz ? `Besedilo je medtem spremenil ${o.kdoDrug}. Naložil sem novo različico.` : 'Besedilo je odprto še drugje. Naložil sem novejšo različico.';
+      if (goloBesedilo(moje.vsebina) !== goloBesedilo(r.vsebina) || moje.naslov.trim() !== (r.naslov || '').trim()) ponudi(opis, moje); else obvestilo(opis);
     } else if (r && (r.napaka === 'ZAKLENJENO' || r.napaka === 'NI' || r.napaka === 'SEJA')) {
       zaklenjeno = true; q.enable(false); $naslov.disabled = true;
       stanje('Ni shranjeno', 'bad');
-      obvestilo(r.napaka === 'SEJA' ? 'Prijava je potekla. Prijavi se znova na Brihti.' : '🔒 Učitelj je zaklenil projekt. Besedila zdaj ne moreš spreminjati.');
+      obvestilo(r.napaka === 'SEJA' ? 'Prijava je potekla. Na Brihti se prijavite znova; popravki so shranjeni na tej napravi.' : '🔒 Učitelj je zaklenil projekt. Besedila zdaj ne moreš spreminjati.');
+    } else if (r && r.napaka === 'PREVELIKO') {
+      umazano = true;
+      stanje('⚠ Besedilo je predolgo', 'bad');
+      obvestilo('Besedilo je predolgo in se ne more shraniti. Skrajšaj ga ali izbriši prilepljene slike in dolge odlomke.');
     } else {
       umazano = true;
-      stanje('⚠ Ni povezave — poskušam znova', 'bad');
+      stanje('⚠ Ni povezave, poskušam znova', 'bad');
     }
   }
   const tik = setInterval(() => shrani(), 2500);
@@ -536,14 +661,36 @@ function urejevalnik(el, o) {
     $paleta.querySelectorAll('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === (nf.c || '')));
   }
   $naslov.addEventListener('focus', () => { vNaslovu = true; posodobiNaslov(); });
-  q.on('selection-change', r => { if (r) vNaslovu = false; });
+  let zadnjiKazalec = null;
+  q.on('selection-change', r => { if (r) { vNaslovu = false; zadnjiKazalec = r.index; } });
 
   const ctl = {
     shrani, preveri,
     trenutno: () => ({ naslov: $naslov.value.trim(), besedilo: q.getText().trim() }),
     q, naslovEl: $naslov,
     neshranjeno: () => umazano || shranjujem,
-    unici() { clearInterval(tik); shrani(true); },
+    vsebina: vsebinaZdaj,
+    // Počakaj, da je vse shranjeno (pred oddajo ali zaključkom pregleda); po treh neuspelih poskusih odneha.
+    async pocakaj() {
+      for (let i = 0, p = 0; i < 80 && p < 3 && (umazano || shranjujem) && !zaklenjeno; i++) {
+        if (shranjujem) await new Promise(r => setTimeout(r, 100)); else { p++; await shrani(); }
+      }
+    },
+    // Vstavi začetek povedi na mesto kazalca (z veliko začetnico ostane, presledek pred njim doda po potrebi).
+    vstavi(t) {
+      if (zaklenjeno) return;
+      const s = q.getSelection(), n = q.getLength() - 1, i = s ? s.index : zadnjiKazalec != null ? Math.min(zadnjiKazalec, n) : n;
+      const pred = i > 0 ? q.getText(i - 1, 1) : '\n', x = (/\s/.test(pred) ? '' : ' ') + t;
+      q.insertText(i, x, 'user'); q.setSelection(i + x.length, 0, 'user'); q.focus();
+    },
+    // Učitelj: popravki po predlogi (spremembe {zac, kon, nov} na golem besedilu, od zadaj naprej)
+    nastavi(naslov, spr) {
+      const t = q.getText(), zam = t.length - t.trimStart().length;
+      if (naslov !== $naslov.value.trim()) { $naslov.value = naslov; spremenjeno(); }
+      for (const h of [...spr].reverse()) { if (h.kon > h.zac) q.deleteText(h.zac + zam, h.kon - h.zac, 'user'); if (h.nov) q.insertText(h.zac + zam, h.nov, 'user'); }
+      javi(true);
+    },
+    unici() { unicen = true; clearInterval(tik); clearTimeout(tikOb); shrani(); },
   };
   aktivni = ctl;
   if (!zaklenjeno && (!o.vsebina || !(o.vsebina.ops || []).some(op => typeof op.insert === 'string' && op.insert.trim()))) setTimeout(() => $naslov.value ? q.focus() : $naslov.focus(), 50);
@@ -898,7 +1045,7 @@ function vodenoHtml(st, i, zavihki) {
   const glava = `<div class="glava-p">${zavihki}<div class="povzetek${st.ok === st.vseh ? ' vse' : ''}">Popravljeno: <b>${st.ok} od ${st.vseh}</b></div>
     <div class="napredek"><i style="width:${st.vseh ? Math.round(100 * st.ok / st.vseh) : 100}%"></i></div></div>`;
   if (st.ok === st.vseh && !dod) return `${glava}<div class="vod"><div class="bravo">🎉 Odlično!<br>Vsi popravki so vneseni.</div>
-    <p style="text-align:center;margin:0 0 12px">Pokaži učiteljici, da si končal/-a.</p><div class="pike">${pike}</div></div>`;
+    <p style="text-align:center;margin:0 0 12px">Zdaj besedilo oddaj, da učitelj vidi, kaj znaš.</p><p style="text-align:center;margin:0 0 14px"><button type="button" class="btn btn-go" data-oddaj>📬 Oddaj znova</button></p><div class="pike">${pike}</div></div>`;
   if (!k) return glava;
   const t = k.polje === 'naslov' ? st.zdaj.naslov || '' : st.zdaj.besedilo || '', tp = k.polje === 'naslov' ? st.po.naslov || '' : st.po.besedilo || '';
   const kje = k.polje === 'naslov' ? '<span class="tag">v glavnem naslovu</span> ' : '';
@@ -984,64 +1131,197 @@ function pojdiNaMesto(ed, k) {
 const imaPopravke = (pred, po) => !!(primerjavaHtml(pred.naslov, po.naslov) || primerjavaHtml(pred.besedilo, po.besedilo));
 
 /* ─── Skupni deli ─── */
+const P_ = window.POMOC;
+const ODZIVI = { hvala: ['💚', 'Hvala!'], uporabljeno: ['✅', 'Nasvet sem uporabil/-a.'], razmislek: ['🤔', 'O tem bom še razmislil/-a.'] };
 function presojeHtml(seznam, zUciteljem) {
   if (!seznam.length) return '';
   return seznam.map(p => `<div class="presoja">
-    ${zUciteljem ? `<div class="kdo"><span>${p.ocenjevalec ? esc(p.ocenjevalec.emoji || '') + ' ' + esc(p.ocenjevalec.ime) : ''}${p.oddano ? ' · ' + cas(p.oddano) : ' · še ni oddal/a'}</span>
-      ${p.oddano ? `<button class="btn btn-sm btn-bad" data-pocisti="${esc(p.ocenjevalec.id)}" title="Izbriše to presojo; učenec jo lahko napiše znova">Pobriši</button>` : ''}</div>` : ''}
+    ${zUciteljem ? `<div class="kdo"><span>${p.ocenjevalec ? esc(p.ocenjevalec.emoji || '') + ' ' + esc(p.ocenjevalec.ime) : ''}${p.oddano ? ' · ' + cas(p.oddano) : ' · še ni oddal/-a'}</span>
+      ${p.oddano && p.ocenjevalec ? `<button class="btn btn-sm btn-bad" data-pocisti="${esc(p.ocenjevalec.id)}" title="Izbriše to presojo; učenec jo lahko napiše znova">Pobriši</button>` : ''}</div>` : ''}
     ${p.oddano ? `<div class="vr"><span>⭐</span><span>${esc(p.zvezda1)}</span></div>
     <div class="vr"><span>⭐</span><span>${esc(p.zvezda2)}</span></div>
-    <div class="vr"><span>🪄</span><span>${esc(p.zelja)}</span></div>` : ''}
+    <div class="vr zelja"><span>🪄</span><span>${esc(p.zelja)}</span></div>` : ''}
+    ${zUciteljem && p.odziv && ODZIVI[p.odziv] ? `<div class="odziv-b">Odziv avtorja: ${ODZIVI[p.odziv].join(' ')}</div>` : ''}
+    ${p.oznaka ? `<div class="odzivi" data-oznaka="${esc(p.oznaka)}"><span>Odgovori sošolcu:</span>${Object.entries(ODZIVI).map(([k, [e, t]]) => `<button type="button" class="${p.odziv === k ? 'on' : ''}" aria-pressed="${p.odziv === k}" data-odziv="${k}">${e} ${t}</button>`).join('')}</div>` : ''}
   </div>`).join('');
 }
-function napaka(t) { $main.innerHTML = `<div class="panel empty">${t}</div>`; }
-const NI_POVEZAVE = 'Strežnik ni dosegljiv. Preveri povezavo in osveži stran.';
-function zapustiUrejevalnik() { if (aktivni) { aktivni.unici(); aktivni = null; } }
+function napaka(t) {
+  $main.innerHTML = `<div class="panel empty">${t}${t === NI_POVEZAVE ? '<br><button class="btn btn-go" type="button" id="znova" style="margin-top:14px">↻ Poskusi znova</button>' : ''}</div>`;
+  const z = document.getElementById('znova'); if (z) z.addEventListener('click', usmeri);
+}
+const NI_POVEZAVE = 'Strežnik ni dosegljiv. Preveri povezavo in poskusi znova.';
+let obOdhodu = []; // kar je treba shraniti, preden uporabnik zapusti stran (npr. komentar)
+let pot = 0;       // številka trenutne strani: odgovor, ki pride po menjavi strani, se zavrže
+function zapustiUrejevalnik() { obOdhodu.forEach(f => f()); obOdhodu = []; ustaviBranje(); if (aktivni) { aktivni.unici(); aktivni = null; } }
+window.addEventListener('pagehide', () => obOdhodu.forEach(f => f(true)));
 
-/* ═══════════════════ UČENEC ═══════════════════ */
-async function ucenecDomov() {
-  const r = await rpc('sola_pis_moji', { p_student: ucenec.id });
-  if (r === NEDOSEGLJIVO || !Array.isArray(r)) return napaka(NI_POVEZAVE);
-  $main.innerHTML = `<section class="hero"><h1>✍️ Moja besedila</h1><p>Izberi projekt in piši. Besedilo se samo shranjuje.</p>${VIDEO_GUMB}</section>
-    ${r.length ? `<div class="cards">${r.map(p => {
-      const b = p.besedilo, z = p.naloge;
-      return `<div class="card">
-        <h3>${esc(p.ime)}</h3>
-        ${p.ucitelj ? `<div class="meta" style="margin-top:-4px">👩‍🏫 ${esc(p.ucitelj)}</div>` : ''}
-        ${p.opis ? `<p class="opis">${esc(p.opis)}</p>` : ''}
-        <div class="meta">${b && b.besed ? `${esc(b.naslov || 'Brez naslova')} · ${besed(b.besed)} · ${cas(b.posodobljeno)}` : 'Še nisi začel/a pisati.'}</div>
-        <div class="tags">
-          ${p.zaklenjen ? '<span class="tag grey">🔒 Zaklenjeno: lahko bereš, ne moreš spreminjati</span>' : ''}
-          ${b && b.komentar ? '<span class="tag sun">💬 Učitelj ti je napisal komentar</span>' : ''}
-          ${b && b.urejal === 'ucitelj' ? `<span class="tag pink">${p.popravi_sam ? '✏️ Učitelj je označil popravke: popravi jih' : '✏️ Učitelj je popravil besedilo'}</span>` : ''}
-          ${b && b.presoj ? `<span class="tag ok">⭐ Sošolci so ti napisali: ${b.presoj}</span>` : ''}
-        </div>
-        <div class="row">
-          <a class="btn btn-go" href="#/b/${p.id}">${p.zaklenjen ? '📖 Preberi' : b && b.besed ? '✏️ Nadaljuj' : '✏️ Začni pisati'}</a>
-          ${z && z.vseh ? `<a class="btn btn-sun" href="#/z/${p.id}">⭐⭐🪄 Presodi sošolce (${z.oddanih}/${z.vseh})</a>` : ''}
-        </div>
-      </div>`; }).join('')}</div>` : '<div class="panel empty">Zaenkrat ni nobenega projekta. Ko ga bo učitelj pripravil, se bo pokazal tukaj.</div>'}`;
+/* Pogovorno okno: vsebina v belem oknu, zapre ga ✕, Escape ali klik ob strani. */
+function okno(html, razred) {
+  const d = document.createElement('dialog');
+  d.className = 'okno ' + (razred || '');
+  d.innerHTML = `<button type="button" class="okno-x" data-zapri-okno aria-label="Zapri">✕</button>${html}`;
+  document.body.appendChild(d);
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-zapri-okno]')) d.close(); });
+  d.addEventListener('close', () => d.remove());
+  d.showModal();
+  return d;
+}
+function sporocilce(t) {
+  document.querySelectorAll('.sporocilce').forEach(x => x.remove());
+  const s = document.createElement('div'); s.className = 'sporocilce'; s.setAttribute('role', 'status'); s.innerHTML = t;
+  document.body.appendChild(s); setTimeout(() => s.remove(), 4200);
+}
+function konfeti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const k = document.createElement('div'); k.className = 'konfeti'; k.setAttribute('aria-hidden', 'true');
+  k.innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${BARVE[i % BARVE.length][0]};animation-delay:${(Math.random() * .5).toFixed(2)}s;animation-duration:${(1.6 + Math.random()).toFixed(2)}s"></i>`).join('');
+  (document.querySelector('dialog[open]') || document.body).appendChild(k); setTimeout(() => k.remove(), 3400);
 }
 
-async function ucenecPisi(pid) {
-  const r = await rpc('sola_pis_odpri', { p_student: ucenec.id, p_projekt: pid });
+/* Stopnje pisanja */
+const KORAKI = [['pise', 'Pišem', '✏️'], ['oddano', 'Oddano', '📬'], ['popravlja', 'Izboljšujem', '🔧'], ['koncano', 'Končano', '🏁']];
+const FAZE = { prazno: ['Še prazno', 'grey'], pise: ['✏️ Piše', ''], oddano: ['📬 Čaka na pregled', 'sun'], popravlja: ['🔧 Popravlja', 'pink'], koncano: ['🏁 Končano', 'ok'] };
+// Za učenca: če je učitelj po oddaji že vpisal popravke, jih učenec lahko vnaša, čeprav učitelj besedila še ni vrnil.
+const fazaU = b => !b ? 'prazno' : b.faza === 'oddano' && b.popravki_cas && new Date(b.popravki_cas) > new Date(b.oddano) ? 'popravlja' : b.faza || 'pise';
+function stopnjeHtml(f) {
+  const i = Math.max(0, KORAKI.findIndex(k => k[0] === f));
+  return `<ol class="stopnje" aria-label="Stopnje pisanja">${KORAKI.map(([k, t, e], j) => `<li class="${j < i || f === 'koncano' ? 'da' : ''}${j === i ? ' zdaj' : ''}"${j === i ? ' aria-current="step"' : ''}><span>${j < i ? '✓' : e}</span>${t}</li>`).join('')}</ol>`;
+}
+
+/* Branje na glas: poved za povedjo, prebrana poved je označena. Samo, če ima naprava glas v pravem jeziku. */
+const glasZa = jezik => { try { return speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(jezik)); } catch (e) { return null; } };
+let bere = null;
+function ustaviBranje() { if (!bere) return; const b = bere; bere = null; try { speechSynthesis.cancel(); } catch (e) {} b(); }
+function beriNaGlas(ed, jezik, obKoncu) {
+  ustaviBranje();
+  const t = ed.trenutno(), glas = glasZa(jezik); if (!glas) return;
+  const vr = [...(t.naslov ? [{ t: t.naslov, polje: 'naslov' }] : []), ...P_.povedi(t.besedilo)];
+  bere = () => { oznaciMesto(ed, null); obKoncu(); };
+  const naprej = i => {
+    if (!bere) return;
+    if (i >= vr.length) return ustaviBranje();
+    const u = new SpeechSynthesisUtterance(vr[i].t); u.voice = glas; u.lang = glas.lang; u.rate = .9;
+    if (vr[i].polje !== 'naslov') oznaciMesto(ed, { zZac: vr[i].zac, zKon: vr[i].kon, polje: 'besedilo' }, true); else oznaciMesto(ed, null);
+    u.onend = () => naprej(i + 1); u.onerror = () => ustaviBranje();
+    speechSynthesis.speak(u);
+  };
+  naprej(0);
+}
+// Področja popravkov (vejice, velika začetnica …) med dvema različicama
+function podrocjaMed(pred, po) {
+  const o = P_.podrocja(pred.besedilo || '', spremembe(pred.besedilo || '', po.besedilo || '', false));
+  for (const [k, n] of Object.entries(P_.podrocja(pred.naslov || '', spremembe(pred.naslov || '', po.naslov || '', false)))) o[k] = (o[k] || 0) + n;
+  return Object.entries(o).sort((a, b) => b[1] - a[1]);
+}
+// Prepis: razlike v naslovu in besedilu
+function prepisStanje(predloga, naslov, besedilo) {
+  const s = (a, b) => spremembe(a, b, false);
+  const n = (predloga.naslov || '').trim() ? P_.prepisRazlike(naslov || '', predloga.naslov, s) : [], b = P_.prepisRazlike(besedilo || '', predloga.besedilo || '', s);
+  return { n, b, st: n.length + b.length, tocnost: P_.prepisTocnost([...n, ...b], (predloga.naslov || '') + ' ' + (predloga.besedilo || '')) };
+}
+const razlik = n => n + ' ' + (n % 100 === 1 ? 'razlika' : n % 100 === 2 ? 'razliki' : (n % 100 === 3 || n % 100 === 4) ? 'razlike' : 'razlik');
+const mest = n => n + ' ' + (n % 100 === 1 ? 'mesto' : n % 100 === 2 ? 'mesti' : (n % 100 === 3 || n % 100 === 4) ? 'mesta' : 'mest');
+
+/* ═══════════════════ UČENEC ═══════════════════ */
+/* Značke nagrajujejo dobre pisateljske navade (oddaja, izboljšanje, pomoč sošolcem), ne dolžine besedila. */
+const ZNACKE = [
+  ['pero', '🖋️', 'Prvo pero', 'Oddaj prvo besedilo.', s => s.oddanih >= 1],
+  ['mojster', '🔧', 'Izboljševalec', 'Besedilo izboljšaj in ga oddaj še enkrat.', s => s.ponovnih >= 1],
+  ['svetovalec', '🤝', 'Dober bralec', 'Napiši tri presoje sošolcem.', s => s.presoj >= 3],
+  ['nasvet', '💡', 'Zlati nasvet', 'Tvoja presoja je sošolcu pomagala.', s => s.pomagalo >= 1],
+  ['knjiga', '📗', 'Prva knjiga', 'Eno besedilo pride na tvojo polico.', s => s.koncanih >= 1],
+  ['knjiznica', '📚', 'Mala knjižnica', 'Na polici imaš pet besedil.', s => s.koncanih >= 5],
+];
+const PLATNICE = ['#0369a1', '#b45309', '#15803d', '#9f1239', '#6d28d9', '#0f766e', '#c2410c', '#1d4ed8'];
+const platnica = id => PLATNICE[[...String(id)].reduce((s, c) => s + c.charCodeAt(0), 0) % PLATNICE.length];
+
+async function ucenecDomov() {
+  const jaz = pot, r = await rpc('sola_pis_moji', { p_student: ucenec.id });
+  if (jaz !== pot) return;
+  if (r === NEDOSEGLJIVO || !Array.isArray(r)) return napaka(NI_POVEZAVE);
+  const s = { oddanih: 0, ponovnih: 0, presoj: 0, pomagalo: 0, koncanih: 0 };
+  for (const p of r) {
+    const b = p.besedilo || {}, sv = p.svetoval || {};
+    if (b.oddaj >= 1) s.oddanih++; if (b.oddaj >= 2) s.ponovnih++; if (b.faza === 'koncano') s.koncanih++;
+    s.presoj += sv.oddanih || 0; s.pomagalo += sv.pomagalo || 0;
+  }
+  // Najprej to, kar čaka na učenca.
+  const nujno = p => { const f = fazaU(p.besedilo), z = p.naloge; if (p.zaklenjen) return z && z.oddanih < z.vseh ? 1 : 6; return f === 'popravlja' ? 0 : z && z.oddanih < z.vseh ? 1 : p.besedilo && p.besedilo.novih_presoj ? 2 : f === 'pise' ? 3 : f === 'prazno' ? 4 : 5; };
+  const odprti = r.filter(p => fazaU(p.besedilo) !== 'koncano' || (p.naloge && p.naloge.oddanih < p.naloge.vseh)).sort((a, b) => nujno(a) - nujno(b));
+  const polica = r.filter(p => fazaU(p.besedilo) === 'koncano');
+  const dobljene = ZNACKE.filter(z => z[4](s));
+  const kartica = p => {
+    const b = p.besedilo, z = p.naloge, f = fazaU(b), v = P_.vrsta(p.vrsta), ostane = z ? z.vseh - z.oddanih : 0;
+    const gumb = p.zaklenjen ? ['📖 Preberi', ''] : f === 'popravlja' ? ['🔧 Izboljšaj besedilo', 'btn-go'] : f === 'oddano' ? ['👀 Poglej svoje besedilo', ''] : f === 'koncano' ? ['📗 Odpri', ''] : b && b.besed ? ['✏️ Nadaljuj', 'btn-go'] : ['✏️ Začni pisati', 'btn-go'];
+    const kaj = p.zaklenjen ? '🔒 Zaklenjeno: lahko bereš, pisati ne moreš.' : f === 'popravlja' ? 'Učitelj je pregledal tvoje besedilo. Zdaj ga izboljšaj.' : f === 'oddano' ? 'Oddano! Učitelj ga bo prebral.'
+      : f === 'pise' ? 'Ko končaš, besedilo oddaj.' : f === 'koncano' ? 'Besedilo je končano.' : 'Še nisi začel/-a pisati.';
+    return `<article class="card">
+      <div class="card-vrh"><span class="vrsta" aria-hidden="true">${v.emoji}</span><div><h3>${esc(p.ime)}</h3>${p.ucitelj ? `<div class="meta">${esc(p.ucitelj)}${p.vrsta && p.vrsta !== 'splosno' ? ' · ' + v.ime.toLowerCase() : ''}</div>` : ''}</div></div>
+      ${p.opis ? `<p class="opis kratek">${esc(p.opis)}</p>` : ''}
+      ${b && b.besed ? stopnjeHtml(f) : ''}
+      <p class="kaj">${kaj}</p>
+      ${b && b.besed ? `<div class="meta">${b.naslov ? `»${esc(b.naslov)}« · ` : ''}${besed(b.besed)}${p.cilj ? ` od ${p.cilj}` : ''} · ${cas(b.posodobljeno)}</div>` : p.cilj ? `<div class="meta">Cilj: približno ${besed(p.cilj)}</div>` : ''}
+      ${(b && (b.komentar || b.novih_presoj)) ? `<div class="tags">${b.komentar ? '<span class="tag sun">💬 Komentar učitelja</span>' : ''}${b.novih_presoj ? `<span class="tag pink">⭐ Nova presoja sošolca</span>` : ''}</div>` : ''}
+      <div class="row dno"><a class="btn ${ostane && f !== 'popravlja' ? '' : gumb[1]}" href="#/b/${p.id}">${gumb[0]}</a>
+        ${z && z.vseh ? `<a class="btn ${ostane ? 'btn-sun' : ''}" href="#/z/${p.id}">${ostane ? `⭐ Preberi sošolca (${z.oddanih}/${z.vseh})` : '⭐ Moje presoje ✓'}</a>` : ''}</div>
+    </article>`; };
+  $main.innerHTML = `<section class="hero nizek"><div><h1>Pozdravljen/-a, ${esc(ucenec.display_name || ucenec.username)}!</h1>
+      <p>${odprti.some(p => nujno(p) === 0) ? 'Učitelj je pregledal tvoje besedilo. Poglej, kaj lahko izboljšaš.' : odprti.some(p => nujno(p) === 1) ? 'Sošolec čaka na tvoje mnenje.' : 'Izberi projekt in piši. Besedilo se shranjuje samo.'}</p></div>${VIDEO_GUMB}</section>
+    ${odprti.length ? `<div class="cards">${odprti.map(kartica).join('')}</div>` : r.length ? '<div class="panel empty">🎉 Vsa besedila so končana. Nov projekt se bo pokazal tukaj.</div>' : '<div class="panel empty">Zaenkrat ni nobenega projekta. Ko ga bo učitelj pripravil, se bo pokazal tukaj.</div>'}
+    <section class="polica-okvir" aria-label="Moja polica"><div class="row" style="justify-content:space-between"><h2>Moja polica</h2>${polica.length ? '<button class="btn btn-sm" type="button" id="knjiga">🖨️ Natisni mojo knjigo</button>' : ''}</div>
+      ${polica.length ? `<div class="polica">${polica.map(p => `<a class="knjiga" href="#/b/${p.id}" style="--b:${platnica(p.id)}"><b>${esc(p.besedilo.naslov || p.ime)}</b><small>${besed(p.besedilo.besed)}</small></a>`).join('')}</div>` : '<p class="meta">Ko bo besedilo končano, bo postalo knjiga na tvoji polici.</p><div class="polica prazna"><span></span><span></span><span></span></div>'}
+    </section>
+    <section class="znacke" aria-label="Moje značke"><h2>Moje značke <small>${dobljene.length} od ${ZNACKE.length}</small></h2><ul>${ZNACKE.map(z => `<li class="${dobljene.includes(z) ? 'da' : ''}"><span aria-hidden="true">${z[1]}</span><b>${z[2]}</b><small>${dobljene.includes(z) ? 'Osvojeno' : z[3]}</small></li>`).join('')}</ul></section>`;
+  const kljuc = 'pisanje_znacke_' + ucenec.id, prej = (ls.get(kljuc) || '').split(','), nove = dobljene.filter(z => !prej.includes(z[0]));
+  if (nove.length) { ls.set(kljuc, dobljene.map(z => z[0]).join(',')); sporocilce(`${nove[0][1]} Nova značka: <b>${nove[0][2]}</b>`); konfeti(); }
+  const kn = document.getElementById('knjiga');
+  if (kn) kn.addEventListener('click', async () => {
+    kn.disabled = true; kn.textContent = 'Pripravljam …';
+    const vsa = (await Promise.all(polica.map(p => rpc('sola_pis_odpri', { p_student: ucenec.id, p_projekt: p.id })))).filter(x => x && x.id);
+    kn.disabled = false; kn.textContent = '🖨️ Natisni mojo knjigo';
+    if (vsa.length) natisni('Moja knjiga', vsa.map(x => ({ ...x, ucenec: { ime: ucenec.display_name || ucenec.username }, projekt: x.projekt.ime })), { knjiga: true });
+  });
+}
+
+async function ucenecPisi(pid, uredi) {
+  const jaz = pot, r = await rpc('sola_pis_odpri', { p_student: ucenec.id, p_projekt: pid });
+  if (jaz !== pot) return;
   if (r === NEDOSEGLJIVO) return napaka(NI_POVEZAVE);
   if (!r) return napaka('Tega projekta ni ali je zaprt. <a href="#/">Nazaj</a>');
+  const prj = r.projekt, V = P_.vrsta(prj.vrsta), jezik = V.jezik || 'sl';
+  const f = fazaU({ ...r, popravki_cas: r.popravki && r.popravki.cas });
+  if (r.faza === 'koncano' && !uredi) return ucenecKoncano(pid, r);
   const pop = r.popravki && r.popravki.pred && r.popravki.po && imaPopravke(r.popravki.pred, r.popravki.po);
-  const sam = pop && r.projekt.popravi_sam && r.popravki.vsebina; // »Popravi sam«
+  const sam = pop && prj.popravi_sam && r.popravki.vsebina; // »Popravi sam«
+  const predloga = prj.predloga && prj.predloga.besedilo ? prj.predloga : null, obPredlogi = predloga && !pop;
+  const pomoc = prj.pomoc !== false && !prj.zaklenjen && prj.vrsta !== 'prepis';
+  const obStrani = pomoc && !pop && !obPredlogi; // pomočnik stoji ob besedilu; sicer se odpre kot predal
   const poZ = pop ? { ...r.popravki.po, vsebina: r.popravki.vsebina || (r.urejal === 'ucitelj' ? r.vsebina : null) } : null;
   const GUMB_PREVERI = t => `<button class="btn btn-sm btn-go" data-preveri type="button" title="Preveri, ali si pravilno vnesel/-la vse popravke">${t}</button>`;
-  $main.classList.toggle('siroko', !!pop);
+  const pod = pop ? podrocjaMed(r.popravki.pred, r.popravki.po).slice(0, 3) : [];
+  $main.classList.toggle('siroko', !!(pop || obPredlogi || obStrani));
   $main.innerHTML = `<div class="crumb"><a href="#/">← Moji projekti</a></div>
-    <section class="hero" style="padding:18px 24px"><h1 style="font-size:1.6rem">${esc(r.projekt.ime)}</h1>${r.projekt.opis ? `<p>${esc(r.projekt.opis)}</p>` : ''}${r.projekt.ucitelj ? `<p style="opacity:.9;font-size:.9rem">👩‍🏫 ${esc(r.projekt.ucitelj)}</p>` : ''}</section>
-    ${r.projekt.zaklenjen ? '<div class="note warn">🔒 Učitelj je zaklenil projekt. Svoje besedilo lahko prebereš, spreminjati ga ne moreš.</div>' : ''}
-    ${pop ? `<div class="note info row" style="justify-content:space-between">${sam
-      ? '✏️ Učitelj je popravil tvoje besedilo. Popravke vnesi sam, enega za drugim: levo piše, kaj narediš, v tvojem besedilu je mesto obarvano rumeno.'
-      : '✏️ Učitelj je popravil tvoje besedilo. V rdečem okvirju vidiš, kaj je spremenil; v urejevalniku je tvoje besedilo s popravki.'}
-      <button class="btn btn-sm" id="pop-tg" type="button">Skrij popravke</button></div>` : ''}
-    ${r.komentar ? `<div class="komentar"><h3>💬 Komentar učitelja <small style="color:var(--muted);font-weight:700">· ${cas(r.komentar_cas)}</small></h3><p>${esc(r.komentar)}</p></div>` : ''}
-    ${pop ? `<div class="razdeli" id="razdeli"><section class="popravki" id="levo" aria-label="Popravki učitelja">${popravkiHtml(r.popravki.pred, poZ, r.popravki.cas, sam ? { naslov: '✏️ Popravi sam', gumb: GUMB_PREVERI('✔ Preveri') } : {})}</section><div id="ed"></div></div>` : '<div id="ed"></div>'}
-    ${r.presoje.length ? `<div class="panel"><h2>⭐⭐🪄 Kaj so ti napisali sošolci</h2>${presojeHtml(r.presoje, false)}</div>` : ''}`;
+    <section class="glava-pr"><div class="glava-pr-l"><h1><span aria-hidden="true">${V.emoji}</span> ${esc(prj.ime)}</h1>${prj.ucitelj ? `<div class="meta">${esc(prj.ucitelj)}</div>` : ''}${prj.opis ? `<p class="navodilo">${esc(prj.opis)}</p>` : ''}</div>${stopnjeHtml(f)}</section>
+    ${prj.zaklenjen ? '<div class="note warn">🔒 Učitelj je zaklenil projekt. Svoje besedilo lahko prebereš, spreminjati ga ne moreš.</div>' : ''}
+    ${r.komentar || r.merila_u ? `<div class="komentar"><h3>💬 Učitelj ti sporoča${r.komentar ? ` <small style="color:var(--muted);font-weight:700">· ${cas(r.komentar_cas)}</small>` : ''}</h3>${r.komentar ? `<p>${esc(r.komentar)}</p>` : ''}${merilaPrimerjava(prj.merila, r)}</div>` : ''}
+    ${pop ? `<div class="note info row" style="justify-content:space-between"><span>${sam
+      ? '✏️ Učitelj je označil popravke. Vnesi jih sam/-a, enega za drugim: levo piše, kaj narediš, v tvojem besedilu je mesto obarvano rumeno.'
+      : '✏️ Učitelj je popravil tvoje besedilo. V rdečem okvirju vidiš, kaj je spremenil; v urejevalniku je tvoje besedilo s popravki.'}</span>
+      <button class="btn btn-sm" id="pop-tg" type="button">Skrij popravke</button></div>
+      ${pod.length ? `<div class="pazi"><b>Na kaj naj pazim naslednjič?</b>${pod.map(([k, n]) => `<details><summary>${P_.PODROCJA[k][0]} <span>${n}×</span></summary><p>${P_.PODROCJA[k][1]}</p></details>`).join('')}</div>` : ''}` : ''}
+    <div class="pisem ${obStrani ? 'ob' : ''}" id="pisem"><div class="pisem-l">
+      ${pop ? `<div class="razdeli" id="razdeli"><section class="popravki" id="levo" aria-label="Popravki učitelja">${popravkiHtml(r.popravki.pred, poZ, r.popravki.cas, sam ? { naslov: '✏️ Popravi sam', gumb: GUMB_PREVERI('✔ Preveri') } : {})}</section><div id="ed"></div></div>`
+        : obPredlogi ? '<div class="razdeli" id="razdeli"><section class="predloga" id="predloga" aria-label="Predloga za prepis"></section><div id="ed"></div></div>' : '<div id="ed"></div>'}
+      <div class="dejanja" id="dejanja">
+        <div class="stevec" id="stevec" aria-live="off"></div>
+        <button class="btn" type="button" id="beri" hidden title="Poslušaj svoje besedilo: tako najlažje slišiš, kaj manjka">🔊 Poslušaj</button>
+        ${pomoc ? '<button class="btn" type="button" id="pom-odpri" aria-controls="pom">💡 Pomoč</button>' : ''}
+        ${prj.zaklenjen ? '' : '<button class="btn btn-go" type="button" id="oddaj"></button>'}
+      </div></div>
+      ${pomoc ? '<aside class="pom" id="pom" aria-label="Pomoč pri pisanju"></aside>' : ''}
+    </div>
+    ${r.presoje.length ? `<div class="panel" id="sosolci"><h2>⭐⭐🪄 Kaj so ti napisali sošolci</h2>${presojeHtml(r.presoje, false)}</div>` : ''}
+    ${r.oddaje && r.oddaje.length ? rastHtml(r.oddaje) : ''}`;
   // »Popravi sam«: levo vodeno popravljanje (korak za korakom), vsi popravki ali preverjanje.
   const levo = document.getElementById('levo');
   let st = null, korak = -1, pogled = 'vod', tikV = null, zdaj = null, ed = null;
@@ -1075,16 +1355,46 @@ async function ucenecPisi(pid) {
     } else if (st.ok === st.vseh && k && !k.dodatno && st.koraki.length > st.vseh && !tikV) korak = st.vseh;
     if (pogled !== 'prev') narisiLevo(false);
   }
+  // Števec besed, cilj in gumb za oddajo
+  const $st = document.getElementById('stevec'), $odd = document.getElementById('oddaj'), $beri = document.getElementById('beri');
+  let oddanoBes = r.faza === 'oddano' && r.oddaje.length ? r.oddaje[r.oddaje.length - 1] : null;
+  function stevec(t) {
+    const n = P_.stBesed(t.besedilo), c = prj.cilj, d = c ? Math.min(100, Math.round(100 * n / c)) : 0;
+    $st.innerHTML = `<b>${besed(n)}</b>${c ? `<span class="cilj ${n >= c ? 'da' : ''}" title="Cilj: približno ${besed(c)}"><i style="width:${d}%"></i></span><small>${n >= c ? 'Cilj dosežen ✓' : `cilj ${c}`}</small>` : ''}`;
+    if (!$odd) return;
+    const isto = oddanoBes && oddanoBes.besedilo === t.besedilo && (oddanoBes.naslov || '') === t.naslov;
+    $odd.disabled = !n || isto;
+    $odd.textContent = isto ? '✓ Oddano' : r.oddaj ? '📬 Oddaj znova' : '📬 Oddaj besedilo';
+  }
+  let pomocnik = null, prepis = null;
   ed = urejevalnik(document.getElementById('ed'), {
-    id: r.id, naslov: r.naslov, vsebina: r.vsebina, verzija: r.verzija, jaz: 'ucenec', kdoDrug: 'učitelj', zaklenjeno: r.projekt.zaklenjen,
+    id: r.id, naslov: r.naslov, vsebina: r.vsebina, verzija: r.verzija, jaz: 'ucenec', kdoDrug: 'učitelj', zaklenjeno: prj.zaklenjen, jezik,
     shrani: (d, keep) => rpc('sola_pis_shrani', { p_student: ucenec.id, p_id: d.id, p_verzija: d.verzija, p_naslov: d.naslov, p_vsebina: d.vsebina, p_besedilo: d.besedilo }, keep),
     osvezi: async () => { const x = await rpc('sola_pis_odpri', { p_student: ucenec.id, p_projekt: pid }); return x && x.id ? x : null; },
-    ob: sam ? (naslov, besedilo) => { zdaj = { naslov, besedilo }; osveziVodeno(); } : null,
+    ob: (naslov, besedilo) => { zdaj = { naslov, besedilo }; stevec(zdaj); if (sam) osveziVodeno(); if (pomocnik) pomocnik.spremenjeno(); if (prepis) prepis.spremenjeno(); },
   });
+  zdaj = ed.trenutno(); stevec(zdaj);
+  // Rumena oznaka med tipkanjem zbledi (besedilo se premika).
+  ed.q.on('text-change', (d, x, src) => { const pl = ed.q.container.querySelector('.vod-plast'); if (pl && src === 'user') { if (sam) pl.style.opacity = '0'; else pl.innerHTML = ''; } });
+  if (pomoc) pomocnik = narediPomocnika(document.getElementById('pom'), r, ed, V, obStrani);
+  if (obPredlogi) prepis = narediPrepis(document.getElementById('predloga'), predloga, ed);
+  // Branje na glas
+  const pokaziBeri = () => { if ($beri.isConnected) $beri.hidden = !glasZa(jezik); };
+  pokaziBeri(); try { speechSynthesis.addEventListener('voiceschanged', pokaziBeri, { once: true }); } catch (e) {}
+  $beri.addEventListener('click', () => {
+    if (bere) return ustaviBranje();
+    if (!ed.trenutno().besedilo) return;
+    $beri.textContent = '⏹ Ustavi'; beriNaGlas(ed, jezik, () => { $beri.textContent = '🔊 Poslušaj'; });
+  });
+  if ($odd) $odd.addEventListener('click', () => oknoOddaja(r, ed, V, pomocnik, prepis, predloga, async sam_ => {
+    await ed.pocakaj();
+    if (ed.neshranjeno()) return 'Ni povezave. Besedilo je shranjeno na tej napravi; poskusi čez trenutek.';
+    const x = await rpc('sola_pis_oddaj', { p_student: ucenec.id, p_id: r.id, p_samoocena: sam_ });
+    if (!x || !x.ok) return x === NEDOSEGLJIVO ? 'Ni povezave. Poskusi znova.' : x && x.napaka === 'ZAKLENJENO' ? 'Projekt je zaklenjen.' : 'Oddaja ni uspela. Poskusi znova.';
+    return null;
+  }, () => { zapustiUrejevalnik(); ucenecPisi(pid, true); }, pid));
   if (sam) {
-    zdaj = ed.trenutno(); osveziVodeno();
-    // med tipkanjem rumena oznaka zbledi (besedilo se premika); po preverjanju se nariše znova
-    ed.q.on('text-change', (d, x, src) => { const pl = ed.q.container.querySelector('.vod-plast'); if (pl && src === 'user') pl.style.opacity = '0'; });
+    osveziVodeno();
     vodPrerisi = () => { if (!levo.isConnected) return void (vodPrerisi = null); if (pogled === 'vod' && st) oznaciMesto(ed, st.koraki[korak]); };
     setTimeout(() => vodPrerisi && vodPrerisi(), 600);
     if (document.fonts) document.fonts.ready.then(() => vodPrerisi && vodPrerisi());
@@ -1095,6 +1405,7 @@ async function ucenecPisi(pid) {
       else if (b.dataset.korak != null) { clearTimeout(tikV); tikV = null; korak = +b.dataset.korak; narisiLevo(true); }
       else if (b.hasAttribute('data-pojdi')) pojdiNaMesto(ed, st.koraki[korak]);
       else if (b.hasAttribute('data-preveri')) { zdaj = ed.trenutno(); pogled = 'prev'; narisiLevo(false); levo.scrollTop = 0; }
+      else if (b.hasAttribute('data-oddaj') && $odd) $odd.click();
     });
   }
   const tg = document.getElementById('pop-tg');
@@ -1104,44 +1415,255 @@ async function ucenecPisi(pid) {
     $main.classList.toggle('siroko', !skrij);
     narisiLevo(false);
   });
+  poveziOdzive(); poveziRast(r.oddaje || [], () => ed.trenutno());
 }
 
+/* Merila: učenčeva samoocena ob učiteljevi oceni */
+function merilaPrimerjava(merila, r) {
+  if (!r.merila_u || !(merila || []).length) return '';
+  const s = (r.samoocena && r.samoocena.merila) || {};
+  return `<ul class="merila-p">${merila.filter(m => m in r.merila_u).map(m => `<li class="${r.merila_u[m] ? 'da' : 'se'}"><span>${r.merila_u[m] ? '✓' : '→'}</span>${esc(m)}${r.merila_u[m] ? '' : ' <em>To še izboljšaj.</em>'}${m in s && s[m] !== r.merila_u[m] ? ` <small>(ti: ${s[m] ? 'dosegel/-la' : 'še ne'})</small>` : ''}</li>`).join('')}</ul>`;
+}
+/* Rast besedila: prejšnje oddaje in primerjava z zdajšnjim besedilom */
+function rastHtml(oddaje) {
+  return `<div class="panel" id="rast"><h2>🌱 Kako raste moje besedilo</h2><ol class="rast">${oddaje.map(o => `<li><b>${o.st}. oddaja</b><span>${cas(o.cas)} · ${besed(o.besed)}</span><button class="btn btn-sm" type="button" data-rast="${o.st}">Primerjaj z zdajšnjim</button></li>`).join('')}</ol></div>`;
+}
+function poveziRast(oddaje, zdaj) {
+  document.querySelectorAll('[data-rast]').forEach(b => b.addEventListener('click', () => {
+    const o = oddaje.find(x => x.st === +b.dataset.rast), z = zdaj();
+    okno(`<h2>🌱 Od ${o.st}. oddaje do zdaj</h2><section class="popravki zeleno prosto">${popravkiHtml(o, z, null, { zeleno: true, naslov: `Prej ${besed(o.besed)}, zdaj ${besed(P_.stBesed(z.besedilo))}`, prazno: 'Besedilo je enako kot takrat.' }).replace(/ title="Učitelj[^"]*"/g, '')}</section>`, 'siroko');
+  }));
+}
+function poveziOdzive() {
+  document.querySelectorAll('.odzivi').forEach(d => d.addEventListener('click', async e => {
+    const b = e.target.closest('[data-odziv]'); if (!b) return;
+    const ok = await rpc('sola_pis_odziv', { p_student: ucenec.id, p_oznaka: d.dataset.oznaka, p_odziv: b.dataset.odziv });
+    if (ok !== true) return sporocilce('Ni povezave. Poskusi znova.');
+    d.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    sporocilce('Sošolec bo videl tvoj odgovor. Ne bo vedel, kdo si.');
+  }));
+}
+
+/* Končano besedilo: lep bralni pogled, komentar, rast, tisk */
+function ucenecKoncano(pid, r) {
+  const prva = r.oddaje && r.oddaje.length > 1 ? r.oddaje[0] : null;
+  $main.innerHTML = `<div class="crumb"><a href="#/">← Moji projekti</a></div>
+    <div class="koncano" style="--b:${platnica(pid)}"><div class="koncano-g"><span>🏁 Končano ${cas(r.koncano)}</span><span>${esc(r.projekt.ime)}</span></div>
+      <article class="bere"><h1 class="naslov" style="${naslovSlog(r.vsebina)}">${esc(r.naslov || 'Brez naslova')}</h1><div id="besedilo"></div><p class="podpis">${esc(ucenec.display_name || ucenec.username)}</p></article></div>
+    <div class="row sredina"><button class="btn btn-go" id="tisk-b" type="button">🖨️ Natisni</button>${r.projekt.zaklenjen ? '' : '<button class="btn" id="uredi" type="button">✏️ Še nekaj bi popravil/-a</button>'}</div>
+    ${r.komentar || r.merila_u ? `<div class="komentar"><h3>💬 Učitelj ti sporoča</h3>${r.komentar ? `<p>${esc(r.komentar)}</p>` : ''}${merilaPrimerjava(r.projekt.merila, r)}</div>` : ''}
+    ${r.samoocena && r.samoocena.ponos ? `<div class="panel"><h2>Na to si bil/-a ponosen/-na</h2><p style="margin:0">${esc(r.samoocena.ponos)}</p></div>` : ''}
+    ${r.presoje.length ? `<div class="panel"><h2>⭐⭐🪄 Kaj so ti napisali sošolci</h2>${presojeHtml(r.presoje, false)}</div>` : ''}
+    ${prva ? rastHtml(r.oddaje) : ''}`;
+  prikazi(document.getElementById('besedilo'), r.vsebina);
+  poveziOdzive(); poveziRast(r.oddaje || [], () => ({ naslov: r.naslov, besedilo: goloBesedilo(r.vsebina) }));
+  document.getElementById('tisk-b').addEventListener('click', () => natisni(r.naslov || r.projekt.ime, [{ ...r, ucenec: { ime: ucenec.display_name || ucenec.username }, projekt: r.projekt.ime }], {}));
+  const u = document.getElementById('uredi'); if (u) u.addEventListener('click', () => ucenecPisi(pid, true));
+}
+
+/* ─── Pomočnik: načrt in merila, začetki povedi, samopregled ─── */
+function narediPomocnika(el, r, ed, V, obStrani) {
+  const merila = r.projekt.merila || [], nacrt = { ...(r.nacrt || {}) };
+  let zav = !ed.trenutno().besedilo && V.nacrt.length ? 'nacrt' : 'zacetki', izid = null, tik = null, zadnji = null;
+  const $odpri = document.getElementById('pom-odpri');
+  const shraniNacrt = () => { if (!tik) return; clearTimeout(tik); tik = null; rpc('sola_pis_nacrt', { p_student: ucenec.id, p_id: r.id, p_nacrt: nacrt }); };
+  obOdhodu.push(shraniNacrt);
+  const ZAVIHKI = [['nacrt', '🗺️ Načrt'], ['zacetki', '💬 Začetki'], ['pregled', '🔍 Preglej']];
+  function telo() {
+    if (zav === 'nacrt') return `${merila.length ? `<div class="pom-merila"><b>🎯 Tako bo besedilo uspešno</b><ul>${merila.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+      <p class="pom-uvod">Na kratko odgovori. Samo besede, ne cele povedi. Načrt vidita samo ti in učitelj.</p>
+      ${V.nacrt.map(([k, v]) => `<label class="pom-v">${esc(v)}<textarea rows="2" maxlength="600" data-nacrt="${k}">${esc(nacrt[k] || '')}</textarea></label>`).join('')}`;
+    if (zav === 'zacetki') return `<p class="pom-uvod">Ne veš, kako naprej? Dotakni se začetka in ga dokončaj.</p>${V.zacetki.map(([n, s]) => `<div class="pom-sk"><b>${n}</b><div>${s.map(x => `<button type="button" data-vstavi="${esc(x)}">${esc(x.trim())} …</button>`).join('')}</div></div>`).join('')}`;
+    if (!izid) return `<p class="pom-uvod">Preberi svoje besedilo in poišči mesta, ki jih lahko izboljšaš. Pokazal ti bom, kje pogledati. Popraviš sam/-a.</p><button class="btn btn-go" type="button" data-preglej>🔍 Preglej moje besedilo</button>`;
+    const n = izid.najdbe, s = izid.stat;
+    return `<div class="pom-stat"><span><b>${s.besed}</b> besed</span><span><b>${s.povedi}</b> povedi</span><span><b>${s.odstavkov}</b> odst.</span></div>
+      ${izid.pohvale.length ? `<ul class="pom-poh">${izid.pohvale.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${!s.besed ? '<p class="pom-uvod">Najprej kaj napiši, potem ti pomagam pregledati.</p>' : n.length ? `<p class="pom-uvod"><b>${mest(n.length)} za premislek.</b> Klikni in poglej v besedilu.</p><ol class="najdbe">${n.slice(0, 12).map((x, i) => `<li><button type="button" class="${x.nuja}${zadnji === i ? ' on' : ''}" data-najdba="${i}"><span aria-hidden="true">${x.nuja === 'popravi' ? '●' : '?'}</span>${esc(x.t)}</button></li>`).join('')}</ol>${n.length > 12 ? `<p class="pom-uvod">In še ${n.length - 12}. Najprej uredi te.</p>` : ''}` : '<p class="pom-ok">✓ Nisem našel ničesar očitnega. Preberi še enkrat na glas: ali je vse jasno?</p>'}
+      <button class="btn btn-sm" type="button" data-preglej>↻ Preglej znova</button>
+      <p class="pom-op">Program ne najde vseh napak in se lahko zmoti. Odločiš ti.</p>`;
+  }
+  function narisi() {
+    el.innerHTML = `<div class="pom-g"><div class="pom-z" role="tablist">${ZAVIHKI.map(([k, t]) => `<button type="button" role="tab" aria-selected="${zav === k}" data-zav="${k}">${t}</button>`).join('')}</div><button type="button" class="pom-x" data-pom-zapri aria-label="Zapri pomoč">✕</button></div><div class="pom-t">${telo()}</div>`;
+  }
+  const preglej = () => { const t = ed.trenutno(), ob = oblika(ed.vsebina(), t.besedilo); izid = P_.pregled(t.naslov, t.besedilo, r.projekt.vrsta, ob && ob.vr); zadnji = null; return izid; };
+  const siroko = () => matchMedia('(min-width: 1040px)').matches;
+  const odpri = da => { document.getElementById('pisem').classList.toggle('brez-pom', obStrani && siroko() && !da); el.classList.toggle('odprt', da); if ($odpri) { $odpri.setAttribute('aria-expanded', da); $odpri.classList.toggle('on', da); } };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.zav) { zav = b.dataset.zav; if (zav === 'pregled' && ed.trenutno().besedilo) preglej(); narisi(); }
+    else if (b.hasAttribute('data-pom-zapri')) odpri(false);
+    else if (b.dataset.vstavi) { ed.vstavi(b.dataset.vstavi); if (!siroko()) odpri(false); }
+    else if (b.hasAttribute('data-preglej')) { preglej(); narisi(); }
+    else if (b.dataset.najdba) {
+      const x = izid.najdbe[+b.dataset.najdba]; zadnji = +b.dataset.najdba; narisi();
+      if (!siroko() || !obStrani) odpri(false);
+      pojdiNaMesto(ed, { zZac: x.zac, zKon: x.kon, polje: x.polje });
+    }
+  });
+  el.addEventListener('input', e => { const k = e.target.dataset.nacrt; if (!k) return; nacrt[k] = e.target.value; clearTimeout(tik); tik = setTimeout(shraniNacrt, 1200); });
+  if ($odpri) $odpri.addEventListener('click', () => { const zaprt = obStrani && siroko() ? document.getElementById('pisem').classList.contains('brez-pom') : !el.classList.contains('odprt'); odpri(zaprt); });
+  narisi(); if (obStrani && siroko()) odpri(true);
+  return { preglej, pokazi(z) { zav = z; if (z === 'pregled') preglej(); narisi(); odpri(true); },
+    spremenjeno() { if (zav === 'pregled' && izid && document.activeElement !== el) { preglej(); narisi(); } } };
+}
+
+/* ─── Prepis: predloga ob besedilu in preverjanje ─── */
+function narediPrepis(el, predloga, ed) {
+  let s = null, bil = false;
+  function narisi() {
+    el.innerHTML = `<div class="glava-p"><div class="glava-vr"><h2>📋 Predloga</h2><button class="btn btn-sm btn-go" type="button" data-prepis>✔ Preveri prepis</button></div>
+      ${s ? s.st ? `<div class="povzetek">Še ${mest(s.st)} ni enako kot v predlogi. Klikni, da te odpeljem tja.</div><ul class="prepis-r">${[...s.n.map((h, i) => ['naslov', h, i]), ...s.b.map((h, i) => ['besedilo', h, i])].slice(0, 15).map(([p, h, i]) => `<li><button type="button" data-razlika="${p}:${i}">${P_.PODROCJA[P_.podrocje(zdaj(p).slice(h.zac, h.kon), h.nov)][0]}</button></li>`).join('')}</ul>`
+        : '<div class="povzetek vse">🎉 Odlično! Prepis je enak predlogi. Zdaj ga oddaj.</div>' : '<div class="legenda">Ko pretipkaš, preveri, ali je vse enako.</div>'}</div>
+      ${predloga.naslov ? `<div class="p-naslov">${esc(predloga.naslov)}</div>` : ''}<div class="p-besedilo">${esc(predloga.besedilo)}</div>`;
+  }
+  const zdaj = p => ed.trenutno()[p];
+  const preveri = () => { const t = ed.trenutno(); s = prepisStanje(predloga, t.naslov, t.besedilo); return s; };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-prepis')) { bil = true; preveri(); narisi(); if (!s.st) konfeti(); }
+    else if (b.dataset.razlika) { const [p, i] = b.dataset.razlika.split(':'), h = (p === 'naslov' ? s.n : s.b)[+i]; if (h) pojdiNaMesto(ed, { zZac: h.zac, zKon: h.kon, polje: p }); }
+  });
+  narisi();
+  return { preveri, pokazi() { bil = true; preveri(); narisi(); el.scrollIntoView({ block: 'nearest' }); }, spremenjeno() { if (bil) { preveri(); narisi(); } } };
+}
+
+/* ─── Oddaja: kratek samopregled, merila in misel o svojem delu ─── */
+function oknoOddaja(r, ed, V, pomocnik, prepis, predloga, oddaj, osvezi, pid) {
+  const t = ed.trenutno(), n = P_.stBesed(t.besedilo), merila = r.projekt.merila && r.projekt.merila.length ? r.projekt.merila : V.merila;
+  const izid = pomocnik ? pomocnik.preglej() : null, pr = prepis ? prepis.preveri() : null;
+  const nujnih = izid ? izid.najdbe.filter(x => x.nuja === 'popravi').length : 0, stara = (r.samoocena && r.samoocena.merila) || {};
+  const prag = r.projekt.cilj && n < r.projekt.cilj * .7;
+  const opozorilo = pr && pr.st ? `V prepisu še ${mest(pr.st)} ni enako kot v predlogi.` : nujnih ? `Našel sem ${mest(nujnih)}, ki ${nujnih === 1 ? 'ga' : nujnih === 2 ? 'ju' : 'jih'} je vredno pogledati pred oddajo.` : '';
+  const d = okno(`<h2>📬 Preden oddaš</h2>
+    ${opozorilo ? `<div class="note warn row" style="justify-content:space-between"><span>${opozorilo}</span><button class="btn btn-sm" type="button" data-pokazi>Pokaži mi</button></div>` : ''}
+    ${prag ? `<div class="note info">Imaš ${besed(n)}, cilj je približno ${r.projekt.cilj}. Bi še kaj povedal/-a?</div>` : ''}
+    <p class="okno-u">Iskreno označi, kaj ti je že uspelo. To ni ocena.</p>
+    <div class="merila-s">${merila.map((m, i) => `<fieldset><legend>${esc(m)}</legend><label><input type="radio" name="m${i}" value="1" ${stara[m] === true ? 'checked' : ''}> ✓ Uspelo mi je</label><label><input type="radio" name="m${i}" value="0" ${stara[m] === false ? 'checked' : ''}> Še ne čisto</label></fieldset>`).join('')}</div>
+    ${r.projekt.vrsta === 'prepis' ? '' : `<label class="pom-v">Na kaj v tem besedilu si najbolj ponosen/-na? <small>(neobvezno)</small><textarea id="ponos" rows="2" maxlength="600" placeholder="Npr. Dobro sem opisal/-a …">${esc((r.samoocena && r.samoocena.ponos) || '')}</textarea></label>
+    <label class="pom-v">S čim naj ti učitelj pomaga? <small>(neobvezno)</small><textarea id="pomagaj" rows="2" maxlength="600" placeholder="Npr. Ne vem, kako naj končam.">${esc((r.samoocena && r.samoocena.pomoc) || '')}</textarea></label>`}
+    <div class="msg" id="odd-msg" role="alert"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-zapri-okno>Še pišem</button><button class="btn btn-go" type="button" id="odd-ok">📬 Oddaj učitelju</button></div>`);
+  const pk = d.querySelector('[data-pokazi]');
+  if (pk) pk.addEventListener('click', () => { d.close(); if (pr) prepis.pokazi(); else pomocnik.pokazi('pregled'); });
+  d.querySelector('#odd-ok').addEventListener('click', async e => {
+    const g = e.currentTarget, m = {};
+    merila.forEach((x, i) => { const c = d.querySelector(`[name=m${i}]:checked`); if (c) m[x] = c.value === '1'; });
+    const nedoločena = merila.length - Object.keys(m).length;
+    if (nedoločena && !g.dataset.vseeno) { g.dataset.vseeno = '1'; d.querySelector('#odd-msg').textContent = 'Označi še vsa merila. Tako boš vedel/-a, kaj že znaš.'; d.querySelector('.merila-s').classList.add('manjka'); return; }
+    g.disabled = true; g.textContent = 'Oddajam …';
+    const nap = await oddaj({ merila: m, ponos: (d.querySelector('#ponos') || { value: '' }).value.trim(), pomoc: (d.querySelector('#pomagaj') || { value: '' }).value.trim() });
+    if (nap) { g.disabled = false; g.textContent = '📬 Oddaj učitelju'; d.querySelector('#odd-msg').textContent = nap; return; }
+    const seNe = Object.entries(m).filter(x => !x[1]).map(x => x[0]);
+    d.innerHTML = `<div class="oddano"><div class="oddano-e" aria-hidden="true">📬</div><h2>${r.oddaj ? 'Izboljšano besedilo je oddano!' : 'Besedilo je oddano!'}</h2>
+      <p>${esc(r.projekt.ucitelj || 'Učitelj')} ga bo prebral/-a. Do takrat ga lahko še vedno popravljaš.</p>
+      ${seNe.length ? `<div class="note info" style="text-align:left">Tvoj naslednji korak: ${esc(seNe[0])}</div>` : ''}
+      <div class="row sredina"><a class="btn btn-go" href="#/" data-zapri-okno>Na moje projekte</a><button class="btn" type="button" data-zapri-okno>Ostani tukaj</button></div></div>`;
+    d.addEventListener('close', () => { if (location.hash === `#/b/${pid}`) osvezi(); });
+    konfeti();
+  });
+}
+
+/* ─── Vrstniška presoja: dve zvezdi in želja ─── */
+const TRENING = [
+  ['Katera pohvala avtorju bolj pomaga?', 'Lepo je.', 'Všeč mi je poved o luni, ker sem si jo lahko predstavljal/-a.', 1, 'Tako je! Avtor izve, kateri del je dober in zakaj.'],
+  ['Kateri nasvet lahko avtor takoj uporabi?', 'Lahko bi dodal/-a, kako se je pes počutil, ko se je izgubil.', 'Napiši bolje.', 0, 'Tako je! »Napiši bolje« ne pove, kaj naj spremeni.'],
+  ['Kateri nasvet je prijazen in koristen?', 'Pravopis je grozen.', 'Preveri začetke povedi, tretja se začne z malo črko.', 1, 'Tako je! Pove, kje je težava, in avtorja ne prizadene.'],
+];
+const POMOC_PRESOJA = { z1: ['Najbolj mi je všeč del, ko ', 'Ta poved je lepa, ker ', 'Besedilo me je pritegnilo, ker '], z2: ['Dobro je opisano, kako ', 'Zanimiva beseda je ', 'Lahko sem si predstavljal/-a '],
+  ze: ['Lahko bi dodal/-a še, ', 'Ni mi čisto jasno, ', 'Rad/-a bi izvedel/-a več o ', 'Preveri, ali '] };
+const POMOC_PRESOJA_EN = { z1: ['I like the part when ', 'This sentence is great because '], z2: ['You described well how ', 'An interesting word is '], ze: ['You could add ', 'I would like to know more about ', 'Check if '] };
+function treningPresoje(naprej) {
+  let i = 0;
+  const jaz = pot;
+  const narisi = () => {
+    const [v, a, b] = TRENING[i];
+    $main.innerHTML = `<div class="crumb"><a href="#/">← Moji projekti</a></div><section class="panel trening"><div class="pike-t">${TRENING.map((_, j) => `<i class="${j < i ? 'da' : j === i ? 'zdaj' : ''}"></i>`).join('')}</div>
+      <h1>Trening za dobre bralce</h1><p>Preden prebereš sošolca, na hitro povadi. ${esc(v)}</p>
+      <div class="izbira">${[a, b].map((x, j) => `<button type="button" data-odg="${j}">»${esc(x)}«</button>`).join('')}</div><div class="odgovor" role="status"></div>
+      <button class="btn btn-sm" type="button" data-preskoci>Preskoči vajo</button></section>`;
+  };
+  const konec = () => { ls.set('pisanje_trening_' + ucenec.id, '1'); naprej(); };
+  narisi();
+  $main.onclick = e => {
+    if (jaz !== pot) return void ($main.onclick = null);
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-preskoci')) { $main.onclick = null; return konec(); }
+    if (b.hasAttribute('data-dalje')) { i++; if (i < TRENING.length) return narisi(); $main.onclick = null; return konec(); }
+    if (b.dataset.odg == null) return;
+    const prav = +b.dataset.odg === TRENING[i][3];
+    b.classList.add(prav ? 'prav' : 'narobe');
+    $main.querySelector('.odgovor').innerHTML = prav ? `<p>✓ ${TRENING[i][4]}</p><button class="btn btn-go" type="button" data-dalje>${i < TRENING.length - 1 ? 'Naprej →' : 'Začni brati'}</button>` : '<p>Pomisli: ali avtor zdaj ve, kaj točno je dobro ali kaj naj spremeni?</p>';
+  };
+}
 async function ucenecPresoja(pid, izbran) {
+  const jaz = pot;
+  if (ls.get('pisanje_trening_' + ucenec.id) !== '1') return treningPresoje(() => ucenecPresoja(pid, izbran));
   const r = await rpc('sola_pis_naloge', { p_student: ucenec.id, p_projekt: pid });
+  if (jaz !== pot) return;
   if (r === NEDOSEGLJIVO || !Array.isArray(r)) return napaka(NI_POVEZAVE);
   if (!r.length) return napaka('Zdaj nimaš besedil za presojo. <a href="#/">Nazaj</a>');
   const i = Math.min(Math.max(0, izbran ?? r.findIndex(n => !n.oddano)), r.length - 1);
-  const n = r[i];
+  const n = r[i], predlogi = n.vrsta === 'anglesko' ? { ...POMOC_PRESOJA_EN } : POMOC_PRESOJA;
+  const polje = (id, naslov, v, prim) => `<div class="field presoja-p" data-polje="${id}"><label for="${id}">${naslov}</label><textarea id="${id}" maxlength="1000" placeholder="${prim}">${esc(v || '')}</textarea>
+    <div class="zacni">${predlogi[id].map(x => `<button type="button" data-zacni="${esc(x)}">${esc(x.trim())} …</button>`).join('')}</div><div class="koristno" aria-live="polite"></div></div>`;
+  $main.classList.add('siroko');
   $main.innerHTML = `<div class="crumb"><a href="#/">← Moji projekti</a></div>
-    <section class="hero" style="padding:18px 24px;background:linear-gradient(120deg,#b45309,#f59e0b 60%,#facc15)">
-      <h1 style="font-size:1.6rem">⭐⭐🪄 Dve zvezdi in želja</h1>
-      <p>Preberi sošolčevo besedilo. Napiši dve stvari, ki so ti bile všeč, in en nasvet, kako bi bilo še boljše. Bodi prijazen/prijazna.</p></section>
+    <section class="glava-pr zvezde"><div class="glava-pr-l"><h1>⭐⭐🪄 Dve zvezdi in želja</h1><p class="navodilo">Preberi besedilo sošolca. Napiši, kaj ti je všeč (dve zvezdi), in en nasvet, kako bi bilo še boljše (želja). Ne ti ne avtor ne bosta vedela, kdo je drugi.</p></div></section>
     ${r.length > 1 ? `<div class="zavihki">${r.map((x, j) => `<button type="button" data-i="${j}" class="${j === i ? 'on' : ''}">${x.oddano ? '✓ ' : ''}Besedilo ${j + 1}</button>`).join('')}</div>` : ''}
+    ${n.odziv && ODZIVI[n.odziv] ? `<div class="note ok">${ODZIVI[n.odziv][0]} Avtor ti odgovarja: »${ODZIVI[n.odziv][1]}«</div>` : ''}
     <div class="tsw">
-      <div class="panel bere"><h1 class="naslov" style="${naslovSlog(n.vsebina)}">${esc(n.naslov || 'Brez naslova')}</h1><div id="besedilo"></div></div>
+      <div class="panel bere citat"><h2 class="naslov" style="${naslovSlog(n.vsebina)}">${esc(n.naslov || 'Brez naslova')}</h2><div id="besedilo"></div><p class="namig">👆 Dotakni se povedi in dodala se bo v polje, ki ga pišeš.</p></div>
       <div class="panel zvezda">
         ${n.oddano ? '<div class="note info">✓ Oddano. Lahko še popraviš in oddaš znova.</div>' : ''}
-        <div class="field"><label for="z1">⭐ Prva pohvala</label><textarea id="z1" maxlength="1000" placeholder="Všeč mi je, da …">${esc(n.zvezda1 || '')}</textarea></div>
-        <div class="field"><label for="z2">⭐ Druga pohvala</label><textarea id="z2" maxlength="1000" placeholder="Dobro si …">${esc(n.zvezda2 || '')}</textarea></div>
-        <div class="field"><label for="ze">🪄 Nasvet (želja)</label><textarea id="ze" maxlength="1000" placeholder="Predlagam, da …">${esc(n.zelja || '')}</textarea></div>
-        <div class="msg" id="msg"></div>
-        <button class="btn btn-go" id="oddaj" type="button">${n.oddano ? 'Oddaj popravek' : 'Oddaj'}</button>
+        ${polje('z1', '⭐ Prva zvezda: kaj ti je všeč?', n.zvezda1, 'Všeč mi je …')}
+        ${polje('z2', '⭐ Druga zvezda: kaj je še dobro?', n.zvezda2, 'Dobro je …')}
+        ${polje('ze', '🪄 Želja: en nasvet za še boljše besedilo', n.zelja, 'Lahko bi …')}
+        <div class="msg" id="msg" role="alert"></div>
+        <button class="btn btn-go btn-block" id="oddaj" type="button">${n.oddano ? 'Oddaj popravek' : 'Oddaj sošolcu'}</button>
       </div>
     </div>`;
-  prikazi(document.getElementById('besedilo'), n.vsebina);
+  const q = prikazi(document.getElementById('besedilo'), n.vsebina), golo = q.getText();
   $main.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => ucenecPresoja(pid, Number(b.dataset.i))));
-  const z1 = document.getElementById('z1'), z2 = document.getElementById('z2'), ze = document.getElementById('ze');
+  const polja = ['z1', 'z2', 'ze'].map(id => document.getElementById(id)), [z1, z2, ze] = polja;
   const KOP = `pisanje_presoja_${n.id}`;
-  try { const k = JSON.parse(ls.get(KOP) || 'null'); if (k && !n.oddano) { z1.value = k[0]; z2.value = k[1]; ze.value = k[2]; } } catch (e) {}
-  ['z1', 'z2', 'ze'].forEach(id => document.getElementById(id).addEventListener('input', () => ls.set(KOP, JSON.stringify([z1.value, z2.value, ze.value]))));
+  try { const k = JSON.parse(ls.get(KOP) || 'null'); if (k && !n.oddano) polja.forEach((x, j) => { x.value = k[j] || ''; }); } catch (e) {}
+  let zadnje = polja.find(x => !x.value.trim()) || ze;
+  const ozn = () => polja.forEach(x => x.parentNode.classList.toggle('zdaj', x === zadnje));
+  const meri = x => { const k = P_.koristnost(x.value, x === ze), el = x.parentNode.querySelector('.koristno'); el.className = 'koristno k' + k.st; el.innerHTML = k.nasvet ? `<span aria-hidden="true">${[1, 2, 3].map(j => `<i class="${j <= k.st ? 'da' : ''}"></i>`).join('')}</span>${k.nasvet}` : ''; };
+  const spremeni = x => { ls.set(KOP, JSON.stringify(polja.map(y => y.value))); meri(x); document.getElementById('msg').textContent = ''; };
+  polja.forEach(x => { meri(x); x.addEventListener('focus', () => { zadnje = x; ozn(); }); x.addEventListener('input', () => spremeni(x)); });
+  ozn();
+  const dodaj = (x, t) => { const v = x.value; x.value = (v && !/\s$/.test(v) ? v + ' ' : v) + t; x.focus(); x.setSelectionRange(x.value.length, x.value.length); spremeni(x); };
+  $main.querySelectorAll('[data-zacni]').forEach(b => b.addEventListener('click', () => dodaj(document.getElementById(b.closest('[data-polje]').dataset.polje), b.dataset.zacni)));
+  // Dotik povedi: citat gre v polje, ki ga učenec piše.
+  const vse = P_.povedi(golo);
+  document.getElementById('besedilo').addEventListener('click', e => {
+    const o = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+    const m = !o && document.caretPositionFromPoint ? document.caretPositionFromPoint(e.clientX, e.clientY) : null;
+    const vozel = o ? o.startContainer : m && m.offsetNode, zamik = o ? o.startOffset : m ? m.offset : 0;
+    if (!vozel || !q.root.contains(vozel)) return;
+    const b = Quill.find(vozel, true); if (!b || !b.offset) return;
+    const poz = b.offset(q.scroll) + (vozel.nodeType === 3 ? zamik : 0), s = vse.find(x => poz >= x.zac && poz <= x.kon);
+    if (!s) return;
+    const kratko = s.t.length > 160 ? s.t.slice(0, 157).replace(/\s+\S*$/, '') + ' …' : s.t;
+    dodaj(zadnje, `»${kratko}«`);
+    oznaciMesto({ q, naslovEl: $main.querySelector('.bere .naslov') }, { zZac: s.zac - (golo.length - golo.trimStart().length), zKon: s.kon - (golo.length - golo.trimStart().length), polje: 'besedilo' });
+  });
   document.getElementById('oddaj').addEventListener('click', async () => {
-    const msg = document.getElementById('msg');
-    if (!z1.value.trim() || !z2.value.trim() || !ze.value.trim()) return void (msg.textContent = 'Izpolni obe pohvali in nasvet.');
-    const btn = document.getElementById('oddaj'); btn.disabled = true;
+    const msg = document.getElementById('msg'), btn = document.getElementById('oddaj');
+    if (polja.some(x => !x.value.trim())) return void (msg.textContent = 'Napiši obe zvezdi in željo.');
+    const slab = polja.find(x => P_.koristnost(x.value, x === ze).st < 2);
+    if (slab && !btn.dataset.vseeno) { btn.dataset.vseeno = '1'; btn.textContent = 'Vseeno oddaj'; slab.focus(); return void (msg.textContent = 'Eno polje je še zelo kratko. Avtorju pomagaš, če poveš natančneje.'); }
+    btn.disabled = true;
     const ok = await rpc('sola_pis_presoja_oddaj', { p_student: ucenec.id, p_besedilo: n.id, p_zvezda1: z1.value, p_zvezda2: z2.value, p_zelja: ze.value });
     btn.disabled = false;
-    if (ok === true) { ls.del(KOP); const nasl = r.findIndex((x, j) => j !== i && !x.oddano); ucenecPresoja(pid, nasl >= 0 ? nasl : i); }
-    else msg.textContent = ok === NEDOSEGLJIVO ? 'Ni povezave. Poskusi znova.' : 'Presoja je zaprta. Vprašaj učitelja.';
+    if (ok !== true) return void (msg.textContent = ok === NEDOSEGLJIVO ? 'Ni povezave. Poskusi znova.' : 'Presoja je zaprta. Vprašaj učitelja.');
+    ls.del(KOP); if (jaz !== pot) return;
+    const nasl = r.findIndex((x, j) => j !== i && !x.oddano);
+    if (nasl >= 0) { sporocilce('⭐ Hvala! Zdaj preberi še naslednje besedilo.'); window.scrollTo(0, 0); return ucenecPresoja(pid, nasl); }
+    const d = okno(`<div class="oddano"><div class="oddano-e" aria-hidden="true">🌟</div><h2>Hvala, da pomagaš!</h2><p>Avtor bo prebral tvoje mnenje. Ko odgovori, boš to videl/-a tukaj.</p>
+      <div class="row sredina"><a class="btn btn-go" href="#/" data-zapri-okno>Na moje projekte</a><a class="btn" href="#/b/${pid}" data-zapri-okno>Izboljšaj svoje besedilo</a></div></div>`);
+    d.addEventListener('close', () => { if (location.hash === `#/z/${pid}`) ucenecPresoja(pid, i); }); konfeti();
   });
 }
 
@@ -1149,45 +1671,101 @@ async function ucenecPresoja(pid, izbran) {
 const S = () => ucitelj.seja;
 /* Skrbnik (Nino) vidi zavihek »Vsi učitelji«. */
 let SKRBNIK = null; // seznam učiteljev ali null
-const skrbnikZavihki = izbran => SKRBNIK ? `<div class="zavihki"><a class="btn ${izbran === 'moji' ? 'btn-go' : ''}" href="#/">📁 Moji projekti</a>
-  <a class="btn ${izbran === 'vsi' ? 'btn-go' : ''}" href="#/ucitelji">👩‍🏫 Vsi učitelji</a></div>` : '';
+const skrbnikZavihki = izbran => SKRBNIK ? `<div class="zavihki"><a class="btn ${izbran === 'moji' ? 'btn-go' : ''}" href="#/">Moji projekti</a>
+  <a class="btn ${izbran === 'vsi' ? 'btn-go' : ''}" href="#/ucitelji">Vsi učitelji</a></div>` : '';
+
+/* Obrazec projekta (nov projekt in nastavitve) */
+function obrazecProjekta(p) {
+  p = p || {};
+  const v = p.vrsta || 'splosno', pr = p.predloga || {};
+  return `<div class="obr">
+    <div class="field"><label for="ime">Ime projekta</label><input type="text" id="ime" maxlength="120" placeholder="npr. Moj najljubši dan" value="${esc(p.ime || '')}"></div>
+    <div class="obr-2"><div class="field"><label for="vrsta">Vrsta besedila</label><select id="vrsta">${Object.entries(P_.VRSTE).map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${x.emoji} ${x.ime}</option>`).join('')}</select></div>
+      <div class="field"><label for="raz">Razred</label><input type="text" id="raz" maxlength="10" placeholder="4 ali 4A; prazno = vsi" value="${esc(p.razred || '')}"></div>
+      <div class="field" data-ne-prepis><label for="cilj">Cilj <small>(število besed)</small></label><input type="number" id="cilj" min="1" max="2000" placeholder="brez" value="${p.cilj || ''}"></div></div>
+    <div class="field"><label for="opis">Navodilo za učence <small>(neobvezno)</small></label><textarea id="opis" maxlength="2000" placeholder="npr. Opiši dan, ki ti je ostal v spominu. Povej, kje si bil/-a in kaj se je zgodilo.">${esc(p.opis || '')}</textarea></div>
+    <div class="obr-prepis" data-prepis-polja>
+      <div class="note info">Vpišite predlogo in program sam poišče razlike v vsakem prepisu. Besedila lahko nato pregledate z enim klikom.</div>
+      <div class="field"><label for="pr-naslov">Naslov predloge <small>(neobvezno)</small></label><input type="text" id="pr-naslov" maxlength="200" value="${esc(pr.naslov || '')}"></div>
+      <div class="field"><label for="pr-besedilo">Besedilo predloge</label><textarea id="pr-besedilo" maxlength="20000" style="min-height:150px" placeholder="Prilepite besedilo, ki ga učenci prepisujejo.">${esc(pr.besedilo || '')}</textarea></div>
+      <label class="kljuk"><input type="checkbox" id="pr-vidna" ${pr.besedilo && !pr.vidna ? '' : 'checked'}> Učenci predlogo vidijo ob besedilu in prepis sami preverijo</label></div>
+    <div class="field"><label for="merila">Merila uspešnosti <small>(vsako v svojo vrstico; učenec jih vidi med pisanjem in ob oddaji)</small></label>
+      <textarea id="merila" maxlength="2500" style="min-height:104px">${esc((p.id ? p.merila || [] : P_.vrsta(v).merila).join('\n'))}</textarea>
+      <button class="btn btn-sm" type="button" id="merila-pred" style="align-self:flex-start">Predlagaj merila za to vrsto</button></div>
+    <label class="kljuk" data-ne-prepis><input type="checkbox" id="pomoc" ${p.pomoc === false ? '' : 'checked'}> Pomoč pri pisanju (načrt, začetki povedi, samopregled)</label>
+  </div>`;
+}
+function poveziObrazec(k) {
+  const g = id => k.querySelector('#' + id), $v = g('vrsta'), $m = g('merila');
+  const privzeta = Object.values(P_.VRSTE).map(x => x.merila.join('\n'));
+  const osvezi = () => { const pr = $v.value === 'prepis'; k.querySelector('[data-prepis-polja]').hidden = !pr; k.querySelectorAll('[data-ne-prepis]').forEach(x => { x.hidden = pr; }); };
+  $v.addEventListener('change', () => { osvezi(); if (!$m.value.trim() || privzeta.includes($m.value.trim())) $m.value = P_.vrsta($v.value).merila.join('\n'); });
+  g('merila-pred').addEventListener('click', () => { $m.value = P_.vrsta($v.value).merila.join('\n'); });
+  osvezi();
+}
+// Shrani ime, opis, razred in nastavitve. Vrne id ali null (napaka je izpisana v msg).
+async function shraniProjekt(k, id, msg) {
+  const g = x => k.querySelector('#' + x), ime = g('ime').value.trim();
+  if (!ime) { msg.textContent = 'Vpišite ime projekta.'; g('ime').focus(); return null; }
+  const vrsta = g('vrsta').value, merila = [...new Set(g('merila').value.split('\n').map(x => x.trim().slice(0, 200)).filter(Boolean))].slice(0, 8), cilj = parseInt(g('cilj').value, 10);
+  const besedilo = g('pr-besedilo').value.replace(/\r/g, '').trim();
+  if (vrsta !== 'prepis' && g('cilj').value && !(cilj >= 1 && cilj <= 2000)) { msg.textContent = 'Cilj naj bo število od 1 do 2000.'; return null; }
+  const r = await rpc('sola_pis_u_projekt_shrani', { p_seja: S(), p_id: id, p_ime: ime, p_opis: g('opis').value, p_razred: g('raz').value.replace(/[\s.]/g, '') });
+  if (typeof r !== 'string') { msg.textContent = r === NEDOSEGLJIVO ? NI_POVEZAVE : 'Projekta ni bilo mogoče shraniti.'; return null; }
+  const n = await rpc('sola_pis_u_nastavi', { p_seja: S(), p_id: r, p_vrsta: vrsta, p_cilj: vrsta === 'prepis' || !cilj ? null : cilj, p_merila: merila,
+    p_predloga: besedilo ? { naslov: g('pr-naslov').value.trim(), besedilo, vidna: g('pr-vidna').checked } : null, p_pomoc: g('pomoc').checked });
+  if (n !== true) { msg.textContent = 'Projekt je shranjen, dodatne nastavitve pa ne. Poskusite znova.'; return id ? null : r; }
+  return r;
+}
 
 async function uciteljDomov() {
+  const jaz = pot;
   const [r, mojeIme, sk] = await Promise.all([rpc('sola_pis_u_projekti', { p_seja: S() }), rpc('sola_pis_u_moje_ime', { p_seja: S(), p_ime: null }),
     rpc('sola_pis_a_ucitelji', { p_seja: S() })]);
+  if (jaz !== pot) return;
   SKRBNIK = Array.isArray(sk) ? sk : null;
   if (r === NEDOSEGLJIVO) return napaka(NI_POVEZAVE);
-  if (!Array.isArray(r)) return napaka('Prijava je potekla. <a href="../?prijava=pisanje">Prijavi se znova</a>.');
-  $main.innerHTML = `<section class="hero"><h1>✍️ Moja besedila</h1><p>Projekti, besedila učencev, vrstniška presoja in izvoz v PDF.</p>${VIDEO_GUMB}</section>
+  if (!Array.isArray(r)) return napaka('Prijava je potekla. <a href="../?prijava=pisanje">Prijavite se znova</a>.');
+  const caka = r.filter(p => !p.arhiviran).reduce((s, p) => s + ((p.faze || {}).oddano || 0), 0);
+  const odprti = r.filter(p => !p.arhiviran), zaprti = r.filter(p => p.arhiviran);
+  $main.innerHTML = `<section class="hero nizek"><div><h1>Moja besedila</h1><p>${caka ? `Na vaš pregled ${caka % 100 === 1 ? 'čaka' : caka % 100 === 2 ? 'čakata' : caka % 100 === 3 || caka % 100 === 4 ? 'čakajo' : 'čaka'} ${besedil(caka)}.` : 'Projekti in besedila vaših učencev.'}</p></div>
+      <div class="row"><button class="btn btn-bel" type="button" id="nov-odpri">＋ Nov projekt</button>${VIDEO_GUMB}</div></section>
     ${skrbnikZavihki('moji')}
     ${ZA_UCENCE ? '' : '<div class="note warn">🔒 Stran je zaenkrat vidna samo učiteljem. Učenci je ne vidijo.</div>'}
-    <div class="panel">
-      <div class="field" style="margin:0"><label for="moje-ime">👩‍🏫 Vaše ime, ki ga vidijo učenci pri vaših projektih</label>
-        <div class="row"><input type="text" id="moje-ime" maxlength="80" style="max-width:320px" placeholder="npr. Učiteljica Maja" value="${esc(typeof mojeIme === 'string' ? mojeIme : '')}">
-        <button class="btn" id="moje-ime-ok" type="button">Shrani ime</button><span class="status" id="moje-ime-st" style="margin-left:0"></span></div>
-        <small>Vsaka učiteljica vidi samo svoje projekte in besedila svojih učencev.</small></div>
-    </div>
-    <div class="panel">
-      <h2>＋ Nov projekt</h2>
-      <div class="field"><label for="ime">Ime projekta</label><input type="text" id="ime" maxlength="120" placeholder="npr. Moj najljubši dan"></div>
-      <div class="field"><label for="opis">Navodilo za učence <small>(neobvezno)</small></label><textarea id="opis" maxlength="2000" placeholder="npr. Napiši vsaj 5 povedi. Uporabi naslov in podnaslov."></textarea></div>
-      <div class="field"><label for="raz">Razred <small>(neobvezno: 4 = vsi 4. razredi, 4A = samo 4.A; prazno = vsi)</small></label><input type="text" id="raz" maxlength="10" style="max-width:160px" placeholder="npr. 4"></div>
-      <div class="msg" id="msg"></div>
-      <button class="btn btn-go" id="nov" type="button">Ustvari projekt</button>
-    </div>
-    ${projektKartice(r)}`;
-  dokonciDomov();
+    ${odprti.length ? projektKartice(odprti) : '<div class="panel empty">Ustvarite prvi projekt: učencem se pokaže takoj, ko ga shranite.</div>'}
+    ${zaprti.length ? `<details class="panel zlozi"><summary>Zaprti projekti (${zaprti.length})</summary>${projektKartice(zaprti)}</details>` : ''}
+    <details class="panel zlozi"><summary>Ime, ki ga vidijo učenci: <b>${esc(typeof mojeIme === 'string' ? mojeIme : '')}</b></summary>
+      <div class="row" style="margin-top:10px"><input type="text" id="moje-ime" maxlength="80" style="max-width:320px" aria-label="Vaše ime za učence" placeholder="npr. Učiteljica Maja" value="${esc(typeof mojeIme === 'string' ? mojeIme : '')}">
+      <button class="btn" id="moje-ime-ok" type="button">Shrani ime</button><span class="status" id="moje-ime-st" style="margin-left:0"></span></div>
+      <p class="meta" style="margin:8px 0 0">Vsak učitelj vidi samo svoje projekte in besedila svojih učencev.</p></details>`;
+  document.getElementById('nov-odpri').addEventListener('click', novProjekt);
+  document.getElementById('moje-ime-ok').addEventListener('click', async () => {
+    const v = document.getElementById('moje-ime').value.trim(), st = document.getElementById('moje-ime-st');
+    if (!v) return;
+    const x = await rpc('sola_pis_u_moje_ime', { p_seja: S(), p_ime: v });
+    st.textContent = x === v ? '✓ Shranjeno' : NI_POVEZAVE; st.className = 'status ' + (x === v ? 'ok' : 'bad');
+  });
+}
+function novProjekt() {
+  const d = okno(`<h2>Nov projekt</h2>${obrazecProjekta()}<div class="msg" id="nov-msg" role="alert"></div><div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-zapri-okno>Prekliči</button><button class="btn btn-go" id="nov" type="button">Ustvari projekt</button></div>`);
+  poveziObrazec(d);
+  d.querySelector('#nov').addEventListener('click', async e => {
+    const g = e.currentTarget; g.disabled = true;
+    const id = await shraniProjekt(d, null, d.querySelector('#nov-msg'));
+    g.disabled = false; if (id) { d.close(); location.hash = `#/u/${id}`; }
+  });
 }
 async function skrbnikUcitelji(tid) {
-  const sk = await rpc('sola_pis_a_ucitelji', { p_seja: S() });
+  const jaz = pot, sk = await rpc('sola_pis_a_ucitelji', { p_seja: S() });
+  if (jaz !== pot) return;
   if (sk === NEDOSEGLJIVO) return napaka(NI_POVEZAVE);
   if (!Array.isArray(sk)) return uciteljDomov();
   SKRBNIK = sk;
-  const hero = `<section class="hero"><h1>✍️ Moja besedila</h1><p>Učitelji in njihovi projekti. Kot skrbnik lahko vsak projekt odprete, urejate in prenesete drugemu učitelju.</p></section>${skrbnikZavihki('vsi')}`;
+  const hero = `<section class="hero nizek"><div><h1>Moja besedila</h1><p>Učitelji in njihovi projekti. Kot skrbnik lahko vsak projekt odprete, urejate in prenesete drugemu učitelju.</p></div></section>${skrbnikZavihki('vsi')}`;
   if (!tid) {
     const z = sk.filter(u => u.projektov > 0), brez = sk.length - z.length;
     $main.innerHTML = `${hero}${z.length ? '' : '<div class="panel empty">Noben učitelj še nima projektov.</div>'}<div class="cards">${z.map(u => `<a class="card" href="#/ucitelji/${u.id || 'brez'}" style="text-decoration:none;color:inherit">
-      <h3>👩‍🏫 ${esc(u.ime)}${u.jaz ? ' <span class="tag grey">vi</span>' : ''}</h3>
+      <h3>${esc(u.ime)}${u.jaz ? ' <span class="tag grey">vi</span>' : ''}</h3>
       ${u.username && u.username !== u.ime ? `<div class="meta">${esc(u.username)}</div>` : ''}
       <div class="tags"><span class="tag">${u.projektov} ${({ 1: 'projekt', 2: 'projekta', 3: 'projekti', 4: 'projekti' })[u.projektov % 100] || 'projektov'}</span>${u.besedil ? `<span class="tag ok">${besedil(u.besedil)}</span>` : ''}</div>
       ${u.posodobljeno ? `<div class="meta">Zadnja sprememba: ${cas(u.posodobljeno)}</div>` : ''}
@@ -1197,213 +1775,267 @@ async function skrbnikUcitelji(tid) {
   }
   const u = sk.find(x => (x.id || 'brez') === tid);
   const r = await rpc('sola_pis_a_projekti', { p_seja: S(), p_ucitelj: tid === 'brez' ? null : tid });
+  if (jaz !== pot) return;
   if (!Array.isArray(r)) return napaka(NI_POVEZAVE);
   $main.innerHTML = `${hero}<div class="crumb"><a href="#/ucitelji">← Vsi učitelji</a></div>
-    <h2 style="margin:0 0 12px">👩‍🏫 ${esc(u ? u.ime : 'Učitelj')}</h2>${projektKartice(r)}`;
+    <h2 style="margin:0 0 12px">${esc(u ? u.ime : 'Učitelj')}</h2>${projektKartice(r)}`;
 }
 
 function projektKartice(r) {
   if (!r.length) return '<div class="panel empty">Ni projektov.</div>';
-  return `<div class="cards">${r.map(p => `<div class="card ${p.arhiviran ? 'arh' : ''}">
-      <h3>${esc(p.ime)}</h3>
-      ${p.opis ? `<p class="opis">${esc(p.opis)}</p>` : ''}
-      <div class="tags">
-        <span class="tag grey">${p.razred ? esc(p.razred) + '. razred' : 'vsi razredi'}</span>
-        <span class="tag">${besedil(p.besedil)}</span>
-        ${p.presoja ? '<span class="tag sun">⭐ presoja vklopljena</span>' : ''}
-        ${p.zaklenjen ? '<span class="tag pink">🔒 zaklenjen</span>' : ''}
-        ${p.popravi_sam ? '<span class="tag ok">✍️ popravi sam</span>' : ''}
-        ${p.arhiviran ? '<span class="tag grey">🗄️ zaprt</span>' : ''}
-      </div>
+  return `<div class="cards">${r.map(p => { const f = p.faze || {}, v = P_.vrsta(p.vrsta), vseh = p.besedil || 0;
+    return `<article class="card ${p.arhiviran ? 'arh' : ''}">
+      <div class="card-vrh"><span class="vrsta" aria-hidden="true">${v.emoji}</span><div><h3>${esc(p.ime)}</h3><div class="meta">${p.razred ? esc(p.razred) + '. razred' : 'vsi razredi'} · ${besedil(vseh)}</div></div></div>
+      ${p.opis ? `<p class="opis kratek">${esc(p.opis)}</p>` : ''}
+      ${vseh && p.faze ? `<div class="faze-c" role="img" aria-label="Čaka ${f.oddano || 0}, popravlja ${f.popravlja || 0}, piše ${f.pise || 0}, končano ${f.koncano || 0}">${['oddano', 'popravlja', 'pise', 'koncano'].map(k => f[k] ? `<i class="f-${k}" style="flex:${f[k]}"></i>` : '').join('')}</div>` : ''}
+      <div class="tags">${f.oddano ? `<span class="tag sun">📬 ${f.oddano} za pregled</span>` : ''}${f.popravlja ? `<span class="tag pink">🔧 ${f.popravlja}</span>` : ''}${f.koncano ? `<span class="tag ok">🏁 ${f.koncano}</span>` : ''}
+        ${p.presoja ? '<span class="tag sun">⭐ presoja teče</span>' : ''}${p.zaklenjen ? '<span class="tag grey">🔒 zaklenjen</span>' : ''}</div>
       ${p.posodobljeno ? `<div class="meta">Zadnja sprememba: ${cas(p.posodobljeno)}</div>` : ''}
-      <div class="row"><a class="btn btn-go" href="#/u/${p.id}">Odpri</a></div>
-    </div>`).join('')}</div>`;
-}
-function dokonciDomov() {
-  document.getElementById('moje-ime-ok').addEventListener('click', async () => {
-    const v = document.getElementById('moje-ime').value.trim(), st = document.getElementById('moje-ime-st');
-    if (!v) return;
-    const x = await rpc('sola_pis_u_moje_ime', { p_seja: S(), p_ime: v });
-    st.textContent = x === v ? '✓ Shranjeno' : NI_POVEZAVE; st.className = 'status ' + (x === v ? 'ok' : 'bad');
-  });
-  document.getElementById('nov').addEventListener('click', async () => {
-    const ime = document.getElementById('ime').value.trim(), msg = document.getElementById('msg');
-    if (!ime) return void (msg.textContent = 'Vpiši ime projekta.');
-    const id = await rpc('sola_pis_u_projekt_shrani', { p_seja: S(), p_id: null, p_ime: ime, p_opis: document.getElementById('opis').value, p_razred: document.getElementById('raz').value });
-    if (typeof id === 'string') location.hash = `#/u/${id}`;
-    else msg.textContent = id === NEDOSEGLJIVO ? NI_POVEZAVE : 'Projekta ni bilo mogoče ustvariti.';
-  });
+      <div class="row dno"><a class="btn ${f.oddano ? 'btn-go' : ''}" href="#/u/${p.id}">${f.oddano ? 'Preglej besedila' : 'Odpri'}</a></div>
+    </article>`; }).join('')}</div>`;
 }
 
+const poImenu = (x, y) => (x.ucenec.razred || '').localeCompare(y.ucenec.razred || '') || x.ucenec.ime.localeCompare(y.ucenec.ime, 'sl');
+const cakajoci = p => p.besedila.filter(b => b.faza === 'oddano').sort((x, y) => new Date(x.oddano) - new Date(y.oddano));
+const izborFaze = {}; // zadnji izbrani filter po projektu
+const podrobno = new Map(); // id besedila → { kljuc, ... } (izračunani popravki in prepis, da jih ne nalagamo znova)
+
 async function uciteljProjekt(pid) {
-  const [p, sk] = await Promise.all([rpc('sola_pis_u_projekt', { p_seja: S(), p_id: pid }), rpc('sola_pis_a_ucitelji', { p_seja: S() })]);
+  const jaz = pot;
+  let [p, sk] = await Promise.all([rpc('sola_pis_u_projekt', { p_seja: S(), p_id: pid }), rpc('sola_pis_a_ucitelji', { p_seja: S() })]);
+  if (jaz !== pot) return;
   SKRBNIK = Array.isArray(sk) ? sk : null;
   if (p === NEDOSEGLJIVO) return napaka(NI_POVEZAVE);
   if (!p) return napaka('Projekta ni. <a href="#/">Nazaj</a>');
-  const b = p.besedila.slice().sort((x, y) => (x.ucenec.razred || '').localeCompare(y.ucenec.razred || '') || x.ucenec.ime.localeCompare(y.ucenec.ime, 'sl'));
-  const izbrani = new Set();
-  const tuj = SKRBNIK && !p.moj;
-  const prevStolpec = !!(p.popravi_sam && b.some(x => x.popravljeno)); // »Popravi sam«: koliko popravkov je učenec vnesel
+  const izbrani = new Set(), tuj = SKRBNIK && !p.moj, prepis = p.vrsta === 'prepis' && p.predloga && p.predloga.besedilo ? p.predloga : null;
+  const V = P_.vrsta(p.vrsta), g = id => document.getElementById(id), pisnih = () => p.besedila.filter(x => x.besed);
   $main.innerHTML = `<div class="crumb">${tuj ? `<a href="#/ucitelji/${p.ucitelj_id || 'brez'}">← Projekti: ${esc(p.ucitelj || 'brez lastnice')}</a>` : '<a href="#/">← Vsi projekti</a>'}</div>
-    ${tuj ? `<div class="note warn">👩‍🏫 To je projekt učitelja <b>${esc(p.ucitelj || 'brez lastnice')}</b>. Kot skrbnik ga lahko urejate; spremembe vidita učitelj in učenci.</div>` : ''}
-    <section class="hero"><h1>${esc(p.ime)}</h1><p>${p.razred ? esc(p.razred) + '. razred · ' : ''}${besedil(b.filter(x => x.besed).length)}${p.zaklenjen ? ' · 🔒 zaklenjen (učenci besedil ne morejo spreminjati)' : ''}${p.arhiviran ? ' · 🗄️ zaprt (učenci ga ne vidijo)' : ''}</p></section>
-
+    ${tuj ? `<div class="note warn">To je projekt učitelja <b>${esc(p.ucitelj || 'brez lastnice')}</b>. Kot skrbnik ga lahko urejate; spremembe vidita učitelj in učenci.</div>` : ''}
+    <section class="glava-pr"><div class="glava-pr-l"><h1><span aria-hidden="true">${V.emoji}</span> ${esc(p.ime)}</h1><div class="meta">${p.razred ? esc(p.razred) + '. razred' : 'vsi razredi'} · ${V.ime.toLowerCase()}${p.cilj ? ` · cilj ${besed(p.cilj)}` : ''}${p.zaklenjen ? ' · 🔒 zaklenjen' : ''}${p.arhiviran ? ' · zaprt (učenci ga ne vidijo)' : ''}</div>${p.opis ? `<p class="navodilo kratek">${esc(p.opis)}</p>` : ''}</div>
+      <div class="row" id="glavni-g"></div></section>
     <div class="panel">
-      <h2>⭐⭐🪄 Vrstniška presoja (dve zvezdi in želja)</h2>
-      ${p.presoja
-        ? `<div class="note info">Vklopljena. Vsak učenec presodi ${besedil(p.presoja_n)} sošolcev; vidi jih na svoji strani pod gumbom »Presodi sošolce«.</div>
-           <div class="row"><button class="btn" id="pr-izklop">Izklopi presojo</button><button class="btn btn-bad" id="pr-znova">Razdeli znova</button></div>`
-        : `<p style="margin-top:0">Ob vklopu se besedila naključno in enakomerno razdelijo med učence, ki so v projektu kaj napisali. Nihče ne dobi svojega. Učenci ne vidijo, čigavo besedilo berejo; vi vidite vse.</p>
-           ${p.razdeljeno ? '<div class="note info">Besedila so že bila razdeljena. Ob vklopu ostanejo ista razdelitev in že napisane presoje.</div>' : ''}
-           <div class="row">
-             <label>Vsak učenec presodi <select id="pr-n" style="width:auto">${[1, 2, 3].map(n => `<option ${n === p.presoja_n ? 'selected' : ''}>${n}</option>`).join('')}</select> ${p.razdeljeno ? '' : 'besedil(a)'}</label>
-             <button class="btn btn-sun" id="pr-vklop">⭐ Vklopi presojo</button>
-             ${p.razdeljeno ? '<button class="btn btn-bad" id="pr-znova">Razdeli znova</button>' : ''}
-           </div>`}
-      <div class="msg" id="pr-msg"></div>
+      <div class="filtri" id="filtri" role="group" aria-label="Pokaži besedila po stopnji"></div>
+      <div id="seznam"></div>
+      <div class="izbor" id="izbor" hidden></div>
     </div>
-
-    <div class="panel">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <h2 style="margin:0">Besedila učencev</h2>
-        <div class="row">
-          <label class="row" style="gap:6px"><input type="checkbox" id="iz-kom" checked> komentar učitelja</label>
-          <label class="row" style="gap:6px"><input type="checkbox" id="iz-pre"> pohvale in nasveti</label>
-          <button class="btn btn-go" id="izvozi" ${b.some(x => x.besed) ? '' : 'disabled'}>📄 Izvozi v PDF (vsi)</button>
-        </div>
-      </div>
-      ${b.length ? `<div class="tabela"><table class="ucenci">
-        <thead><tr><th><input type="checkbox" id="vsi" title="Izberi vse" aria-label="Izberi vse"></th><th>Učenec</th><th>Naslov</th><th>Dolžina</th><th>Nazadnje</th><th></th>${prevStolpec ? '<th title="Koliko vaših popravkov je učenec pravilno vnesel">Popravljeno</th>' : ''}${p.razdeljeno ? '<th>Presoje</th>' : ''}</tr></thead>
-        <tbody>${b.map(x => `<tr class="klik" data-id="${x.id}">
-          <td><input type="checkbox" data-iz="${x.id}" aria-label="Izberi"></td>
-          <td><b>${esc(x.ucenec.emoji || '')} ${esc(x.ucenec.ime)}</b>${x.ucenec.razred ? ` <span class="tag grey">${esc(x.ucenec.razred)}</span>` : ''}</td>
-          <td>${esc(x.naslov || '—')}</td>
-          <td class="st">${besed(x.besed)}</td>
-          <td class="st">${cas(x.posodobljeno)}</td>
-          <td>${x.komentar ? '<span class="tag sun" title="Komentar je napisan">💬</span>' : ''}${x.urejal === 'ucitelj' ? ' <span class="tag pink" title="Nazadnje ste urejali vi">✏️</span>' : ''}${x.urejal === 'ucenec' && x.popravljeno ? ' <span class="tag ok" title="Učenec je po vaših popravkih spremenil besedilo">🟢</span>' : ''}</td>
-          ${prevStolpec ? `<td class="st" data-prev="${x.id}">${x.popravljeno ? '<span style="color:var(--muted)">…</span>' : ''}</td>` : ''}
-          ${p.razdeljeno ? `<td class="st" title="prejel/a · napisal/a">⭐ ${x.prejetih}/${x.dodeljenih} · ✍️ ${x.napisal}/${x.naj_napise}</td>` : ''}
-        </tr>`).join('')}</tbody></table></div>` : '<div class="empty">Noben učenec še ni začel pisati.</div>'}
-    </div>
-
-    <div class="panel">
-      <h2>Nastavitve projekta</h2>
-      <div class="field"><label for="ime">Ime</label><input type="text" id="ime" maxlength="120" value="${esc(p.ime)}"></div>
-      <div class="field"><label for="opis">Navodilo za učence</label><textarea id="opis" maxlength="2000">${esc(p.opis || '')}</textarea></div>
-      <div class="field"><label for="raz">Razred <small>(4 = vsi 4. razredi, 4A = samo 4.A; prazno = vsi)</small></label><input type="text" id="raz" maxlength="10" style="max-width:160px" value="${esc(p.razred || '')}"></div>
-      <div class="field"><label for="nacin">Popravljanje besedil <small>(velja takoj)</small></label>
-        <select id="nacin" style="max-width:560px">
-          <option value="0">Popravljam jaz: popravke pišem v učenčevo besedilo</option>
-          <option value="1">Popravi sam: popravke označim, učenec jih vnese sam</option>
-        </select>
-        <small id="nacin-msg">${p.popravi_sam ? 'Učenec vidi vaše popravke v rdečem, svoje besedilo pa popravi sam. Vi vidite v zelenem, kaj je popravil.' : 'Učenec vidi vaše popravke v rdečem in že popravljeno besedilo.'}</small></div>
+    <div class="panel" id="vpogled" hidden></div>
+    <details class="panel zlozi" id="pr-okvir" ${p.presoja ? 'open' : ''}><summary>⭐⭐🪄 Vrstniška presoja: dve zvezdi in želja ${p.presoja ? '<span class="tag ok">vklopljena</span>' : ''}</summary><div id="presoja-t"></div><div class="msg" id="pr-msg" role="alert"></div></details>
+    <details class="panel zlozi" id="nast-okvir"><summary>⚙️ Nastavitve projekta</summary><div style="margin-top:12px">${obrazecProjekta(p)}
+      <div class="field"><label for="nacin">Popravljanje besedil</label>
+        <select id="nacin" style="max-width:560px"><option value="1">Popravi sam: popravke označim, učenec jih vnese sam</option><option value="0">Popravljam jaz: popravke pišem v učenčevo besedilo</option></select></div>
       ${SKRBNIK ? `<div class="field"><label for="lastnik">Lastnik projekta <small>(skrbnik; projekt z vsemi besedili se prenese)</small></label>
         <div class="row"><select id="lastnik" style="max-width:320px">${SKRBNIK.filter(u => u.id).map(u => `<option value="${u.id}" ${u.id === p.ucitelj_id ? 'selected' : ''}>${esc(u.ime)}${u.username && u.username !== u.ime ? ' (' + esc(u.username) + ')' : ''}</option>`).join('')}
           ${p.ucitelj_id ? '' : '<option value="" selected>— brez lastnice —</option>'}</select>
         <button class="btn" id="prenesi" type="button">Prenesi</button></div></div>` : ''}
-      <div class="row">
-        <button class="btn btn-go" id="nast">Shrani</button>
-        <button class="btn" id="zakl">${p.zaklenjen ? '🔓 Odkleni projekt' : '🔒 Zakleni projekt (učenci berejo, ne pišejo)'}</button>
-        <button class="btn" id="arh">${p.arhiviran ? '↩︎ Ponovno odpri projekt' : '🗄️ Zapri projekt (učenci ga ne vidijo več)'}</button>
-        <button class="btn btn-bad" id="brisi">Izbriši projekt</button>
-      </div>
-      <div class="msg" id="nast-msg"></div>
-    </div>`;
+      <div class="msg" id="nast-msg" role="alert"></div>
+      <div class="row"><button class="btn btn-go" type="button" id="nast">Shrani nastavitve</button>
+        <button class="btn" type="button" id="podvoji">⧉ Kopija za drug razred</button>
+        <button class="btn" type="button" id="zakl">${p.zaklenjen ? '🔓 Odkleni' : '🔒 Zakleni (učenci samo berejo)'}</button>
+        <button class="btn" type="button" id="arh">${p.arhiviran ? '↩︎ Ponovno odpri' : '🗄️ Zapri (učenci ga ne vidijo)'}</button>
+        <button class="btn btn-bad" type="button" id="brisi">Izbriši projekt</button></div></div></details>`;
 
-  // Izbira in izvoz
-  const $izvozi = document.getElementById('izvozi');
-  const osvezi = () => { $izvozi.textContent = izbrani.size ? `📄 Izvozi v PDF (${izbrani.size})` : '📄 Izvozi v PDF (vsi)'; };
-  $main.querySelectorAll('[data-iz]').forEach(c => {
-    c.addEventListener('click', e => e.stopPropagation());
-    c.addEventListener('change', () => { c.checked ? izbrani.add(c.dataset.iz) : izbrani.delete(c.dataset.iz); osvezi(); });
-  });
-  const $vsi = document.getElementById('vsi');
-  if ($vsi) $vsi.addEventListener('change', () => { $main.querySelectorAll('[data-iz]').forEach(c => { c.checked = $vsi.checked; c.checked ? izbrani.add(c.dataset.iz) : izbrani.delete(c.dataset.iz); }); osvezi(); });
-  $main.querySelectorAll('tr.klik').forEach(tr => tr.addEventListener('click', e => { if (!e.target.closest('input')) location.hash = `#/u/${pid}/${tr.dataset.id}`; }));
-  if (prevStolpec) (async () => { // stolpec »Popravljeno«: naloži besedila s popravki in jih preveri
-    const r = await rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: b.filter(x => x.popravljeno).map(x => x.id) });
-    for (const d of Array.isArray(r) ? r : []) {
-      const td = document.querySelector(`[data-prev="${d.id}"]`), pop = d.popravki;
-      if (!td) continue;
-      if (!pop || !pop.vsebina || !pop.pred || !pop.po) { td.textContent = ''; continue; }
-      const st = preveriStevila(pop.pred, pop.po, { naslov: d.naslov || '', besedilo: d.besedilo || '' });
-      td.innerHTML = !st.vseh ? ''
-        : (st.ok === st.vseh && !st.dr ? `<span class="tag ok" title="Vsi popravki so pravilno vneseni">✓ ${st.ok}/${st.vseh}</span>`
-          : `<span class="tag ${st.ok ? 'sun' : 'pink'}" title="Pravilno vnesenih popravkov: ${st.ok} od ${st.vseh}">${st.ok}/${st.vseh}</span>`)
-          + (st.dr ? ` <span class="tag" style="background:#ffedd5;color:#c2410c" title="Mest, kjer je besedilo drugače kot v popravku (nova napaka ali dodano besedilo)">🟠 ${st.dr}</span>` : '');
-    }
-    document.querySelectorAll('[data-prev]').forEach(td => { if (td.textContent === '…') td.textContent = ''; });
-  })();
-  $izvozi.addEventListener('click', async () => {
-    const ids = izbrani.size ? b.filter(x => izbrani.has(x.id)).map(x => x.id) : b.filter(x => x.besed).map(x => x.id);
-    $izvozi.disabled = true; $izvozi.textContent = 'Pripravljam …';
-    await izvozi(p, ids, document.getElementById('iz-kom').checked, document.getElementById('iz-pre').checked);
-    $izvozi.disabled = false; osvezi();
-  });
-
-  // Presoja
-  const prMsg = document.getElementById('pr-msg');
-  async function presoja(vklop, naNovo) {
-    const n = document.getElementById('pr-n');
-    const r = await rpc('sola_pis_u_presoja', { p_seja: S(), p_id: pid, p_vklop: vklop, p_n: n ? Number(n.value) : p.presoja_n, p_na_novo: naNovo });
-    if (r && r.napaka === 'PREMALO') return void (prMsg.textContent = 'Za presojo morata biti napisani vsaj dve besedili.');
-    if (!r || r === NEDOSEGLJIVO) return void (prMsg.textContent = NI_POVEZAVE);
-    uciteljProjekt(pid);
+  /* Seznam učencev */
+  function narisi() {
+    const st = f => p.besedila.filter(b => b.faza === f).length, brez = [...(p.niso_zaceli || []).map(u => ({ ucenec: u, faza: 'ni' })), ...p.besedila.filter(b => b.faza === 'prazno')].sort(poImenu);
+    const F = [['vsi', 'Vsa besedila', pisnih().length], ['oddano', '📬 Čaka na pregled', st('oddano')], ['popravlja', '🔧 Popravlja', st('popravlja')], ['pise', '✏️ Piše', st('pise')], ['koncano', '🏁 Končano', st('koncano')], ['ni', 'Še ni začel/-a', brez.length]];
+    if (!izborFaze[pid] || !F.some(f => f[0] === izborFaze[pid] && f[2])) izborFaze[pid] = 'vsi';
+    const izb = izborFaze[pid];
+    g('filtri').innerHTML = F.filter(f => f[0] === 'vsi' || f[2]).map(([k, t, n]) => `<button type="button" class="${izb === k ? 'on' : ''}" aria-pressed="${izb === k}" data-filter="${k}">${t} <b>${n}</b></button>`).join('');
+    const c = cakajoci(p);
+    g('glavni-g').innerHTML = `${c.length ? `<a class="btn btn-go" href="#/u/${pid}/${c[0].id}">▶ Preglej po vrsti (${c.length})</a>` : ''}${prepis && zaPrepis().length ? `<button class="btn ${c.length ? '' : 'btn-go'}" type="button" id="samodejno">✨ Samodejno preglej prepise</button>` : ''}`;
+    const sm = g('samodejno'); if (sm) sm.addEventListener('click', samodejnoPrepisi);
+    const vr = izb === 'ni' ? brez : izb === 'oddano' ? c : p.besedila.filter(b => b.besed && (izb === 'vsi' || b.faza === izb)).sort(poImenu);
+    if (!vr.length) { g('seznam').innerHTML = `<div class="empty">Noben učenec še ni začel pisati.${p.arhiviran ? '' : ' Projekt najdejo na Brihti pod »Moja besedila«.'}</div>`; return izborGumbi(); }
+    if (izb === 'ni') { g('seznam').innerHTML = `<ul class="niso">${vr.map(x => `<li>${esc(x.ucenec.emoji || '')} ${esc(x.ucenec.ime)}${x.ucenec.razred ? ` <span class="tag grey">${esc(x.ucenec.razred)}</span>` : ''}${x.faza === 'prazno' ? ' <small>odprl/-a, a je prazno</small>' : ''}</li>`).join('')}</ul>`; return izborGumbi(); }
+    const popr = p.besedila.some(x => x.popravljeno);
+    g('seznam').innerHTML = `<div class="tabela"><table class="ucenci"><thead><tr><th><input type="checkbox" id="vsi" aria-label="Izberi vse" ${vr.every(x => izbrani.has(x.id)) ? 'checked' : ''}></th><th>Učenec</th><th>Stopnja</th><th>Dolžina</th><th>Nazadnje</th>${prepis ? '<th title="Primerjava s predlogo">Prepis</th>' : ''}${popr && p.popravi_sam ? '<th title="Koliko vaših popravkov je učenec pravilno vnesel">Popravljeno</th>' : ''}${p.razdeljeno ? '<th>Presoje</th>' : ''}</tr></thead>
+      <tbody>${vr.map(x => { const d = podrobno.get(x.id) || {}, pomaga = x.samoocena && x.samoocena.pomoc;
+        return `<tr class="klik" data-id="${x.id}"><td><input type="checkbox" data-iz="${x.id}" aria-label="Izberi: ${esc(x.ucenec.ime)}" ${izbrani.has(x.id) ? 'checked' : ''}></td>
+        <td><a class="uc" href="#/u/${pid}/${x.id}">${esc(x.ucenec.emoji || '')} ${esc(x.ucenec.ime)}</a>${x.ucenec.razred ? ` <span class="tag grey">${esc(x.ucenec.razred)}</span>` : ''}<div class="meta nas">${esc(x.naslov || 'brez naslova')}</div></td>
+        <td><span class="tag ${FAZE[x.faza][1]}">${FAZE[x.faza][0]}</span>${x.oddaj > 1 ? ` <span class="tag grey" title="Številka zadnje oddaje">${x.oddaj}. oddaja</span>` : ''}${pomaga ? ' <span class="tag pink" title="Učenec prosi za pomoč">🙋 pomoč</span>' : ''}${x.komentar ? ' <span title="Komentar je napisan">💬</span>' : ''}${x.faza === 'oddano' && x.popravki_cas && new Date(x.popravki_cas) > new Date(x.oddano) ? ' <span title="Popravke ste že začeli pisati">✏️</span>' : ''}</td>
+        <td class="st">${besed(x.besed)}</td><td class="st">${cas(x.posodobljeno)}</td>
+        ${prepis ? `<td class="st">${d.prepis ? d.prepis.st ? `<span class="tag ${d.prepis.tocnost >= 95 ? 'sun' : 'pink'}">${razlik(d.prepis.st)}</span>` : '<span class="tag ok">✓ enako</span>' : '…'}</td>` : ''}
+        ${popr && p.popravi_sam ? `<td class="st">${d.popr || ''}</td>` : ''}
+        ${p.razdeljeno ? `<td class="st" title="prejel/-a · napisal/-a">⭐ ${x.prejetih}/${x.dodeljenih} · ✍️ ${x.napisal}/${x.naj_napise}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>`;
+    izborGumbi();
   }
-  const g = id => document.getElementById(id);
-  if (g('pr-vklop')) g('pr-vklop').addEventListener('click', () => presoja(true, false));
-  if (g('pr-izklop')) g('pr-izklop').addEventListener('click', () => presoja(false, false));
-  if (g('pr-znova')) g('pr-znova').addEventListener('click', () => {
-    if (confirm('Besedila razdelim znova po naključnem sistemu (vključim tudi nova besedila). Vse že napisane pohvale in nasveti v tem projektu se IZBRIŠEJO. Nadaljujem?')) presoja(true, true);
+  function izborGumbi() {
+    const el = g('izbor'), n = izbrani.size; el.hidden = !pisnih().length;
+    el.innerHTML = `${n ? `<b>Izbranih: ${n}</b><button class="btn btn-sm" type="button" data-skup="koncano">🏁 Označi kot končano</button><button class="btn btn-sm" type="button" data-skup="vrni">🔧 Vrni v popravljanje</button>` : ''}
+      <button class="btn btn-sm" type="button" data-skup="pdf">📄 Natisni ali PDF${n ? '' : ' (vsa)'}</button>`;
+  }
+  const zaPrepis = () => !p.popravi_sam ? [] : p.besedila.filter(b => b.besed && b.faza !== 'koncano' && (b.faza === 'oddano' || (!b.popravljeno && b.faza === 'pise')));
+
+  // Podrobnosti (popravki, prepis): naloži samo spremenjena besedila.
+  async function nalozi() {
+    const kljuc = x => [x.posodobljeno, x.popravki_cas, prepis ? prepis.besedilo.length + prepis.naslov : ''].join('|');
+    const treba = p.besedila.filter(x => x.besed && (prepis || x.popravljeno) && (podrobno.get(x.id) || {}).kljuc !== kljuc(x));
+    if (treba.length) {
+      const r = await rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: treba.map(x => x.id) });
+      if (jaz !== pot || !Array.isArray(r)) return;
+      for (const d of r) {
+        const x = treba.find(y => y.id === d.id), o = { kljuc: kljuc(x), d }, pop = d.popravki;
+        if (prepis) o.prepis = prepisStanje(prepis, d.naslov, d.besedilo);
+        if (pop && pop.pred && pop.po) {
+          o.podrocja = podrocjaMed(pop.pred, pop.po);
+          if (p.popravi_sam && pop.vsebina) {
+            const st = preveriStevila(pop.pred, pop.po, { naslov: d.naslov || '', besedilo: d.besedilo || '' });
+            o.popr = !st.vseh ? '' : (st.ok === st.vseh && !st.dr ? `<span class="tag ok" title="Vsi popravki so pravilno vneseni">✓ ${st.ok}/${st.vseh}</span>`
+              : `<span class="tag ${st.ok ? 'sun' : 'pink'}" title="Pravilno vnesenih popravkov: ${st.ok} od ${st.vseh}">${st.ok}/${st.vseh}</span>`)
+              + (st.dr ? ` <span class="tag" style="background:#ffedd5;color:#c2410c" title="Mest, kjer je besedilo drugače kot v popravku (nova napaka ali dodano besedilo)">🟠 ${st.dr}</span>` : '');
+          }
+        } else if (o.prepis && o.prepis.st) o.podrocja = Object.entries([['naslov', o.prepis.n], ['besedilo', o.prepis.b]].reduce((s, [k, h]) => { for (const [q, n] of Object.entries(P_.podrocja(d[k] || '', h))) s[q] = (s[q] || 0) + n; return s; }, {}));
+        podrobno.set(d.id, o);
+      }
+      narisi();
+    }
+    vpogled();
+  }
+  function vpogled() {
+    const s = {}; let ucencev = 0;
+    for (const x of p.besedila) { const o = (podrobno.get(x.id) || {}).podrocja; if (!o || !o.length) continue; ucencev++; for (const [k, n] of o) { s[k] = s[k] || { n: 0, u: 0 }; s[k].n += n; s[k].u++; } }
+    const v = Object.entries(s).sort((a, b) => b[1].u - a[1].u || b[1].n - a[1].n).slice(0, 5), el = g('vpogled');
+    el.hidden = ucencev < 3; if (el.hidden) return;
+    el.innerHTML = `<h2>Kaj razredu dela težave</h2><p class="meta" style="margin:-4px 0 10px">${prepis ? 'Iz razlik v prepisih in vaših popravkov' : 'Iz vaših popravkov'} pri ${ucencev} učencih. Dobra tema za kratko skupno razlago.</p>
+      <ul class="vpogled">${v.map(([k, x]) => `<li><b>${P_.PODROCJA[k][0]}</b><span class="stolp"><i style="width:${Math.max(4, Math.round(100 * x.u / ucencev))}%"></i></span><span>${x.u} od ${ucencev} učencev · ${x.n}×</span></li>`).join('')}</ul>`;
+  }
+
+  /* Samodejni pregled prepisov: enaki predlogi → končano, z razlikami → popravki in vrnitev učencu. */
+  async function samodejnoPrepisi() {
+    const c = zaPrepis(), r = await rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: c.map(x => x.id) });
+    if (!Array.isArray(r)) return alert(NI_POVEZAVE);
+    const vsi = r.map(d => ({ d, s: prepisStanje(prepis, d.naslov, d.besedilo) })), nov = x => !x.d.oddano;
+    const enaki = vsi.filter(x => !x.s.st), raz = vsi.filter(x => x.s.st && x.s.tocnost >= 50), malo = vsi.filter(x => x.s.st && x.s.tocnost < 50), pisejo = vsi.filter(nov).length;
+    const o = okno(`<h2>✨ Samodejni pregled prepisov</h2><p>Primerjal sem ${besedil(vsi.length)} s predlogo.</p>
+      <ul class="samod"><li><b>${enaki.length}</b> ${enaki.length === 1 ? 'je enako' : 'je enakih'} predlogi: označim kot <b>končano</b>.</li><li><b>${raz.length}</b> z razlikami: razlike vpišem kot popravke in besedilo <b>vrnem učencu</b>, da jih popravi korak za korakom.</li>
+      ${malo.length ? `<li><b>${malo.length}</b> se od predloge zelo razlikuje (verjetno nedokončano). Teh se ne dotaknem: ${malo.map(x => esc(x.d.ucenec.ime)).join(', ')}.</li>` : ''}</ul>
+      ${pisejo ? `<label class="kljuk"><input type="checkbox" id="sam-vsi" checked> Vključi tudi ${besedil(pisejo)}, ki še ni${pisejo === 1 ? '' : 'so'} oddan${pisejo === 1 ? 'o' : 'a'}</label>` : ''}
+      <p class="meta">Učenčevih besedil program ne spreminja.</p><div class="msg" id="sam-msg" role="alert"></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-zapri-okno>Prekliči</button><button class="btn btn-go" type="button" id="sam-ok">Preglej</button></div>`);
+    o.querySelector('#sam-ok').addEventListener('click', async e => {
+      const b = e.currentTarget, tudi = !pisejo || o.querySelector('#sam-vsi').checked, sm = x => tudi || !nov(x), e1 = enaki.filter(sm), r1 = raz.filter(sm); let nap = 0, i = 0;
+      b.disabled = true;
+      const vrni = [];
+      for (const { d, s } of r1) {
+        b.textContent = `Pregledujem ${++i}/${r1.length} …`;
+        const po = { naslov: P_.prepisPopravek(d.naslov || '', s.n), besedilo: P_.prepisPopravek(d.besedilo || '', s.b) };
+        const x = await rpc('sola_pis_u_popravek', { p_seja: S(), p_id: d.id, p_verzija: 0, p_nov: { naslov: d.naslov || '', besedilo: d.besedilo || '' }, p_naslov: po.naslov, p_vsebina: { ops: [{ insert: po.besedilo + '\n' }] }, p_besedilo: po.besedilo });
+        if (x && x.ok) vrni.push(d.id); else nap++;
+      }
+      if (vrni.length && !(await rpc('sola_pis_u_faza', { p_seja: S(), p_ids: vrni, p_faza: 'vrni' }) > 0)) nap++;
+      if (e1.length && !(await rpc('sola_pis_u_faza', { p_seja: S(), p_ids: e1.map(x => x.d.id), p_faza: 'koncano' }) > 0)) nap++;
+      if (nap) { b.disabled = false; b.textContent = 'Poskusi znova'; o.querySelector('#sam-msg').textContent = 'Vsega ni bilo mogoče shraniti. Preverite povezavo.'; return void osvezi(); }
+      o.close(); sporocilce(`✓ Končano: ${e1.length}, vrnjeno učencem: ${vrni.length}`); osvezi();
+    });
+  }
+
+  /* Presoja */
+  function narisiPresojo() {
+    const novih = p.besedila.filter(b => b.besed && !b.dodeljenih).length, manjka = p.besedila.filter(b => b.naj_napise > b.napisal);
+    g('presoja-t').innerHTML = p.presoja
+      ? `<p>Vsak učenec prebere ${besedil(p.presoja_n)} sošolcev. ${manjka.length ? `Še ${manjka.length === 1 ? 'ni oddal/-a' : 'niso oddali'}: <b>${manjka.map(x => esc(x.ucenec.ime)).join(', ')}</b>.` : '<b>Vse presoje so oddane.</b>'}</p>
+         ${novih ? `<div class="note warn row" style="justify-content:space-between"><span>${besedil(novih)} je nastalo po razdelitvi in še nima bralcev.</span><button class="btn btn-sm btn-sun" type="button" data-pr="dopolni">Dodaj v presojo</button></div>` : ''}
+         <div class="row"><button class="btn" type="button" data-pr="izklop">Končaj presojo</button><button class="btn btn-bad" type="button" data-pr="znova">Razdeli znova</button></div>`
+      : `<p>Učenci anonimno preberejo besedilo sošolca, napišejo dve pohvali in en nasvet. Pred prvo presojo jih program na kratek način nauči, kakšno mnenje je koristno. Vi vidite vse.</p>
+         ${p.razdeljeno ? '<div class="note info">Besedila so že razdeljena. Ob vklopu ostanejo ista razdelitev in vse že napisane presoje.</div>' : ''}
+         <div class="row">${p.razdeljeno ? '' : `<label>Vsak prebere <select id="pr-n" style="width:auto">${[1, 2, 3].map(n => `<option value="${n}" ${n === (p.presoja_n || 2) ? 'selected' : ''}>${besedil(n)}</option>`).join('')}</select></label>`}
+           <button class="btn btn-sun" type="button" data-pr="vklop" ${pisnih().length < 2 ? 'disabled' : ''}>⭐ Začni presojo</button>${p.razdeljeno ? '<button class="btn btn-bad" type="button" data-pr="znova">Razdeli znova</button>' : ''}${pisnih().length < 2 ? '<span class="meta">Potrebni sta vsaj dve besedili.</span>' : ''}</div>`;
+  }
+  g('pr-okvir').addEventListener('click', async e => {
+    const b = e.target.closest('[data-pr]'); if (!b) return;
+    const k = b.dataset.pr, msg = g('pr-msg'); msg.textContent = '';
+    if (k === 'znova' && !confirm('Besedila razdelim znova po naključju. Vse že napisane pohvale in nasveti v tem projektu se IZBRIŠEJO. Če želite samo dodati nova besedila, izberite »Dodaj v presojo«. Nadaljujem?')) return;
+    b.disabled = true;
+    const r = k === 'dopolni' ? await rpc('sola_pis_u_presoja_dopolni', { p_seja: S(), p_id: pid })
+      : await rpc('sola_pis_u_presoja', { p_seja: S(), p_id: pid, p_vklop: k !== 'izklop', p_n: g('pr-n') ? +g('pr-n').value : p.presoja_n, p_na_novo: k === 'znova' });
+    b.disabled = false;
+    if (r === NEDOSEGLJIVO || r === null) return void (msg.textContent = NI_POVEZAVE);
+    if (r.napaka === 'PREMALO') return void (msg.textContent = 'Za presojo morata biti napisani vsaj dve besedili.');
+    osvezi();
   });
 
-  // Nastavitve
-  const nMsg = g('nast-msg');
-  g('nast').addEventListener('click', async () => {
-    const r = await rpc('sola_pis_u_projekt_shrani', { p_seja: S(), p_id: pid, p_ime: g('ime').value, p_opis: g('opis').value, p_razred: g('raz').value });
-    if (typeof r === 'string') uciteljProjekt(pid); else nMsg.textContent = 'Ni shranjeno (ime ne sme biti prazno).';
+  /* Osveževanje: med uro se seznam osvežuje sam, brez izgube izbora ali odprtih nastavitev. */
+  let zadnji = JSON.stringify(p), delam = false;
+  async function osvezi() {
+    if (delam || jaz !== pot) return; delam = true;
+    const n = await rpc('sola_pis_u_projekt', { p_seja: S(), p_id: pid }); delam = false;
+    if (jaz !== pot || !n || n === NEDOSEGLJIVO) return;
+    const s = JSON.stringify(n); if (s === zadnji) return;
+    zadnji = s; p = n; for (const i of [...izbrani]) if (!p.besedila.some(b => b.id === i)) izbrani.delete(i);
+    narisi(); narisiPresojo(); nalozi();
+  }
+  const ura = setInterval(() => { if (jaz !== pot) return clearInterval(ura); if (!document.hidden && !document.querySelector('dialog[open]')) osvezi(); }, 15000);
+
+  /* Dogodki */
+  g('filtri').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) { izborFaze[pid] = b.dataset.filter; narisi(); } });
+  g('seznam').addEventListener('change', e => {
+    if (e.target.id === 'vsi') g('seznam').querySelectorAll('[data-iz]').forEach(c => { c.checked = e.target.checked; c.checked ? izbrani.add(c.dataset.iz) : izbrani.delete(c.dataset.iz); });
+    else if (e.target.dataset.iz) e.target.checked ? izbrani.add(e.target.dataset.iz) : izbrani.delete(e.target.dataset.iz);
+    izborGumbi();
+  });
+  g('seznam').addEventListener('click', e => { const tr = e.target.closest('tr.klik'); if (tr && !e.target.closest('input, a, td:first-child')) location.hash = `#/u/${pid}/${tr.dataset.id}`; });
+  g('izbor').addEventListener('click', async e => {
+    const b = e.target.closest('[data-skup]'); if (!b) return;
+    if (b.dataset.skup === 'pdf') return oknoIzvoz(p, izbrani.size ? [...izbrani] : pisnih().map(x => x.id));
+    b.disabled = true; const n = await rpc('sola_pis_u_faza', { p_seja: S(), p_ids: [...izbrani], p_faza: b.dataset.skup });
+    if (!(n >= 0) || n === null) { b.disabled = false; return alert(NI_POVEZAVE); }
+    sporocilce(b.dataset.skup === 'koncano' ? `🏁 Končano: ${n}` : `🔧 Vrnjeno učencem: ${n}`); izbrani.clear(); izborGumbi(); osvezi();
+  });
+  const nast = g('nast-okvir'), nMsg = g('nast-msg'); poveziObrazec(nast);
+  g('nast').addEventListener('click', async () => { if (await shraniProjekt(nast, pid, nMsg)) { sporocilce('✓ Nastavitve so shranjene'); podrobno.clear(); uciteljProjekt(pid); } });
+  g('podvoji').addEventListener('click', () => {
+    const d = okno(`<h2>Kopija projekta</h2><p>Prenesejo se navodilo, vrsta, merila in predloga. Besedila učencev ostanejo tukaj.</p><div class="field"><label for="ko-ime">Ime</label><input type="text" id="ko-ime" maxlength="120" value="${esc(p.ime)}"></div><div class="field"><label for="ko-raz">Razred</label><input type="text" id="ko-raz" maxlength="10" placeholder="npr. 5B"></div><div class="msg" id="ko-msg" role="alert"></div><div class="row" style="justify-content:flex-end"><button class="btn btn-go" type="button" id="ko-ok">Ustvari kopijo</button></div>`);
+    d.querySelector('#ko-ok').addEventListener('click', async () => {
+      const i = await rpc('sola_pis_u_podvoji', { p_seja: S(), p_id: pid, p_ime: d.querySelector('#ko-ime').value, p_razred: d.querySelector('#ko-raz').value.replace(/[\s.]/g, '') });
+      if (typeof i === 'string') { d.close(); location.hash = `#/u/${i}`; } else d.querySelector('#ko-msg').textContent = 'Kopija ni uspela. Preverite ime in povezavo.';
+    });
   });
   if (g('prenesi')) g('prenesi').addEventListener('click', async () => {
     const t = g('lastnik').value; if (!t || t === p.ucitelj_id) return;
-    const kdo = g('lastnik').selectedOptions[0].textContent;
-    if (!confirm(`Prenesem projekt »${p.ime}« z vsemi besedili k: ${kdo}?`)) return;
-    const ok = await rpc('sola_pis_a_prenesi', { p_seja: S(), p_projekt: pid, p_ucitelj: t });
-    if (ok !== true) return alert(NI_POVEZAVE);
+    if (!confirm(`Prenesem projekt »${p.ime}« z vsemi besedili k: ${g('lastnik').selectedOptions[0].textContent}?`)) return;
+    if (await rpc('sola_pis_a_prenesi', { p_seja: S(), p_projekt: pid, p_ucitelj: t }) !== true) return alert(NI_POVEZAVE);
     uciteljProjekt(pid);
   });
   g('nacin').value = p.popravi_sam ? '1' : '0';
   g('nacin').addEventListener('change', async () => {
-    const r = await rpc('sola_pis_u_popravi_sam', { p_seja: S(), p_id: pid, p_vklop: g('nacin').value === '1' });
+    const v = g('nacin').value === '1', r = await rpc('sola_pis_u_popravi_sam', { p_seja: S(), p_id: pid, p_vklop: v });
     if (r !== true) { g('nacin').value = p.popravi_sam ? '1' : '0'; return alert(NI_POVEZAVE); }
-    uciteljProjekt(pid);
+    sporocilce('✓ Način popravljanja je shranjen'); osvezi();
   });
-  g('zakl').addEventListener('click', async () => {
-    const r = await rpc('sola_pis_u_zakleni', { p_seja: S(), p_id: pid, p_zaklenjen: !p.zaklenjen });
-    if (r !== true) return alert(NI_POVEZAVE);
-    uciteljProjekt(pid);
-  });
-  g('arh').addEventListener('click', async () => { await rpc('sola_pis_u_arhiviraj', { p_seja: S(), p_id: pid, p_arhiviran: !p.arhiviran }); uciteljProjekt(pid); });
+  g('zakl').addEventListener('click', async () => { if (await rpc('sola_pis_u_zakleni', { p_seja: S(), p_id: pid, p_zaklenjen: !p.zaklenjen }) !== true) return alert(NI_POVEZAVE); uciteljProjekt(pid); });
+  g('arh').addEventListener('click', async () => { if (await rpc('sola_pis_u_arhiviraj', { p_seja: S(), p_id: pid, p_arhiviran: !p.arhiviran }) !== true) return alert(NI_POVEZAVE); uciteljProjekt(pid); });
   g('brisi').addEventListener('click', async () => {
-    if (!confirm(`Izbrišem projekt »${p.ime}« in VSA besedila učencev v njem? Tega ni mogoče razveljaviti.`)) return;
+    if (!confirm(`Izbrišem projekt »${p.ime}« in VSA besedila učencev v njem? Tega ni mogoče razveljaviti.\n\nČe ga želite samo umakniti učencem, izberite »Zapri«.`)) return;
     if (!confirm('Ste prepričani? Besedila bodo izgubljena za vedno.')) return;
-    await rpc('sola_pis_u_izbrisi_projekt', { p_seja: S(), p_id: pid });
+    if (await rpc('sola_pis_u_izbrisi_projekt', { p_seja: S(), p_id: pid }) !== true) return alert(NI_POVEZAVE);
     location.hash = '#/';
   });
+  narisi(); narisiPresojo(); nalozi();
 }
 
+/* Pogosti komentarji (vsak učitelj ima svoje; ta seznam velja, dokler ga ne spremeni) */
+const FRAZE = ['Naslov je zanimiv in pritegne bralca.', 'Dogodki so jasno povezani, zato je besedilo lahko brati.', 'Opisi so natančni, vse si je mogoče predstavljati.',
+  'Naslednji korak: besedilo razdeli na odstavke.', 'Naslednji korak: povedi začenjaj na različne načine, ne vedno s »potem«.', 'Naslednji korak: preberi naglas in preveri vejice.', 'Naslednji korak: dodaj, kaj so osebe občutile ali rekle.'];
+const FRAZE_EN = ['Great title! It makes me want to read on.', 'Your sentences are clear and well connected.', 'Next step: use linking words (first, then, because).', 'Next step: check capital letters and full stops.'];
+let mojeFraze = null;
+
 async function uciteljBesedilo(pid, bid) {
-  const [p, r] = await Promise.all([rpc('sola_pis_u_projekt', { p_seja: S(), p_id: pid }), rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: [bid] })]);
+  const jaz = pot;
+  const [p, r, fr] = await Promise.all([rpc('sola_pis_u_projekt', { p_seja: S(), p_id: pid }), rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: [bid] }),
+    mojeFraze ? mojeFraze : rpc('sola_pis_u_fraze', { p_seja: S(), p_fraze: null })]);
+  if (jaz !== pot) return;
   if (p === NEDOSEGLJIVO || r === NEDOSEGLJIVO) return napaka(NI_POVEZAVE);
   if (!p || !Array.isArray(r) || !r.length) return napaka('Besedila ni. <a href="#/">Nazaj</a>');
-  const d = r[0];
-  const vrsta = p.besedila.slice().sort((x, y) => (x.ucenec.razred || '').localeCompare(y.ucenec.razred || '') || x.ucenec.ime.localeCompare(y.ucenec.ime, 'sl'));
-  const i = vrsta.findIndex(x => x.id === bid), prej = vrsta[i - 1], nasl = vrsta[i + 1];
+  mojeFraze = Array.isArray(fr) ? fr : [];
+  const d = r[0], prepis = p.vrsta === 'prepis' && p.predloga && p.predloga.besedilo ? p.predloga : null;
+  const vrsta = p.besedila.filter(x => x.besed || x.id === bid).sort(poImenu);
+  const i = vrsta.findIndex(x => x.id === bid), prej = vrsta[i - 1], nasl = vrsta[i + 1], cakajo = cakajoci(p).filter(x => x.id !== bid);
   // P = »Popravi sam«: učitelj popravlja kopijo (popravki.vsebina), učenčevo besedilo ostane.
   const P = !!p.popravi_sam, pop = d.popravki && d.popravki.pred && d.popravki.po ? d.popravki : null;
   const kopija = P && d.urejal === 'ucitelj' && pop && pop.vsebina; // nadaljujem svoj krog popravljanja
   // pred = učenčeva različica, s katero primerjamo (če ga ni, je to besedilo ob odprtju).
   let pred = P ? (kopija ? pop.pred : null) : (d.urejal === 'ucitelj' && pop && !pop.vsebina ? pop.pred : null);
-  let novKrog = P && !kopija, uredil = false, zadnje = null;
+  let novKrog = P && !kopija, uredil = false, zadnje = null, ed = null;
   // Zeleno: kaj je učenec spremenil po zadnjih popravkih.
   const zel = pop && d.urejal === 'ucenec' ? { od: pop.vsebina ? pop.pred : pop.po, do: { naslov: d.naslov || '', besedilo: d.besedilo || '', vsebina: d.vsebina } } : null;
   const imaZel = !!(zel && imaPopravke(zel.od, zel.do));
@@ -1424,48 +2056,69 @@ async function uciteljBesedilo(pid, bid) {
       prazno: P ? 'Popravke pišite v besedilo desno; tukaj se pokažejo rdeče.' : 'Popravkov še ni.' });
     el.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => { zavihek = b.dataset.z; narisi(); }));
   }
+  const so = d.samoocena || {}, merila = [...new Set([...(p.merila || []), ...Object.keys(so.merila || {})])], ocena = { ...(d.merila_u || {}) };
+  const nacrt = Object.entries(d.nacrt || {}).filter(x => String(x[1]).trim()), nv = Object.fromEntries(P_.vrsta(p.vrsta).nacrt);
+  const ps = prepis ? prepisStanje(prepis, d.naslov, d.besedilo) : null, fraze = mojeFraze.length ? mojeFraze : p.vrsta === 'anglesko' ? FRAZE_EN : FRAZE;
   $main.classList.add('siroko');
   $main.innerHTML = `<div class="crumb"><a href="#/">Vsi projekti</a> › <a href="#/u/${pid}">${esc(p.ime)}</a></div>
-    <div class="row" style="justify-content:space-between;margin-bottom:12px">
-      <h1 style="font-size:1.7rem">${esc(d.ucenec.emoji || '')} ${esc(d.ucenec.ime)} ${d.ucenec.razred ? `<span class="tag grey" style="vertical-align:middle">${esc(d.ucenec.razred)}</span>` : ''}</h1>
-      <div class="row">
-        ${prej ? `<a class="btn btn-sm" href="#/u/${pid}/${prej.id}">← ${esc(prej.ucenec.ime)}</a>` : ''}
-        ${nasl ? `<a class="btn btn-sm" href="#/u/${pid}/${nasl.id}">${esc(nasl.ucenec.ime)} →</a>` : ''}
-      </div>
+    <div class="row ucenec-g">
+      <h1>${esc(d.ucenec.emoji || '')} ${esc(d.ucenec.ime)}</h1>${d.ucenec.razred ? `<span class="tag grey">${esc(d.ucenec.razred)}</span>` : ''}<span class="tag ${FAZE[d.faza][1]}">${FAZE[d.faza][0]}</span>${d.oddaj ? `<span class="meta">${d.oddaj}. oddaja, ${cas((d.oddaje[d.oddaje.length - 1] || {}).cas)}</span>` : ''}
+      <span class="razmik"></span>
+      ${prej ? `<a class="btn btn-sm" href="#/u/${pid}/${prej.id}" title="Prejšnji učenec">← ${esc(prej.ucenec.ime)}</a>` : ''}
+      ${nasl ? `<a class="btn btn-sm" href="#/u/${pid}/${nasl.id}" title="Naslednji učenec">${esc(nasl.ucenec.ime)} →</a>` : ''}
     </div>
-    <div class="note info row" style="justify-content:space-between">${P
-      ? '✍️ Način »Popravi sam«: popravljate kopijo, učenčevo besedilo ostane, kot je. Učenec vidi vaše popravke v rdečem in jih vnese sam.'
-      : 'Popravke pišite kar v besedilo; shranijo se sami. V rdečem okvirju sproti vidite, kar bo učenec videl kot popravke.'}
-      <button class="btn btn-sm" id="pop-tg" type="button">Skrij popravke</button></div>
+    ${so.pomoc ? `<div class="note warn">🙋 <b>Učenec prosi za pomoč:</b> ${esc(so.pomoc)}</div>` : ''}
+    <div class="note info row" style="justify-content:space-between"><span>${P
+      ? '✍️ Popravke pišite v besedilo na desni. Učenčevo besedilo ostane, kot je; popravke vnese sam.'
+      : '✍️ Popravke pišete naravnost v učenčevo besedilo. V rdečem okvirju vidite, kar bo videl kot popravke.'}</span>
+      <span class="row">${ps && ps.st && P ? `<button class="btn btn-sm btn-sun" id="po-predlogi" type="button">✨ Popravi po predlogi (${razlik(ps.st)})</button>` : ps && !ps.st ? '<span class="tag ok">✓ Prepis je enak predlogi</span>' : ''}<button class="btn btn-sm" id="pop-tg" type="button">Skrij popravke</button></span></div>
     ${d.rezerva && (d.rezerva.besed || 0) > (d.besed || 0) ? `<div class="note warn row" style="justify-content:space-between">
       <span>⚠️ Besedilo se je ${cas(d.rezerva.cas)} naenkrat močno skrajšalo (prej ${besed(d.rezerva.besed)}, zdaj ${besed(d.besed || 0)}). Prejšnja različica je shranjena.</span>
       <button class="btn btn-sm" id="rez" type="button">↶ Vrni prejšnjo različico</button></div>` : ''}
     <div class="razdeli" id="razdeli"><section class="popravki" id="pop" aria-label="Popravki učitelja"></section><div id="ed"></div></div>
-    <div class="panel">
-      <h2>💬 Komentar za učenca</h2>
-      <textarea id="kom" maxlength="5000" style="min-height:110px" placeholder="Kaj je dobro in kaj naj izboljša …">${esc(d.komentar || '')}</textarea>
-      <div class="row" style="margin-top:8px"><button class="btn btn-go" id="kom-ok">Shrani komentar</button><span class="status" id="kom-st" style="margin-left:0">${d.komentar_cas ? 'Shranjeno ' + cas(d.komentar_cas) : ''}</span></div>
+    <div class="odziv-m ${merila.length || so.ponos || nacrt.length ? '' : 'en'}">
+      <div class="panel">
+        <h2>💬 Komentar za učenca</h2>
+        <textarea id="kom" maxlength="5000" style="min-height:120px" aria-label="Komentar za učenca" placeholder="Kaj je dobro in kaj je naslednji korak?">${esc(d.komentar || '')}</textarea>
+        <div class="fraze">${fraze.map((f, j) => `<button type="button" data-fraza="${j}">${esc(f)}</button>`).join('')}<button type="button" class="uredi" id="fr-uredi">Uredi seznam</button></div>
+        <span class="status" id="kom-st" style="margin-left:0" role="status">${d.komentar_cas && d.komentar ? '✓ Shranjeno ' + cas(d.komentar_cas) : ''}</span>
+      </div>
+      ${merila.length || so.ponos || nacrt.length ? `<div class="panel">
+        ${merila.length ? `<h2>🎯 Merila</h2><ul class="merila-u">${merila.map((m, j) => `<li><span>${esc(m)}<small>${so.merila && m in so.merila ? `Učenec: ${so.merila[m] ? '✓ uspelo' : 'še ne čisto'}` : ''}</small></span><span class="mu" data-m="${j}"><button type="button" data-v="1" aria-pressed="${ocena[m] === true}" title="Doseženo">✓</button><button type="button" data-v="0" aria-pressed="${ocena[m] === false}" title="Naj še izboljša">→</button></span></li>`).join('')}</ul>` : ''}
+        ${so.ponos ? `<p class="citat-u"><b>Ponosen/-na na:</b> ${esc(so.ponos)}</p>` : ''}
+        ${nacrt.length ? `<details class="nacrt-u"><summary>Učenčev načrt</summary><dl>${nacrt.map(([k, v]) => `<dt>${esc(nv[k] || '')}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>` : ''}
+      </div>` : ''}
     </div>
-    ${d.presoje.length ? `<div class="panel" id="presoje"><h2>⭐⭐🪄 Presoje sošolcev</h2>${presojeHtml(d.presoje, true)}</div>` : ''}`;
-  urejevalnik(document.getElementById('ed'), {
-    id: d.id, jaz: 'ucitelj', kdoDrug: 'učenec', kljuc: P ? 'k_' + d.id : d.id,
-    naslov: kopija ? pop.po.naslov : d.naslov, vsebina: kopija ? pop.vsebina : d.vsebina,
-    verzija: P ? (kopija ? pop.verzija || 0 : 0) : d.verzija,
-    ob: (naslov, besedilo, uporabnik, vsebina) => {
-      if (!pred) pred = { naslov, besedilo };
-      zadnje = { naslov, besedilo, vsebina };
-      if (uporabnik && !uredil) { uredil = true; zavihek = 'r'; }
-      narisi();
-    },
-    shrani: P
-      ? async (x, keep) => {
-          const r = await rpc('sola_pis_u_popravek', { p_seja: S(), p_id: x.id, p_verzija: x.verzija, p_nov: novKrog ? pred : null,
-            p_naslov: x.naslov, p_vsebina: x.vsebina, p_besedilo: x.besedilo }, keep);
-          if (r && r.ok) novKrog = false;
-          return r;
-        }
-      : (x, keep) => rpc('sola_pis_u_shrani', { p_seja: S(), p_id: x.id, p_verzija: x.verzija, p_naslov: x.naslov, p_vsebina: x.vsebina, p_besedilo: x.besedilo }, keep),
-    osvezi: P ? null : async () => { const x = await rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: [bid] }); return Array.isArray(x) && x[0] ? x[0] : null; },
+    ${d.oddaje && d.oddaje.length > 1 ? rastHtml(d.oddaje).replace('Kako raste moje besedilo', 'Oddaje') : ''}
+    ${d.presoje.length ? `<div class="panel" id="presoje"><h2>⭐⭐🪄 Presoje sošolcev</h2>${presojeHtml(d.presoje, true)}</div>` : ''}
+    <div class="dejanja uc">${cakajo.length ? `<span class="stevec"><b>Še ${besedil(cakajo.length)} čaka</b></span>` : '<span class="stevec"></span>'}
+      <button class="btn" type="button" data-konec="koncano">🏁 Končano</button>
+      <button class="btn btn-go" type="button" data-konec="vrni" title="Ctrl+Enter">↩ Vrni učencu${cakajo.length ? ' in naprej' : ''}</button></div>`;
+  function odpriUrejevalnik(naslov, vsebina, verzija) {
+    ed = urejevalnik(document.getElementById('ed'), {
+      id: d.id, jaz: 'ucitelj', kdoDrug: 'učenec', kljuc: P ? 'k_' + d.id : d.id, naslov, vsebina, verzija, jezik: P_.vrsta(p.vrsta).jezik || 'sl',
+      ob: (n, besedilo, uporabnik, vs) => {
+        if (!pred) pred = { naslov: n, besedilo };
+        zadnje = { naslov: n, besedilo, vsebina: vs };
+        if (uporabnik && !uredil) { uredil = true; zavihek = 'r'; }
+        narisi();
+      },
+      shrani: P
+        ? async (x, keep) => {
+            const r = await rpc('sola_pis_u_popravek', { p_seja: S(), p_id: x.id, p_verzija: x.verzija, p_nov: novKrog ? pred : null,
+              p_naslov: x.naslov, p_vsebina: x.vsebina, p_besedilo: x.besedilo }, keep);
+            if (r && r.ok) novKrog = false;
+            return r;
+          }
+        : (x, keep) => rpc('sola_pis_u_shrani', { p_seja: S(), p_id: x.id, p_verzija: x.verzija, p_naslov: x.naslov, p_vsebina: x.vsebina, p_besedilo: x.besedilo }, keep),
+      osvezi: P ? null : async () => { const x = await rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: [bid] }); return Array.isArray(x) && x[0] ? x[0] : null; },
+    });
+  }
+  odpriUrejevalnik(kopija ? pop.po.naslov : d.naslov, kopija ? pop.vsebina : d.vsebina, P ? (kopija ? pop.verzija || 0 : 0) : d.verzija);
+  const $pp = document.getElementById('po-predlogi');
+  if ($pp) $pp.addEventListener('click', () => {
+    const t = ed.trenutno(), s = prepisStanje(prepis, t.naslov, t.besedilo);
+    ed.nastavi(P_.prepisPopravek(t.naslov, s.n), s.b); $pp.disabled = true; $pp.textContent = '✓ Popravljeno po predlogi';
   });
   document.getElementById('pop-tg').addEventListener('click', e => {
     const skrij = document.getElementById('razdeli').classList.toggle('brez');
@@ -1475,17 +2128,55 @@ async function uciteljBesedilo(pid, bid) {
   const $rez = document.getElementById('rez');
   if ($rez) $rez.addEventListener('click', async () => {
     if (!confirm('Vrnem prejšnjo, daljšo različico besedila? Trenutno besedilo se shrani, tako da lahko vračanje tudi prekličete.')) return;
-    if (aktivni) await aktivni.shrani();
+    await ed.pocakaj();
     const ok = await rpc('sola_pis_u_vrni_rezervo', { p_seja: S(), p_id: bid });
     if (ok !== true) return alert(NI_POVEZAVE);
     zapustiUrejevalnik(); uciteljBesedilo(pid, bid);
   });
+  /* Komentar se shranjuje sam. */
   const $kom = document.getElementById('kom'), $st = document.getElementById('kom-st');
-  $kom.addEventListener('input', () => { $st.textContent = 'Ni shranjeno'; $st.className = 'status bad'; });
-  document.getElementById('kom-ok').addEventListener('click', async () => {
-    const ok = await rpc('sola_pis_u_komentar', { p_seja: S(), p_id: bid, p_komentar: $kom.value });
-    $st.textContent = ok === true ? '✓ Shranjeno' : 'Ni shranjeno — ' + NI_POVEZAVE; $st.className = 'status ' + (ok === true ? 'ok' : 'bad');
+  let komTik = null, komUmazan = false;
+  async function shraniKom(keep) {
+    clearTimeout(komTik); if (!komUmazan) return true; komUmazan = false;
+    const ok = await rpc('sola_pis_u_komentar', { p_seja: S(), p_id: bid, p_komentar: $kom.value }, keep === true);
+    if (ok !== true) { komUmazan = true; komTik = setTimeout(shraniKom, 5000); }
+    if (!komUmazan || ok !== true) { $st.textContent = ok === true ? '✓ Shranjeno' : '⚠ Ni shranjeno, poskušam znova'; $st.className = 'status ' + (ok === true ? 'ok' : 'bad'); }
+    return ok === true;
+  }
+  const komSpremenjen = () => { komUmazan = true; $st.textContent = 'Shranjujem …'; $st.className = 'status'; clearTimeout(komTik); komTik = setTimeout(shraniKom, 1000); };
+  $kom.addEventListener('input', komSpremenjen); obOdhodu.push(shraniKom);
+  $main.querySelector('.fraze').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.fraza != null) { const v = $kom.value.trimEnd(); $kom.value = (v ? v + '\n' : '') + fraze[+b.dataset.fraza]; komSpremenjen(); return; }
+    const o = okno(`<h2>Pogosti komentarji</h2><p>Vsak v svojo vrstico. Seznam je samo vaš.</p><textarea id="fr-t" style="min-height:220px" aria-label="Pogosti komentarji">${esc(fraze.join('\n'))}</textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn btn-go" type="button" id="fr-ok">Shrani</button></div>`);
+    o.querySelector('#fr-ok').addEventListener('click', async () => {
+      const n = await rpc('sola_pis_u_fraze', { p_seja: S(), p_fraze: o.querySelector('#fr-t').value.split('\n').map(x => x.trim().slice(0, 280)).filter(Boolean).slice(0, 40) });
+      if (!Array.isArray(n)) return alert(NI_POVEZAVE);
+      mojeFraze = n; o.close(); await shraniKom(); zapustiUrejevalnik(); uciteljBesedilo(pid, bid);
+    });
   });
+  /* Merila: klik shrani takoj, ponovni klik izbriše. */
+  $main.querySelectorAll('.mu').forEach(s => s.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const m = merila[+s.dataset.m], v = b.dataset.v === '1';
+    if (ocena[m] === v) delete ocena[m]; else ocena[m] = v;
+    s.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(ocena[m] === (x.dataset.v === '1'))));
+    if (await rpc('sola_pis_u_merila', { p_seja: S(), p_id: bid, p_merila: ocena }) !== true) sporocilce('⚠ Merilo ni shranjeno. ' + NI_POVEZAVE);
+  }));
+  /* Konec pregleda: vrni ali končaj, nato naslednje besedilo, ki čaka. */
+  async function konec(faza) {
+    $main.querySelectorAll('[data-konec]').forEach(b => { b.disabled = true; });
+    await ed.pocakaj(); const k = await shraniKom();
+    const n = !ed.neshranjeno() && k ? await rpc('sola_pis_u_faza', { p_seja: S(), p_ids: [bid], p_faza: faza }) : null;
+    if (jaz !== pot) return;
+    if (!(n > 0)) { $main.querySelectorAll('[data-konec]').forEach(b => { b.disabled = false; }); return sporocilce(n === 0 ? 'Besedilo je prazno.' : '⚠ Ni shranjeno. ' + NI_POVEZAVE); }
+    sporocilce(faza === 'koncano' ? `🏁 ${esc(d.ucenec.ime)}: končano` : `↩ ${esc(d.ucenec.ime)}: vrnjeno`);
+    location.hash = cakajo.length ? `#/u/${pid}/${cakajo[0].id}` : `#/u/${pid}`;
+  }
+  $main.querySelectorAll('[data-konec]').forEach(b => b.addEventListener('click', () => konec(b.dataset.konec)));
+  const tipka = e => { if (jaz !== pot) return document.removeEventListener('keydown', tipka); if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !document.querySelector('dialog[open]')) { e.preventDefault(); konec('vrni'); } };
+  document.addEventListener('keydown', tipka);
+  poveziRast(d.oddaje || [], () => ({ naslov: d.naslov || '', besedilo: d.besedilo || '' }));
   $main.querySelectorAll('[data-pocisti]').forEach(btn => btn.addEventListener('click', async () => {
     if (!confirm('Izbrišem to presojo? Učenec jo bo lahko napisal znova.')) return;
     await rpc('sola_pis_u_presoja_pocisti', { p_seja: S(), p_besedilo: bid, p_ocenjevalec: btn.dataset.pocisti });
@@ -1494,22 +2185,29 @@ async function uciteljBesedilo(pid, bid) {
 }
 
 /* Izvoz: vsako besedilo na svoji strani A4; brskalnik ga shrani kot PDF (»Shrani kot PDF«). */
-async function izvozi(p, ids, sKomentarjem, sPresojami) {
-  if (aktivni) await aktivni.shrani();
-  const r = await rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: ids });
-  if (!Array.isArray(r)) return alert(NI_POVEZAVE);
-  r.sort((x, y) => (x.ucenec.razred || '').localeCompare(y.ucenec.razred || '') || x.ucenec.ime.localeCompare(y.ucenec.ime, 'sl'));
+function oknoIzvoz(p, ids) {
+  const o = okno(`<h2>📄 Tisk ali PDF</h2><p>Vsako besedilo bo na svoji strani (${besedil(ids.length)}). V oknu za tisk lahko izberete »Shrani kot PDF«.</p>
+    <label class="kljuk"><input type="checkbox" id="iz-kom" checked> Komentar učitelja</label><label class="kljuk"><input type="checkbox" id="iz-pre"> Pohvale in nasveti sošolcev (brez imen)</label>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn btn-go" type="button" id="iz-ok">Pripravi</button></div>`);
+  o.querySelector('#iz-ok').addEventListener('click', async e => {
+    e.currentTarget.disabled = true;
+    const r = await rpc('sola_pis_u_besedila', { p_seja: S(), p_ids: ids }), kom = o.querySelector('#iz-kom').checked, pre = o.querySelector('#iz-pre').checked;
+    o.close(); if (!Array.isArray(r)) return alert(NI_POVEZAVE);
+    natisni(`${p.ime}: besedila`, r.sort(poImenu).map(d => ({ ...d, projekt: p.ime })), { kom, pre });
+  });
+}
+async function natisni(ime, strani, o) {
   const $t = document.getElementById('tisk');
-  $t.innerHTML = r.map((d, i) => `<section class="stran">
-    <div class="glava"><span><b>${esc(d.ucenec.ime)}</b>${d.ucenec.razred ? ' · ' + esc(d.ucenec.razred) : ''}</span><span>${esc(p.ime)} · ${cas(d.posodobljeno)}</span></div>
+  $t.innerHTML = (o.knjiga ? `<section class="stran naslovnica"><div><h1>${esc(ime)}</h1><p>${esc(strani[0].ucenec.ime)}</p><ol>${strani.map(d => `<li>${esc(d.naslov || d.projekt)}</li>`).join('')}</ol></div></section>` : '') + strani.map((d, i) => `<section class="stran">
+    <div class="glava"><span><b>${esc(d.ucenec.ime)}</b>${d.ucenec.razred ? ' · ' + esc(d.ucenec.razred) : ''}</span><span>${esc(d.projekt)} · ${cas(d.posodobljeno)}</span></div>
     <h1 class="naslov" style="${naslovSlog(d.vsebina)}">${esc(d.naslov || '')}</h1>
     <div data-v="${i}"></div>
-    ${sKomentarjem && d.komentar ? `<div class="komentar"><h3>💬 Komentar učitelja</h3><p>${esc(d.komentar)}</p></div>` : ''}
-    ${sPresojami ? presojeHtml(d.presoje.filter(x => x.oddano).map(x => ({ ...x, ocenjevalec: null })), false) : ''}
+    ${o.kom && d.komentar ? `<div class="komentar"><h3>💬 Komentar učitelja</h3><p>${esc(d.komentar)}</p></div>` : ''}
+    ${o.pre ? presojeHtml(d.presoje.filter(x => x.oddano).map(x => ({ zvezda1: x.zvezda1, zvezda2: x.zvezda2, zelja: x.zelja, oddano: x.oddano })), false) : ''}
   </section>`).join('');
-  r.forEach((d, i) => prikazi($t.querySelector(`[data-v="${i}"]`), d.vsebina));
+  strani.forEach((d, i) => prikazi($t.querySelector(`[data-v="${i}"]`), d.vsebina));
   const prej = document.title;
-  document.title = `${p.ime} — besedila`;
+  document.title = ime;
   await new Promise(res => setTimeout(res, 150));
   window.print();
   document.title = prej;
@@ -1529,7 +2227,10 @@ function prijavaPotrebna(besedilo) {
     <div class="panel" style="text-align:center"><a class="btn btn-go" href="../?prijava=pisanje">Prijava na Brihti</a></div>`;
 }
 function usmeri() {
+  pot++;
   zapustiUrejevalnik();
+  document.querySelectorAll('dialog.okno[open]').forEach(d => d.close());
+  $main.onclick = null; vodPrerisi = null;
   $main.classList.remove('siroko');
   window.scrollTo(0, 0);
   const d = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
